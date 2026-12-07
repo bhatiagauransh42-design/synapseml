@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:kb": "node --test scripts/tests/kb.test.ts"
+    "test:kb": "node --test scripts/tests/kb.test.ts",
+    "kb:refresh": "node scripts/run-all.ts",
+    "kb:build-index": "node scripts/run-all.ts --generate-only"
   },
   "dependencies": {
     "@photo-sphere-viewer/core": "^5.15.1",
