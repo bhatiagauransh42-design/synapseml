@@ -1,0 +1,100 @@
+---
+title: "JAX Functional Transformations: jit, grad, vmap, pmap & PyTrees"
+crispSummary: "JAX treats models as pure stateless functions over PyTrees and composes composable XLA transformations: grad() for derivatives, vmap() for automatic vectorization, and jit() for whole-program XLA fusion."
+why_it_matters: "Core production skill for building, optimizing, and evaluating JAX systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["JAX"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","jax","python-libraries"]
+pointsToRemember:
+  - "Avoid: Mutating global state or arrays in-place inside jax.jit breaks purity guarantees (use arr.at[idx].set(val))."
+  - "Avoid: Reusing the same jax.random.PRNGKey across dropout/batches produces identical noise unless split()."
+  - "Avoid: Using dynamic Python control flow on traced values without jax.lax.cond."
+questions:
+  - id: "fw-jax-jit-grad-vmap-q1"
+    type: "mcq"
+    prompt: "Why do JAX models strictly avoid hidden mutable state inside neural network layers?"
+    options:
+      - "Functional transformations (jit, vmap, grad, pmap) require pure stateless referential transparency to compose safely"
+      - "JAX has no dictionary type"
+      - "CPUs forbid mutable floats"
+      - "XLA only compiles integers"
+    correctIndex: 0
+    explanation: "Stateless pure functions taking params explicitly allow XLA tracing, auto-vectorization, and autodiff without side-effect bugs."
+  - id: "fw-jax-jit-grad-vmap-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying JAX (JAX Functional Transformations)?"
+    options:
+      - "Mutating global state or arrays in-place inside jax.jit breaks purity guarantees (use arr.at[idx].set(val))."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Mutating global state or arrays in-place inside jax.jit breaks purity guarantees (use arr.at[idx].set(val))."
+  - id: "fw-jax-jit-grad-vmap-q3"
+    type: "mcq"
+    prompt: "Why does JAX Functional Transformations matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating JAX systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating JAX systems."
+  - id: "fw-jax-jit-grad-vmap-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in JAX?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Reusing the same jax.random.PRNGKey across dropout/batches produces identical noise unless split()."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Reusing the same jax.random.PRNGKey across dropout/batches produces identical noise unless split()."
+  - id: "fw-jax-jit-grad-vmap-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for JAX Functional Transformations?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using dynamic Python control flow on traced values without jax.lax.cond."
+    correctIndex: 3
+    explanation: "Key safeguard: Using dynamic Python control flow on traced values without jax.lax.cond."
+---
+## Concept & Intuition
+
+<TheoryBlock title="JAX Functional Transformations: jit, grad, vmap, pmap & PyTrees" layer="deep">
+JAX treats models as pure stateless functions over PyTrees and composes composable XLA transformations: grad() for derivatives, vmap() for automatic vectorization, and jit() for whole-program XLA fusion. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating JAX systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Pure functions require passing explicit PRNGKey states cleanly so parallel/jitted trajectories remain deterministic.
+
+$$
+\text{jax.jit}(\text{jax.vmap}(\text{jax.grad}(L)))
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="fw-jax-jit-grad-vmap.py">
+{`print('jax transforms compose arbitrarily over stateless PyTrees')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Mutating global state or arrays in-place inside jax.jit breaks purity guarantees (use arr.at[idx].set(val)).
+- Reusing the same jax.random.PRNGKey across dropout/batches produces identical noise unless split().
+- Using dynamic Python control flow on traced values without jax.lax.cond.
+
+## Further Reading
+
+- [JAX Official Reference](https://jax.readthedocs.io/en/latest/notebooks/quickstart.html)

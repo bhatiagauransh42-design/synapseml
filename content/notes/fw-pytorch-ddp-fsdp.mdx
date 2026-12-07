@@ -1,0 +1,102 @@
+---
+title: "Distributed PyTorch: DDP Ring-AllReduce vs FSDP ZeRO Sharding"
+crispSummary: "DDP replicates model weights and optimizer states across every GPU, whereas FSDP (ZeRO-3) shards parameters, gradients, and optimizer states across ranks and AllGathers layers on demand."
+why_it_matters: "Core production skill for building, optimizing, and evaluating Distributed Training systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Distributed Training"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","distributed-training","python-libraries"]
+pointsToRemember:
+  - "Avoid: Setting different random seeds across DDP ranks without DistributedSampler duplicates identical batches across GPUs."
+  - "Avoid: Wrapping tiny modules in FSDP introduces excessive AllGather communication latency vs coarse TransformerBlock wrapping."
+  - "Avoid: Logging rank-0 checkpoints asynchronously without dist.barrier() races on shared storage."
+questions:
+  - id: "fw-pytorch-ddp-fsdp-q1"
+    type: "mcq"
+    prompt: "How does FSDP (ZeRO Stage 3) differ in memory footprint from standard DistributedDataParallel (DDP)?"
+    options:
+      - "DDP stores full weights, gradients, and optimizer states on every GPU; FSDP shards all three across N GPUs"
+      - "FSDP requires only 1 GPU"
+      - "DDP does not synchronize gradients"
+      - "FSDP skips optimizer steps"
+    correctIndex: 0
+    explanation: "FSDP partitions model parameters, gradients, and Adam states across ranks, multiplying max trainable model size ~N-fold."
+  - id: "fw-pytorch-ddp-fsdp-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Distributed Training (Distributed PyTorch)?"
+    options:
+      - "Setting different random seeds across DDP ranks without DistributedSampler duplicates identical batches across GPUs."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Setting different random seeds across DDP ranks without DistributedSampler duplicates identical batches across GPUs."
+  - id: "fw-pytorch-ddp-fsdp-q3"
+    type: "mcq"
+    prompt: "Why does Distributed PyTorch matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating Distributed Training systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating Distributed Training systems."
+  - id: "fw-pytorch-ddp-fsdp-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Distributed Training?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Wrapping tiny modules in FSDP introduces excessive AllGather communication latency vs coarse TransformerBlock wrapping."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Wrapping tiny modules in FSDP introduces excessive AllGather communication latency vs coarse TransformerBlock wrapping."
+  - id: "fw-pytorch-ddp-fsdp-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Distributed PyTorch?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Logging rank-0 checkpoints asynchronously without dist.barrier() races on shared storage."
+    correctIndex: 3
+    explanation: "Key safeguard: Logging rank-0 checkpoints asynchronously without dist.barrier() races on shared storage."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Distributed PyTorch: DDP Ring-AllReduce vs FSDP ZeRO Sharding" layer="deep">
+DDP replicates model weights and optimizer states across every GPU, whereas FSDP (ZeRO-3) shards parameters, gradients, and optimizer states across ranks and AllGathers layers on demand. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating Distributed Training systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+DDP overlaps bucketed gradient AllReduce with backward execution once parameters are replicated per device.
+
+$$
+\text{FSDP Mem/GPU} \approx \frac{\text{Model} + \text{Grads} + \text{Adam States}}{N_{\text{GPUs}}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="fw-pytorch-ddp-fsdp.py">
+{`# Memory comparison for 7B AdamW in mixed precision (~16 bytes/param total)
+params_b = 7
+print('total_gb_replicated:', params_b * 16, 'per_8gpu_fsdp_gb:', round(params_b * 16 / 8, 1))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Setting different random seeds across DDP ranks without DistributedSampler duplicates identical batches across GPUs.
+- Wrapping tiny modules in FSDP introduces excessive AllGather communication latency vs coarse TransformerBlock wrapping.
+- Logging rank-0 checkpoints asynchronously without dist.barrier() races on shared storage.
+
+## Further Reading
+
+- [Distributed Training Official Reference](https://pytorch.org/docs/stable/fsdp.html)

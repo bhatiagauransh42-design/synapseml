@@ -1,0 +1,103 @@
+---
+title: "Seq2Seq Bottlenecks & Additive Bahdanau Alignment"
+crispSummary: "Compressing an entire variable-length sentence into one fixed vector starved early Seq2Seq decoders; additive attention dynamically computes soft alignment weights over all encoder hidden states."
+why_it_matters: "Core algorithmic foundation within Architectures spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Architectures"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","architectures","deep-learning"]
+pointsToRemember:
+  - "Avoid: Evaluating Seq2Seq with teacher forcing during training without exposure-bias mitigation at inference."
+  - "Avoid: Omitting key-padding masks in attention softmax lets decoders attend to <pad> positions."
+  - "Avoid: Using tiny beam widths or greedy decoding without length penalty biases outputs short."
+questions:
+  - id: "seq2seq-bahdanau-attention-q1"
+    type: "mcq"
+    prompt: "What fixed-vector bottleneck motivated Bahdanau attention in neural machine translation?"
+    options:
+      - "Forcing an entire source sequence of arbitrary length through a single final encoder hidden state"
+      - "Too many GPU cores"
+      - "Missing vocabulary tokens"
+      - "Softmax overflow"
+    correctIndex: 0
+    explanation: "Long sentences degraded rapidly when compressed into a single fixed-dimensional final vector."
+  - id: "seq2seq-bahdanau-attention-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Architectures (Seq2Seq Bottlenecks & Additive Bahdanau Alignment)?"
+    options:
+      - "Evaluating Seq2Seq with teacher forcing during training without exposure-bias mitigation at inference."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Evaluating Seq2Seq with teacher forcing during training without exposure-bias mitigation at inference."
+  - id: "seq2seq-bahdanau-attention-q3"
+    type: "mcq"
+    prompt: "Why does Seq2Seq Bottlenecks & Additive Bahdanau Alignment matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Architectures spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Architectures spanning theory and production implementation."
+  - id: "seq2seq-bahdanau-attention-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Architectures?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Omitting key-padding masks in attention softmax lets decoders attend to <pad> positions."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Omitting key-padding masks in attention softmax lets decoders attend to <pad> positions."
+  - id: "seq2seq-bahdanau-attention-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Seq2Seq Bottlenecks & Additive Bahdanau Alignment?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using tiny beam widths or greedy decoding without length penalty biases outputs short."
+    correctIndex: 3
+    explanation: "Key safeguard: Using tiny beam widths or greedy decoding without length penalty biases outputs short."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Seq2Seq Bottlenecks & Additive Bahdanau Alignment" layer="deep">
+Compressing an entire variable-length sentence into one fixed vector starved early Seq2Seq decoders; additive attention dynamically computes soft alignment weights over all encoder hidden states. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Architectures spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Dynamic context vectors directly inspired pure self-attention by replacing recurrent state alignment with dot-product similarity.
+
+$$
+e_{ij} = v_a^\top \tanh(W_a s_{i-1} + U_a h_j), \quad \alpha_{ij} = \operatorname{softmax}_j(e_{ij})
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="seq2seq-bahdanau-attention.py">
+{`import numpy as np
+scores = np.array([1.2, 2.5, 0.3])
+w = np.exp(scores - scores.max()); w /= w.sum()
+print('attn_weights:', w.round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Evaluating Seq2Seq with teacher forcing during training without exposure-bias mitigation at inference.
+- Omitting key-padding masks in attention softmax lets decoders attend to &lt;pad&gt; positions.
+- Using tiny beam widths or greedy decoding without length penalty biases outputs short.
+
+## Further Reading
+
+- [Architectures Reference](https://arxiv.org/abs/1409.0473)

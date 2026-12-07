@@ -1,0 +1,102 @@
+---
+title: "Concurrency in Python: Threading, Asyncio, Multiprocessing & Shared Memory"
+crispSummary: "CPU-bound preprocessing hits Python's GIL under threads, whereas asyncio excels at I/O waits and multiprocessing spawns isolated worker processes."
+why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Python Core"]
+prerequisites: ["Python Basics"]
+tags: ["note","python-core","python-libraries"]
+pointsToRemember:
+  - "Avoid: Passing huge NumPy arrays across ProcessPoolExecutor queues serializes gigabytes via pickle unless using shared_memory."
+  - "Avoid: Opening asyncio pools inside Jupyter without reusing the active event loop raises RuntimeError."
+  - "Avoid: Setting num_workers higher than physical cores causes severe context-switch thrashing."
+questions:
+  - id: "python-concurrency-gil-q1"
+    type: "mcq"
+    prompt: "When does asyncio outperform ThreadPoolExecutor in ML ingestion pipelines?"
+    options:
+      - "Matrix multiplication on CPU"
+      - "Thousands of concurrent network API or vector-DB HTTP requests with minimal blocking"
+      - "Bypassing C++ shared library calls"
+      - "Compiling CUDA kernels"
+    correctIndex: 1
+    explanation: "asyncio uses lightweight single-thread cooperative multitasking for high-concurrency network I/O."
+  - id: "python-concurrency-gil-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Python Core (Concurrency in Python)?"
+    options:
+      - "Passing huge NumPy arrays across ProcessPoolExecutor queues serializes gigabytes via pickle unless using shared_memory."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Passing huge NumPy arrays across ProcessPoolExecutor queues serializes gigabytes via pickle unless using shared_memory."
+  - id: "python-concurrency-gil-q3"
+    type: "mcq"
+    prompt: "Why does Concurrency in Python matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Python Core workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Python Core workflows."
+  - id: "python-concurrency-gil-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Python Core?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Opening asyncio pools inside Jupyter without reusing the active event loop raises RuntimeError."
+      - "Checking upstream prerequisites like Python Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Opening asyncio pools inside Jupyter without reusing the active event loop raises RuntimeError."
+  - id: "python-concurrency-gil-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Concurrency in Python?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Setting num_workers higher than physical cores causes severe context-switch thrashing."
+    correctIndex: 3
+    explanation: "Key safeguard: Setting num_workers higher than physical cores causes severe context-switch thrashing."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Concurrency in Python: Threading, Asyncio, Multiprocessing & Shared Memory" layer="deep">
+CPU-bound preprocessing hits Python's GIL under threads, whereas asyncio excels at I/O waits and multiprocessing spawns isolated worker processes. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Python Core workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Amdahl's law bounds parallel speedup when serialization overhead exceeds parallel worker time.
+
+$$
+T_{\text{I/O}} \ll T_{\text{wait}} \Rightarrow \text{asyncio}; \quad T_{\text{CPU}} \gg 0 \Rightarrow \text{multiprocessing}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="python-concurrency-gil.py">
+{`from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(max_workers=2) as ex:
+    print(list(ex.map(lambda x: x * x, [2, 3, 4])))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Passing huge NumPy arrays across ProcessPoolExecutor queues serializes gigabytes via pickle unless using shared_memory.
+- Opening asyncio pools inside Jupyter without reusing the active event loop raises RuntimeError.
+- Setting num_workers higher than physical cores causes severe context-switch thrashing.
+
+## Further Reading
+
+- [Python Core Documentation & Reference](https://docs.python.org/3/library/concurrent.futures.html)

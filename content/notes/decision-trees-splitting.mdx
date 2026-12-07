@@ -1,0 +1,103 @@
+---
+title: "Decision Trees: Gini Impurity, Entropy & Variance Reduction Splits"
+crispSummary: "CART trees recursively partition feature space along axis-aligned thresholds maximizing impurity drop, invariants under monotonic transforms of individual numeric features."
+why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Classical ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","classical-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Allowing unbounded depth memorizes noisy labels with high variance."
+  - "Avoid: Standardizing numeric features unnecessarily (trees are invariant to monotonic feature scaling)."
+  - "Avoid: Ignoring instability: tiny training perturbations can swap top splits dramatically."
+questions:
+  - id: "decision-trees-splitting-q1"
+    type: "mcq"
+    prompt: "Why are standard CART decision trees unaffected by monotonic scaling (like log or StandardScaler) of a single numeric feature?"
+    options:
+      - "Trees ignore numeric values"
+      - "Splits evaluate only rank-order thresholds x_j <= t, which monotonic transforms preserve"
+      - "CART uses L2 weight decay"
+      - "Features are always standardized internally"
+    correctIndex: 1
+    explanation: "Any strictly increasing transformation preserves sample ordering and identical optimal split partitions."
+  - id: "decision-trees-splitting-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Classical ML (Decision Trees)?"
+    options:
+      - "Allowing unbounded depth memorizes noisy labels with high variance."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Allowing unbounded depth memorizes noisy labels with high variance."
+  - id: "decision-trees-splitting-q3"
+    type: "mcq"
+    prompt: "Why does Decision Trees matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+  - id: "decision-trees-splitting-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Classical ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Standardizing numeric features unnecessarily (trees are invariant to monotonic feature scaling)."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Standardizing numeric features unnecessarily (trees are invariant to monotonic feature scaling)."
+  - id: "decision-trees-splitting-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Decision Trees?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring instability: tiny training perturbations can swap top splits dramatically."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring instability: tiny training perturbations can swap top splits dramatically."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Decision Trees: Gini Impurity, Entropy & Variance Reduction Splits" layer="deep">
+CART trees recursively partition feature space along axis-aligned thresholds maximizing impurity drop, invariants under monotonic transforms of individual numeric features. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Classical ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Unconstrained trees memorize training sets to zero loss unless pruned by max_depth, min_samples_leaf, or ccp_alpha.
+
+$$
+\text{Gini}(p) = 1 - \sum_c p_c^2, \quad \Delta I = I(\text{parent}) - \frac{n_L}{n}I_L - \frac{n_R}{n}I_R
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="decision-trees-splitting.py">
+{`from sklearn.tree import DecisionTreeClassifier
+X = [[0], [1], [2], [3]]; y = [0, 0, 1, 1]
+dt = DecisionTreeClassifier(max_depth=1).fit(X, y)
+print('thresh:', round(float(dt.tree_.threshold[0]), 2))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Allowing unbounded depth memorizes noisy labels with high variance.
+- Standardizing numeric features unnecessarily (trees are invariant to monotonic feature scaling).
+- Ignoring instability: tiny training perturbations can swap top splits dramatically.
+
+## Further Reading
+
+- [Classical ML Reference](https://scikit-learn.org/stable/modules/tree.html)

@@ -1,0 +1,102 @@
+---
+title: "KV-Cache Memory Economics & PagedAttention"
+crispSummary: "Autoregressive decoding caches past Key and Value tensors per layer and token so new steps cost O(L) not O(L^2); PagedAttention virtualizes non-contiguous KV pages to eliminate memory fragmentation."
+why_it_matters: "Core production skill for building, optimizing, and evaluating LLMs & Serving systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["LLMs & Serving"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","llms-serving","deep-learning"]
+pointsToRemember:
+  - "Avoid: Forgetting KV cache scales linearly with batch size * sequence length -> triggers sudden serving OOM at long prompts."
+  - "Avoid: Confusing prefill (compute-bound matrix-matrix) with decode (memory-bandwidth-bound vector-matrix)."
+  - "Avoid: Ignoring shared prefix caching for system prompts & RAG documents."
+questions:
+  - id: "llm-kv-cache-pagedattention-q1"
+    type: "mcq"
+    prompt: "During LLM decode (generating 1 token per forward pass), what hardware bottleneck dominates latency?"
+    options:
+      - "HBM memory bandwidth transferring weights and KV cache per single token generated"
+      - "CPU disk speed"
+      - "Ethernet bandwidth on 1 GPU"
+      - "Tokenizer regex speed"
+    correctIndex: 0
+    explanation: "Arithmetic intensity during single-token decode is tiny (batch_size ~1-64), making HBM memory bandwidth the bottleneck."
+  - id: "llm-kv-cache-pagedattention-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying LLMs & Serving (KV-Cache Memory Economics & PagedAttention)?"
+    options:
+      - "Forgetting KV cache scales linearly with batch size * sequence length -> triggers sudden serving OOM at long prompts."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting KV cache scales linearly with batch size * sequence length -> triggers sudden serving OOM at long prompts."
+  - id: "llm-kv-cache-pagedattention-q3"
+    type: "mcq"
+    prompt: "Why does KV-Cache Memory Economics & PagedAttention matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating LLMs & Serving systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating LLMs & Serving systems."
+  - id: "llm-kv-cache-pagedattention-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in LLMs & Serving?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Confusing prefill (compute-bound matrix-matrix) with decode (memory-bandwidth-bound vector-matrix)."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Confusing prefill (compute-bound matrix-matrix) with decode (memory-bandwidth-bound vector-matrix)."
+  - id: "llm-kv-cache-pagedattention-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for KV-Cache Memory Economics & PagedAttention?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring shared prefix caching for system prompts & RAG documents."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring shared prefix caching for system prompts & RAG documents."
+---
+## Concept & Intuition
+
+<TheoryBlock title="KV-Cache Memory Economics & PagedAttention" layer="deep">
+Autoregressive decoding caches past Key and Value tensors per layer and token so new steps cost O(L) not O(L^2); PagedAttention virtualizes non-contiguous KV pages to eliminate memory fragmentation. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating LLMs & Serving systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Contiguous static pre-allocation wastes 60%+ GPU VRAM on unused max_seq_len slack; vLLM paging boosts batch concurrency ~3x.
+
+$$
+\text{KV Bytes/Token} = 2 \cdot n_{\text{layers}} \cdot n_{\text{kv\_heads}} \cdot d_{\text{head}} \cdot \text{bytes}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-kv-cache-pagedattention.py">
+{`# Example KV cache for 32 layers, 8 GQA kv_heads, head_dim=128, fp16 (2B)
+kv_per_tok = 2 * 32 * 8 * 128 * 2
+print('kv_kb_per_token:', kv_per_tok / 1024)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Forgetting KV cache scales linearly with batch size * sequence length -&gt; triggers sudden serving OOM at long prompts.
+- Confusing prefill (compute-bound matrix-matrix) with decode (memory-bandwidth-bound vector-matrix).
+- Ignoring shared prefix caching for system prompts & RAG documents.
+
+## Further Reading
+
+- [LLMs & Serving Official Reference](https://docs.vllm.ai/en/latest/)

@@ -1,0 +1,103 @@
+---
+title: "Weight Initialization: Xavier/Glorot vs Kaiming/He Scaling"
+crispSummary: "Variance-preserving initialization balances forward activation variance and backward gradient variance so signals neither collapse nor blow up at epoch 0."
+why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Deep Learning"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","deep-learning","deep-learning"]
+pointsToRemember:
+  - "Avoid: Using Xavier variance with ReLU chains shrinks deep signal norms by ~0.5 per layer."
+  - "Avoid: Forgetting 1/sqrt(2N) scaling on residual output projections causes cumulative variance growth across Transformer depth."
+  - "Avoid: Leaving standard N(0, 1) weights breaks convergence instantly on wide layers."
+questions:
+  - id: "initialization-xavier-kaiming-q1"
+    type: "mcq"
+    prompt: "Why does Kaiming He initialization double variance to 2/n_in compared to 1/n_in?"
+    options:
+      - "ReLU zeroes out negative pre-activations, halving signal variance unless compensated by factor 2"
+      - "To increase L2 weight decay"
+      - "Because float16 has lower precision"
+      - "To counteract batch normalization"
+    correctIndex: 0
+    explanation: "Zeroing negative values on symmetric zero-mean inputs halves E[h^2], so variance needs a 2x boost."
+  - id: "initialization-xavier-kaiming-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Deep Learning (Weight Initialization)?"
+    options:
+      - "Using Xavier variance with ReLU chains shrinks deep signal norms by ~0.5 per layer."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using Xavier variance with ReLU chains shrinks deep signal norms by ~0.5 per layer."
+  - id: "initialization-xavier-kaiming-q3"
+    type: "mcq"
+    prompt: "Why does Weight Initialization matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+  - id: "initialization-xavier-kaiming-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Deep Learning?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Forgetting 1/sqrt(2N) scaling on residual output projections causes cumulative variance growth across Transformer depth."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Forgetting 1/sqrt(2N) scaling on residual output projections causes cumulative variance growth across Transformer depth."
+  - id: "initialization-xavier-kaiming-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Weight Initialization?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Leaving standard N(0, 1) weights breaks convergence instantly on wide layers."
+    correctIndex: 3
+    explanation: "Key safeguard: Leaving standard N(0, 1) weights breaks convergence instantly on wide layers."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Weight Initialization: Xavier/Glorot vs Kaiming/He Scaling" layer="deep">
+Variance-preserving initialization balances forward activation variance and backward gradient variance so signals neither collapse nor blow up at epoch 0. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+ReLU halves forward variance by zeroing negative half-spaces, motivating Kaiming's factor of 2/n_in.
+
+$$
+\operatorname{Var}(W_{\text{Xavier}}) = \frac{2}{n_{\text{in}} + n_{\text{out}}}, \quad \operatorname{Var}(W_{\text{Kaiming}}) = \frac{2}{n_{\text{in}}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="initialization-xavier-kaiming.py">
+{`import math
+fan_in = 512
+std_kaiming = math.sqrt(2.0 / fan_in)
+print('kaiming_std:', round(std_kaiming, 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using Xavier variance with ReLU chains shrinks deep signal norms by ~0.5 per layer.
+- Forgetting 1/sqrt(2N) scaling on residual output projections causes cumulative variance growth across Transformer depth.
+- Leaving standard N(0, 1) weights breaks convergence instantly on wide layers.
+
+## Further Reading
+
+- [Deep Learning Reference](https://pytorch.org/docs/stable/nn.init.html)

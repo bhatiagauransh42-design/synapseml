@@ -1,0 +1,101 @@
+---
+title: "Mixed Precision Training: FP16 Loss Scaling vs BFloat16"
+crispSummary: "BFloat16 preserves FP32's full 8-bit exponent range (eliminating overflow without GradScaler), while cutting tensor core compute and activation memory nearly in half."
+why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Deep Learning"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","deep-learning","deep-learning"]
+pointsToRemember:
+  - "Avoid: Running raw FP16 without GradScaler underflows subnormal gradients to exact zero."
+  - "Avoid: Accumulating cross-entropy softmax sums or variance norms in low precision instead of FP32."
+  - "Avoid: Storing optimizer states in BF16 loses small step updates silently."
+questions:
+  - id: "dl-mixed-precision-bf16-q1"
+    type: "mcq"
+    prompt: "Why does BFloat16 avoid needing dynamic GradScaler during training unlike IEEE FP16?"
+    options:
+      - "BF16 uses 8 exponent bits matching FP32's full dynamic range (~1e-38 to 3e38)"
+      - "BF16 has higher mantissa precision than FP32"
+      - "BF16 runs on CPU only"
+      - "BF16 doubles memory bandwidth"
+    correctIndex: 0
+    explanation: "With an 8-bit exponent matching FP32, small gradients rarely underflow or overflow in BF16."
+  - id: "dl-mixed-precision-bf16-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Deep Learning (Mixed Precision Training)?"
+    options:
+      - "Running raw FP16 without GradScaler underflows subnormal gradients to exact zero."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running raw FP16 without GradScaler underflows subnormal gradients to exact zero."
+  - id: "dl-mixed-precision-bf16-q3"
+    type: "mcq"
+    prompt: "Why does Mixed Precision Training matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+  - id: "dl-mixed-precision-bf16-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Deep Learning?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Accumulating cross-entropy softmax sums or variance norms in low precision instead of FP32."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Accumulating cross-entropy softmax sums or variance norms in low precision instead of FP32."
+  - id: "dl-mixed-precision-bf16-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Mixed Precision Training?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Storing optimizer states in BF16 loses small step updates silently."
+    correctIndex: 3
+    explanation: "Key safeguard: Storing optimizer states in BF16 loses small step updates silently."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Mixed Precision Training: FP16 Loss Scaling vs BFloat16" layer="deep">
+BFloat16 preserves FP32's full 8-bit exponent range (eliminating overflow without GradScaler), while cutting tensor core compute and activation memory nearly in half. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Master FP32 weight copies remain essential inside AdamW so tiny lr * grad updates do not round to zero.
+
+$$
+\text{FP16}: [1, 5, 10], \quad \text{BF16}: [1, 8, 7], \quad \text{FP32}: [1, 8, 23]
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="dl-mixed-precision-bf16.py">
+{`import math
+print('bf16 matches fp32 exponent bits:', 8 == 8)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running raw FP16 without GradScaler underflows subnormal gradients to exact zero.
+- Accumulating cross-entropy softmax sums or variance norms in low precision instead of FP32.
+- Storing optimizer states in BF16 loses small step updates silently.
+
+## Further Reading
+
+- [Deep Learning Reference](https://pytorch.org/docs/stable/amp.html)

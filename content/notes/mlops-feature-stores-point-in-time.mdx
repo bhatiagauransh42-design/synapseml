@@ -1,0 +1,103 @@
+---
+title: "Feature Stores: Online Redis vs Offline Parquet & Point-in-Time Joins"
+crispSummary: "Train-serve skew occurs when offline training computes features differently from live serving. Feature stores unify single feature definitions into low-latency online KV lookups alongside time-travel point-in-time ASOF joins offline."
+why_it_matters: "High-impact Feature Engineering practice tested in production engineering and technical interviews."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["Feature Engineering"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","feature-engineering","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Implementing Pandas feature logic for offline training and re-implementing slightly differently in Java/Go online triggers silent skew."
+  - "Avoid: Joining latest daily snapshot tables onto historical training events leaks future values into old rows."
+  - "Avoid: Ignoring Redis online TTL staleness defaults on rarely active users."
+questions:
+  - id: "mlops-feature-stores-point-in-time-q1"
+    type: "mcq"
+    prompt: "What bug does an offline ASOF / point-in-time feature join prevent when building historical training tables?"
+    options:
+      - "Prevents future feature values (updated after the event occurred) from leaking backward into training rows"
+      - "Prevents GPU thermal throttling"
+      - "Reduces Parquet file counts"
+      - "Auto-tunes XGBoost depth"
+    correctIndex: 0
+    explanation: "Point-in-time joins align every training event strictly with feature values known on or before event_timestamp."
+  - id: "mlops-feature-stores-point-in-time-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Feature Engineering (Feature Stores)?"
+    options:
+      - "Implementing Pandas feature logic for offline training and re-implementing slightly differently in Java/Go online triggers silent skew."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Implementing Pandas feature logic for offline training and re-implementing slightly differently in Java/Go online triggers silent skew."
+  - id: "mlops-feature-stores-point-in-time-q3"
+    type: "mcq"
+    prompt: "Why does Feature Stores matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Feature Engineering practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Feature Engineering practice tested in production engineering and technical interviews."
+  - id: "mlops-feature-stores-point-in-time-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Feature Engineering?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Joining latest daily snapshot tables onto historical training events leaks future values into old rows."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Joining latest daily snapshot tables onto historical training events leaks future values into old rows."
+  - id: "mlops-feature-stores-point-in-time-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Feature Stores?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring Redis online TTL staleness defaults on rarely active users."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring Redis online TTL staleness defaults on rarely active users."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Feature Stores: Online Redis vs Offline Parquet & Point-in-Time Joins" layer="deep">
+Train-serve skew occurs when offline training computes features differently from live serving. Feature stores unify single feature definitions into low-latency online KV lookups alongside time-travel point-in-time ASOF joins offline. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Feature Engineering practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Strict &lt;= t_event timestamps guarantee training labels never peek at future feature updates.
+
+$$
+\text{ASOF JOIN}: \max_{t_{\text{feat}} \le t_{\text{event}}} \text{Feature}(u, t_{\text{feat}})
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-feature-stores-point-in-time.py">
+{`# ASOF join picks latest feature timestamp strictly <= event timestamp
+event_t = 100; feats = [(80, 'v1'), (95, 'v2'), (110, 'v3_future')]
+valid = max(f for f in feats if f[0] <= event_t)
+print('point_in_time:', valid)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Implementing Pandas feature logic for offline training and re-implementing slightly differently in Java/Go online triggers silent skew.
+- Joining latest daily snapshot tables onto historical training events leaks future values into old rows.
+- Ignoring Redis online TTL staleness defaults on rarely active users.
+
+## Further Reading
+
+- [Feature Engineering Reference](https://docs.feast.dev/)

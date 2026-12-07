@@ -1,0 +1,103 @@
+---
+title: "Python Object Memory Layout, __slots__ & Buffer Protocol Views"
+crispSummary: "Every standard Python object carries a per-instance __dict__ hash table; __slots__ and memoryview eliminate per-object dict bloat and buffer copies."
+why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Python Core"]
+prerequisites: ["Python Basics"]
+tags: ["note","python-core","python-libraries"]
+pointsToRemember:
+  - "Avoid: Mixing list-of-dicts records for 10M rows instead of columnar NumPy/Arrow arrays multiplies RAM 10x."
+  - "Avoid: Slicing raw bytes copies buffers unless wrapped in memoryview."
+  - "Avoid: Using __slots__ on subclasses without repeating __slots__ = () re-introduces __dict__."
+questions:
+  - id: "python-memory-slots-views-q1"
+    type: "mcq"
+    prompt: "How does memoryview(buf)[a:b] avoid memory overhead when slicing large binary arrays?"
+    options:
+      - "It compresses slices via zlib"
+      - "It exposes a zero-copy strided window into the underlying C buffer"
+      - "It converts bytes into UTF-8 strings"
+      - "It moves memory onto the GPU"
+    correctIndex: 1
+    explanation: "memoryview uses Python's buffer protocol to reference existing memory without copying bytes."
+  - id: "python-memory-slots-views-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Python Core (Python Object Memory Layout, __slots__ & Buffer Protocol Views)?"
+    options:
+      - "Mixing list-of-dicts records for 10M rows instead of columnar NumPy/Arrow arrays multiplies RAM 10x."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Mixing list-of-dicts records for 10M rows instead of columnar NumPy/Arrow arrays multiplies RAM 10x."
+  - id: "python-memory-slots-views-q3"
+    type: "mcq"
+    prompt: "Why does Python Object Memory Layout, __slots__ & Buffer Protocol Views matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Python Core workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Python Core workflows."
+  - id: "python-memory-slots-views-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Python Core?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Slicing raw bytes copies buffers unless wrapped in memoryview."
+      - "Checking upstream prerequisites like Python Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Slicing raw bytes copies buffers unless wrapped in memoryview."
+  - id: "python-memory-slots-views-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Python Object Memory Layout, __slots__ & Buffer Protocol Views?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using __slots__ on subclasses without repeating __slots__ = () re-introduces __dict__."
+    correctIndex: 3
+    explanation: "Key safeguard: Using __slots__ on subclasses without repeating __slots__ = () re-introduces __dict__."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Python Object Memory Layout, __slots__ & Buffer Protocol Views" layer="deep">
+Every standard Python object carries a per-instance __dict__ hash table; __slots__ and memoryview eliminate per-object dict bloat and buffer copies. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Python Core workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Replacing dynamic hash tables with fixed offset pointer slots halves per-instance memory across millions of tokens.
+
+$$
+\text{Bytes}_{\text{dict}} \approx 104\text{B/obj} \quad \text{vs.} \quad \text{Bytes}_{\text{slots}} \approx 48\text{B/obj}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="python-memory-slots-views.py">
+{`class TokenSpan:
+    __slots__ = ('start', 'end')
+    def __init__(self, s, e): self.start, self.end = s, e
+print(TokenSpan(0, 5).end)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Mixing list-of-dicts records for 10M rows instead of columnar NumPy/Arrow arrays multiplies RAM 10x.
+- Slicing raw bytes copies buffers unless wrapped in memoryview.
+- Using __slots__ on subclasses without repeating __slots__ = () re-introduces __dict__.
+
+## Further Reading
+
+- [Python Core Documentation & Reference](https://docs.python.org/3/c-api/buffer.html)

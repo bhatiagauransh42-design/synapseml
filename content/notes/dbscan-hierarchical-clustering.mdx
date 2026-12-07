@@ -1,0 +1,102 @@
+---
+title: "Density-Based (DBSCAN / HDBSCAN) & Agglomerative Clustering"
+crispSummary: "DBSCAN discovers arbitrary non-convex shapes and rejects noise points using eps-neighborhood density without requiring pre-specified cluster counts K."
+why_it_matters: "Core algorithmic foundation within Unsupervised spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Unsupervised"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","unsupervised","core-ml"]
+pointsToRemember:
+  - "Avoid: Applying DBSCAN in high dimensions (>50D) without dimensionality reduction hits distance concentration."
+  - "Avoid: Interpreting label -1 as a coherent cluster rather than unclustered noise."
+  - "Avoid: Ignoring varying cluster densities where fixed eps merges dense cores and drops sparse clusters."
+questions:
+  - id: "dbscan-hierarchical-clustering-q1"
+    type: "mcq"
+    prompt: "In scikit-learn's DBSCAN.fit_predict output, what does cluster label -1 denote?"
+    options:
+      - "Largest cluster"
+      - "Noise / outlier points below core density criteria"
+      - "Boundary error"
+      - "Centroid index"
+    correctIndex: 1
+    explanation: "DBSCAN marks samples not reachable from any dense core point as noise with label -1."
+  - id: "dbscan-hierarchical-clustering-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Unsupervised (Density-Based (DBSCAN / HDBSCAN) & Agglomerative Clustering)?"
+    options:
+      - "Applying DBSCAN in high dimensions (>50D) without dimensionality reduction hits distance concentration."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Applying DBSCAN in high dimensions (>50D) without dimensionality reduction hits distance concentration."
+  - id: "dbscan-hierarchical-clustering-q3"
+    type: "mcq"
+    prompt: "Why does Density-Based (DBSCAN / HDBSCAN) & Agglomerative Clustering matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Unsupervised spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Unsupervised spanning theory and production implementation."
+  - id: "dbscan-hierarchical-clustering-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Unsupervised?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Interpreting label -1 as a coherent cluster rather than unclustered noise."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Interpreting label -1 as a coherent cluster rather than unclustered noise."
+  - id: "dbscan-hierarchical-clustering-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Density-Based (DBSCAN / HDBSCAN) & Agglomerative Clustering?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring varying cluster densities where fixed eps merges dense cores and drops sparse clusters."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring varying cluster densities where fixed eps merges dense cores and drops sparse clusters."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Density-Based (DBSCAN / HDBSCAN) & Agglomerative Clustering" layer="deep">
+DBSCAN discovers arbitrary non-convex shapes and rejects noise points using eps-neighborhood density without requiring pre-specified cluster counts K. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Unsupervised spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+HDBSCAN eliminates fixed global eps sensitivity via hierarchical mutual reachability stability.
+
+$$
+x \in \text{Core} \iff |\{y : d(x,y) \le \epsilon\}| \ge \text{minPts}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="dbscan-hierarchical-clustering.py">
+{`from sklearn.cluster import DBSCAN
+X = [[0,0],[0,1],[10,10],[10,11],[50,50]]
+print(DBSCAN(eps=2.0, min_samples=2).fit_predict(X).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Applying DBSCAN in high dimensions (&gt;50D) without dimensionality reduction hits distance concentration.
+- Interpreting label -1 as a coherent cluster rather than unclustered noise.
+- Ignoring varying cluster densities where fixed eps merges dense cores and drops sparse clusters.
+
+## Further Reading
+
+- [Unsupervised Reference](https://scikit-learn.org/stable/modules/clustering.html#dbscan)

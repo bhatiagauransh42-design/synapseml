@@ -1,0 +1,102 @@
+---
+title: "Fisher Information, Natural Gradients & Cramér-Rao Bound"
+crispSummary: "The Fisher Information Matrix measures expected curvature of log-likelihood under distribution perturbations, bounding minimum unbiased estimator variance."
+why_it_matters: "Essential numerical and algorithmic building block in Statistics workflows."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Statistics"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","statistics","mathematics"]
+pointsToRemember:
+  - "Avoid: Confusing Empirical Fisher (using empirical sample labels) with true Fisher expectation over model output y ~ p_theta."
+  - "Avoid: Inverting exact dense Fisher matrices for large networks instead of diagonal or Kronecker K-FAC approximations."
+  - "Avoid: Applying standard Euclidean learning rates across wildly varying parameter scales."
+questions:
+  - id: "math-fisher-information-q1"
+    type: "mcq"
+    prompt: "What does the Cramér-Rao lower bound state regarding any unbiased estimator theta_hat?"
+    options:
+      - "Its variance is bounded above by F(theta)"
+      - "Its variance cannot be smaller than the inverse Fisher Information F(theta)^-1"
+      - "It always equals MLE"
+      - "Bias must equal variance"
+    correctIndex: 1
+    explanation: "Cov(theta_hat) >= F(theta)^-1 in the Loewner positive semidefinite order."
+  - id: "math-fisher-information-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Statistics (Fisher Information, Natural Gradients & Cramér-Rao Bound)?"
+    options:
+      - "Confusing Empirical Fisher (using empirical sample labels) with true Fisher expectation over model output y ~ p_theta."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Confusing Empirical Fisher (using empirical sample labels) with true Fisher expectation over model output y ~ p_theta."
+  - id: "math-fisher-information-q3"
+    type: "mcq"
+    prompt: "Why does Fisher Information, Natural Gradients & Cramér-Rao Bound matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Statistics workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Statistics workflows."
+  - id: "math-fisher-information-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Statistics?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Inverting exact dense Fisher matrices for large networks instead of diagonal or Kronecker K-FAC approximations."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Inverting exact dense Fisher matrices for large networks instead of diagonal or Kronecker K-FAC approximations."
+  - id: "math-fisher-information-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Fisher Information, Natural Gradients & Cramér-Rao Bound?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Applying standard Euclidean learning rates across wildly varying parameter scales."
+    correctIndex: 3
+    explanation: "Key safeguard: Applying standard Euclidean learning rates across wildly varying parameter scales."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Fisher Information, Natural Gradients & Cramér-Rao Bound" layer="deep">
+The Fisher Information Matrix measures expected curvature of log-likelihood under distribution perturbations, bounding minimum unbiased estimator variance. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Statistics workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Natural gradient descent preconditioners (K-FAC, TRPO) step in KL-divergence geometry via F^&#123;-1&#125; g.
+
+$$
+F(\theta) = \mathbb{E}_{p_\theta}[\nabla \log p_\theta(x)\, \nabla \log p_\theta(x)^\top], \quad \operatorname{Cov}(\hat{\theta}) \succeq F^{-1}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-fisher-information.py">
+{`# Bernoulli Fisher information F(p) = 1 / (p * (1 - p))
+p = 0.5
+print('fisher_p_0.5:', 1.0 / (p * (1.0 - p)))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Confusing Empirical Fisher (using empirical sample labels) with true Fisher expectation over model output y ~ p_theta.
+- Inverting exact dense Fisher matrices for large networks instead of diagonal or Kronecker K-FAC approximations.
+- Applying standard Euclidean learning rates across wildly varying parameter scales.
+
+## Further Reading
+
+- [Statistics Documentation & Reference](https://probml.github.io/pml-book/book1.html)

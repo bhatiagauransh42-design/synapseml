@@ -1,0 +1,102 @@
+---
+title: "Compiling Hot Python Loops with Numba JIT"
+crispSummary: "Numba compiles type-specialized NumPy loops via LLVM into native machine instructions when operations cannot be expressed purely in built-in ufuncs."
+why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Python Core"]
+prerequisites: ["Python Basics"]
+tags: ["note","python-core","python-libraries"]
+pointsToRemember:
+  - "Avoid: Using @jit without nopython=True silently falls back to Python object mode with zero speedup."
+  - "Avoid: Measuring first call time (which includes LLVM JIT compilation) instead of warmup-excluded runtime."
+  - "Avoid: Passing unsupported Pandas DataFrames or custom classes into @njit functions."
+questions:
+  - id: "numba-jit-vectorization-q1"
+    type: "mcq"
+    prompt: "What does nopython=True (or @njit) guarantee in Numba?"
+    options:
+      - "Execution without any Python C-API interpreter fallback; raises TypingError if unsupported"
+      - "Execution without NumPy arrays"
+      - "Automatic GPU offloading"
+      - "Zero compilation warmup time"
+    correctIndex: 0
+    explanation: "nopython=True enforces full native LLVM compilation without falling back to slow CPython objects."
+  - id: "numba-jit-vectorization-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Python Core (Compiling Hot Python Loops with Numba JIT)?"
+    options:
+      - "Using @jit without nopython=True silently falls back to Python object mode with zero speedup."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using @jit without nopython=True silently falls back to Python object mode with zero speedup."
+  - id: "numba-jit-vectorization-q3"
+    type: "mcq"
+    prompt: "Why does Compiling Hot Python Loops with Numba JIT matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Python Core workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Python Core workflows."
+  - id: "numba-jit-vectorization-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Python Core?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Measuring first call time (which includes LLVM JIT compilation) instead of warmup-excluded runtime."
+      - "Checking upstream prerequisites like Python Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Measuring first call time (which includes LLVM JIT compilation) instead of warmup-excluded runtime."
+  - id: "numba-jit-vectorization-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Compiling Hot Python Loops with Numba JIT?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Passing unsupported Pandas DataFrames or custom classes into @njit functions."
+    correctIndex: 3
+    explanation: "Key safeguard: Passing unsupported Pandas DataFrames or custom classes into @njit functions."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Compiling Hot Python Loops with Numba JIT" layer="deep">
+Numba compiles type-specialized NumPy loops via LLVM into native machine instructions when operations cannot be expressed purely in built-in ufuncs. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Python Core workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+@njit(nopython=True) forbids fallback to slow Python object mode and unlocks parallel prange.
+
+$$
+T_{\text{LLVM}} \approx 10\text{–}100\times \text{ faster than CPython bytecode loop}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="numba-jit-vectorization.py">
+{`# Pattern: write tight scalar numerical loops with typed NumPy arrays
+arr = [i * 0.5 for i in range(6)]
+print(sum(arr))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using @jit without nopython=True silently falls back to Python object mode with zero speedup.
+- Measuring first call time (which includes LLVM JIT compilation) instead of warmup-excluded runtime.
+- Passing unsupported Pandas DataFrames or custom classes into @njit functions.
+
+## Further Reading
+
+- [Python Core Documentation & Reference](https://numba.pydata.org/numba-doc/latest/user/5minguide.html)

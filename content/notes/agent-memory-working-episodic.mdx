@@ -1,0 +1,102 @@
+---
+title: "Agent Memory Architectures: Working Context, Compaction & Episodic Stores"
+crispSummary: "Agents separate volatile in-context working memory (active thread) from durable semantic/episodic stores (vector/KV DBs) while periodically summarizing completed sub-trajectories to prevent context rot."
+why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agentic AI"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agentic-ai","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Appending raw observation payloads forever until hitting context limit causes silent early-turn amnesia."
+  - "Avoid: Writing unverified speculative hallucinations back into permanent long-term user memory."
+  - "Avoid: Retrieving stale memory facts without timestamps or conflict resolution."
+questions:
+  - id: "agent-memory-working-episodic-q1"
+    type: "mcq"
+    prompt: "How do production agents sustain multi-hour tasks without saturating LLM context windows?"
+    options:
+      - "By compacting older completed steps into concise state summaries and externalizing long-term artifacts into memory stores"
+      - "By disabling tool observations"
+      - "By resetting system prompts mid-turn"
+      - "By duplicating messages"
+    correctIndex: 0
+    explanation: "Bounded working context + out-of-band external memory preserves state cleanly without degraded long-context attention."
+  - id: "agent-memory-working-episodic-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agentic AI (Agent Memory Architectures)?"
+    options:
+      - "Appending raw observation payloads forever until hitting context limit causes silent early-turn amnesia."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Appending raw observation payloads forever until hitting context limit causes silent early-turn amnesia."
+  - id: "agent-memory-working-episodic-q3"
+    type: "mcq"
+    prompt: "Why does Agent Memory Architectures matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agentic AI pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agentic AI pipelines."
+  - id: "agent-memory-working-episodic-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agentic AI?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Writing unverified speculative hallucinations back into permanent long-term user memory."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Writing unverified speculative hallucinations back into permanent long-term user memory."
+  - id: "agent-memory-working-episodic-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Agent Memory Architectures?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Retrieving stale memory facts without timestamps or conflict resolution."
+    correctIndex: 3
+    explanation: "Key safeguard: Retrieving stale memory facts without timestamps or conflict resolution."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Agent Memory Architectures: Working Context, Compaction & Episodic Stores" layer="deep">
+Agents separate volatile in-context working memory (active thread) from durable semantic/episodic stores (vector/KV DBs) while periodically summarizing completed sub-trajectories to prevent context rot. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agentic AI pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Semantic recall writes long-term facts out-of-band, whereas context compaction keeps working reasoning crisp.
+
+$$
+M_{\text{active}} \xrightarrow{\text{summarize + prune}} M_{\text{compacted}} \cup M_{\text{episodic DB}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-memory-working-episodic.py">
+{`history = ['turn1', 'turn2', 'turn3', 'turn4', 'turn5']
+window = history[-2:]
+print('active_window:', window)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Appending raw observation payloads forever until hitting context limit causes silent early-turn amnesia.
+- Writing unverified speculative hallucinations back into permanent long-term user memory.
+- Retrieving stale memory facts without timestamps or conflict resolution.
+
+## Further Reading
+
+- [Agentic AI Official Docs](https://lilianweng.github.io/posts/2023-06-23-agent/)

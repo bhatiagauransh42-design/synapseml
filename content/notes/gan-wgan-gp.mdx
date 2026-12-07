@@ -1,0 +1,102 @@
+---
+title: "Generative Adversarial Networks (GANs) & Wasserstein-GP Stability"
+crispSummary: "GANs frame generation as a minimax game between Generator G and Discriminator D; WGAN-GP replaces saturating JS divergence with Wasserstein-1 distance enforced via gradient penalty."
+why_it_matters: "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Generative AI"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","generative-ai","deep-learning"]
+pointsToRemember:
+  - "Avoid: Putting BatchNorm inside WGAN-GP Critic breaks per-sample gradient norm independence (use LayerNorm)."
+  - "Avoid: Ignoring mode collapse where G learns one sharp mode instead of diverse distribution support."
+  - "Avoid: Overtraining D with standard binary cross-entropy until G gradients vanish."
+questions:
+  - id: "gan-wgan-gp-q1"
+    type: "mcq"
+    prompt: "Why does WGAN-GP forbid BatchNorm inside the critic/discriminator network?"
+    options:
+      - "BatchNorm introduces cross-batch sample dependencies that corrupt per-sample gradient penalties"
+      - "BatchNorm doubles weight count"
+      - "BatchNorm is non-differentiable"
+      - "BatchNorm only supports 1D tensors"
+    correctIndex: 0
+    explanation: "Gradient penalty constrains ||grad D(x_hat)|| independently for each interpolated point; batch normalization couples rows together."
+  - id: "gan-wgan-gp-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Generative AI (Generative Adversarial Networks (GANs) & Wasserstein-GP Stability)?"
+    options:
+      - "Putting BatchNorm inside WGAN-GP Critic breaks per-sample gradient norm independence (use LayerNorm)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Putting BatchNorm inside WGAN-GP Critic breaks per-sample gradient norm independence (use LayerNorm)."
+  - id: "gan-wgan-gp-q3"
+    type: "mcq"
+    prompt: "Why does Generative Adversarial Networks (GANs) & Wasserstein-GP Stability matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+  - id: "gan-wgan-gp-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Generative AI?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Ignoring mode collapse where G learns one sharp mode instead of diverse distribution support."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Ignoring mode collapse where G learns one sharp mode instead of diverse distribution support."
+  - id: "gan-wgan-gp-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Generative Adversarial Networks (GANs) & Wasserstein-GP Stability?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Overtraining D with standard binary cross-entropy until G gradients vanish."
+    correctIndex: 3
+    explanation: "Key safeguard: Overtraining D with standard binary cross-entropy until G gradients vanish."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Generative Adversarial Networks (GANs) & Wasserstein-GP Stability" layer="deep">
+GANs frame generation as a minimax game between Generator G and Discriminator D; WGAN-GP replaces saturating JS divergence with Wasserstein-1 distance enforced via gradient penalty. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Generative AI spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Gradient penalty enforces ||grad D||_2 = 1 along straight interpolations between real and generated samples.
+
+$$
+\min_G \max_{\|D\|_L \le 1} \mathbb{E}_{x \sim p_r}[D(x)] - \mathbb{E}_{z}[D(G(z))]
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="gan-wgan-gp.py">
+{`# GAN discriminator optimality: D*(x) = p_real(x) / (p_real(x) + p_gen(x))
+p_r, p_g = 0.6, 0.2
+print('D_star:', p_r / (p_r + p_g))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Putting BatchNorm inside WGAN-GP Critic breaks per-sample gradient norm independence (use LayerNorm).
+- Ignoring mode collapse where G learns one sharp mode instead of diverse distribution support.
+- Overtraining D with standard binary cross-entropy until G gradients vanish.
+
+## Further Reading
+
+- [Generative AI Reference](https://arxiv.org/abs/1704.00028)

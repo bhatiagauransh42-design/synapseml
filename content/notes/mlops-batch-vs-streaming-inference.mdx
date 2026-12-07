@@ -1,0 +1,100 @@
+---
+title: "Serving Patterns: Offline Batch, Async Queue & Real-Time Streaming"
+crispSummary: "Default to the simplest serving tier meeting latency needs: offline scheduled batch tables into Redis/Postgres for precomputable scores, async queues for heavy reports, and live GPU microservices strictly for dynamic sub-second queries."
+why_it_matters: "High-impact ML System Design practice tested in production engineering and technical interviews."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["ML System Design"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","ml-system-design","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Spinning up 24/7 multi-GPU Kubernetes endpoints for weekly analytics scoring."
+  - "Avoid: Serving live predictions on unindexed cold joins that blow past 50ms SLAs."
+  - "Avoid: Forgetting circuit breakers/fallbacks (rule heuristics/cached defaults) when live ML RPC times out."
+questions:
+  - id: "mlops-batch-vs-streaming-inference-q1"
+    type: "mcq"
+    prompt: "When should you precompute ML predictions offline into a fast cache (Redis/DynamoDB) rather than scoring synchronously per HTTP request?"
+    options:
+      - "When key entities are enumerable and features change slowly (hourly/daily) rather than depending on instant live session text"
+      - "Whenever prompt length is random per click"
+      - "Offline caching forbids batch sizes > 1"
+      - "Only for image diffusion"
+    correctIndex: 0
+    explanation: "Precomputing slowly varying user/item predictions achieves single-digit millisecond lookup latency with minimal live GPU cost."
+  - id: "mlops-batch-vs-streaming-inference-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying ML System Design (Serving Patterns)?"
+    options:
+      - "Spinning up 24/7 multi-GPU Kubernetes endpoints for weekly analytics scoring."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Spinning up 24/7 multi-GPU Kubernetes endpoints for weekly analytics scoring."
+  - id: "mlops-batch-vs-streaming-inference-q3"
+    type: "mcq"
+    prompt: "Why does Serving Patterns matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact ML System Design practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact ML System Design practice tested in production engineering and technical interviews."
+  - id: "mlops-batch-vs-streaming-inference-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in ML System Design?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Serving live predictions on unindexed cold joins that blow past 50ms SLAs."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Serving live predictions on unindexed cold joins that blow past 50ms SLAs."
+  - id: "mlops-batch-vs-streaming-inference-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Serving Patterns?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting circuit breakers/fallbacks (rule heuristics/cached defaults) when live ML RPC times out."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting circuit breakers/fallbacks (rule heuristics/cached defaults) when live ML RPC times out."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Serving Patterns: Offline Batch, Async Queue & Real-Time Streaming" layer="deep">
+Default to the simplest serving tier meeting latency needs: offline scheduled batch tables into Redis/Postgres for precomputable scores, async queues for heavy reports, and live GPU microservices strictly for dynamic sub-second queries. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact ML System Design practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Precomputing daily top-500 product recommendations for inactive users saves 90%+ live GPU fleet spend.
+
+$$
+\text{Precomputed Batch} < \text{Async Worker Queue} < \text{Live Real-Time GPU Endpoint}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-batch-vs-streaming-inference.py">
+{`print('Choose simplest tier: batch -> async queue -> streaming sync endpoint')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Spinning up 24/7 multi-GPU Kubernetes endpoints for weekly analytics scoring.
+- Serving live predictions on unindexed cold joins that blow past 50ms SLAs.
+- Forgetting circuit breakers/fallbacks (rule heuristics/cached defaults) when live ML RPC times out.
+
+## Further Reading
+
+- [ML System Design Reference](https://madewithml.com/)

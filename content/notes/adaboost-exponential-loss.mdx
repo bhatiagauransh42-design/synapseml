@@ -1,0 +1,103 @@
+---
+title: "AdaBoost & Forward Stagewise Additive Modeling"
+crispSummary: "AdaBoost reweights misclassified training examples exponentially after each weak decision stump, equivalent to coordinate descent on exponential loss."
+why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Classical ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","classical-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Running AdaBoost on noisy real-world labels amplifies outlier weights exponentially."
+  - "Avoid: Using overly deep base learners ruins weak-learner diversity."
+  - "Avoid: Ignoring modern GBDTs (LightGBM/XGBoost) which generalize exponential boosting to arbitrary differentiable losses."
+questions:
+  - id: "adaboost-exponential-loss-q1"
+    type: "mcq"
+    prompt: "Why is AdaBoost particularly sensitive to label noise and extreme outliers?"
+    options:
+      - "Its exponential loss exp(-y f(x)) grows super-linearly with negative margin, overweighting mislabeled samples"
+      - "It uses L1 loss"
+      - "It drops misclassified rows"
+      - "It freezes sample weights at 1/N"
+    correctIndex: 0
+    explanation: "Exponential loss assigns huge weights to persistent hard/mislabeled points across boosting rounds."
+  - id: "adaboost-exponential-loss-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Classical ML (AdaBoost & Forward Stagewise Additive Modeling)?"
+    options:
+      - "Running AdaBoost on noisy real-world labels amplifies outlier weights exponentially."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running AdaBoost on noisy real-world labels amplifies outlier weights exponentially."
+  - id: "adaboost-exponential-loss-q3"
+    type: "mcq"
+    prompt: "Why does AdaBoost & Forward Stagewise Additive Modeling matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+  - id: "adaboost-exponential-loss-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Classical ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Using overly deep base learners ruins weak-learner diversity."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Using overly deep base learners ruins weak-learner diversity."
+  - id: "adaboost-exponential-loss-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for AdaBoost & Forward Stagewise Additive Modeling?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring modern GBDTs (LightGBM/XGBoost) which generalize exponential boosting to arbitrary differentiable losses."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring modern GBDTs (LightGBM/XGBoost) which generalize exponential boosting to arbitrary differentiable losses."
+---
+## Concept & Intuition
+
+<TheoryBlock title="AdaBoost & Forward Stagewise Additive Modeling" layer="deep">
+AdaBoost reweights misclassified training examples exponentially after each weak decision stump, equivalent to coordinate descent on exponential loss. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Classical ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Exponential loss places heavy penalty on mislabeled outliers compared to log-loss or Huber gradients.
+
+$$
+L_{\text{exp}}(y, f) = \exp(-y f(x)), \quad \alpha_t = \frac{1}{2}\ln\frac{1-\epsilon_t}{\epsilon_t}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="adaboost-exponential-loss.py">
+{`import math
+err = 0.2
+alpha = 0.5 * math.log((1 - err) / err)
+print('stump_weight:', round(alpha, 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running AdaBoost on noisy real-world labels amplifies outlier weights exponentially.
+- Using overly deep base learners ruins weak-learner diversity.
+- Ignoring modern GBDTs (LightGBM/XGBoost) which generalize exponential boosting to arbitrary differentiable losses.
+
+## Further Reading
+
+- [Classical ML Reference](https://scikit-learn.org/stable/modules/ensemble.html#adaboost)

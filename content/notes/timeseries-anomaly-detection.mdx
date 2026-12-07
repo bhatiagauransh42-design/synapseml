@@ -1,0 +1,103 @@
+---
+title: "Time-Series & Industrial Anomaly Detection: Residuals, STL & Isolation Forest"
+crispSummary: "Anomaly detection separates true distributional shifts from normal daily/weekly seasonality using deseasonalized forecasting residuals, robust MAD z-scores, and multivariate Isolation Forests."
+why_it_matters: "Key production engineering primitive for reliable Time Series pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Time Series"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","time-series","core-ml"]
+pointsToRemember:
+  - "Avoid: Triggering raw mean ± 3*std thresholds where one massive outlier spikes std and masks moderate outages afterwards."
+  - "Avoid: Evaluating point-wise F1 carelessly without considering event-window alert delays (point-adjust bias)."
+  - "Avoid: Neglecting daily cyclical baselines (traffic 3 AM vs 3 PM produces false midnight alerts)."
+questions:
+  - id: "timeseries-anomaly-detection-q1"
+    type: "mcq"
+    prompt: "Why use Median Absolute Deviation (MAD) instead of standard deviation when setting anomaly thresholds on telemetry metrics?"
+    options:
+      - "MAD has a 50% breakdown point so historical spikes cannot inflate threshold width and hide subsequent anomalies"
+      - "MAD only handles positive ints"
+      - "MAD runs gradient descent"
+      - "Standard deviation ignores extremes"
+    correctIndex: 0
+    explanation: "Even a single extreme spike inflates sample mean and std dramatically; median/MAD remain unaffected."
+  - id: "timeseries-anomaly-detection-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Time Series (Time-Series & Industrial Anomaly Detection)?"
+    options:
+      - "Triggering raw mean ± 3*std thresholds where one massive outlier spikes std and masks moderate outages afterwards."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Triggering raw mean ± 3*std thresholds where one massive outlier spikes std and masks moderate outages afterwards."
+  - id: "timeseries-anomaly-detection-q3"
+    type: "mcq"
+    prompt: "Why does Time-Series & Industrial Anomaly Detection matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Time Series pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Time Series pipelines."
+  - id: "timeseries-anomaly-detection-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Time Series?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Evaluating point-wise F1 carelessly without considering event-window alert delays (point-adjust bias)."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Evaluating point-wise F1 carelessly without considering event-window alert delays (point-adjust bias)."
+  - id: "timeseries-anomaly-detection-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Time-Series & Industrial Anomaly Detection?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Neglecting daily cyclical baselines (traffic 3 AM vs 3 PM produces false midnight alerts)."
+    correctIndex: 3
+    explanation: "Key safeguard: Neglecting daily cyclical baselines (traffic 3 AM vs 3 PM produces false midnight alerts)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Time-Series & Industrial Anomaly Detection: Residuals, STL & Isolation Forest" layer="deep">
+Anomaly detection separates true distributional shifts from normal daily/weekly seasonality using deseasonalized forecasting residuals, robust MAD z-scores, and multivariate Isolation Forests. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Time Series pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Using median and Median Absolute Deviation prevents past spikes from inflating variance thresholds and blinding future alerts.
+
+$$
+z_{\text{robust}} = \frac{0.6745\,(x - \operatorname{median}(x))}{\operatorname{MAD}(x)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="timeseries-anomaly-detection.py">
+{`import numpy as np
+x = np.array([10., 11., 10., 12., 100.])
+med = np.median(x); mad = np.median(np.abs(x - med))
+print('med:', med, 'mad:', mad)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Triggering raw mean ± 3*std thresholds where one massive outlier spikes std and masks moderate outages afterwards.
+- Evaluating point-wise F1 carelessly without considering event-window alert delays (point-adjust bias).
+- Neglecting daily cyclical baselines (traffic 3 AM vs 3 PM produces false midnight alerts).
+
+## Further Reading
+
+- [Time Series Official Docs](https://scikit-learn.org/stable/modules/outlier_detection.html)

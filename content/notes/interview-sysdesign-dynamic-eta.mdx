@@ -1,0 +1,100 @@
+---
+title: "ML System Design Case: Dynamic ETA & Spatio-Temporal Routing Engines"
+crispSummary: "Ride-hailing ETA combines map shortest-path routing priors (OSRM/Valhalla residual baselines) with H3 hexagonal spatial traffic states, real-time GPS probe speeds, and quantile calibration predicting P50/P90 arrival uncertainty."
+why_it_matters: "High-impact ML System Design practice tested in production engineering and technical interviews."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["ML System Design"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","ml-system-design","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Ignoring asymmetric road-network one-ways and bridges by using raw Euclidean Haversine distances only."
+  - "Avoid: Evaluating ETA models only on mean MAE instead of asymmetric P95 late-arrival tails."
+  - "Avoid: Evaluating offline without spatial holdouts / switchback tests hides supply-demand marketplace interference!"
+questions:
+  - id: "interview-sysdesign-dynamic-eta-q1"
+    type: "mcq"
+    prompt: "Why do dynamic ETA systems often predict the residual adjustment over an OSRM/graph-router prior rather than raw seconds end-to-end?"
+    options:
+      - "Graph routing already encodes road topology, turn penalties, and speed limits accurately, letting ML focus purely on live congestion/pickup residuals"
+      - "Transformers cannot sum positive floats"
+      - "Map priors remove timestamps"
+      - "H3 grids replace neural nets"
+    correctIndex: 0
+    explanation: "Residual modeling captures topological structure cleanly and generalizes robustly even on rare suburban road segments."
+  - id: "interview-sysdesign-dynamic-eta-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying ML System Design (ML System Design Case)?"
+    options:
+      - "Ignoring asymmetric road-network one-ways and bridges by using raw Euclidean Haversine distances only."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Ignoring asymmetric road-network one-ways and bridges by using raw Euclidean Haversine distances only."
+  - id: "interview-sysdesign-dynamic-eta-q3"
+    type: "mcq"
+    prompt: "Why does ML System Design Case matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact ML System Design practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact ML System Design practice tested in production engineering and technical interviews."
+  - id: "interview-sysdesign-dynamic-eta-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in ML System Design?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Evaluating ETA models only on mean MAE instead of asymmetric P95 late-arrival tails."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Evaluating ETA models only on mean MAE instead of asymmetric P95 late-arrival tails."
+  - id: "interview-sysdesign-dynamic-eta-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for ML System Design Case?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Evaluating offline without spatial holdouts / switchback tests hides supply-demand marketplace interference!"
+    correctIndex: 3
+    explanation: "Key safeguard: Evaluating offline without spatial holdouts / switchback tests hides supply-demand marketplace interference!"
+---
+## Concept & Intuition
+
+<TheoryBlock title="ML System Design Case: Dynamic ETA & Spatio-Temporal Routing Engines" layer="deep">
+Ride-hailing ETA combines map shortest-path routing priors (OSRM/Valhalla residual baselines) with H3 hexagonal spatial traffic states, real-time GPS probe speeds, and quantile calibration predicting P50/P90 arrival uncertainty. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact ML System Design practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Learning residual error over strong physics/graph shortest-path baselines learns cleaner adjustments than predicting raw seconds from scratch.
+
+$$
+\widehat{\text{ETA}} = \text{Baseline}_{\text{router}}(r) + \hat{\Delta}_{\text{ML}}(r, \text{H3}, t)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-sysdesign-dynamic-eta.py">
+{`print('Predict residual Delta over map-router prior using H3 spatial grid + live probe velocity')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Ignoring asymmetric road-network one-ways and bridges by using raw Euclidean Haversine distances only.
+- Evaluating ETA models only on mean MAE instead of asymmetric P95 late-arrival tails.
+- Evaluating offline without spatial holdouts / switchback tests hides supply-demand marketplace interference!
+
+## Further Reading
+
+- [ML System Design Reference](https://www.uber.com/blog/engineering/)

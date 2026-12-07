@@ -1,0 +1,101 @@
+---
+title: "Data Augmentation Geometry: RandAugment, MixUp, CutMix & Test-Time Aug"
+crispSummary: "Random resized crops, color jitter, and label-smoothing MixUp/CutMix synthesize convex interpolations and patch replacements that prevent CNN/ViT memorization and sharpen confidence calibration."
+why_it_matters: "Key production engineering primitive for reliable Computer Vision pipelines."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Computer Vision"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","computer-vision","deep-learning"]
+pointsToRemember:
+  - "Avoid: Applying random horizontal flip on OCR digits ('6'/'9', 'b'/'d') or directional road signs."
+  - "Avoid: Normalizing twice or mismatching RGB vs OpenCV BGR channel ordering between train and serving."
+  - "Avoid: Applying heavy random train augmentations during validation evaluation."
+questions:
+  - id: "cv-augmentation-mixup-cutmix-q1"
+    type: "mcq"
+    prompt: "When is horizontal-flip image augmentation invalid?"
+    options:
+      - "CIFAR-10 dog classification"
+      - "OCR text recognition or left/right turn traffic sign classification"
+      - "ResNet texture classification"
+      - "General landscape segmentation"
+    correctIndex: 1
+    explanation: "Mirroring reverses asymmetrical characters and left/right directional semantics, mislabeling ground truth."
+  - id: "cv-augmentation-mixup-cutmix-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Computer Vision (Data Augmentation Geometry)?"
+    options:
+      - "Applying random horizontal flip on OCR digits ('6'/'9', 'b'/'d') or directional road signs."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Applying random horizontal flip on OCR digits ('6'/'9', 'b'/'d') or directional road signs."
+  - id: "cv-augmentation-mixup-cutmix-q3"
+    type: "mcq"
+    prompt: "Why does Data Augmentation Geometry matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Computer Vision pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Computer Vision pipelines."
+  - id: "cv-augmentation-mixup-cutmix-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Computer Vision?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Normalizing twice or mismatching RGB vs OpenCV BGR channel ordering between train and serving."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Normalizing twice or mismatching RGB vs OpenCV BGR channel ordering between train and serving."
+  - id: "cv-augmentation-mixup-cutmix-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Data Augmentation Geometry?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Applying heavy random train augmentations during validation evaluation."
+    correctIndex: 3
+    explanation: "Key safeguard: Applying heavy random train augmentations during validation evaluation."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Data Augmentation Geometry: RandAugment, MixUp, CutMix & Test-Time Aug" layer="deep">
+Random resized crops, color jitter, and label-smoothing MixUp/CutMix synthesize convex interpolations and patch replacements that prevent CNN/ViT memorization and sharpen confidence calibration. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Computer Vision pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Always verify horizontal flips preserve label validity (flipping 'left arrow' signs corrupts direction labels!).
+
+$$
+\tilde{x} = \lambda x_i + (1-\lambda) x_j, \quad \tilde{y} = \lambda y_i + (1-\lambda) y_j
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="cv-augmentation-mixup-cutmix.py">
+{`lam = 0.7; y1, y2 = 1.0, 0.0
+print('mixed_target:', lam * y1 + (1 - lam) * y2)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Applying random horizontal flip on OCR digits ('6'/'9', 'b'/'d') or directional road signs.
+- Normalizing twice or mismatching RGB vs OpenCV BGR channel ordering between train and serving.
+- Applying heavy random train augmentations during validation evaluation.
+
+## Further Reading
+
+- [Computer Vision Official Docs](https://pytorch.org/vision/stable/transforms.html)

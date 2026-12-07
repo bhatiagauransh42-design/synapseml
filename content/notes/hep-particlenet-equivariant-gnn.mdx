@@ -1,0 +1,100 @@
+---
+title: "Jet Tagging & Point Clouds: ParticleNet & Lorentz-Equivariant Transformers"
+crispSummary: "Treating collider jets as unordered permutation-invariant sets/graphs of constituent particles (ParticleNet EdgeConv / ParT / LorentzNet) outperforms 2D calorimeter image CNNs by handling irregular detector granularity naturally."
+why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Physics-ML"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","physics-ml","deep-learning"]
+pointsToRemember:
+  - "Avoid: Sorting jet particles arbitrarily by pT inside plain MLPs instead of permutation-symmetric pooling/attention."
+  - "Avoid: Dropping zero-padding masks lets padded ghost particles dominate global sum pooling."
+  - "Avoid: Overtraining simulated detector taggers without Monte Carlo vs data scale-factor calibration."
+questions:
+  - id: "hep-particlenet-equivariant-gnn-q1"
+    type: "mcq"
+    prompt: "Why do ParticleNet / Particle Transformer point-cloud networks outperform plain CNNs on sparse calorimeter jets?"
+    options:
+      - "Particle clouds preserve irregular spatial/momentum resolution permutation-invariantly without sparse grid discretization loss"
+      - "Jets are always 1D strings"
+      - "CNNs forbid >3 channels"
+      - "GNNs require zero training data"
+    correctIndex: 0
+    explanation: "Collider particles form unordered continuous momentum clouds; sparse regular pixel grids waste compute or lose precision."
+  - id: "hep-particlenet-equivariant-gnn-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Physics-ML (Jet Tagging & Point Clouds)?"
+    options:
+      - "Sorting jet particles arbitrarily by pT inside plain MLPs instead of permutation-symmetric pooling/attention."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Sorting jet particles arbitrarily by pT inside plain MLPs instead of permutation-symmetric pooling/attention."
+  - id: "hep-particlenet-equivariant-gnn-q3"
+    type: "mcq"
+    prompt: "Why does Jet Tagging & Point Clouds matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Physics-ML practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+  - id: "hep-particlenet-equivariant-gnn-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Physics-ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Dropping zero-padding masks lets padded ghost particles dominate global sum pooling."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Dropping zero-padding masks lets padded ghost particles dominate global sum pooling."
+  - id: "hep-particlenet-equivariant-gnn-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Jet Tagging & Point Clouds?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Overtraining simulated detector taggers without Monte Carlo vs data scale-factor calibration."
+    correctIndex: 3
+    explanation: "Key safeguard: Overtraining simulated detector taggers without Monte Carlo vs data scale-factor calibration."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Jet Tagging & Point Clouds: ParticleNet & Lorentz-Equivariant Transformers" layer="deep">
+Treating collider jets as unordered permutation-invariant sets/graphs of constituent particles (ParticleNet EdgeConv / ParT / LorentzNet) outperforms 2D calorimeter image CNNs by handling irregular detector granularity naturally. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Physics-ML practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Equivariant architectures build Lorentz group O(1,3) symmetry directly into pairwise inner products &lt;p_i, p_j&gt;.
+
+$$
+x_i' = \square_{j \in \mathcal{N}(i)} h_\Theta(x_i, x_j - x_i)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="hep-particlenet-equivariant-gnn.py">
+{`print('Point-cloud permutation invariance beats sparse 2D calorimeter histogram images')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Sorting jet particles arbitrarily by pT inside plain MLPs instead of permutation-symmetric pooling/attention.
+- Dropping zero-padding masks lets padded ghost particles dominate global sum pooling.
+- Overtraining simulated detector taggers without Monte Carlo vs data scale-factor calibration.
+
+## Further Reading
+
+- [Physics-ML Reference](https://arxiv.org/abs/1902.08570)

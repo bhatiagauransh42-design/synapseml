@@ -1,0 +1,104 @@
+---
+title: "Scientific Plotting: Matplotlib Axes, Calibration Curves & Loss Diagnostics"
+crispSummary: "Object-oriented Matplotlib (fig, ax) creates reproducible diagnostics—learning curves, residual plots, precision-recall curves—free of state leaks."
+why_it_matters: "Essential numerical and algorithmic building block in Matplotlib workflows."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Matplotlib"]
+prerequisites: []
+tags: ["note","matplotlib","python-libraries"]
+pointsToRemember:
+  - "Avoid: Using pyplot stateful plt.plot() in multi-threaded servers leaks figures and OOMs RAM."
+  - "Avoid: Plotting training loss without validation loss masks overfitting completely."
+  - "Avoid: Truncating y-axes or mixing log/linear scales without clear axis labels misleads comparison."
+questions:
+  - id: "matplotlib-diagnostic-plots-q1"
+    type: "mcq"
+    prompt: "Why use fig, ax = plt.subplots() and plt.close(fig) inside automated evaluation pipelines?"
+    options:
+      - "Pyplot global state caches figures indefinitely and leaks memory unless explicitly closed"
+      - "plt.subplots converts PNGs to AVIF automatically"
+      - "OO Matplotlib runs on CUDA"
+      - "Stateful plt forbids subplots"
+    correctIndex: 0
+    explanation: "Matplotlib keeps references to open figures; creating explicit ax objects and calling plt.close(fig) frees memory."
+  - id: "matplotlib-diagnostic-plots-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Matplotlib (Scientific Plotting)?"
+    options:
+      - "Using pyplot stateful plt.plot() in multi-threaded servers leaks figures and OOMs RAM."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using pyplot stateful plt.plot() in multi-threaded servers leaks figures and OOMs RAM."
+  - id: "matplotlib-diagnostic-plots-q3"
+    type: "mcq"
+    prompt: "Why does Scientific Plotting matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Matplotlib workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Matplotlib workflows."
+  - id: "matplotlib-diagnostic-plots-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Matplotlib?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Plotting training loss without validation loss masks overfitting completely."
+      - "Checking upstream prerequisites like basic Python and linear algebra"
+    correctIndex: 2
+    explanation: "Always avoid: Plotting training loss without validation loss masks overfitting completely."
+  - id: "matplotlib-diagnostic-plots-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Scientific Plotting?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Truncating y-axes or mixing log/linear scales without clear axis labels misleads comparison."
+    correctIndex: 3
+    explanation: "Key safeguard: Truncating y-axes or mixing log/linear scales without clear axis labels misleads comparison."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Scientific Plotting: Matplotlib Axes, Calibration Curves & Loss Diagnostics" layer="deep">
+Object-oriented Matplotlib (fig, ax) creates reproducible diagnostics—learning curves, residual plots, precision-recall curves—free of state leaks. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Matplotlib workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Always plot confidence intervals or individual fold trajectories rather than hiding variance behind bare means.
+
+$$
+\text{ECDF}(x) = \frac{1}{n} \sum_{i=1}^n \mathbf{1}(X_i \le x)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="matplotlib-diagnostic-plots.py">
+{`import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3], [0.9, 0.5, 0.2])
+print(len(ax.lines))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using pyplot stateful plt.plot() in multi-threaded servers leaks figures and OOMs RAM.
+- Plotting training loss without validation loss masks overfitting completely.
+- Truncating y-axes or mixing log/linear scales without clear axis labels misleads comparison.
+
+## Further Reading
+
+- [Matplotlib Documentation & Reference](https://matplotlib.org/stable/users/explain/quick_start.html)

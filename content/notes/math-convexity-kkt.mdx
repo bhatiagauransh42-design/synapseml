@@ -1,0 +1,102 @@
+---
+title: "Convexity, Jensen's Inequality, Lagrange Duality & KKT Conditions"
+crispSummary: "Every local minimum of a convex function is a global minimum; KKT complementary slackness explains why SVMs depend strictly on boundary support vectors."
+why_it_matters: "Essential numerical and algorithmic building block in Optimization workflows."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Optimization"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","optimization","mathematics"]
+pointsToRemember:
+  - "Avoid: Forgetting non-negativity dual constraints alpha_i >= 0 on inequality constraints in KKT."
+  - "Avoid: Assuming neural network loss surfaces are convex (non-convex with symmetries and saddles)."
+  - "Avoid: Ignoring Slater's condition when claiming zero duality gap."
+questions:
+  - id: "math-convexity-kkt-q1"
+    type: "mcq"
+    prompt: "Which inequality guarantees log E[X] >= E[log X] when deriving variational lower bounds (ELBO)?"
+    options:
+      - "Cauchy-Schwarz Inequality"
+      - "Jensen's Inequality for concave functions"
+      - "Markov's Inequality"
+      - "Triangle Inequality"
+    correctIndex: 1
+    explanation: "Because log is concave, Jensen's inequality gives log E[X] >= E[log X]."
+  - id: "math-convexity-kkt-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Optimization (Convexity, Jensen's Inequality, Lagrange Duality & KKT Conditions)?"
+    options:
+      - "Forgetting non-negativity dual constraints alpha_i >= 0 on inequality constraints in KKT."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting non-negativity dual constraints alpha_i >= 0 on inequality constraints in KKT."
+  - id: "math-convexity-kkt-q3"
+    type: "mcq"
+    prompt: "Why does Convexity, Jensen's Inequality, Lagrange Duality & KKT Conditions matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Optimization workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Optimization workflows."
+  - id: "math-convexity-kkt-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Optimization?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Assuming neural network loss surfaces are convex (non-convex with symmetries and saddles)."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Assuming neural network loss surfaces are convex (non-convex with symmetries and saddles)."
+  - id: "math-convexity-kkt-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Convexity, Jensen's Inequality, Lagrange Duality & KKT Conditions?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring Slater's condition when claiming zero duality gap."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring Slater's condition when claiming zero duality gap."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Convexity, Jensen's Inequality, Lagrange Duality & KKT Conditions" layer="deep">
+Every local minimum of a convex function is a global minimum; KKT complementary slackness explains why SVMs depend strictly on boundary support vectors. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Optimization workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Jensen's inequality underpins the ELBO lower bound in VAEs and EM convergence proofs.
+
+$$
+f(\theta x + (1-\theta) y) \le \theta f(x) + (1-\theta) f(y), \quad \alpha_i g_i(x^*) = 0
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-convexity-kkt.py">
+{`# Complementary slackness: either alpha_i == 0 (non-support) or g_i(x) == 0 (on margin)
+alpha = [0.0, 0.8, 0.0]
+print('support_indices:', [i for i, a in enumerate(alpha) if a > 0])`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Forgetting non-negativity dual constraints alpha_i &gt;= 0 on inequality constraints in KKT.
+- Assuming neural network loss surfaces are convex (non-convex with symmetries and saddles).
+- Ignoring Slater's condition when claiming zero duality gap.
+
+## Further Reading
+
+- [Optimization Documentation & Reference](https://web.stanford.edu/~boyd/cvxbook/)

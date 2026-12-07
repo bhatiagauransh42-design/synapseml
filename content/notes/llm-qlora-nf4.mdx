@@ -1,0 +1,102 @@
+---
+title: "QLoRA: 4-Bit NormalFloat Quantization, Double Quantization & Paged Optimizers"
+crispSummary: "QLoRA compresses frozen base weights into information-theoretically optimal 4-bit NormalFloat (NF4) blocks while backpropagating BF16 gradients through small LoRA adapters—fitting 65B models on one 48GB GPU."
+why_it_matters: "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Fine-Tuning"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","fine-tuning","deep-learning"]
+pointsToRemember:
+  - "Avoid: Expecting faster inference speed from QLoRA adapters directly (dequantization adds overhead; merge LoRA for serving)."
+  - "Avoid: Running unquantized high-rank LoRA adapters with small batch sizes without gradient checkpointing still spikes activation memory."
+  - "Avoid: Confusing training QLoRA NF4 with inference deployment formats like AWQ/GGUF."
+questions:
+  - id: "llm-qlora-nf4-q1"
+    type: "mcq"
+    prompt: "Why does QLoRA use NormalFloat4 (NF4) rather than uniform linear INT4 for base neural weights?"
+    options:
+      - "Pretrained weights follow zero-mean normal distributions, so NF4 quantile bins assign equal probability mass per 4-bit code"
+      - "NF4 avoids backpropagation"
+      - "INT4 is incompatible with PyTorch"
+      - "NF4 uses 16 bits per weight"
+    correctIndex: 0
+    explanation: "Dettmers et al. showed NormalFloat quantiles minimize expected quantization error for Gaussian-distributed weights."
+  - id: "llm-qlora-nf4-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Fine-Tuning (QLoRA)?"
+    options:
+      - "Expecting faster inference speed from QLoRA adapters directly (dequantization adds overhead; merge LoRA for serving)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Expecting faster inference speed from QLoRA adapters directly (dequantization adds overhead; merge LoRA for serving)."
+  - id: "llm-qlora-nf4-q3"
+    type: "mcq"
+    prompt: "Why does QLoRA matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
+  - id: "llm-qlora-nf4-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Fine-Tuning?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Running unquantized high-rank LoRA adapters with small batch sizes without gradient checkpointing still spikes activation memory."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Running unquantized high-rank LoRA adapters with small batch sizes without gradient checkpointing still spikes activation memory."
+  - id: "llm-qlora-nf4-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for QLoRA?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Confusing training QLoRA NF4 with inference deployment formats like AWQ/GGUF."
+    correctIndex: 3
+    explanation: "Key safeguard: Confusing training QLoRA NF4 with inference deployment formats like AWQ/GGUF."
+---
+## Concept & Intuition
+
+<TheoryBlock title="QLoRA: 4-Bit NormalFloat Quantization, Double Quantization & Paged Optimizers" layer="deep">
+QLoRA compresses frozen base weights into information-theoretically optimal 4-bit NormalFloat (NF4) blocks while backpropagating BF16 gradients through small LoRA adapters—fitting 65B models on one 48GB GPU. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating Fine-Tuning systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Double quantization even quantizes blockwise scaling factors, saving another ~0.37 bits per parameter.
+
+$$
+\text{NF4}: \text{equal-probability quantiles of } \mathcal{N}(0, 1)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-qlora-nf4.py">
+{`# NF4 uses ~0.5 bytes/param vs 2 bytes/param FP16 (4x weight footprint reduction)
+params_b = 70
+print('fp16_gb:', params_b * 2, 'nf4_gb:', params_b * 0.5)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Expecting faster inference speed from QLoRA adapters directly (dequantization adds overhead; merge LoRA for serving).
+- Running unquantized high-rank LoRA adapters with small batch sizes without gradient checkpointing still spikes activation memory.
+- Confusing training QLoRA NF4 with inference deployment formats like AWQ/GGUF.
+
+## Further Reading
+
+- [Fine-Tuning Official Reference](https://arxiv.org/abs/2305.14314)

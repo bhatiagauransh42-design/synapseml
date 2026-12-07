@@ -1,0 +1,101 @@
+---
+title: "Heavy Ranking Models: DeepFM, DCN-v2 & Multi-Task MMoE"
+crispSummary: "Once candidates narrow to ~500 items, deep ranking networks compute explicit bounded-degree feature crosses (DCN-v2) alongside implicit MLP nonlinearities and multi-gate Mixture-of-Experts (MMoE) predicting clicks, watch time, and shares jointly."
+why_it_matters: "Key production engineering primitive for reliable RecSys pipelines."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["RecSys"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","recsys","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Assuming standard ReLU MLPs learn multiplicative second/third-order ID crosses efficiently without explicit cross/FM layers."
+  - "Avoid: Scalarizing click probability + completion rate weights arbitrarily without offline Pareto trade-off validation."
+  - "Avoid: Serving uncalibrated ranking scores when downstream auction bidding requires true calibrated P(click)."
+questions:
+  - id: "recsys-deepfm-dcnv2-ranking-q1"
+    type: "mcq"
+    prompt: "Why do industrial ranking architectures like DCN-v2 pair Cross Layers with deep MLP branches?"
+    options:
+      - "Standard ReLU MLPs struggle to approximate bounded-degree multiplicative feature interactions efficiently compared to explicit cross layers"
+      - "Cross layers drop categorical embeddings"
+      - "MLPs cannot output floats"
+      - "DCN-v2 skips embedding lookup tables"
+    correctIndex: 0
+    explanation: "Explicit polynomial cross updates model exact high-signal combinatorial crosses cleanly alongside deep nonlinearities."
+  - id: "recsys-deepfm-dcnv2-ranking-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying RecSys (Heavy Ranking Models)?"
+    options:
+      - "Assuming standard ReLU MLPs learn multiplicative second/third-order ID crosses efficiently without explicit cross/FM layers."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Assuming standard ReLU MLPs learn multiplicative second/third-order ID crosses efficiently without explicit cross/FM layers."
+  - id: "recsys-deepfm-dcnv2-ranking-q3"
+    type: "mcq"
+    prompt: "Why does Heavy Ranking Models matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable RecSys pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable RecSys pipelines."
+  - id: "recsys-deepfm-dcnv2-ranking-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in RecSys?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Scalarizing click probability + completion rate weights arbitrarily without offline Pareto trade-off validation."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Scalarizing click probability + completion rate weights arbitrarily without offline Pareto trade-off validation."
+  - id: "recsys-deepfm-dcnv2-ranking-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Heavy Ranking Models?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Serving uncalibrated ranking scores when downstream auction bidding requires true calibrated P(click)."
+    correctIndex: 3
+    explanation: "Key safeguard: Serving uncalibrated ranking scores when downstream auction bidding requires true calibrated P(click)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Heavy Ranking Models: DeepFM, DCN-v2 & Multi-Task MMoE" layer="deep">
+Once candidates narrow to ~500 items, deep ranking networks compute explicit bounded-degree feature crosses (DCN-v2) alongside implicit MLP nonlinearities and multi-gate Mixture-of-Experts (MMoE) predicting clicks, watch time, and shares jointly. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable RecSys pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Balancing conflicting multi-objective heads uses weighted scalar utility scores tuned against live A/B retention.
+
+$$
+x_{l+1} = x_0 \odot (W_l x_l + b_l) + x_l
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="recsys-deepfm-dcnv2-ranking.py">
+{`# Cross-network captures explicit degree-(l+1) polynomial interactions efficiently
+print('DCN-v2 balances O(d^2) cross matrices cleanly with low-rank DCN-Mix')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Assuming standard ReLU MLPs learn multiplicative second/third-order ID crosses efficiently without explicit cross/FM layers.
+- Scalarizing click probability + completion rate weights arbitrarily without offline Pareto trade-off validation.
+- Serving uncalibrated ranking scores when downstream auction bidding requires true calibrated P(click).
+
+## Further Reading
+
+- [RecSys Official Docs](https://arxiv.org/abs/2008.13535)

@@ -1,0 +1,101 @@
+---
+title: "Non-Linear Visualization: t-SNE, UMAP & Manifold Pitfalls"
+crispSummary: "t-SNE preserves local neighborhood probabilities via heavy-tailed Student-t kernels; UMAP models fuzzy simplicial manifolds faster and retains slightly more global layout."
+why_it_matters: "Core algorithmic foundation within Dimensionality Reduction spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Dimensionality Reduction"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","dimensionality-reduction","core-ml"]
+pointsToRemember:
+  - "Avoid: Interpreting apparent cluster sizes or inter-cluster gaps in 2D t-SNE plots as real Euclidean distances."
+  - "Avoid: Running t-SNE on raw 100k-dim embeddings before reducing via PCA-50 first."
+  - "Avoid: Feeding t-SNE coordinates as supervised predictive features into production inference pipelines."
+questions:
+  - id: "tsne-umap-manifolds-q1"
+    type: "mcq"
+    prompt: "Why should you NOT interpret cluster diameters or inter-cluster distances in a t-SNE plot literally?"
+    options:
+      - "t-SNE adapts local bandwidth sigma_i per perplexity, normalizing away original density sizes and global distances"
+      - "t-SNE uses linear projections"
+      - "t-SNE preserves L2 norms globally"
+      - "t-SNE only handles images"
+    correctIndex: 0
+    explanation: "Adaptive Gaussian variances normalize local neighborhoods, erasing global density sizes and long-range geometry."
+  - id: "tsne-umap-manifolds-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Dimensionality Reduction (Non-Linear Visualization)?"
+    options:
+      - "Interpreting apparent cluster sizes or inter-cluster gaps in 2D t-SNE plots as real Euclidean distances."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Interpreting apparent cluster sizes or inter-cluster gaps in 2D t-SNE plots as real Euclidean distances."
+  - id: "tsne-umap-manifolds-q3"
+    type: "mcq"
+    prompt: "Why does Non-Linear Visualization matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Dimensionality Reduction spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Dimensionality Reduction spanning theory and production implementation."
+  - id: "tsne-umap-manifolds-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Dimensionality Reduction?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Running t-SNE on raw 100k-dim embeddings before reducing via PCA-50 first."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Running t-SNE on raw 100k-dim embeddings before reducing via PCA-50 first."
+  - id: "tsne-umap-manifolds-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Non-Linear Visualization?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Feeding t-SNE coordinates as supervised predictive features into production inference pipelines."
+    correctIndex: 3
+    explanation: "Key safeguard: Feeding t-SNE coordinates as supervised predictive features into production inference pipelines."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Non-Linear Visualization: t-SNE, UMAP & Manifold Pitfalls" layer="deep">
+t-SNE preserves local neighborhood probabilities via heavy-tailed Student-t kernels; UMAP models fuzzy simplicial manifolds faster and retains slightly more global layout. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Dimensionality Reduction spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Heavy Student-t tails solve the crowding problem in 2D projections at the cost of distorting cluster sizes and global distances.
+
+$$
+p_{j|i} = \frac{\exp(-\|x_i-x_j\|^2 / 2\sigma_i^2)}{\sum_{k \ne i} \dots}, \quad q_{ij} \propto (1 + \|y_i-y_j\|^2)^{-1}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="tsne-umap-manifolds.py">
+{`# Remember: t-SNE cannot transform unseen test points directly (non-parametric embedding)
+print('perplexity controls effective nearest-neighbor scale')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Interpreting apparent cluster sizes or inter-cluster gaps in 2D t-SNE plots as real Euclidean distances.
+- Running t-SNE on raw 100k-dim embeddings before reducing via PCA-50 first.
+- Feeding t-SNE coordinates as supervised predictive features into production inference pipelines.
+
+## Further Reading
+
+- [Dimensionality Reduction Reference](https://distill.pub/2016/misread-tsne/)

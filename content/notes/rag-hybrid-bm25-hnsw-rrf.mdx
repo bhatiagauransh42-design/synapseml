@@ -1,0 +1,101 @@
+---
+title: "Hybrid Search: BM25 Lexical + HNSW Vector Retrieval & Reciprocal Rank Fusion"
+crispSummary: "Dense vectors capture paraphrases while BM25 catches exact part numbers, symbols, and proper nouns; Reciprocal Rank Fusion combines arbitrary uncalibrated scores cleanly without score normalization."
+why_it_matters: "Core production skill for building, optimizing, and evaluating Vector Search & RAG systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Vector Search & RAG"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","vector-search-rag","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Adding raw BM25 logits directly onto cosine scores [0,1] without normalization or RRF skews toward lexical scores."
+  - "Avoid: Relying solely on dense embeddings fails badly on exact error codes like 'ERR_409_SQLITE'."
+  - "Avoid: Forgetting HNSW efSearch tuning trades recall away unknowingly during traffic spikes."
+questions:
+  - id: "rag-hybrid-bm25-hnsw-rrf-q1"
+    type: "mcq"
+    prompt: "Why does Reciprocal Rank Fusion (RRF) avoid scaling issues when combining BM25 and dense cosine similarity?"
+    options:
+      - "RRF uses only ordinal rank positions 1/(k + rank), making unbounded BM25 and bounded cosine scores directly composable"
+      - "RRF retrains BERT on every query"
+      - "RRF sorts alphabetically"
+      - "RRF replaces HNSW graphs"
+    correctIndex: 0
+    explanation: "By ignoring raw uncalibrated score distributions and relying on 1/(60 + rank), RRF fuses diverse retrievers robustly."
+  - id: "rag-hybrid-bm25-hnsw-rrf-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Vector Search & RAG (Hybrid Search)?"
+    options:
+      - "Adding raw BM25 logits directly onto cosine scores [0,1] without normalization or RRF skews toward lexical scores."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Adding raw BM25 logits directly onto cosine scores [0,1] without normalization or RRF skews toward lexical scores."
+  - id: "rag-hybrid-bm25-hnsw-rrf-q3"
+    type: "mcq"
+    prompt: "Why does Hybrid Search matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating Vector Search & RAG systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating Vector Search & RAG systems."
+  - id: "rag-hybrid-bm25-hnsw-rrf-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Vector Search & RAG?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Relying solely on dense embeddings fails badly on exact error codes like 'ERR_409_SQLITE'."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Relying solely on dense embeddings fails badly on exact error codes like 'ERR_409_SQLITE'."
+  - id: "rag-hybrid-bm25-hnsw-rrf-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Hybrid Search?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting HNSW efSearch tuning trades recall away unknowingly during traffic spikes."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting HNSW efSearch tuning trades recall away unknowingly during traffic spikes."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Hybrid Search: BM25 Lexical + HNSW Vector Retrieval & Reciprocal Rank Fusion" layer="deep">
+Dense vectors capture paraphrases while BM25 catches exact part numbers, symbols, and proper nouns; Reciprocal Rank Fusion combines arbitrary uncalibrated scores cleanly without score normalization. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating Vector Search & RAG systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+HNSW builds multi-layer navigable small-world proximity graphs for sub-10ms approximate nearest-neighbor recall at &gt;98% accuracy.
+
+$$
+\text{RRF}(d) = \sum_{r \in R} \frac{1}{k + \operatorname{rank}_r(d)}, \quad k = 60
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="rag-hybrid-bm25-hnsw-rrf.py">
+{`def rrf(ranks, k=60): return sum(1.0 / (k + r) for r in ranks)
+print('rrf_rank1_both:', round(rrf([1, 1]), 5))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Adding raw BM25 logits directly onto cosine scores [0,1] without normalization or RRF skews toward lexical scores.
+- Relying solely on dense embeddings fails badly on exact error codes like 'ERR_409_SQLITE'.
+- Forgetting HNSW efSearch tuning trades recall away unknowingly during traffic spikes.
+
+## Further Reading
+
+- [Vector Search & RAG Official Reference](https://qdrant.tech/documentation/)

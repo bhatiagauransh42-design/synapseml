@@ -1,0 +1,105 @@
+---
+title: "Model Explainability: Permutation Importance, PDP & Shapley (SHAP) Values"
+crispSummary: "Shapley values allocate each feature's fair marginal contribution averaged across all feature coalitions, uniquely satisfying local accuracy, missingness, and consistency."
+why_it_matters: "Core algorithmic foundation within Core ML spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Core ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","core-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Trusting Gini impurity importance over high-cardinality continuous/random ID columns."
+  - "Avoid: Treating correlational SHAP explanations as proof of causal intervention effects."
+  - "Avoid: Computing Partial Dependence Plots across impossible extrapolated combinations of correlated features."
+questions:
+  - id: "interpretable-ml-shap-q1"
+    type: "mcq"
+    prompt: "Which Shapley property guarantees that if feature i contributes zero in every coalition, its attribution phi_i is zero?"
+    options:
+      - "Null player / Missingness"
+      - "Orthogonality"
+      - "Gradient clipping"
+      - "Symmetry breaking"
+    correctIndex: 0
+    explanation: "Null player / dummy axioms state zero marginal contribution across all coalitions gives phi_i = 0."
+  - id: "interpretable-ml-shap-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Core ML (Model Explainability)?"
+    options:
+      - "Trusting Gini impurity importance over high-cardinality continuous/random ID columns."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Trusting Gini impurity importance over high-cardinality continuous/random ID columns."
+  - id: "interpretable-ml-shap-q3"
+    type: "mcq"
+    prompt: "Why does Model Explainability matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Core ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Core ML spanning theory and production implementation."
+  - id: "interpretable-ml-shap-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Core ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Treating correlational SHAP explanations as proof of causal intervention effects."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Treating correlational SHAP explanations as proof of causal intervention effects."
+  - id: "interpretable-ml-shap-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Model Explainability?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Computing Partial Dependence Plots across impossible extrapolated combinations of correlated features."
+    correctIndex: 3
+    explanation: "Key safeguard: Computing Partial Dependence Plots across impossible extrapolated combinations of correlated features."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Model Explainability: Permutation Importance, PDP & Shapley (SHAP) Values" layer="deep">
+Shapley values allocate each feature's fair marginal contribution averaged across all feature coalitions, uniquely satisfying local accuracy, missingness, and consistency. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Core ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+TreeSHAP computes exact Shapley attributions for GBDTs in polynomial time instead of exponential brute force.
+
+$$
+\phi_i = \sum_{S \subseteq F \setminus \{i\}} \frac{|S|!(|F|-|S|-1)!}{|F|!} [f(S \cup \{i\}) - f(S)]
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interpretable-ml-shap.py">
+{`from sklearn.inspection import permutation_importance
+from sklearn.linear_model import LinearRegression
+import numpy as np
+X = np.array([[1.,0.],[2.,0.],[3.,1.],[4.,1.]]); y = np.array([2.,4.,6.,8.])
+m = LinearRegression().fit(X, y)
+print(permutation_importance(m, X, y, n_repeats=3, random_state=0).importances_mean.round(2).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Trusting Gini impurity importance over high-cardinality continuous/random ID columns.
+- Treating correlational SHAP explanations as proof of causal intervention effects.
+- Computing Partial Dependence Plots across impossible extrapolated combinations of correlated features.
+
+## Further Reading
+
+- [Core ML Reference](https://shap.readthedocs.io/en/latest/)

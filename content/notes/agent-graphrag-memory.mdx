@@ -1,0 +1,101 @@
+---
+title: "Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis"
+crispSummary: "Flat vector chunks struggle with global thematic queries ('What common risks span all 50 reports?'); extracting entity-relation graphs and hierarchical community summaries resolves multi-hop synthesis."
+why_it_matters: "Key production engineering primitive for reliable RAG pipelines."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["RAG"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","rag","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Spending massive LLM extraction budgets building full GraphRAG on simple FAQ knowledge bases where hybrid BM25+vector works."
+  - "Avoid: Unresolved entity duplicates ('PyTorch' vs 'torch') fragmenting graph edges silently."
+  - "Avoid: Skipping incremental graph updates forces expensive whole-corpus re-indexing on minor additions."
+questions:
+  - id: "agent-graphrag-memory-q1"
+    type: "mcq"
+    prompt: "Which query failure mode in flat vector RAG does GraphRAG / community summarization directly address?"
+    options:
+      - "Global multi-document thematic queries and multi-hop entity synthesis spanning dozens of disconnected chunks"
+      - "Exact match ID lookup"
+      - "Single sentence typo fixing"
+      - "Image resizing"
+    correctIndex: 0
+    explanation: "Vector top-k only retrieves locally similar chunks, missing global corpus-wide themes aggregated by community graphs."
+  - id: "agent-graphrag-memory-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying RAG (Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis)?"
+    options:
+      - "Spending massive LLM extraction budgets building full GraphRAG on simple FAQ knowledge bases where hybrid BM25+vector works."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Spending massive LLM extraction budgets building full GraphRAG on simple FAQ knowledge bases where hybrid BM25+vector works."
+  - id: "agent-graphrag-memory-q3"
+    type: "mcq"
+    prompt: "Why does Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable RAG pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable RAG pipelines."
+  - id: "agent-graphrag-memory-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in RAG?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Unresolved entity duplicates ('PyTorch' vs 'torch') fragmenting graph edges silently."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Unresolved entity duplicates ('PyTorch' vs 'torch') fragmenting graph edges silently."
+  - id: "agent-graphrag-memory-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Skipping incremental graph updates forces expensive whole-corpus re-indexing on minor additions."
+    correctIndex: 3
+    explanation: "Key safeguard: Skipping incremental graph updates forces expensive whole-corpus re-indexing on minor additions."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis" layer="deep">
+Flat vector chunks struggle with global thematic queries ('What common risks span all 50 reports?'); extracting entity-relation graphs and hierarchical community summaries resolves multi-hop synthesis. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable RAG pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Combine lightweight vector retrieval for pointed lookups with graph traversal only where multi-hop entity joins justify extraction cost.
+
+$$
+G = (V, E) \xrightarrow{\text{Leiden Communities}} \text{Map-Reduce Summaries}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-graphrag-memory.py">
+{`edges = [('ModelA', 'trained_on', 'DatasetX'), ('DatasetX', 'license', 'MIT')]
+print('2hop:', [e for e in edges if e[0]=='DatasetX'])`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Spending massive LLM extraction budgets building full GraphRAG on simple FAQ knowledge bases where hybrid BM25+vector works.
+- Unresolved entity duplicates ('PyTorch' vs 'torch') fragmenting graph edges silently.
+- Skipping incremental graph updates forces expensive whole-corpus re-indexing on minor additions.
+
+## Further Reading
+
+- [RAG Official Docs](https://arxiv.org/abs/2404.16130)

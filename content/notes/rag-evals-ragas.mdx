@@ -1,0 +1,102 @@
+---
+title: "Evaluating RAG Systems: Retrieval Recall@k, Faithfulness & Context Precision"
+crispSummary: "Separate RAG failures cleanly: test retriever Recall@k/MRR independently from generator faithfulness (grounding) and answer relevance using curated golden datasets and RAGAS metrics."
+why_it_matters: "Core production skill for building, optimizing, and evaluating Evals systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["Evals"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","evals","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Measuring end-to-end answer correctness alone fails to pinpoint whether retriever or LLM broke."
+  - "Avoid: Testing RAG only on easy 1-hop keyword lookups instead of multi-hop synthesis and negative unanswerable queries."
+  - "Avoid: Skipping strict citation verification triggers confident hallucinated references."
+questions:
+  - id: "rag-evals-ragas-q1"
+    type: "mcq"
+    prompt: "If your RAG faithfulness score is 0.95 but answer recall is poor because key documents never enter top-5, what should you improve?"
+    options:
+      - "Stage 1 retrieval (chunking, hybrid BM25+dense search, reranking top-k)"
+      - "Higher LLM sampling temperature"
+      - "Longer system prompt formatting"
+      - "Switching INT4 to INT8 logits only"
+    correctIndex: 0
+    explanation: "High faithfulness with low context recall isolates a retrieval bottleneck rather than generation hallucination."
+  - id: "rag-evals-ragas-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Evals (Evaluating RAG Systems)?"
+    options:
+      - "Measuring end-to-end answer correctness alone fails to pinpoint whether retriever or LLM broke."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Measuring end-to-end answer correctness alone fails to pinpoint whether retriever or LLM broke."
+  - id: "rag-evals-ragas-q3"
+    type: "mcq"
+    prompt: "Why does Evaluating RAG Systems matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating Evals systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating Evals systems."
+  - id: "rag-evals-ragas-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Evals?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Testing RAG only on easy 1-hop keyword lookups instead of multi-hop synthesis and negative unanswerable queries."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Testing RAG only on easy 1-hop keyword lookups instead of multi-hop synthesis and negative unanswerable queries."
+  - id: "rag-evals-ragas-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Evaluating RAG Systems?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Skipping strict citation verification triggers confident hallucinated references."
+    correctIndex: 3
+    explanation: "Key safeguard: Skipping strict citation verification triggers confident hallucinated references."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Evaluating RAG Systems: Retrieval Recall@k, Faithfulness & Context Precision" layer="deep">
+Separate RAG failures cleanly: test retriever Recall@k/MRR independently from generator faithfulness (grounding) and answer relevance using curated golden datasets and RAGAS metrics. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating Evals systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Decomposing retrieval failure vs synthesis hallucination shows whether to fix chunking/reranking or system prompting.
+
+$$
+\text{Faithfulness} = \frac{\text{Claims Supported by Context}}{\text{Total Generated Claims}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="rag-evals-ragas.py">
+{`# Example Recall@5 check over golden doc IDs
+gold = {'doc_42', 'doc_9'}; retrieved = ['doc_1', 'doc_42', 'doc_3', 'doc_7', 'doc_8']
+print('recall@5:', len(gold & set(retrieved)) / len(gold))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Measuring end-to-end answer correctness alone fails to pinpoint whether retriever or LLM broke.
+- Testing RAG only on easy 1-hop keyword lookups instead of multi-hop synthesis and negative unanswerable queries.
+- Skipping strict citation verification triggers confident hallucinated references.
+
+## Further Reading
+
+- [Evals Official Reference](https://docs.ragas.io/en/stable/)

@@ -1,0 +1,104 @@
+---
+title: "Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges"
+crispSummary: "MCMC constructs ergodic Markov chains satisfying detailed balance to sample unnormalized posteriors—and provides the discrete-time intuition behind score-based diffusion samplers."
+why_it_matters: "Essential numerical and algorithmic building block in Probability workflows."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Probability"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","probability","mathematics"]
+pointsToRemember:
+  - "Avoid: Discarding zero burn-in samples before chain mixing biases posterior means."
+  - "Avoid: Choosing proposal step variance too small (random walk never mixes) or too huge (zero acceptance rate)."
+  - "Avoid: Ignoring autocorrelation when estimating effective sample size (ESS)."
+questions:
+  - id: "math-mcmc-sampling-q1"
+    type: "mcq"
+    prompt: "What does the detailed balance condition guarantee in Metropolis-Hastings MCMC?"
+    options:
+      - "Every step accepts with probability 1"
+      - "The target posterior distribution pi is stationary under the Markov transition kernel"
+      - "Samples are strictly independent"
+      - "Normalizing partition Z equals 1"
+    correctIndex: 1
+    explanation: "Integrating detailed balance over x gives sum_x pi(x) T(x->x') = pi(x'), proving stationarity."
+  - id: "math-mcmc-sampling-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Probability (Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges)?"
+    options:
+      - "Discarding zero burn-in samples before chain mixing biases posterior means."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Discarding zero burn-in samples before chain mixing biases posterior means."
+  - id: "math-mcmc-sampling-q3"
+    type: "mcq"
+    prompt: "Why does Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Probability workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Probability workflows."
+  - id: "math-mcmc-sampling-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Probability?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Choosing proposal step variance too small (random walk never mixes) or too huge (zero acceptance rate)."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Choosing proposal step variance too small (random walk never mixes) or too huge (zero acceptance rate)."
+  - id: "math-mcmc-sampling-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring autocorrelation when estimating effective sample size (ESS)."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring autocorrelation when estimating effective sample size (ESS)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges" layer="deep">
+MCMC constructs ergodic Markov chains satisfying detailed balance to sample unnormalized posteriors—and provides the discrete-time intuition behind score-based diffusion samplers. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Probability workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Detailed balance ensures target distribution pi is stationary without knowing normalizing partition Z.
+
+$$
+\pi(x) T(x \to x') = \pi(x') T(x' \to x)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-mcmc-sampling.py">
+{`import random
+# Simple Metropolis step ratio acceptance min(1, p_new / p_old)
+p_old, p_new = 0.2, 0.35
+accept_prob = min(1.0, p_new / p_old)
+print('accept_prob:', accept_prob)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Discarding zero burn-in samples before chain mixing biases posterior means.
+- Choosing proposal step variance too small (random walk never mixes) or too huge (zero acceptance rate).
+- Ignoring autocorrelation when estimating effective sample size (ESS).
+
+## Further Reading
+
+- [Probability Documentation & Reference](https://probml.github.io/pml-book/book1.html)

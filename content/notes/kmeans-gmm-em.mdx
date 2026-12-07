@@ -1,0 +1,104 @@
+---
+title: "K-Means++, Soft EM & Gaussian Mixture Models (GMMs)"
+crispSummary: "K-Means performs hard spherical coordinate descent; GMMs generalize clustering to elliptical soft responsibilities trained via Expectation-Maximization."
+why_it_matters: "Core algorithmic foundation within Unsupervised spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Unsupervised"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","unsupervised","core-ml"]
+pointsToRemember:
+  - "Avoid: Running K-Means on unscaled features with unequal variance distorts Euclidean distances."
+  - "Avoid: Fitting GMM with full covariance on few high-dimensional samples without reg_covar causes singular matrices."
+  - "Avoid: Using K-Means on non-convex crescent clusters where DBSCAN or spectral clustering applies."
+questions:
+  - id: "kmeans-gmm-em-q1"
+    type: "mcq"
+    prompt: "Which assumption distinguishes standard K-Means from a full-covariance Gaussian Mixture Model?"
+    options:
+      - "K-Means assumes isotropic equal-radius hard assignments; GMM models elliptical soft cluster covariance"
+      - "GMM cannot handle numeric features"
+      - "K-Means optimizes log-likelihood globally"
+      - "GMM requires class labels"
+    correctIndex: 0
+    explanation: "K-Means corresponds to the hard-assignment isotropic small-variance limit of GMMs."
+  - id: "kmeans-gmm-em-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Unsupervised (K-Means++, Soft EM & Gaussian Mixture Models (GMMs))?"
+    options:
+      - "Running K-Means on unscaled features with unequal variance distorts Euclidean distances."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running K-Means on unscaled features with unequal variance distorts Euclidean distances."
+  - id: "kmeans-gmm-em-q3"
+    type: "mcq"
+    prompt: "Why does K-Means++, Soft EM & Gaussian Mixture Models (GMMs) matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Unsupervised spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Unsupervised spanning theory and production implementation."
+  - id: "kmeans-gmm-em-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Unsupervised?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Fitting GMM with full covariance on few high-dimensional samples without reg_covar causes singular matrices."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Fitting GMM with full covariance on few high-dimensional samples without reg_covar causes singular matrices."
+  - id: "kmeans-gmm-em-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for K-Means++, Soft EM & Gaussian Mixture Models (GMMs)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using K-Means on non-convex crescent clusters where DBSCAN or spectral clustering applies."
+    correctIndex: 3
+    explanation: "Key safeguard: Using K-Means on non-convex crescent clusters where DBSCAN or spectral clustering applies."
+---
+## Concept & Intuition
+
+<TheoryBlock title="K-Means++, Soft EM & Gaussian Mixture Models (GMMs)" layer="deep">
+K-Means performs hard spherical coordinate descent; GMMs generalize clustering to elliptical soft responsibilities trained via Expectation-Maximization. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Unsupervised spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+K-Means++ initializes centroids proportionally to D(x)^2 to guarantee O(log k) expected approximation quality.
+
+$$
+\gamma(z_{ik}) = \frac{\pi_k \mathcal{N}(x_i \mid \mu_k, \Sigma_k)}{\sum_j \pi_j \mathcal{N}(x_i \mid \mu_j, \Sigma_j)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="kmeans-gmm-em.py">
+{`from sklearn.cluster import KMeans
+import numpy as np
+X = np.array([[0.,0.],[0.1,0.1],[5.,5.],[5.2,4.9]])
+km = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)
+print(km.labels_.tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running K-Means on unscaled features with unequal variance distorts Euclidean distances.
+- Fitting GMM with full covariance on few high-dimensional samples without reg_covar causes singular matrices.
+- Using K-Means on non-convex crescent clusters where DBSCAN or spectral clustering applies.
+
+## Further Reading
+
+- [Unsupervised Reference](https://scikit-learn.org/stable/modules/mixture.html)

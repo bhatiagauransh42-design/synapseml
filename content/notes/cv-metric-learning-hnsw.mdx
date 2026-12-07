@@ -1,0 +1,102 @@
+---
+title: "Metric Learning (ArcFace / Triplet) & Vector Similarity Retrieval"
+crispSummary: "Metric learning projects images, faces, or queries onto normalized hyperspheres using margin-enforcing angular losses (ArcFace/CosFace) so L2/cosine distance reflects true semantic identity."
+why_it_matters: "Key production engineering primitive for reliable Computer Vision pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Computer Vision"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","computer-vision","deep-learning"]
+pointsToRemember:
+  - "Avoid: Searching unnormalized vectors with Euclidean L2 when training maximized cosine angular margins."
+  - "Avoid: Sampling trivial random triplets with zero gradient after epoch 1 instead of semi-hard/hard negative mining."
+  - "Avoid: Using huge feature dimension d=4096 when PCA/PQ reduction 256–512 cuts index memory 8x."
+questions:
+  - id: "cv-metric-learning-hnsw-q1"
+    type: "mcq"
+    prompt: "If embeddings are L2-normalized onto the unit hypersphere (||u||=||v||=1), how are Euclidean squared distance ||u-v||^2 and cosine similarity related?"
+    options:
+      - "||u - v||^2 = 2 * (1 - cos(u, v)), making L2 and cosine nearest-neighbor rankings strictly identical"
+      - "They are unrelated"
+      - "Cosine ignores signs"
+      - "L2 scales quadratically opposite"
+    correctIndex: 0
+    explanation: "||u-v||^2 = ||u||^2 + ||v||^2 - 2 u.v = 2 - 2 cos(u,v) when normalized."
+  - id: "cv-metric-learning-hnsw-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Computer Vision (Metric Learning (ArcFace / Triplet) & Vector Similarity Retrieval)?"
+    options:
+      - "Searching unnormalized vectors with Euclidean L2 when training maximized cosine angular margins."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Searching unnormalized vectors with Euclidean L2 when training maximized cosine angular margins."
+  - id: "cv-metric-learning-hnsw-q3"
+    type: "mcq"
+    prompt: "Why does Metric Learning (ArcFace / Triplet) & Vector Similarity Retrieval matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Computer Vision pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Computer Vision pipelines."
+  - id: "cv-metric-learning-hnsw-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Computer Vision?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Sampling trivial random triplets with zero gradient after epoch 1 instead of semi-hard/hard negative mining."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Sampling trivial random triplets with zero gradient after epoch 1 instead of semi-hard/hard negative mining."
+  - id: "cv-metric-learning-hnsw-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Metric Learning (ArcFace / Triplet) & Vector Similarity Retrieval?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using huge feature dimension d=4096 when PCA/PQ reduction 256–512 cuts index memory 8x."
+    correctIndex: 3
+    explanation: "Key safeguard: Using huge feature dimension d=4096 when PCA/PQ reduction 256–512 cuts index memory 8x."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Metric Learning (ArcFace / Triplet) & Vector Similarity Retrieval" layer="deep">
+Metric learning projects images, faces, or queries onto normalized hyperspheres using margin-enforcing angular losses (ArcFace/CosFace) so L2/cosine distance reflects true semantic identity. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Computer Vision pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Always match metric index distance (cosine vs inner product vs L2) identically to L2-normalized embedding training!
+
+$$
+\mathcal{L}_{\text{ArcFace}} = -\log\frac{e^{s \cos(\theta_{y_i} + m)}}{e^{s \cos(\theta_{y_i} + m)} + \sum_{j \ne y_i} e^{s \cos(\theta_j)}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="cv-metric-learning-hnsw.py">
+{`import numpy as np
+a = np.array([3.0, 4.0]); a_norm = a / np.linalg.norm(a)
+print('unit_norm:', round(float(np.linalg.norm(a_norm)), 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Searching unnormalized vectors with Euclidean L2 when training maximized cosine angular margins.
+- Sampling trivial random triplets with zero gradient after epoch 1 instead of semi-hard/hard negative mining.
+- Using huge feature dimension d=4096 when PCA/PQ reduction 256–512 cuts index memory 8x.
+
+## Further Reading
+
+- [Computer Vision Official Docs](https://arxiv.org/abs/1801.07698)

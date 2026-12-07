@@ -1,0 +1,101 @@
+---
+title: "Grouped-Query Attention (GQA) & IO-Aware FlashAttention Tiling"
+crispSummary: "GQA shares fewer K/V heads across groups of Q heads to slash KV-cache size; FlashAttention computes exact softmax attention via online-rescaled SRAM tiles, avoiding O(L^2) HBM reads/writes."
+why_it_matters: "Core production skill for building, optimizing, and evaluating LLMs & Serving systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["LLMs & Serving"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","llms-serving","deep-learning"]
+pointsToRemember:
+  - "Avoid: Thinking FlashAttention is an approximation (it computes mathematically exact softmax within float rounding)."
+  - "Avoid: Passing non-contiguous head layouts incompatible with flash_attn kernels falls back silently to slow PyTorch math."
+  - "Avoid: Ignoring Multi-Head Latent Attention (MLA) compressed KV caches used in DeepSeek."
+questions:
+  - id: "llm-gqa-flashattention-q1"
+    type: "mcq"
+    prompt: "How does FlashAttention drastically speed up long-context attention while remaining mathematically exact?"
+    options:
+      - "Fuses QK^T, online-rescaled softmax, and *V inside fast on-chip SRAM tiles so O(L^2) attention matrix never touches slow HBM"
+      - "Drops 50% of keys randomly"
+      - "Replaces softmax with ReLU"
+      - "Quantizes QKV to 1-bit"
+    correctIndex: 0
+    explanation: "Tiling keeps intermediate attention scores in SRAM, eliminating HBM O(L^2) memory traffic completely."
+  - id: "llm-gqa-flashattention-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying LLMs & Serving (Grouped-Query Attention (GQA) & IO-Aware FlashAttention Tiling)?"
+    options:
+      - "Thinking FlashAttention is an approximation (it computes mathematically exact softmax within float rounding)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Thinking FlashAttention is an approximation (it computes mathematically exact softmax within float rounding)."
+  - id: "llm-gqa-flashattention-q3"
+    type: "mcq"
+    prompt: "Why does Grouped-Query Attention (GQA) & IO-Aware FlashAttention Tiling matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating LLMs & Serving systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating LLMs & Serving systems."
+  - id: "llm-gqa-flashattention-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in LLMs & Serving?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Passing non-contiguous head layouts incompatible with flash_attn kernels falls back silently to slow PyTorch math."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Passing non-contiguous head layouts incompatible with flash_attn kernels falls back silently to slow PyTorch math."
+  - id: "llm-gqa-flashattention-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Grouped-Query Attention (GQA) & IO-Aware FlashAttention Tiling?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring Multi-Head Latent Attention (MLA) compressed KV caches used in DeepSeek."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring Multi-Head Latent Attention (MLA) compressed KV caches used in DeepSeek."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Grouped-Query Attention (GQA) & IO-Aware FlashAttention Tiling" layer="deep">
+GQA shares fewer K/V heads across groups of Q heads to slash KV-cache size; FlashAttention computes exact softmax attention via online-rescaled SRAM tiles, avoiding O(L^2) HBM reads/writes. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating LLMs & Serving systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Online softmax tracks running max m(x) and denominator l(x) block-by-block in GPU SRAM without materializing N×N scores.
+
+$$
+\text{FlashAttn HBM Memory} = \mathcal{O}(L) \quad \text{vs.} \quad \text{Naive Attn } \mathcal{O}(L^2)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-gqa-flashattention.py">
+{`L, d = 8192, 128
+print('naive_scores_mb_fp16:', round(L*L*2 / (1024**2), 1), 'vs_linear_tokens_mb:', round(L*d*2 / (1024**2), 1))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Thinking FlashAttention is an approximation (it computes mathematically exact softmax within float rounding).
+- Passing non-contiguous head layouts incompatible with flash_attn kernels falls back silently to slow PyTorch math.
+- Ignoring Multi-Head Latent Attention (MLA) compressed KV caches used in DeepSeek.
+
+## Further Reading
+
+- [LLMs & Serving Official Reference](https://arxiv.org/abs/2205.14135)

@@ -1,0 +1,101 @@
+---
+title: "Context Engineering: Dynamic Few-Shot, Progressive Disclosure & Cache Hits"
+crispSummary: "Just-in-time context loading pulls heavy schemas, skills, and file slices dynamically on demand—keeping static prefixes stable so provider prompt KV-caching cuts cost and latency up to 80%."
+why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agentic AI"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agentic-ai","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Putting current timestamp or random request IDs at the very top of the system prompt busts KV-prefix caches 100% of the time."
+  - "Avoid: Eagerly stuffing all 50 tool schemas and 200-line skill docs upfront bloats every turn unnecessarily."
+  - "Avoid: Mutating tool lists dynamically mid-conversation breaks prefix cache reuse."
+questions:
+  - id: "agent-context-engineering-q1"
+    type: "mcq"
+    prompt: "Why should timestamps and dynamic per-turn variables NEVER be placed at the very start of an agent system prompt?"
+    options:
+      - "Modifying prefix byte 0 invalidates LLM KV prefix caching across all subsequent tokens, hurting cost and TTFT"
+      - "Models ignore dates at the start"
+      - "Tokenizers crash on ISO dates"
+      - "System prompts forbid strings"
+    correctIndex: 0
+    explanation: "Prompt caching matches exact token prefixes from index 0; place stable instructions first and dynamic variables last."
+  - id: "agent-context-engineering-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agentic AI (Context Engineering)?"
+    options:
+      - "Putting current timestamp or random request IDs at the very top of the system prompt busts KV-prefix caches 100% of the time."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Putting current timestamp or random request IDs at the very top of the system prompt busts KV-prefix caches 100% of the time."
+  - id: "agent-context-engineering-q3"
+    type: "mcq"
+    prompt: "Why does Context Engineering matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agentic AI pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agentic AI pipelines."
+  - id: "agent-context-engineering-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agentic AI?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Eagerly stuffing all 50 tool schemas and 200-line skill docs upfront bloats every turn unnecessarily."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Eagerly stuffing all 50 tool schemas and 200-line skill docs upfront bloats every turn unnecessarily."
+  - id: "agent-context-engineering-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Context Engineering?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Mutating tool lists dynamically mid-conversation breaks prefix cache reuse."
+    correctIndex: 3
+    explanation: "Key safeguard: Mutating tool lists dynamically mid-conversation breaks prefix cache reuse."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Context Engineering: Dynamic Few-Shot, Progressive Disclosure & Cache Hits" layer="deep">
+Just-in-time context loading pulls heavy schemas, skills, and file slices dynamically on demand—keeping static prefixes stable so provider prompt KV-caching cuts cost and latency up to 80%. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agentic AI pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Putting changing timestamps or user variables at token position 0 invalidates prompt caching on every request!
+
+$$
+\text{Static Prefix (Cached)} + \text{Dynamic Tail (Loaded On-Demand)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-context-engineering.py">
+{`prefix = 'System rules + static tool docs' # keep invariant for KV cache hits
+print('cacheable_prefix_len:', len(prefix))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Putting current timestamp or random request IDs at the very top of the system prompt busts KV-prefix caches 100% of the time.
+- Eagerly stuffing all 50 tool schemas and 200-line skill docs upfront bloats every turn unnecessarily.
+- Mutating tool lists dynamically mid-conversation breaks prefix cache reuse.
+
+## Further Reading
+
+- [Agentic AI Official Docs](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)

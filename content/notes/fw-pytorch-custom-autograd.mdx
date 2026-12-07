@@ -1,0 +1,101 @@
+---
+title: "PyTorch Custom autograd.Function, Hooks & Checkpoint Activation Memory"
+crispSummary: "Subclassing torch.autograd.Function defines analytic forward/backward kernels cleanly, while activation checkpointing trades ~33% extra forward compute to shrink activation VRAM from O(L) to O(sqrt(L))."
+why_it_matters: "Core production skill for building, optimizing, and evaluating PyTorch systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["PyTorch"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","pytorch","python-libraries"]
+pointsToRemember:
+  - "Avoid: Saving entire Tensor wrappers via Python attributes on ctx instead of ctx.save_for_backward causes memory leaks/in-place version bugs."
+  - "Avoid: Passing use_reentrant=True breaks DDP unused-parameter tracking or nested autocast contexts."
+  - "Avoid: Omitting ctx.needs_input_grad checks computes wasted gradients for frozen inputs."
+questions:
+  - id: "fw-pytorch-custom-autograd-q1"
+    type: "mcq"
+    prompt: "What does gradient/activation checkpointing trade off during deep Transformer training?"
+    options:
+      - "Trades ~33% extra forward compute recomputation during backward pass to drastically reduce GPU activation VRAM"
+      - "Eliminates optimizer states"
+      - "Replaces AdamW with SGD"
+      - "Drops precision to INT4"
+    correctIndex: 0
+    explanation: "Only checkpoint boundaries retain activations; intermediates are recomputed on-the-fly during backward()."
+  - id: "fw-pytorch-custom-autograd-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying PyTorch (PyTorch Custom autograd.Function, Hooks & Checkpoint Activation Memory)?"
+    options:
+      - "Saving entire Tensor wrappers via Python attributes on ctx instead of ctx.save_for_backward causes memory leaks/in-place version bugs."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Saving entire Tensor wrappers via Python attributes on ctx instead of ctx.save_for_backward causes memory leaks/in-place version bugs."
+  - id: "fw-pytorch-custom-autograd-q3"
+    type: "mcq"
+    prompt: "Why does PyTorch Custom autograd.Function, Hooks & Checkpoint Activation Memory matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating PyTorch systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating PyTorch systems."
+  - id: "fw-pytorch-custom-autograd-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in PyTorch?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Passing use_reentrant=True breaks DDP unused-parameter tracking or nested autocast contexts."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Passing use_reentrant=True breaks DDP unused-parameter tracking or nested autocast contexts."
+  - id: "fw-pytorch-custom-autograd-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for PyTorch Custom autograd.Function, Hooks & Checkpoint Activation Memory?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Omitting ctx.needs_input_grad checks computes wasted gradients for frozen inputs."
+    correctIndex: 3
+    explanation: "Key safeguard: Omitting ctx.needs_input_grad checks computes wasted gradients for frozen inputs."
+---
+## Concept & Intuition
+
+<TheoryBlock title="PyTorch Custom autograd.Function, Hooks & Checkpoint Activation Memory" layer="deep">
+Subclassing torch.autograd.Function defines analytic forward/backward kernels cleanly, while activation checkpointing trades ~33% extra forward compute to shrink activation VRAM from O(L) to O(sqrt(L)). Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating PyTorch systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+ctx.save_for_backward saves minimum needed intermediates for backward gradient computation.
+
+$$
+\text{VRAM}_{\text{ckpt}} = \mathcal{O}(\sqrt{L}) \ll \mathcal{O}(L)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="fw-pytorch-custom-autograd.py">
+{`# Pattern: torch.utils.checkpoint.checkpoint(block, x, use_reentrant=False)
+print('activation checkpointing trades compute for memory')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Saving entire Tensor wrappers via Python attributes on ctx instead of ctx.save_for_backward causes memory leaks/in-place version bugs.
+- Passing use_reentrant=True breaks DDP unused-parameter tracking or nested autocast contexts.
+- Omitting ctx.needs_input_grad checks computes wasted gradients for frozen inputs.
+
+## Further Reading
+
+- [PyTorch Official Reference](https://pytorch.org/docs/stable/notes/extending.html)

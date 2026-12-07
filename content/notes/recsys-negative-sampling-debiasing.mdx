@@ -1,0 +1,102 @@
+---
+title: "Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS)"
+crispSummary: "In-batch negative sampling introduces selection bias proportional to item frequency q(v); subtracting log q(v) logQ correction from logits prevents popular items from being overly penalized or artificially skewed."
+why_it_matters: "Key production engineering primitive for reliable RecSys pipelines."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["RecSys"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","recsys","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Ignoring UI slot position bias trains rankers that think rank #1 items are intrinsically good just for being top-left."
+  - "Avoid: In-batch negatives without logQ sampling-probability correction warp popular vs tail calibration."
+  - "Avoid: Optimizing pure clickbait CTR drives toxic clickbait retention collapse unless multi-task watch-time/satisfaction enters."
+questions:
+  - id: "recsys-negative-sampling-debiasing-q1"
+    type: "mcq"
+    prompt: "How does Yi et al.'s logQ correction fix sampling bias in Two-Tower softmax in-batch negative training?"
+    options:
+      - "Subtracts log(q_j) from candidate logit scores so popular negatives sampled more often are not disproportionately pushed down"
+      - "Samples only least popular items"
+      - "Drops negative examples completely"
+      - "Replaces softmax with L1 hinge loss"
+    correctIndex: 0
+    explanation: "Subtracting log(sampling_probability) corrects the biased gradient contribution of frequent in-batch negatives."
+  - id: "recsys-negative-sampling-debiasing-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying RecSys (Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS))?"
+    options:
+      - "Ignoring UI slot position bias trains rankers that think rank #1 items are intrinsically good just for being top-left."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Ignoring UI slot position bias trains rankers that think rank #1 items are intrinsically good just for being top-left."
+  - id: "recsys-negative-sampling-debiasing-q3"
+    type: "mcq"
+    prompt: "Why does Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS) matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable RecSys pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable RecSys pipelines."
+  - id: "recsys-negative-sampling-debiasing-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in RecSys?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "In-batch negatives without logQ sampling-probability correction warp popular vs tail calibration."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: In-batch negatives without logQ sampling-probability correction warp popular vs tail calibration."
+  - id: "recsys-negative-sampling-debiasing-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Optimizing pure clickbait CTR drives toxic clickbait retention collapse unless multi-task watch-time/satisfaction enters."
+    correctIndex: 3
+    explanation: "Key safeguard: Optimizing pure clickbait CTR drives toxic clickbait retention collapse unless multi-task watch-time/satisfaction enters."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS)" layer="deep">
+In-batch negative sampling introduces selection bias proportional to item frequency q(v); subtracting log q(v) logQ correction from logits prevents popular items from being overly penalized or artificially skewed. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable RecSys pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Adding position indicators during training and pinning position=0 at serving neutralizes top-slot UI click bias.
+
+$$
+\hat{s}_{\text{corrected}}(u, v) = s(u, v) - \log q(v)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="recsys-negative-sampling-debiasing.py">
+{`import math
+logit = 2.0; pop_prob = 0.05
+print('logQ_adjusted:', round(logit - math.log(pop_prob), 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Ignoring UI slot position bias trains rankers that think rank #1 items are intrinsically good just for being top-left.
+- In-batch negatives without logQ sampling-probability correction warp popular vs tail calibration.
+- Optimizing pure clickbait CTR drives toxic clickbait retention collapse unless multi-task watch-time/satisfaction enters.
+
+## Further Reading
+
+- [RecSys Official Docs](https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/)

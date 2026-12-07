@@ -1,0 +1,104 @@
+---
+title: "Ridge (L2), Lasso (L1) & ElasticNet Geometry"
+crispSummary: "Ridge shrinks correlated weights smoothly via closed-form L2 penalty, while Lasso's diamond L1 constraint corners induce sparse feature selection."
+why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Classical ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","classical-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Applying Ridge or Lasso without feature scaling penalizes small-unit columns far more than large-unit ones."
+  - "Avoid: Mistaking sparse Lasso feature selection for causal ground truth when collinear variables exist."
+  - "Avoid: Tuning alpha on test data instead of RidgeCV/LassoCV inside training folds."
+questions:
+  - id: "ridge-lasso-elasticnet-q1"
+    type: "mcq"
+    prompt: "Why do L1 penalties produce exact zero weights more readily than L2 penalties?"
+    options:
+      - "L1 norm ball corners lie on coordinate axes where smooth level sets typically touch first"
+      - "L1 requires second-order Hessians"
+      - "L2 is non-convex"
+      - "L1 adds noise to weights"
+    correctIndex: 0
+    explanation: "The diamond-shaped L1 constraint region has sharp vertices on axes, hitting loss contours at sparse coordinates."
+  - id: "ridge-lasso-elasticnet-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Classical ML (Ridge (L2), Lasso (L1) & ElasticNet Geometry)?"
+    options:
+      - "Applying Ridge or Lasso without feature scaling penalizes small-unit columns far more than large-unit ones."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Applying Ridge or Lasso without feature scaling penalizes small-unit columns far more than large-unit ones."
+  - id: "ridge-lasso-elasticnet-q3"
+    type: "mcq"
+    prompt: "Why does Ridge (L2), Lasso (L1) & ElasticNet Geometry matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+  - id: "ridge-lasso-elasticnet-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Classical ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Mistaking sparse Lasso feature selection for causal ground truth when collinear variables exist."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Mistaking sparse Lasso feature selection for causal ground truth when collinear variables exist."
+  - id: "ridge-lasso-elasticnet-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Ridge (L2), Lasso (L1) & ElasticNet Geometry?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Tuning alpha on test data instead of RidgeCV/LassoCV inside training folds."
+    correctIndex: 3
+    explanation: "Key safeguard: Tuning alpha on test data instead of RidgeCV/LassoCV inside training folds."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Ridge (L2), Lasso (L1) & ElasticNet Geometry" layer="deep">
+Ridge shrinks correlated weights smoothly via closed-form L2 penalty, while Lasso's diamond L1 constraint corners induce sparse feature selection. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Classical ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+ElasticNet mixes L1 and L2 so strongly correlated predictors are selected together instead of arbitrarily dropping one.
+
+$$
+\min_w \|Xw - y\|_2^2 + \alpha \rho \|w\|_1 + \frac{\alpha(1-\rho)}{2}\|w\|_2^2
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="ridge-lasso-elasticnet.py">
+{`from sklearn.linear_model import ElasticNet
+import numpy as np
+X = np.array([[0.,0.],[1.,1.],[2.,2.]]); y = np.array([0.,1.,2.])
+m = ElasticNet(alpha=0.1, l1_ratio=0.5).fit(X, y)
+print(m.coef_.round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Applying Ridge or Lasso without feature scaling penalizes small-unit columns far more than large-unit ones.
+- Mistaking sparse Lasso feature selection for causal ground truth when collinear variables exist.
+- Tuning alpha on test data instead of RidgeCV/LassoCV inside training folds.
+
+## Further Reading
+
+- [Classical ML Reference](https://scikit-learn.org/stable/modules/linear_model.html#elastic-net)

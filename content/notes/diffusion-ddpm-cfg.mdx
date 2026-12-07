@@ -1,0 +1,103 @@
+---
+title: "Denoising Diffusion Models (DDPM), Score Matching & Classifier-Free Guidance"
+crispSummary: "Diffusion models corrupt images gradually with Gaussian noise and train a U-Net or DiT to predict the injected noise eps_theta(x_t, t), sampling via reverse denoising trajectories and Classifier-Free Guidance."
+why_it_matters: "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Generative AI"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","generative-ai","deep-learning"]
+pointsToRemember:
+  - "Avoid: Confusing epsilon-prediction vs v-prediction / flow-matching velocity objectives in DiT models."
+  - "Avoid: Setting guidance scale w excessively high oversaturates contrast and degrades diversity."
+  - "Avoid: Skipping zero-terminal-SNR cosine schedules shifts generated images toward medium gray."
+questions:
+  - id: "diffusion-ddpm-cfg-q1"
+    type: "mcq"
+    prompt: "What does Classifier-Free Guidance (CFG) combine at inference time without needing an external classifier?"
+    options:
+      - "Extrapolates from unconditional noise prediction toward text/class-conditional prediction with scale w"
+      - "Trains an auxiliary ResNet classifier"
+      - "Runs GAN discriminator loss"
+      - "Replaces denoising steps with 1-step PCA"
+    correctIndex: 0
+    explanation: "During training conditions are randomly dropped so the same model outputs both uncond and cond predictions guided by weight w."
+  - id: "diffusion-ddpm-cfg-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Generative AI (Denoising Diffusion Models (DDPM), Score Matching & Classifier-Free Guidance)?"
+    options:
+      - "Confusing epsilon-prediction vs v-prediction / flow-matching velocity objectives in DiT models."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Confusing epsilon-prediction vs v-prediction / flow-matching velocity objectives in DiT models."
+  - id: "diffusion-ddpm-cfg-q3"
+    type: "mcq"
+    prompt: "Why does Denoising Diffusion Models (DDPM), Score Matching & Classifier-Free Guidance matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+  - id: "diffusion-ddpm-cfg-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Generative AI?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Setting guidance scale w excessively high oversaturates contrast and degrades diversity."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Setting guidance scale w excessively high oversaturates contrast and degrades diversity."
+  - id: "diffusion-ddpm-cfg-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Denoising Diffusion Models (DDPM), Score Matching & Classifier-Free Guidance?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Skipping zero-terminal-SNR cosine schedules shifts generated images toward medium gray."
+    correctIndex: 3
+    explanation: "Key safeguard: Skipping zero-terminal-SNR cosine schedules shifts generated images toward medium gray."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Denoising Diffusion Models (DDPM), Score Matching & Classifier-Free Guidance" layer="deep">
+Diffusion models corrupt images gradually with Gaussian noise and train a U-Net or DiT to predict the injected noise eps_theta(x_t, t), sampling via reverse denoising trajectories and Classifier-Free Guidance. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Generative AI spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Classifier-free guidance interpolates conditional and unconditional predictions: eps_hat = eps_uncond + w*(eps_cond - eps_uncond).
+
+$$
+\mathcal{L}_{\text{simple}} = \mathbb{E}_{t, x_0, \epsilon}\big[\|\epsilon - \epsilon_\theta(\sqrt{\bar{\alpha}_t} x_0 + \sqrt{1-\bar{\alpha}_t}\epsilon, t)\|_2^2\big]
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="diffusion-ddpm-cfg.py">
+{`import math
+alpha_bar = 0.7; x0 = 1.0; eps = 0.2
+x_t = math.sqrt(alpha_bar) * x0 + math.sqrt(1 - alpha_bar) * eps
+print('noisy_xt:', round(x_t, 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Confusing epsilon-prediction vs v-prediction / flow-matching velocity objectives in DiT models.
+- Setting guidance scale w excessively high oversaturates contrast and degrades diversity.
+- Skipping zero-terminal-SNR cosine schedules shifts generated images toward medium gray.
+
+## Further Reading
+
+- [Generative AI Reference](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/)

@@ -1,0 +1,102 @@
+---
+title: "Machine Learning Forecasting: Global LightGBM Lag Features & Deep TFT"
+crispSummary: "Global GBDT forecasters trained across thousands of related series with lag/rolling-window/calendar features frequently beat deep Transformers on tabular retail and demand forecasting—while Quantile Regression outputs probabilistic intervals."
+why_it_matters: "Key production engineering primitive for reliable Time Series pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Time Series"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","time-series","core-ml"]
+pointsToRemember:
+  - "Avoid: Computing rolling means centered on target timestamp t instead of strictly shifted lag_1..lag_k leaks future values!"
+  - "Avoid: Using recursive multi-step predictions blindly without noticing drifting recursive feature errors."
+  - "Avoid: Training on stock raw prices instead of stationary log returns."
+questions:
+  - id: "timeseries-gbdt-tft-q1"
+    type: "mcq"
+    prompt: "When building lag rolling-mean features for forecasting step t from LightGBM, how must the window be shifted?"
+    options:
+      - "Strictly lagged (.shift(1).rolling(...)) so no observation >= t enters features predicting y_t"
+      - "Centered rolling window [t-3..t+3]"
+      - "Global average across the entire year"
+      - "Randomized window per batch"
+    correctIndex: 0
+    explanation: "Unshifted or centered windows include y_t itself or future outcomes, causing fatal look-ahead leakage."
+  - id: "timeseries-gbdt-tft-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Time Series (Machine Learning Forecasting)?"
+    options:
+      - "Computing rolling means centered on target timestamp t instead of strictly shifted lag_1..lag_k leaks future values!"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Computing rolling means centered on target timestamp t instead of strictly shifted lag_1..lag_k leaks future values!"
+  - id: "timeseries-gbdt-tft-q3"
+    type: "mcq"
+    prompt: "Why does Machine Learning Forecasting matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Time Series pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Time Series pipelines."
+  - id: "timeseries-gbdt-tft-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Time Series?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Using recursive multi-step predictions blindly without noticing drifting recursive feature errors."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Using recursive multi-step predictions blindly without noticing drifting recursive feature errors."
+  - id: "timeseries-gbdt-tft-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Machine Learning Forecasting?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Training on stock raw prices instead of stationary log returns."
+    correctIndex: 3
+    explanation: "Key safeguard: Training on stock raw prices instead of stationary log returns."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Machine Learning Forecasting: Global LightGBM Lag Features & Deep TFT" layer="deep">
+Global GBDT forecasters trained across thousands of related series with lag/rolling-window/calendar features frequently beat deep Transformers on tabular retail and demand forecasting—while Quantile Regression outputs probabilistic intervals. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Time Series pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Cross-learning across shared SKU hierarchies handles cold-start sparse items cleanly compared to per-series univariate ARIMA.
+
+$$
+\mathcal{L}_q(y, \hat{y}) = \max\big(q(y - \hat{y}),\; (q - 1)(y - \hat{y})\big)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="timeseries-gbdt-tft.py">
+{`# Pinball quantile loss for q=0.9
+y, y_hat, q = 12.0, 10.0, 0.9
+print('pinball_0.9:', round(max(q*(y-y_hat), (q-1)*(y-y_hat)), 2))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Computing rolling means centered on target timestamp t instead of strictly shifted lag_1..lag_k leaks future values!
+- Using recursive multi-step predictions blindly without noticing drifting recursive feature errors.
+- Training on stock raw prices instead of stationary log returns.
+
+## Further Reading
+
+- [Time Series Official Docs](https://www.kaggle.com/learn/time-series)

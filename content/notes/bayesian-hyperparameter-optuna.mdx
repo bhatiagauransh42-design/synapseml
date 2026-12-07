@@ -1,0 +1,102 @@
+---
+title: "Hyperparameter Optimization: Grid/Random Search, TPE (Optuna) & Hyperband"
+crispSummary: "Random search explores important dimensions efficiently compared to grids; Tree-structured Parzen Estimators (Optuna) and ASHA pruning adaptively focus budgets on promising trials."
+why_it_matters: "Core algorithmic foundation within Core ML spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Core ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","core-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Using linear GridSearch over learning rate instead of log-uniform sampling."
+  - "Avoid: Optimizing hyperparameters on the held-out test set causes test overfitting."
+  - "Avoid: Pruning noisy Fold-1 losses prematurely before warmup completes."
+questions:
+  - id: "bayesian-hyperparameter-optuna-q1"
+    type: "mcq"
+    prompt: "Why does Bergstra & Bengio's result favor Random Search over Grid Search when only a few hyperparameters matter?"
+    options:
+      - "Random search tests distinct values along every axis on every trial instead of repeating wasted points on insensitive dimensions"
+      - "Grid search uses Bayesian priors"
+      - "Random search guarantees global optimum"
+      - "Grid search cannot search integers"
+    correctIndex: 0
+    explanation: "With N trials on a KxK grid, each axis sees only sqrt(N) distinct values; random search tests N distinct values per axis."
+  - id: "bayesian-hyperparameter-optuna-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Core ML (Hyperparameter Optimization)?"
+    options:
+      - "Using linear GridSearch over learning rate instead of log-uniform sampling."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using linear GridSearch over learning rate instead of log-uniform sampling."
+  - id: "bayesian-hyperparameter-optuna-q3"
+    type: "mcq"
+    prompt: "Why does Hyperparameter Optimization matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Core ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Core ML spanning theory and production implementation."
+  - id: "bayesian-hyperparameter-optuna-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Core ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Optimizing hyperparameters on the held-out test set causes test overfitting."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Optimizing hyperparameters on the held-out test set causes test overfitting."
+  - id: "bayesian-hyperparameter-optuna-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Hyperparameter Optimization?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Pruning noisy Fold-1 losses prematurely before warmup completes."
+    correctIndex: 3
+    explanation: "Key safeguard: Pruning noisy Fold-1 losses prematurely before warmup completes."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Hyperparameter Optimization: Grid/Random Search, TPE (Optuna) & Hyperband" layer="deep">
+Random search explores important dimensions efficiently compared to grids; Tree-structured Parzen Estimators (Optuna) and ASHA pruning adaptively focus budgets on promising trials. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Core ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Budgeted multi-fidelity pruning halts underperforming epochs early while saving compute.
+
+$$
+\text{EI}(x) \propto \frac{l(x)}{g(x)} \quad \text{where } l(x)=p(x \mid y < y^*)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="bayesian-hyperparameter-optuna.py">
+{`# Optuna pattern: minimize validation loss over CV folds, never single test split
+import math
+print('10x log-uniform trials cover 1e-5..1e-1 evenly')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using linear GridSearch over learning rate instead of log-uniform sampling.
+- Optimizing hyperparameters on the held-out test set causes test overfitting.
+- Pruning noisy Fold-1 losses prematurely before warmup completes.
+
+## Further Reading
+
+- [Core ML Reference](https://optuna.readthedocs.io/en/stable/)

@@ -1,0 +1,103 @@
+---
+title: "Concentration Inequalities: Markov, Chebyshev, Hoeffding & Sample Complexity"
+crispSummary: "Hoeffding's inequality proves empirical validation error concentrates exponentially fast around true generalization error as validation size n grows."
+why_it_matters: "Essential numerical and algorithmic building block in Probability workflows."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Probability"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","probability","mathematics"]
+pointsToRemember:
+  - "Avoid: Applying IID Hoeffding bounds directly to temporally correlated time-series or clustered users."
+  - "Avoid: Evaluating dozens of models on the same validation set without union-bound/nested CV adjustments."
+  - "Avoid: Conflating polynomial Markov/Chebyshev tails with exponential sub-Gaussian bounds."
+questions:
+  - id: "math-concentration-inequalities-q1"
+    type: "mcq"
+    prompt: "How does required sample size n scale with error tolerance epsilon in Hoeffding's bound for bounded [0,1] variables?"
+    options:
+      - "O(1 / epsilon)"
+      - "O(1 / epsilon^2)"
+      - "O(log(1 / epsilon))"
+      - "O(epsilon^2)"
+    correctIndex: 1
+    explanation: "Solving 2 exp(-2 n eps^2) <= delta yields n = O(log(1/delta) / eps^2)."
+  - id: "math-concentration-inequalities-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Probability (Concentration Inequalities)?"
+    options:
+      - "Applying IID Hoeffding bounds directly to temporally correlated time-series or clustered users."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Applying IID Hoeffding bounds directly to temporally correlated time-series or clustered users."
+  - id: "math-concentration-inequalities-q3"
+    type: "mcq"
+    prompt: "Why does Concentration Inequalities matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Probability workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Probability workflows."
+  - id: "math-concentration-inequalities-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Probability?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Evaluating dozens of models on the same validation set without union-bound/nested CV adjustments."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Evaluating dozens of models on the same validation set without union-bound/nested CV adjustments."
+  - id: "math-concentration-inequalities-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Concentration Inequalities?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Conflating polynomial Markov/Chebyshev tails with exponential sub-Gaussian bounds."
+    correctIndex: 3
+    explanation: "Key safeguard: Conflating polynomial Markov/Chebyshev tails with exponential sub-Gaussian bounds."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Concentration Inequalities: Markov, Chebyshev, Hoeffding & Sample Complexity" layer="deep">
+Hoeffding's inequality proves empirical validation error concentrates exponentially fast around true generalization error as validation size n grows. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Probability workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Union bounds over hypothesis class size |H| require O((log |H|) / eps^2) samples for PAC generalization.
+
+$$
+P(|\hat{\mu} - \mu| \ge \epsilon) \le 2 \exp\!\left(-\frac{2 n \epsilon^2}{(b - a)^2}\right)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-concentration-inequalities.py">
+{`import math
+eps = 0.05; delta = 0.05
+n_needed = math.ceil(math.log(2 / delta) / (2 * eps * eps))
+print('hoeffding_samples:', n_needed)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Applying IID Hoeffding bounds directly to temporally correlated time-series or clustered users.
+- Evaluating dozens of models on the same validation set without union-bound/nested CV adjustments.
+- Conflating polynomial Markov/Chebyshev tails with exponential sub-Gaussian bounds.
+
+## Further Reading
+
+- [Probability Documentation & Reference](https://probml.github.io/pml-book/book1.html)

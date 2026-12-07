@@ -1,0 +1,103 @@
+---
+title: "Variational Autoencoders (VAE): ELBO & Reparameterization Trick"
+crispSummary: "VAEs maximize the Evidence Lower Bound combining reconstruction fidelity with KL divergence to a Gaussian prior, using z = mu + sigma * eps to backpropagate cleanly through random sampling."
+why_it_matters: "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Generative AI"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","generative-ai","deep-learning"]
+pointsToRemember:
+  - "Avoid: Posterior collapse occurs when powerful autoregressive decoders ignore latent z and D_KL -> 0 (use KL annealing)."
+  - "Avoid: Predicting sigma directly without exp(0.5 * logvar) produces invalid negative standard deviations."
+  - "Avoid: Trying to backpropagate through non-reparameterized z ~ N(mu, sigma) breaks pathwise gradients."
+questions:
+  - id: "vae-elbo-reparameterization-q1"
+    type: "mcq"
+    prompt: "How does the VAE reparameterization trick enable low-variance backpropagation through latent sampling?"
+    options:
+      - "Writes z = mu + sigma * eps where eps ~ N(0, I), moving sampling outside the parameter gradient path"
+      - "Replaces sampling with K-Means"
+      - "Drops the KL term"
+      - "Samples discrete Bernoulli integers directly"
+    correctIndex: 0
+    explanation: "Expectation over parameter-independent noise eps lets chain-rule gradients flow smoothly into mu and logvar."
+  - id: "vae-elbo-reparameterization-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Generative AI (Variational Autoencoders (VAE))?"
+    options:
+      - "Posterior collapse occurs when powerful autoregressive decoders ignore latent z and D_KL -> 0 (use KL annealing)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Posterior collapse occurs when powerful autoregressive decoders ignore latent z and D_KL -> 0 (use KL annealing)."
+  - id: "vae-elbo-reparameterization-q3"
+    type: "mcq"
+    prompt: "Why does Variational Autoencoders (VAE) matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Generative AI spanning theory and production implementation."
+  - id: "vae-elbo-reparameterization-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Generative AI?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Predicting sigma directly without exp(0.5 * logvar) produces invalid negative standard deviations."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Predicting sigma directly without exp(0.5 * logvar) produces invalid negative standard deviations."
+  - id: "vae-elbo-reparameterization-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Variational Autoencoders (VAE)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Trying to backpropagate through non-reparameterized z ~ N(mu, sigma) breaks pathwise gradients."
+    correctIndex: 3
+    explanation: "Key safeguard: Trying to backpropagate through non-reparameterized z ~ N(mu, sigma) breaks pathwise gradients."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Variational Autoencoders (VAE): ELBO & Reparameterization Trick" layer="deep">
+VAEs maximize the Evidence Lower Bound combining reconstruction fidelity with KL divergence to a Gaussian prior, using z = mu + sigma * eps to backpropagate cleanly through random sampling. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Generative AI spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Reparameterization isolates stochasticity in eps ~ N(0, I) so gradients flow deterministically through mu and sigma.
+
+$$
+\mathcal{L}_{\text{ELBO}} = \mathbb{E}_{q_\phi(z|x)}[\log p_\theta(x|z)] - D_{\text{KL}}(q_\phi(z|x) \parallel p(z))
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="vae-elbo-reparameterization.py">
+{`import numpy as np
+mu = np.array([0.5, -0.2]); logvar = np.array([0.0, 0.0]); eps = np.array([0.1, -0.3])
+z = mu + np.exp(0.5 * logvar) * eps
+print('reparam_z:', z.round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Posterior collapse occurs when powerful autoregressive decoders ignore latent z and D_KL -&gt; 0 (use KL annealing).
+- Predicting sigma directly without exp(0.5 * logvar) produces invalid negative standard deviations.
+- Trying to backpropagate through non-reparameterized z ~ N(mu, sigma) breaks pathwise gradients.
+
+## Further Reading
+
+- [Generative AI Reference](https://lilianweng.github.io/posts/2018-08-12-vae/)

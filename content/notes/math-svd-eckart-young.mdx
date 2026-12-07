@@ -1,0 +1,103 @@
+---
+title: "Singular Value Decomposition (SVD) & Eckart-Young Low-Rank Optimality"
+crispSummary: "SVD factorizes any m×n matrix A = U Sigma V^T; keeping the top-k singular triplets yields the mathematically optimal rank-k approximation."
+why_it_matters: "Essential numerical and algorithmic building block in Linear Algebra workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Linear Algebra"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","linear-algebra","mathematics"]
+pointsToRemember:
+  - "Avoid: Using full_matrices=True on tall 100k×50 matrices allocates a catastrophic 100k×100k dense U matrix."
+  - "Avoid: Using uncentered data for PCA SVD mixes mean offset into the first principal direction."
+  - "Avoid: Directly computing eigenvalues of X.T @ X squares the condition number from kappa to kappa^2."
+questions:
+  - id: "math-svd-eckart-young-q1"
+    type: "mcq"
+    prompt: "Why compute PCA via SVD of centered X rather than eigendecomposition of X^T X?"
+    options:
+      - "SVD avoids squaring the condition number κ(X), improving numerical stability"
+      - "SVD requires X to be square"
+      - "X^T X is always non-symmetric"
+      - "SVD skips eigenvalues altogether"
+    correctIndex: 0
+    explanation: "Forming X^T X squares the condition number κ(X)^2, losing half the floating-point digits on ill-conditioned data."
+  - id: "math-svd-eckart-young-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Linear Algebra (Singular Value Decomposition (SVD) & Eckart-Young Low-Rank Optimality)?"
+    options:
+      - "Using full_matrices=True on tall 100k×50 matrices allocates a catastrophic 100k×100k dense U matrix."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using full_matrices=True on tall 100k×50 matrices allocates a catastrophic 100k×100k dense U matrix."
+  - id: "math-svd-eckart-young-q3"
+    type: "mcq"
+    prompt: "Why does Singular Value Decomposition (SVD) & Eckart-Young Low-Rank Optimality matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Linear Algebra workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Linear Algebra workflows."
+  - id: "math-svd-eckart-young-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Linear Algebra?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Using uncentered data for PCA SVD mixes mean offset into the first principal direction."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Using uncentered data for PCA SVD mixes mean offset into the first principal direction."
+  - id: "math-svd-eckart-young-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Singular Value Decomposition (SVD) & Eckart-Young Low-Rank Optimality?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Directly computing eigenvalues of X.T @ X squares the condition number from kappa to kappa^2."
+    correctIndex: 3
+    explanation: "Key safeguard: Directly computing eigenvalues of X.T @ X squares the condition number from kappa to kappa^2."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Singular Value Decomposition (SVD) & Eckart-Young Low-Rank Optimality" layer="deep">
+SVD factorizes any m×n matrix A = U Sigma V^T; keeping the top-k singular triplets yields the mathematically optimal rank-k approximation. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Linear Algebra workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+LoRA adapters, Latent Semantic Indexing, and PCA all build directly on low-rank singular structure.
+
+$$
+\min_{\operatorname{rank}(B) \le k} \|A - B\|_F = \sqrt{\sum_{i > k} \sigma_i^2}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-svd-eckart-young.py">
+{`import numpy as np
+A = np.array([[3.0, 0.0], [0.0, 1.0], [0.0, 0.0]])
+U, s, Vt = np.linalg.svd(A, full_matrices=False)
+print('rank1_recon_err:', round(float(s[1]), 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using full_matrices=True on tall 100k×50 matrices allocates a catastrophic 100k×100k dense U matrix.
+- Using uncentered data for PCA SVD mixes mean offset into the first principal direction.
+- Directly computing eigenvalues of X.T @ X squares the condition number from kappa to kappa^2.
+
+## Further Reading
+
+- [Linear Algebra Documentation & Reference](https://mml-book.github.io/)

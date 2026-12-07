@@ -1,0 +1,101 @@
+---
+title: "OpenAI Agents SDK & Google Agent Development Kit (ADK)"
+crispSummary: "Modern vendor SDKs (OpenAI Agents SDK and Google ADK) converge on minimalist primitives: typed Agents, structured Tools/MCP, explicit Handoff transfers, Input/Output Guardrails, and OpenTelemetry tracing."
+why_it_matters: "Key production engineering primitive for reliable Agent Frameworks pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agent Frameworks"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agent-frameworks","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Running sequential LLM guardrails serially on every chunk adds painful latency (run lightweight checks in parallel!)."
+  - "Avoid: Locking prompts blindly to vendor-specific undocumented quirks instead of standard schemas + OpenTelemetry traces."
+  - "Avoid: Omitting trace/span IDs across handoffs makes debugging multi-agent failures nearly impossible."
+questions:
+  - id: "agent-openai-sdk-google-adk-q1"
+    type: "mcq"
+    prompt: "How can parallel input/output guardrails avoid adding multi-second serial latency before responding to users?"
+    options:
+      - "Run fast guardrail classifiers concurrently alongside agent generation and abort/redact if triggered"
+      - "Skip all validation checks"
+      - "Run guardrails in batch overnight only"
+      - "Lower token limit to 5"
+    correctIndex: 0
+    explanation: "Parallel guardrail execution hides check latency behind main inference unless a violation fires."
+  - id: "agent-openai-sdk-google-adk-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agent Frameworks (OpenAI Agents SDK & Google Agent Development Kit (ADK))?"
+    options:
+      - "Running sequential LLM guardrails serially on every chunk adds painful latency (run lightweight checks in parallel!)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running sequential LLM guardrails serially on every chunk adds painful latency (run lightweight checks in parallel!)."
+  - id: "agent-openai-sdk-google-adk-q3"
+    type: "mcq"
+    prompt: "Why does OpenAI Agents SDK & Google Agent Development Kit (ADK) matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agent Frameworks pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agent Frameworks pipelines."
+  - id: "agent-openai-sdk-google-adk-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agent Frameworks?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Locking prompts blindly to vendor-specific undocumented quirks instead of standard schemas + OpenTelemetry traces."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Locking prompts blindly to vendor-specific undocumented quirks instead of standard schemas + OpenTelemetry traces."
+  - id: "agent-openai-sdk-google-adk-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for OpenAI Agents SDK & Google Agent Development Kit (ADK)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Omitting trace/span IDs across handoffs makes debugging multi-agent failures nearly impossible."
+    correctIndex: 3
+    explanation: "Key safeguard: Omitting trace/span IDs across handoffs makes debugging multi-agent failures nearly impossible."
+---
+## Concept & Intuition
+
+<TheoryBlock title="OpenAI Agents SDK & Google Agent Development Kit (ADK)" layer="deep">
+Modern vendor SDKs (OpenAI Agents SDK and Google ADK) converge on minimalist primitives: typed Agents, structured Tools/MCP, explicit Handoff transfers, Input/Output Guardrails, and OpenTelemetry tracing. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agent Frameworks pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Lightweight explicit handoffs and parallel guardrails make production latency and compliance far easier to audit.
+
+$$
+\text{Primitives}: \{\text{Agent},\; \text{Tool},\; \text{Handoff},\; \text{Guardrail},\; \text{Trace}\}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-openai-sdk-google-adk.py">
+{`primitives = ['Agent', 'Tool', 'Handoff', 'Guardrail', 'Trace']
+print(len(primitives))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running sequential LLM guardrails serially on every chunk adds painful latency (run lightweight checks in parallel!).
+- Locking prompts blindly to vendor-specific undocumented quirks instead of standard schemas + OpenTelemetry traces.
+- Omitting trace/span IDs across handoffs makes debugging multi-agent failures nearly impossible.
+
+## Further Reading
+
+- [Agent Frameworks Official Docs](https://google.github.io/adk-docs/)

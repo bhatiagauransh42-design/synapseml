@@ -1,0 +1,101 @@
+---
+title: "Interview Strategy: Resolving Offline Metric Wins vs Online A/B Losses"
+crispSummary: "When a model wins offline AUC/NDCG yet loses online revenue or engagement A/B tests, investigate train-serve feature skew, logged feedback loop bias, metric misalignment (clicks != satisfaction), or increased P99 timeout drops."
+why_it_matters: "High-impact Interview Prep practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["Interview Prep"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","interview-prep","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Ignoring timeout/fallback error rates in heavy models that silently serve fallback predictions to slow users."
+  - "Avoid: Assuming higher click rate always equates to user satisfaction instead of checking short-bounce returns."
+  - "Avoid: Shipping based on offline CV alone without sanity-checking live logging parity."
+questions:
+  - id: "interview-metrics-conflict-resolution-q1"
+    type: "mcq"
+    prompt: "A heavy Transformer ranker improves offline validation AUC by +1.5% yet hurts live conversion in an online A/B test. What are the top suspects?"
+    options:
+      - "Serving P99 latency regression (timeouts), train-serve feature skew, or offline logged propensity/position bias mismatch"
+      - "Test set was too large"
+      - "Python version mismatch only"
+      - "Higher GPU memory helps conversion"
+    correctIndex: 0
+    explanation: "Latency stalls, skewed live feature computations, or offline click-bias overfitting explain most offline-online disconnects."
+  - id: "interview-metrics-conflict-resolution-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Interview Prep (Interview Strategy)?"
+    options:
+      - "Ignoring timeout/fallback error rates in heavy models that silently serve fallback predictions to slow users."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Ignoring timeout/fallback error rates in heavy models that silently serve fallback predictions to slow users."
+  - id: "interview-metrics-conflict-resolution-q3"
+    type: "mcq"
+    prompt: "Why does Interview Strategy matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Interview Prep practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Interview Prep practice tested in production engineering and technical interviews."
+  - id: "interview-metrics-conflict-resolution-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Interview Prep?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Assuming higher click rate always equates to user satisfaction instead of checking short-bounce returns."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Assuming higher click rate always equates to user satisfaction instead of checking short-bounce returns."
+  - id: "interview-metrics-conflict-resolution-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Interview Strategy?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Shipping based on offline CV alone without sanity-checking live logging parity."
+    correctIndex: 3
+    explanation: "Key safeguard: Shipping based on offline CV alone without sanity-checking live logging parity."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Interview Strategy: Resolving Offline Metric Wins vs Online A/B Losses" layer="deep">
+When a model wins offline AUC/NDCG yet loses online revenue or engagement A/B tests, investigate train-serve feature skew, logged feedback loop bias, metric misalignment (clicks != satisfaction), or increased P99 timeout drops. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Interview Prep practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Latency regressions of even +150ms can wipe out 2–3% offline accuracy gains on high-throughput consumer feeds.
+
+$$
+\Delta\text{Offline NDCG} > 0 \;\land\; \Delta\text{Online A/B} < 0 \implies \text{Audit Skew, Bias, or Latency}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-metrics-conflict-resolution.py">
+{`checks = ['latency_regression', 'feature_skew', 'objective_mismatch', 'selection_bias']
+print('triage_checklist:', checks)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Ignoring timeout/fallback error rates in heavy models that silently serve fallback predictions to slow users.
+- Assuming higher click rate always equates to user satisfaction instead of checking short-bounce returns.
+- Shipping based on offline CV alone without sanity-checking live logging parity.
+
+## Further Reading
+
+- [Interview Prep Reference](https://exp-platform.com/)

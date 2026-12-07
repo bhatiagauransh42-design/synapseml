@@ -1,0 +1,104 @@
+---
+title: "Multi-Layer Perceptrons & Universal Approximation Depth vs Width"
+crispSummary: "A single sufficiently wide hidden layer with non-polynomial activations approximates any continuous function on compact sets, while depth builds exponentially more efficient hierarchical features."
+why_it_matters: "Core algorithmic foundation within Neural Networks spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Neural Networks"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","neural-networks","deep-learning"]
+pointsToRemember:
+  - "Avoid: Leaving linear identities between hidden layers makes an L-layer network equivalent to 1 linear layer."
+  - "Avoid: Initializing all hidden weights to constant zero breaks symmetry identically across every neuron."
+  - "Avoid: Using huge hidden width without residual connections or weight decay."
+questions:
+  - id: "mlp-universal-approximation-q1"
+    type: "mcq"
+    prompt: "Why must weights of an MLP be initialized asymmetrically (randomly) rather than all zero?"
+    options:
+      - "Identical weights compute identical activations and identical gradients on every neuron forever"
+      - "Zero weights fail float32 addition"
+      - "SGD divides by weight values"
+      - "Biases cannot be zero"
+    correctIndex: 0
+    explanation: "Zero/uniform weights keep all hidden units symmetric throughout training, effectively giving rank-1 capacity."
+  - id: "mlp-universal-approximation-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Neural Networks (Multi-Layer Perceptrons & Universal Approximation Depth vs Width)?"
+    options:
+      - "Leaving linear identities between hidden layers makes an L-layer network equivalent to 1 linear layer."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Leaving linear identities between hidden layers makes an L-layer network equivalent to 1 linear layer."
+  - id: "mlp-universal-approximation-q3"
+    type: "mcq"
+    prompt: "Why does Multi-Layer Perceptrons & Universal Approximation Depth vs Width matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Neural Networks spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Neural Networks spanning theory and production implementation."
+  - id: "mlp-universal-approximation-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Neural Networks?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Initializing all hidden weights to constant zero breaks symmetry identically across every neuron."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Initializing all hidden weights to constant zero breaks symmetry identically across every neuron."
+  - id: "mlp-universal-approximation-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Multi-Layer Perceptrons & Universal Approximation Depth vs Width?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using huge hidden width without residual connections or weight decay."
+    correctIndex: 3
+    explanation: "Key safeguard: Using huge hidden width without residual connections or weight decay."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Multi-Layer Perceptrons & Universal Approximation Depth vs Width" layer="deep">
+A single sufficiently wide hidden layer with non-polynomial activations approximates any continuous function on compact sets, while depth builds exponentially more efficient hierarchical features. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Neural Networks spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Without nonlinear activations sigma, stacked linear layers collapse into a single matrix product.
+
+$$
+\hat{y} = W_2 \sigma(W_1 x + b_1) + b_2
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlp-universal-approximation.py">
+{`import numpy as np
+x = np.array([[0.,0.],[0.,1.],[1.,0.],[1.,1.]])
+# ReLU nonlinear XOR hidden representation
+h = np.maximum(0, x @ np.array([[1.,1.],[1.,1.]]) + np.array([0., -1.]))
+print('xor_out:', (h @ np.array([1., -2.])).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Leaving linear identities between hidden layers makes an L-layer network equivalent to 1 linear layer.
+- Initializing all hidden weights to constant zero breaks symmetry identically across every neuron.
+- Using huge hidden width without residual connections or weight decay.
+
+## Further Reading
+
+- [Neural Networks Reference](https://www.deeplearningbook.org/)

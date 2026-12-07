@@ -1,0 +1,102 @@
+---
+title: "Vector Spaces, Linear Independence, Rank-Nullity & Projections"
+crispSummary: "Column space, null space, and orthogonal projection P = X(X^T X)^-1 X^T explain why correlated features make OLS singular and how residuals stay orthogonal to predictions."
+why_it_matters: "Essential numerical and algorithmic building block in Linear Algebra workflows."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Linear Algebra"]
+prerequisites: []
+tags: ["note","linear-algebra","mathematics"]
+pointsToRemember:
+  - "Avoid: Computing explicit matrix inverses inv(X.T @ X) instead of QR/SVD solves squares the condition number."
+  - "Avoid: Ignoring collinear columns causing rank deficiency in unregularized linear regression."
+  - "Avoid: Confusing row space dimension with ambient feature dimension."
+questions:
+  - id: "math-vector-spaces-rank-q1"
+    type: "mcq"
+    prompt: "For an m×n matrix A, what does the Rank-Nullity Theorem relate?"
+    options:
+      - "rank(A) + nullity(A) = n"
+      - "rank(A) * nullity(A) = m"
+      - "det(A) = rank(A)"
+      - "trace(A) = m + n"
+    correctIndex: 0
+    explanation: "The dimension of the column space (rank) plus the dimension of the null space equals the number of columns n."
+  - id: "math-vector-spaces-rank-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Linear Algebra (Vector Spaces, Linear Independence, Rank-Nullity & Projections)?"
+    options:
+      - "Computing explicit matrix inverses inv(X.T @ X) instead of QR/SVD solves squares the condition number."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Computing explicit matrix inverses inv(X.T @ X) instead of QR/SVD solves squares the condition number."
+  - id: "math-vector-spaces-rank-q3"
+    type: "mcq"
+    prompt: "Why does Vector Spaces, Linear Independence, Rank-Nullity & Projections matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Linear Algebra workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Linear Algebra workflows."
+  - id: "math-vector-spaces-rank-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Linear Algebra?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Ignoring collinear columns causing rank deficiency in unregularized linear regression."
+      - "Checking upstream prerequisites like basic Python and linear algebra"
+    correctIndex: 2
+    explanation: "Always avoid: Ignoring collinear columns causing rank deficiency in unregularized linear regression."
+  - id: "math-vector-spaces-rank-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Vector Spaces, Linear Independence, Rank-Nullity & Projections?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Confusing row space dimension with ambient feature dimension."
+    correctIndex: 3
+    explanation: "Key safeguard: Confusing row space dimension with ambient feature dimension."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Vector Spaces, Linear Independence, Rank-Nullity & Projections" layer="deep">
+Column space, null space, and orthogonal projection P = X(X^T X)^-1 X^T explain why correlated features make OLS singular and how residuals stay orthogonal to predictions. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Linear Algebra workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Every target vector y decomposes uniquely into an in-span projection y_hat and an orthogonal residual y - y_hat.
+
+$$
+\operatorname{rank}(A) + \dim(\ker A) = n, \quad P = A(A^\top A)^{-1} A^\top
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-vector-spaces-rank.py">
+{`import numpy as np
+A = np.array([[1.0, 2.0], [2.0, 4.0]])
+print('rank:', np.linalg.matrix_rank(A))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Computing explicit matrix inverses inv(X.T @ X) instead of QR/SVD solves squares the condition number.
+- Ignoring collinear columns causing rank deficiency in unregularized linear regression.
+- Confusing row space dimension with ambient feature dimension.
+
+## Further Reading
+
+- [Linear Algebra Documentation & Reference](https://mml-book.github.io/)

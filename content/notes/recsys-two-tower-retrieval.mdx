@@ -1,0 +1,102 @@
+---
+title: "Recommender Systems: Two-Tower Retrieval & ANN Candidate Generation"
+crispSummary: "Large-scale recommendation separates Stage-1 O(10M -> 500) Candidate Generation via Two-Tower user/item dot products indexed in HNSW/IVF-PQ from heavier cross-feature Stage-2 ranking."
+why_it_matters: "Key production engineering primitive for reliable RecSys pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["RecSys"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","recsys","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Adding user-item cross features inside a Two-Tower network destroys offline item embedding precomputation."
+  - "Avoid: Treating missing unclicked items solely as true negatives ignores position & exposure bias."
+  - "Avoid: Storing raw stale user embeddings without incorporating real-time session click history."
+questions:
+  - id: "recsys-two-tower-retrieval-q1"
+    type: "mcq"
+    prompt: "Why cannot a Two-Tower retrieval model include explicit user_age × item_price interaction layers before the final dot product?"
+    options:
+      - "Cross features couple user and item together, preventing independent precomputation of item vectors for HNSW/ANN indexing"
+      - "PyTorch forbids multiplying ages and prices"
+      - "Dot products require strings"
+      - "HNSW only accepts L1 norm"
+    correctIndex: 0
+    explanation: "ANN indexing requires item embeddings to depend strictly on item features alone."
+  - id: "recsys-two-tower-retrieval-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying RecSys (Recommender Systems)?"
+    options:
+      - "Adding user-item cross features inside a Two-Tower network destroys offline item embedding precomputation."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Adding user-item cross features inside a Two-Tower network destroys offline item embedding precomputation."
+  - id: "recsys-two-tower-retrieval-q3"
+    type: "mcq"
+    prompt: "Why does Recommender Systems matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable RecSys pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable RecSys pipelines."
+  - id: "recsys-two-tower-retrieval-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in RecSys?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Treating missing unclicked items solely as true negatives ignores position & exposure bias."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Treating missing unclicked items solely as true negatives ignores position & exposure bias."
+  - id: "recsys-two-tower-retrieval-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Recommender Systems?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Storing raw stale user embeddings without incorporating real-time session click history."
+    correctIndex: 3
+    explanation: "Key safeguard: Storing raw stale user embeddings without incorporating real-time session click history."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Recommender Systems: Two-Tower Retrieval & ANN Candidate Generation" layer="deep">
+Large-scale recommendation separates Stage-1 O(10M -&gt; 500) Candidate Generation via Two-Tower user/item dot products indexed in HNSW/IVF-PQ from heavier cross-feature Stage-2 ranking. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable RecSys pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Decomposing user and item encoders allows item embeddings to be computed once offline and queried in milliseconds via ANN search.
+
+$$
+s(u, v) = \langle f_{\text{user}}(u),\; g_{\text{item}}(v) \rangle
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="recsys-two-tower-retrieval.py">
+{`import numpy as np
+u = np.array([0.8, 0.2]); items = np.array([[0.9, 0.1], [0.1, 0.9]])
+print('top_item:', int(np.argmax(items @ u)))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Adding user-item cross features inside a Two-Tower network destroys offline item embedding precomputation.
+- Treating missing unclicked items solely as true negatives ignores position & exposure bias.
+- Storing raw stale user embeddings without incorporating real-time session click history.
+
+## Further Reading
+
+- [RecSys Official Docs](https://developers.google.com/machine-learning/recommendation)

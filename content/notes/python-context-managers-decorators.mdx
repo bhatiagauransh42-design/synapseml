@@ -1,0 +1,106 @@
+---
+title: "Context Managers, Decorators & Resource Safety in Training Scripts"
+crispSummary: "Context managers guarantee deterministic cleanup of file handles, temporary directories, and PyTorch inference modes even when exceptions occur."
+why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Python Core"]
+prerequisites: []
+tags: ["note","python-core","python-libraries"]
+pointsToRemember:
+  - "Avoid: Omitting try/finally inside @contextmanager leaves locks or GPU streams dangling when an error raises."
+  - "Avoid: Decorators without @functools.wraps erase __name__ and break pickling in multiprocessing DataLoaders."
+  - "Avoid: Using mutable defaults in decorator factories shares state across unrelated functions."
+questions:
+  - id: "python-context-managers-decorators-q1"
+    type: "mcq"
+    prompt: "Why should custom Python decorators apply @functools.wraps(fn)?"
+    options:
+      - "To compile Python to C"
+      - "To preserve wrapped function metadata (__name__, __doc__) and support pickling/introspection"
+      - "To disable the GIL"
+      - "To allocate CUDA pinned memory"
+    correctIndex: 1
+    explanation: "@functools.wraps copies __name__, __doc__, and __qualname__ onto the wrapper function."
+  - id: "python-context-managers-decorators-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Python Core (Context Managers, Decorators & Resource Safety in Training Scripts)?"
+    options:
+      - "Omitting try/finally inside @contextmanager leaves locks or GPU streams dangling when an error raises."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Omitting try/finally inside @contextmanager leaves locks or GPU streams dangling when an error raises."
+  - id: "python-context-managers-decorators-q3"
+    type: "mcq"
+    prompt: "Why does Context Managers, Decorators & Resource Safety in Training Scripts matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Python Core workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Python Core workflows."
+  - id: "python-context-managers-decorators-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Python Core?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Decorators without @functools.wraps erase __name__ and break pickling in multiprocessing DataLoaders."
+      - "Checking upstream prerequisites like basic Python and linear algebra"
+    correctIndex: 2
+    explanation: "Always avoid: Decorators without @functools.wraps erase __name__ and break pickling in multiprocessing DataLoaders."
+  - id: "python-context-managers-decorators-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Context Managers, Decorators & Resource Safety in Training Scripts?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using mutable defaults in decorator factories shares state across unrelated functions."
+    correctIndex: 3
+    explanation: "Key safeguard: Using mutable defaults in decorator factories shares state across unrelated functions."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Context Managers, Decorators & Resource Safety in Training Scripts" layer="deep">
+Context managers guarantee deterministic cleanup of file handles, temporary directories, and PyTorch inference modes even when exceptions occur. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Python Core workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+The with statement enforces finally-semantics around acquisition and release of stateful runtime resources.
+
+$$
+\text{__enter__}() \longrightarrow \text{body} \xrightarrow{\text{always}} \text{__exit__}()
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="python-context-managers-decorators.py">
+{`from contextlib import contextmanager
+@contextmanager
+def scoped_timer(name):
+    print('start', name)
+    try: yield
+    finally: print('end', name)
+with scoped_timer('eval'): print('running')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Omitting try/finally inside @contextmanager leaves locks or GPU streams dangling when an error raises.
+- Decorators without @functools.wraps erase __name__ and break pickling in multiprocessing DataLoaders.
+- Using mutable defaults in decorator factories shares state across unrelated functions.
+
+## Further Reading
+
+- [Python Core Documentation & Reference](https://docs.python.org/3/library/contextlib.html)

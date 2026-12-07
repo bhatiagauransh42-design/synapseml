@@ -1,0 +1,102 @@
+---
+title: "Ensembling & Stacking: OOF Meta-Learners, Rank Averaging & Diversity"
+crispSummary: "Combining genuinely diverse model families (GBDT + Neural MLP/TabNet + Linear/Ridge) shrinks variance cleanly; Stacking trains a Stage-2 meta-learner strictly on Out-of-Fold (OOF) predictions to avoid overfitting."
+why_it_matters: "High-impact Kaggle practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Kaggle"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","kaggle","core-ml"]
+pointsToRemember:
+  - "Avoid: Training stacking meta-models on full in-sample training predictions leaks Stage-1 overfits cleanly to Stage-2."
+  - "Avoid: Blending 5 nearly identical LightGBM seeds instead of adding truly diverse model architectures (CatBoost/NN)."
+  - "Avoid: Arithmetic averaging raw uncalibrated margins on ranking AUC metrics instead of rank/logit blending."
+questions:
+  - id: "kaggle-ensembling-stacking-blending-q1"
+    type: "mcq"
+    prompt: "Why must a Stage-2 stacking meta-learner train exclusively on Out-of-Fold (OOF) predictions rather than Stage-1 in-sample predictions?"
+    options:
+      - "Stage-1 models overfit training rows; training meta-learners on in-sample predictions causes target leakage and assigns undue weight to overfit models"
+      - "OOF saves disk space"
+      - "In-sample predictions are NaN"
+      - "Stage-2 forbids linear regression"
+    correctIndex: 0
+    explanation: "OOF predictions mirror unseen test behavior cleanly so meta-learners calibrate fair relative weights across models."
+  - id: "kaggle-ensembling-stacking-blending-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Kaggle (Ensembling & Stacking)?"
+    options:
+      - "Training stacking meta-models on full in-sample training predictions leaks Stage-1 overfits cleanly to Stage-2."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Training stacking meta-models on full in-sample training predictions leaks Stage-1 overfits cleanly to Stage-2."
+  - id: "kaggle-ensembling-stacking-blending-q3"
+    type: "mcq"
+    prompt: "Why does Ensembling & Stacking matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Kaggle practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Kaggle practice tested in production engineering and technical interviews."
+  - id: "kaggle-ensembling-stacking-blending-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Kaggle?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Blending 5 nearly identical LightGBM seeds instead of adding truly diverse model architectures (CatBoost/NN)."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Blending 5 nearly identical LightGBM seeds instead of adding truly diverse model architectures (CatBoost/NN)."
+  - id: "kaggle-ensembling-stacking-blending-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Ensembling & Stacking?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Arithmetic averaging raw uncalibrated margins on ranking AUC metrics instead of rank/logit blending."
+    correctIndex: 3
+    explanation: "Key safeguard: Arithmetic averaging raw uncalibrated margins on ranking AUC metrics instead of rank/logit blending."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Ensembling & Stacking: OOF Meta-Learners, Rank Averaging & Diversity" layer="deep">
+Combining genuinely diverse model families (GBDT + Neural MLP/TabNet + Linear/Ridge) shrinks variance cleanly; Stacking trains a Stage-2 meta-learner strictly on Out-of-Fold (OOF) predictions to avoid overfitting. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Kaggle practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Rank-averaging works robustly on ROC-AUC competitions even when diverse models output wildly different probability scales.
+
+$$
+\hat{y}_{\text{stack}}(x) = g_{\text{meta}}\big(f_1^{\text{OOF}}(x),\; \dots,\; f_M^{\text{OOF}}(x)\big)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="kaggle-ensembling-stacking-blending.py">
+{`import numpy as np
+p1 = np.array([0.1, 0.4, 0.9]); p2 = np.array([0.2, 0.3, 0.8])
+print('blend_mean:', ((p1 + p2) / 2).round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Training stacking meta-models on full in-sample training predictions leaks Stage-1 overfits cleanly to Stage-2.
+- Blending 5 nearly identical LightGBM seeds instead of adding truly diverse model architectures (CatBoost/NN).
+- Arithmetic averaging raw uncalibrated margins on ranking AUC metrics instead of rank/logit blending.
+
+## Further Reading
+
+- [Kaggle Reference](https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization)

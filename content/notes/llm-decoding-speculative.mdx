@@ -1,0 +1,103 @@
+---
+title: "Decoding Strategies: Temperature, Top-k, Nucleus (Top-p) & Speculative Decoding"
+crispSummary: "Nucleus top-p sampling truncates long-tail low-probability tokens dynamically; Speculative Decoding uses a small draft model to propose k tokens verified in one parallel target forward pass without altering exact distribution."
+why_it_matters: "Core production skill for building, optimizing, and evaluating NLP & LLMs systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["NLP & LLMs"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","nlp-llms","deep-learning"]
+pointsToRemember:
+  - "Avoid: Combining greedy temperature=0 with stochastic top-k introduces redundant overhead or zero effect."
+  - "Avoid: Thinking speculative decoding sacrifices output quality (lossless rejection sampling matches target distribution exactly)."
+  - "Avoid: Applying beam search blindly on open-ended creative dialogue causes repetitive dull loops."
+questions:
+  - id: "llm-decoding-speculative-q1"
+    type: "mcq"
+    prompt: "Does lossless Speculative Decoding degrade output distribution quality relative to autoregressive decoding from the large target model?"
+    options:
+      - "No; draft-and-verify rejection sampling preserves the exact target model token distribution"
+      - "Yes, accuracy drops 10%"
+      - "Only works at temperature 0"
+      - "Requires retraining target weights"
+    correctIndex: 0
+    explanation: "Leviathan et al. proved speculative acceptance-rejection sampling recovers exact samples from the target distribution."
+  - id: "llm-decoding-speculative-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying NLP & LLMs (Decoding Strategies)?"
+    options:
+      - "Combining greedy temperature=0 with stochastic top-k introduces redundant overhead or zero effect."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Combining greedy temperature=0 with stochastic top-k introduces redundant overhead or zero effect."
+  - id: "llm-decoding-speculative-q3"
+    type: "mcq"
+    prompt: "Why does Decoding Strategies matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating NLP & LLMs systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating NLP & LLMs systems."
+  - id: "llm-decoding-speculative-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in NLP & LLMs?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Thinking speculative decoding sacrifices output quality (lossless rejection sampling matches target distribution exactly)."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Thinking speculative decoding sacrifices output quality (lossless rejection sampling matches target distribution exactly)."
+  - id: "llm-decoding-speculative-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Decoding Strategies?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Applying beam search blindly on open-ended creative dialogue causes repetitive dull loops."
+    correctIndex: 3
+    explanation: "Key safeguard: Applying beam search blindly on open-ended creative dialogue causes repetitive dull loops."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Decoding Strategies: Temperature, Top-k, Nucleus (Top-p) & Speculative Decoding" layer="deep">
+Nucleus top-p sampling truncates long-tail low-probability tokens dynamically; Speculative Decoding uses a small draft model to propose k tokens verified in one parallel target forward pass without altering exact distribution. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating NLP & LLMs systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Rejection sampling recovers the EXACT target model probability distribution mathematically lossless!
+
+$$
+p'_i = \frac{\exp(z_i / \tau)}{\sum_j \exp(z_j / \tau)}, \quad \text{accept prob} = \min\!\left(1, \frac{p_{\text{target}}(x)}{q_{\text{draft}}(x)}\right)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-decoding-speculative.py">
+{`import numpy as np
+z = np.array([2.0, 1.0, 0.0]); tau = 0.5
+p = np.exp((z - z.max()) / tau); p /= p.sum()
+print('sharpened_probs:', p.round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Combining greedy temperature=0 with stochastic top-k introduces redundant overhead or zero effect.
+- Thinking speculative decoding sacrifices output quality (lossless rejection sampling matches target distribution exactly).
+- Applying beam search blindly on open-ended creative dialogue causes repetitive dull loops.
+
+## Further Reading
+
+- [NLP & LLMs Official Reference](https://arxiv.org/abs/2211.17192)

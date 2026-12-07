@@ -1,0 +1,100 @@
+---
+title: "ONNX Graph Export, Graph Optimizations & Cross-Platform Serving"
+crispSummary: "ONNX decouples training frameworks from inference deployment, exporting static/symbolic computation graphs into optimized C++ runtimes (ONNX Runtime / TensorRT / DirectML)."
+why_it_matters: "Core production skill for building, optimizing, and evaluating ONNX systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["ONNX"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","onnx","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Forgetting dynamic_axes locks exported ONNX batch size and sequence length permanently to trace shapes."
+  - "Avoid: Skipping numerical parity assertions np.allclose(torch_out, ort_out, atol=1e-4) after export."
+  - "Avoid: Using unsupported Python control flow or data-dependent indexing during torch.onnx.export."
+questions:
+  - id: "fw-onnx-runtime-export-q1"
+    type: "mcq"
+    prompt: "What happens if you export a Transformer model to ONNX without declaring dynamic_axes for batch and sequence dimensions?"
+    options:
+      - "Inference is faster"
+      - "ONNX hardcodes the exact static trace shape and rejects variable-length inputs at serving time"
+      - "ONNX enables automatic LoRA tuning"
+      - "Weights cast to FP64"
+    correctIndex: 1
+    explanation: "Without symbolic dynamic axes, ONNX Runtime throws shape mismatch errors for any batch or length != trace shape."
+  - id: "fw-onnx-runtime-export-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying ONNX (ONNX Graph Export, Graph Optimizations & Cross-Platform Serving)?"
+    options:
+      - "Forgetting dynamic_axes locks exported ONNX batch size and sequence length permanently to trace shapes."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting dynamic_axes locks exported ONNX batch size and sequence length permanently to trace shapes."
+  - id: "fw-onnx-runtime-export-q3"
+    type: "mcq"
+    prompt: "Why does ONNX Graph Export, Graph Optimizations & Cross-Platform Serving matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating ONNX systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating ONNX systems."
+  - id: "fw-onnx-runtime-export-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in ONNX?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Skipping numerical parity assertions np.allclose(torch_out, ort_out, atol=1e-4) after export."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Skipping numerical parity assertions np.allclose(torch_out, ort_out, atol=1e-4) after export."
+  - id: "fw-onnx-runtime-export-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for ONNX Graph Export, Graph Optimizations & Cross-Platform Serving?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using unsupported Python control flow or data-dependent indexing during torch.onnx.export."
+    correctIndex: 3
+    explanation: "Key safeguard: Using unsupported Python control flow or data-dependent indexing during torch.onnx.export."
+---
+## Concept & Intuition
+
+<TheoryBlock title="ONNX Graph Export, Graph Optimizations & Cross-Platform Serving" layer="deep">
+ONNX decouples training frameworks from inference deployment, exporting static/symbolic computation graphs into optimized C++ runtimes (ONNX Runtime / TensorRT / DirectML). Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating ONNX systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Constant folding, Conv-BN fusion, and dynamic/static INT8 quantization run ahead-of-time cleanly on ONNX graphs.
+
+$$
+\text{PyTorch/SKL} \xrightarrow{\text{export}} \text{model.onnx} \xrightarrow{\text{ORT Graph Fusion + INT8}} \text{Low-Latency Runtime}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="fw-onnx-runtime-export.py">
+{`print('Specify dynamic_axes for batch_size & seq_len when exporting ONNX graphs')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Forgetting dynamic_axes locks exported ONNX batch size and sequence length permanently to trace shapes.
+- Skipping numerical parity assertions np.allclose(torch_out, ort_out, atol=1e-4) after export.
+- Using unsupported Python control flow or data-dependent indexing during torch.onnx.export.
+
+## Further Reading
+
+- [ONNX Official Reference](https://onnxruntime.ai/docs/)

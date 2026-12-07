@@ -1,0 +1,103 @@
+---
+title: "Eigendecomposition & Spectral Theorem for Symmetric Operators"
+crispSummary: "Real symmetric positive semi-definite matrices (covariance X^T X, Hessians, graph Laplacians) always admit real non-negative eigenvalues and orthonormal eigenvectors."
+why_it_matters: "Essential numerical and algorithmic building block in Linear Algebra workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Linear Algebra"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","linear-algebra","mathematics"]
+pointsToRemember:
+  - "Avoid: Calling general np.linalg.eig on symmetric matrices instead of np.linalg.eigh returns unordered/complex-rounded noise."
+  - "Avoid: Applying eigendecomposition to rectangular matrices instead of SVD."
+  - "Avoid: Assuming repeated eigenvalues still have unique eigenvectors (eigenspaces can rotate arbitrarily)."
+questions:
+  - id: "math-spectral-theorem-eigen-q1"
+    type: "mcq"
+    prompt: "Which guarantee holds for every real symmetric n×n matrix A = A^T?"
+    options:
+      - "All eigenvalues may be complex"
+      - "A is orthogonally diagonalizable with purely real eigenvalues"
+      - "A is always invertible"
+      - "All eigenvalues equal 1"
+    correctIndex: 1
+    explanation: "The Spectral Theorem guarantees real eigenvalues and mutually orthogonal eigenvectors for real symmetric matrices."
+  - id: "math-spectral-theorem-eigen-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Linear Algebra (Eigendecomposition & Spectral Theorem for Symmetric Operators)?"
+    options:
+      - "Calling general np.linalg.eig on symmetric matrices instead of np.linalg.eigh returns unordered/complex-rounded noise."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Calling general np.linalg.eig on symmetric matrices instead of np.linalg.eigh returns unordered/complex-rounded noise."
+  - id: "math-spectral-theorem-eigen-q3"
+    type: "mcq"
+    prompt: "Why does Eigendecomposition & Spectral Theorem for Symmetric Operators matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Linear Algebra workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Linear Algebra workflows."
+  - id: "math-spectral-theorem-eigen-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Linear Algebra?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Applying eigendecomposition to rectangular matrices instead of SVD."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Applying eigendecomposition to rectangular matrices instead of SVD."
+  - id: "math-spectral-theorem-eigen-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Eigendecomposition & Spectral Theorem for Symmetric Operators?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Assuming repeated eigenvalues still have unique eigenvectors (eigenspaces can rotate arbitrarily)."
+    correctIndex: 3
+    explanation: "Key safeguard: Assuming repeated eigenvalues still have unique eigenvectors (eigenspaces can rotate arbitrarily)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Eigendecomposition & Spectral Theorem for Symmetric Operators" layer="deep">
+Real symmetric positive semi-definite matrices (covariance X^T X, Hessians, graph Laplacians) always admit real non-negative eigenvalues and orthonormal eigenvectors. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Linear Algebra workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+In the eigenbasis Q, quadratic forms x^T A x decouple cleanly into weighted sums sum_i lambda_i y_i^2.
+
+$$
+A = Q \Lambda Q^\top, \quad Q^\top Q = I, \quad \lambda_i \in \mathbb{R}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-spectral-theorem-eigen.py">
+{`import numpy as np
+A = np.array([[4.0, 1.0], [1.0, 4.0]])
+w, Q = np.linalg.eigh(A)
+print('eigenvalues:', w.round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Calling general np.linalg.eig on symmetric matrices instead of np.linalg.eigh returns unordered/complex-rounded noise.
+- Applying eigendecomposition to rectangular matrices instead of SVD.
+- Assuming repeated eigenvalues still have unique eigenvectors (eigenspaces can rotate arbitrarily).
+
+## Further Reading
+
+- [Linear Algebra Documentation & Reference](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)

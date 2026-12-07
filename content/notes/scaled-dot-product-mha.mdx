@@ -1,0 +1,104 @@
+---
+title: "Scaled Dot-Product Attention & Multi-Head Projection Mechanics"
+crispSummary: "Self-attention projects tokens into Q, K, V subspaces and scales dot products by 1/sqrt(d_k) to prevent softmax saturation across multiple specialized representation heads."
+why_it_matters: "Core algorithmic foundation within Transformers spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Transformers"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","transformers","deep-learning"]
+pointsToRemember:
+  - "Avoid: Omitting 1/sqrt(d_k) causes dot-product variance ~d_k, pushing softmax into near-zero gradient plateaus."
+  - "Avoid: Forgetting causal upper-triangular -inf masks in autoregressive decoders leaks future tokens."
+  - "Avoid: Casting attention logits in fp16 before softmax instead of upcasting to fp32."
+questions:
+  - id: "scaled-dot-product-mha-q1"
+    type: "mcq"
+    prompt: "Why do Transformer attention logits divide Q K^T by sqrt(d_k)?"
+    options:
+      - "If q, k entries are unit-variance, dot product variance is d_k; dividing by sqrt(d_k) restores variance 1 to avoid softmax saturation"
+      - "To enforce L1 sparsity"
+      - "To halve memory usage"
+      - "To make attention causal"
+    correctIndex: 0
+    explanation: "Rescaling by 1/sqrt(d_k) keeps dot product variance O(1), preventing vanishing softmax gradients for large d_k."
+  - id: "scaled-dot-product-mha-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Transformers (Scaled Dot-Product Attention & Multi-Head Projection Mechanics)?"
+    options:
+      - "Omitting 1/sqrt(d_k) causes dot-product variance ~d_k, pushing softmax into near-zero gradient plateaus."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Omitting 1/sqrt(d_k) causes dot-product variance ~d_k, pushing softmax into near-zero gradient plateaus."
+  - id: "scaled-dot-product-mha-q3"
+    type: "mcq"
+    prompt: "Why does Scaled Dot-Product Attention & Multi-Head Projection Mechanics matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Transformers spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Transformers spanning theory and production implementation."
+  - id: "scaled-dot-product-mha-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Transformers?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Forgetting causal upper-triangular -inf masks in autoregressive decoders leaks future tokens."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Forgetting causal upper-triangular -inf masks in autoregressive decoders leaks future tokens."
+  - id: "scaled-dot-product-mha-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Scaled Dot-Product Attention & Multi-Head Projection Mechanics?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Casting attention logits in fp16 before softmax instead of upcasting to fp32."
+    correctIndex: 3
+    explanation: "Key safeguard: Casting attention logits in fp16 before softmax instead of upcasting to fp32."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Scaled Dot-Product Attention & Multi-Head Projection Mechanics" layer="deep">
+Self-attention projects tokens into Q, K, V subspaces and scales dot products by 1/sqrt(d_k) to prevent softmax saturation across multiple specialized representation heads. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Transformers spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Concatenating H low-rank heads of dimension d_k = d_model / H lets tokens attend jointly to syntactic, coreference, and semantic subspaces.
+
+$$
+\operatorname{Attn}(Q, K, V) = \operatorname{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="scaled-dot-product-mha.py">
+{`import numpy as np
+d_k = 64
+Q = np.ones((4, d_k)); K = np.ones((4, d_k))
+logits = (Q @ K.T) / np.sqrt(d_k)
+print('scaled_dot:', round(float(logits[0,0]), 2))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Omitting 1/sqrt(d_k) causes dot-product variance ~d_k, pushing softmax into near-zero gradient plateaus.
+- Forgetting causal upper-triangular -inf masks in autoregressive decoders leaks future tokens.
+- Casting attention logits in fp16 before softmax instead of upcasting to fp32.
+
+## Further Reading
+
+- [Transformers Reference](https://jalammar.github.io/illustrated-transformer/)

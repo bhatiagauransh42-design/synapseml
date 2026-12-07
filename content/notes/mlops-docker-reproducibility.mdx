@@ -1,0 +1,100 @@
+---
+title: "Docker for ML: Multi-Stage Builds, CUDA Images & Weight Layer Caching"
+crispSummary: "Multi-stage Docker builds separate heavy build toolchains from slim inference runtimes, keeping Python dependency layers cleanly cached and large model checkpoints mounted or streamed separately."
+why_it_matters: "High-impact MLOps practice tested in production engineering and technical interviews."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["MLOps"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","mlops","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Copying entire working directories COPY . . before pip install invalidates package cache on every single code edit."
+  - "Avoid: Baking secrets or .env API keys into Docker image build layers leaks credentials in image history."
+  - "Avoid: Using bare :latest CUDA base tags causes unpredictable runtime driver ABI breakage."
+questions:
+  - id: "mlops-docker-reproducibility-q1"
+    type: "mcq"
+    prompt: "Why should pyproject.toml / lockfiles be copied and installed BEFORE copying application source code in a Dockerfile?"
+    options:
+      - "Docker layer caching reuses installed Python packages on subsequent builds whenever only source code changes"
+      - "Docker forbids installing Python after COPY src/"
+      - "Source files delete dependencies"
+      - "pip requires root directory only"
+    correctIndex: 0
+    explanation: "Ordered Dockerfile layers preserve expensive dependency installation caches across rapid code iteration."
+  - id: "mlops-docker-reproducibility-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying MLOps (Docker for ML)?"
+    options:
+      - "Copying entire working directories COPY . . before pip install invalidates package cache on every single code edit."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Copying entire working directories COPY . . before pip install invalidates package cache on every single code edit."
+  - id: "mlops-docker-reproducibility-q3"
+    type: "mcq"
+    prompt: "Why does Docker for ML matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact MLOps practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact MLOps practice tested in production engineering and technical interviews."
+  - id: "mlops-docker-reproducibility-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in MLOps?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Baking secrets or .env API keys into Docker image build layers leaks credentials in image history."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Baking secrets or .env API keys into Docker image build layers leaks credentials in image history."
+  - id: "mlops-docker-reproducibility-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Docker for ML?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using bare :latest CUDA base tags causes unpredictable runtime driver ABI breakage."
+    correctIndex: 3
+    explanation: "Key safeguard: Using bare :latest CUDA base tags causes unpredictable runtime driver ABI breakage."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Docker for ML: Multi-Stage Builds, CUDA Images & Weight Layer Caching" layer="deep">
+Multi-stage Docker builds separate heavy build toolchains from slim inference runtimes, keeping Python dependency layers cleanly cached and large model checkpoints mounted or streamed separately. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact MLOps practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Never bake multi-GB weight checkpoints inside git repos or unstable intermediate Docker RUN layers.
+
+$$
+\text{Stage 1 (Builder)} \xrightarrow{\text{COPY env}} \text{Stage 2 (Slim Runtime)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-docker-reproducibility.py">
+{`print('Pin base CUDA digest + uv/pip lockfile BEFORE COPY src/ for fast layer cache')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Copying entire working directories COPY . . before pip install invalidates package cache on every single code edit.
+- Baking secrets or .env API keys into Docker image build layers leaks credentials in image history.
+- Using bare :latest CUDA base tags causes unpredictable runtime driver ABI breakage.
+
+## Further Reading
+
+- [MLOps Reference](https://docs.docker.com/build/building/multi-stage/)

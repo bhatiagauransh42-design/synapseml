@@ -1,0 +1,102 @@
+---
+title: "Probability Axioms, Conditional Independence & Bayes' Rule"
+crispSummary: "Bayes' theorem updates prior beliefs using observed data likelihood; conditional independence assumptions make high-dimensional probabilistic graphs tractable."
+why_it_matters: "Essential numerical and algorithmic building block in Probability workflows."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Probability"]
+prerequisites: []
+tags: ["note","probability","mathematics"]
+pointsToRemember:
+  - "Avoid: Confusing P(data | H0) (p-value) with P(H0 | data) — the prosecutor's fallacy."
+  - "Avoid: Dropping normalizing constants casually when marginal likelihoods depend on model hyperparameters."
+  - "Avoid: Assuming uncorrelated zero-covariance Gaussian/non-Gaussian variables are statistically independent."
+questions:
+  - id: "math-probability-bayes-q1"
+    type: "mcq"
+    prompt: "If disease prevalence is 1%, test sensitivity is 99%, and false-positive rate is 5%, why is precision only ~16.7%?"
+    options:
+      - "Bayes' denominator is dominated by false positives from the 99% healthy base-rate population"
+      - "Sensitivity and specificity are identical"
+      - "Prior probability does not enter Bayes' rule"
+      - "Precision equals recall"
+    correctIndex: 0
+    explanation: "False positives (0.05 * 0.99 = 0.0495) outnumber true positives (0.99 * 0.01 = 0.0099) roughly 5 to 1."
+  - id: "math-probability-bayes-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Probability (Probability Axioms, Conditional Independence & Bayes' Rule)?"
+    options:
+      - "Confusing P(data | H0) (p-value) with P(H0 | data) — the prosecutor's fallacy."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Confusing P(data | H0) (p-value) with P(H0 | data) — the prosecutor's fallacy."
+  - id: "math-probability-bayes-q3"
+    type: "mcq"
+    prompt: "Why does Probability Axioms, Conditional Independence & Bayes' Rule matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Probability workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Probability workflows."
+  - id: "math-probability-bayes-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Probability?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Dropping normalizing constants casually when marginal likelihoods depend on model hyperparameters."
+      - "Checking upstream prerequisites like basic Python and linear algebra"
+    correctIndex: 2
+    explanation: "Always avoid: Dropping normalizing constants casually when marginal likelihoods depend on model hyperparameters."
+  - id: "math-probability-bayes-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Probability Axioms, Conditional Independence & Bayes' Rule?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Assuming uncorrelated zero-covariance Gaussian/non-Gaussian variables are statistically independent."
+    correctIndex: 3
+    explanation: "Key safeguard: Assuming uncorrelated zero-covariance Gaussian/non-Gaussian variables are statistically independent."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Probability Axioms, Conditional Independence & Bayes' Rule" layer="deep">
+Bayes' theorem updates prior beliefs using observed data likelihood; conditional independence assumptions make high-dimensional probabilistic graphs tractable. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Probability workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Ignoring base rates P(theta) in imbalanced problems like fraud detection causes severe false-alarm inflation.
+
+$$
+P(\theta \mid D) = \frac{P(D \mid \theta)\, P(\theta)}{P(D)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-probability-bayes.py">
+{`p_fraud = 0.005; tpr = 0.98; fpr = 0.02
+post = (tpr * p_fraud) / (tpr * p_fraud + fpr * (1 - p_fraud))
+print('posterior_fraud:', round(post, 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Confusing P(data | H0) (p-value) with P(H0 | data) — the prosecutor's fallacy.
+- Dropping normalizing constants casually when marginal likelihoods depend on model hyperparameters.
+- Assuming uncorrelated zero-covariance Gaussian/non-Gaussian variables are statistically independent.
+
+## Further Reading
+
+- [Probability Documentation & Reference](https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/)

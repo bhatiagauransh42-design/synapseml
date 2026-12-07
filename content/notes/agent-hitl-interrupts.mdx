@@ -1,0 +1,100 @@
+---
+title: "Human-in-the-Loop (HITL): Approval Interrupts & Escalation UX"
+crispSummary: "High-stakes side effects (production DB migrations, refunds, outgoing messages) pause graph execution cleanly with inspectable diff previews, letting humans approve, edit arguments, or reject safely."
+why_it_matters: "Key production engineering primitive for reliable Agent Safety pipelines."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agent Safety"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agent-safety","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Asking vague 'Continue? yes/no' prompts without showing exact tool arguments, affected IDs, or financial diff."
+  - "Avoid: Holding HTTP connections open for 10 minutes waiting for human clicks instead of durable async checkpoints."
+  - "Avoid: Interrupting read-only trivial steps causes approval fatigue so users rubber-stamp dangerous actions."
+questions:
+  - id: "agent-hitl-interrupts-q1"
+    type: "mcq"
+    prompt: "Why does approval fatigue happen in Human-in-the-Loop agents, and how is it prevented?"
+    options:
+      - "Prompting humans on every trivial read-only action trains rubber-stamping; reserve interrupts strictly for irreversible/high-impact mutations with clear previews"
+      - "Remove all approvals completely"
+      - "Ask confirmation twice for every read"
+      - "Hide tool arguments"
+    correctIndex: 0
+    explanation: "Auto-approving safe read-only exploration while interrupting only impactful writes preserves attention and safety."
+  - id: "agent-hitl-interrupts-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agent Safety (Human-in-the-Loop (HITL))?"
+    options:
+      - "Asking vague 'Continue? yes/no' prompts without showing exact tool arguments, affected IDs, or financial diff."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Asking vague 'Continue? yes/no' prompts without showing exact tool arguments, affected IDs, or financial diff."
+  - id: "agent-hitl-interrupts-q3"
+    type: "mcq"
+    prompt: "Why does Human-in-the-Loop (HITL) matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agent Safety pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agent Safety pipelines."
+  - id: "agent-hitl-interrupts-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agent Safety?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Holding HTTP connections open for 10 minutes waiting for human clicks instead of durable async checkpoints."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Holding HTTP connections open for 10 minutes waiting for human clicks instead of durable async checkpoints."
+  - id: "agent-hitl-interrupts-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Human-in-the-Loop (HITL)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Interrupting read-only trivial steps causes approval fatigue so users rubber-stamp dangerous actions."
+    correctIndex: 3
+    explanation: "Key safeguard: Interrupting read-only trivial steps causes approval fatigue so users rubber-stamp dangerous actions."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Human-in-the-Loop (HITL): Approval Interrupts & Escalation UX" layer="deep">
+High-stakes side effects (production DB migrations, refunds, outgoing messages) pause graph execution cleanly with inspectable diff previews, letting humans approve, edit arguments, or reject safely. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agent Safety pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Combining autonomous read/research steps with gated write confirmation yields high leverage without losing safety.
+
+$$
+\text{State} \xrightarrow{\text{Interrupt(diff)}} \text{Human Decision} \xrightarrow{\text{Resume / Abort}} \text{Effect}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-hitl-interrupts.py">
+{`print('interrupt before destructive tool execution; show exact payload preview')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Asking vague 'Continue? yes/no' prompts without showing exact tool arguments, affected IDs, or financial diff.
+- Holding HTTP connections open for 10 minutes waiting for human clicks instead of durable async checkpoints.
+- Interrupting read-only trivial steps causes approval fatigue so users rubber-stamp dangerous actions.
+
+## Further Reading
+
+- [Agent Safety Official Docs](https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/)

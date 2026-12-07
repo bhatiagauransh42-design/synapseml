@@ -1,0 +1,104 @@
+---
+title: "Ordinary Least Squares, QR Solver & Gauss-Markov Theorem"
+crispSummary: "OLS minimizes squared L2 residuals; under homoscedastic uncorrelated zero-mean errors, OLS is the Best Linear Unbiased Estimator (BLUE)."
+why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Classical ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","classical-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Dropping the intercept column on uncentered targets biases slope coefficients."
+  - "Avoid: Solving (X.T @ X)^-1 explicitly via inv() rather than QR/SVD lstsq()."
+  - "Avoid: Ignoring high-leverage outliers that distort squared L2 residuals disproportionately."
+questions:
+  - id: "ols-gauss-markov-q1"
+    type: "mcq"
+    prompt: "Under the Gauss-Markov assumptions, what optimality property does OLS hold among linear unbiased estimators?"
+    options:
+      - "Lowest variance (BLUE)"
+      - "Zero training error"
+      - "Fastest inference"
+      - "Sparse feature selection"
+    correctIndex: 0
+    explanation: "Gauss-Markov proves OLS achieves minimum variance among all linear unbiased estimators."
+  - id: "ols-gauss-markov-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Classical ML (Ordinary Least Squares, QR Solver & Gauss-Markov Theorem)?"
+    options:
+      - "Dropping the intercept column on uncentered targets biases slope coefficients."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Dropping the intercept column on uncentered targets biases slope coefficients."
+  - id: "ols-gauss-markov-q3"
+    type: "mcq"
+    prompt: "Why does Ordinary Least Squares, QR Solver & Gauss-Markov Theorem matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+  - id: "ols-gauss-markov-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Classical ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Solving (X.T @ X)^-1 explicitly via inv() rather than QR/SVD lstsq()."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Solving (X.T @ X)^-1 explicitly via inv() rather than QR/SVD lstsq()."
+  - id: "ols-gauss-markov-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Ordinary Least Squares, QR Solver & Gauss-Markov Theorem?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring high-leverage outliers that distort squared L2 residuals disproportionately."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring high-leverage outliers that distort squared L2 residuals disproportionately."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Ordinary Least Squares, QR Solver & Gauss-Markov Theorem" layer="deep">
+OLS minimizes squared L2 residuals; under homoscedastic uncorrelated zero-mean errors, OLS is the Best Linear Unbiased Estimator (BLUE). Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Classical ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Geometric residual vector e = y - X beta_hat is strictly orthogonal to every feature column.
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y, \quad \operatorname{Var}(\hat{\beta}) \le \operatorname{Var}(\tilde{\beta})
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="ols-gauss-markov.py">
+{`import numpy as np
+X = np.array([[1.0, 1.0], [1.0, 2.0], [1.0, 3.0]])
+y = np.array([2.0, 4.0, 6.0])
+beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+print(beta.round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Dropping the intercept column on uncentered targets biases slope coefficients.
+- Solving (X.T @ X)^-1 explicitly via inv() rather than QR/SVD lstsq().
+- Ignoring high-leverage outliers that distort squared L2 residuals disproportionately.
+
+## Further Reading
+
+- [Classical ML Reference](https://scikit-learn.org/stable/modules/linear_model.html)

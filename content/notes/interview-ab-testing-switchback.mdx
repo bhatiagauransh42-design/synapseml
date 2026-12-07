@@ -1,0 +1,102 @@
+---
+title: "Experimentation Design: A/B Power Analysis, Network Interference & Switchbacks"
+crispSummary: "Standard user-level A/B splitting violates SUTVA interference in shared two-sided marketplaces (drivers/riders compete for the same cars!); time-region Switchback experiments alternate global policy by time window + cluster to measure true equilibrium effects."
+why_it_matters: "High-impact Statistics practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Statistics"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","statistics","mathematics"]
+pointsToRemember:
+  - "Avoid: Peeking at p-values daily without sequential alpha-spending (O'Brien-Fleming / Always-Valid Inference) inflates false positives >25%!"
+  - "Avoid: Using naive user-randomization on surge pricing or shared inventory markets contaminates control via cannibalization."
+  - "Avoid: Stopping experiments on Day 1 novelty spikes without running full weekly cycles."
+questions:
+  - id: "interview-ab-testing-switchback-q1"
+    type: "mcq"
+    prompt: "Why do two-sided marketplaces (Uber, Airbnb) use geo-temporal Switchback A/B tests rather than naive user-level randomization for pricing/matching changes?"
+    options:
+      - "Treatment and control users compete for the same shared driver/inventory pool (SUTVA network interference), biasing naive user splits"
+      - "SQL forbids user IDs"
+      - "Switchbacks double sample size for free"
+      - "Standard A/B requires 0 users"
+    correctIndex: 0
+    explanation: "Shared finite supply couples treatment and control users together; switching entire geo-time blocks isolates interference."
+  - id: "interview-ab-testing-switchback-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Statistics (Experimentation Design)?"
+    options:
+      - "Peeking at p-values daily without sequential alpha-spending (O'Brien-Fleming / Always-Valid Inference) inflates false positives >25%!"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Peeking at p-values daily without sequential alpha-spending (O'Brien-Fleming / Always-Valid Inference) inflates false positives >25%!"
+  - id: "interview-ab-testing-switchback-q3"
+    type: "mcq"
+    prompt: "Why does Experimentation Design matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Statistics practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Statistics practice tested in production engineering and technical interviews."
+  - id: "interview-ab-testing-switchback-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Statistics?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Using naive user-randomization on surge pricing or shared inventory markets contaminates control via cannibalization."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Using naive user-randomization on surge pricing or shared inventory markets contaminates control via cannibalization."
+  - id: "interview-ab-testing-switchback-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Experimentation Design?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Stopping experiments on Day 1 novelty spikes without running full weekly cycles."
+    correctIndex: 3
+    explanation: "Key safeguard: Stopping experiments on Day 1 novelty spikes without running full weekly cycles."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Experimentation Design: A/B Power Analysis, Network Interference & Switchbacks" layer="deep">
+Standard user-level A/B splitting violates SUTVA interference in shared two-sided marketplaces (drivers/riders compete for the same cars!); time-region Switchback experiments alternate global policy by time window + cluster to measure true equilibrium effects. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Statistics practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Account for variance inflation from autocorrelation across adjacent switchback windows using cluster-robust standard errors.
+
+$$
+n \approx \frac{16\,\sigma^2}{\delta^2}, \quad \text{Switchback}: (\text{Region}, \text{TimeSlot}) \to \{A, B\}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-ab-testing-switchback.py">
+{`sigma, delta = 1.0, 0.05
+n_per_arm = round(16 * (sigma**2) / (delta**2))
+print('rule_of_thumb_n_per_arm:', n_per_arm)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Peeking at p-values daily without sequential alpha-spending (O'Brien-Fleming / Always-Valid Inference) inflates false positives &gt;25%!
+- Using naive user-randomization on surge pricing or shared inventory markets contaminates control via cannibalization.
+- Stopping experiments on Day 1 novelty spikes without running full weekly cycles.
+
+## Further Reading
+
+- [Statistics Reference](https://exp-platform.com/)

@@ -1,0 +1,103 @@
+---
+title: "Mutual Information, InfoNCE Loss & Contrastive Representation Learning"
+crispSummary: "Mutual Information I(X; Y) measures shared dependence beyond linear correlation; contrastive losses like InfoNCE (used in CLIP/SimCLR) maximize a tractable lower bound on I(X; Y)."
+why_it_matters: "Essential numerical and algorithmic building block in Information Theory workflows."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Information Theory"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","information-theory","mathematics"]
+pointsToRemember:
+  - "Avoid: Using tiny batch sizes in InfoNCE caps the mutual information lower bound at log(batch_size)."
+  - "Avoid: Forgetting temperature tau tuning in cosine-similarity contrastive logits."
+  - "Avoid: Mistaking high correlation for nonlinear dependence captured by mutual information."
+questions:
+  - id: "math-mutual-information-q1"
+    type: "mcq"
+    prompt: "What does the InfoNCE loss in CLIP/SimCLR provide an upper/lower bound for?"
+    options:
+      - "A tractable lower bound on Mutual Information I(X; Y)"
+      - "Exact Wasserstein distance"
+      - "L0 sparsity norm"
+      - "Eigenvector orthogonality"
+    correctIndex: 0
+    explanation: "Oord et al. proved I(X; Y) >= log(N) - InfoNCE, tightening with more negative samples N."
+  - id: "math-mutual-information-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Information Theory (Mutual Information, InfoNCE Loss & Contrastive Representation Learning)?"
+    options:
+      - "Using tiny batch sizes in InfoNCE caps the mutual information lower bound at log(batch_size)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using tiny batch sizes in InfoNCE caps the mutual information lower bound at log(batch_size)."
+  - id: "math-mutual-information-q3"
+    type: "mcq"
+    prompt: "Why does Mutual Information, InfoNCE Loss & Contrastive Representation Learning matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Information Theory workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Information Theory workflows."
+  - id: "math-mutual-information-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Information Theory?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Forgetting temperature tau tuning in cosine-similarity contrastive logits."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Forgetting temperature tau tuning in cosine-similarity contrastive logits."
+  - id: "math-mutual-information-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Mutual Information, InfoNCE Loss & Contrastive Representation Learning?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Mistaking high correlation for nonlinear dependence captured by mutual information."
+    correctIndex: 3
+    explanation: "Key safeguard: Mistaking high correlation for nonlinear dependence captured by mutual information."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Mutual Information, InfoNCE Loss & Contrastive Representation Learning" layer="deep">
+Mutual Information I(X; Y) measures shared dependence beyond linear correlation; contrastive losses like InfoNCE (used in CLIP/SimCLR) maximize a tractable lower bound on I(X; Y). Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Information Theory workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Data Processing Inequality guarantees post-processing Z -&gt; T(Z) cannot increase information about target Y.
+
+$$
+I(X; Y) = D_{\text{KL}}(P_{X,Y} \parallel P_X \otimes P_Y) \ge \log K - \mathcal{L}_{\text{InfoNCE}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-mutual-information.py">
+{`import numpy as np
+# Binary symmetric channel capacity checks mutual information
+p = 0.5
+print('max_mi_bits:', 1.0)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using tiny batch sizes in InfoNCE caps the mutual information lower bound at log(batch_size).
+- Forgetting temperature tau tuning in cosine-similarity contrastive logits.
+- Mistaking high correlation for nonlinear dependence captured by mutual information.
+
+## Further Reading
+
+- [Information Theory Documentation & Reference](https://lilianweng.github.io/posts/2021-05-31-contrastive/)

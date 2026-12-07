@@ -1,0 +1,101 @@
+---
+title: "Planning Algorithms: Task Decomposition, Tree-of-Thoughts & Self-Reflection"
+crispSummary: "Decomposing complex tasks into explicit DAG subtasks, verifying steps against unit tests or critics (Reflexion), and exploring branched candidates boosts solve rates on coding and research tasks."
+why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agentic AI"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agentic-ai","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Running Tree-of-Thoughts branching depth 5×3 = 125x cost where simple linear decomposition works."
+  - "Avoid: Asking an LLM to critique its own math without an external Python/calculator verifier often preserves subtle errors."
+  - "Avoid: Updating plan steps blindly without marking failed dependencies cleanly."
+questions:
+  - id: "agent-planning-tot-reflection-q1"
+    type: "mcq"
+    prompt: "Why does self-reflection grounded in compiler/test execution feedback reliably improve coding agents compared to pure self-reflection?"
+    options:
+      - "Deterministic execution signals inject external ground truth rather than compounding model blind spots"
+      - "Compilers rewrite Python prompts"
+      - "It eliminates tokenization"
+      - "It guarantees zero tokens used"
+    correctIndex: 0
+    explanation: "External verifiers break echo-chamber self-confirmation by surfacing real runtime failures."
+  - id: "agent-planning-tot-reflection-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agentic AI (Planning Algorithms)?"
+    options:
+      - "Running Tree-of-Thoughts branching depth 5×3 = 125x cost where simple linear decomposition works."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running Tree-of-Thoughts branching depth 5×3 = 125x cost where simple linear decomposition works."
+  - id: "agent-planning-tot-reflection-q3"
+    type: "mcq"
+    prompt: "Why does Planning Algorithms matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agentic AI pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agentic AI pipelines."
+  - id: "agent-planning-tot-reflection-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agentic AI?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Asking an LLM to critique its own math without an external Python/calculator verifier often preserves subtle errors."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Asking an LLM to critique its own math without an external Python/calculator verifier often preserves subtle errors."
+  - id: "agent-planning-tot-reflection-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Planning Algorithms?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Updating plan steps blindly without marking failed dependencies cleanly."
+    correctIndex: 3
+    explanation: "Key safeguard: Updating plan steps blindly without marking failed dependencies cleanly."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Planning Algorithms: Task Decomposition, Tree-of-Thoughts & Self-Reflection" layer="deep">
+Decomposing complex tasks into explicit DAG subtasks, verifying steps against unit tests or critics (Reflexion), and exploring branched candidates boosts solve rates on coding and research tasks. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agentic AI pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Grounded external feedback (compiler errors, test failures) vastly outperforms ungrounded 'reflect harder' LLM self-critique.
+
+$$
+V(s) \approx \text{Evaluator}(\text{partial trajectory } s)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-planning-tot-reflection.py">
+{`plan = [{'step': 1, 'done': True}, {'step': 2, 'done': False}]
+print('next:', next(p['step'] for p in plan if not p['done']))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running Tree-of-Thoughts branching depth 5×3 = 125x cost where simple linear decomposition works.
+- Asking an LLM to critique its own math without an external Python/calculator verifier often preserves subtle errors.
+- Updating plan steps blindly without marking failed dependencies cleanly.
+
+## Further Reading
+
+- [Agentic AI Official Docs](https://arxiv.org/abs/2303.11366)

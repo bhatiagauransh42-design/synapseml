@@ -1,0 +1,102 @@
+---
+title: "Metrics & Calibration: ROC-AUC vs PR-AUC, F1, Brier Score & Platt Scaling"
+crispSummary: "On rare-positive tasks (1% fraud), ROC-AUC stays deceptively optimistic due to huge true negatives, whereas PR-AUC and calibration curves track real precision trade-offs."
+why_it_matters: "Core algorithmic foundation within Evaluation spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Evaluation"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","evaluation","core-ml"]
+pointsToRemember:
+  - "Avoid: Reporting plain accuracy on 99:1 imbalanced data where a constant 0 predictor scores 99%."
+  - "Avoid: Upsampling/SMOTE before cross-validation leaks synthetic neighbors across folds."
+  - "Avoid: Applying SMOTE breaks true prior calibration unless odds are adjusted back via Bayes offset."
+questions:
+  - id: "imbalanced-metrics-calibration-q1"
+    type: "mcq"
+    prompt: "Why is PR-AUC often preferred over ROC-AUC on heavily imbalanced anomaly/fraud datasets?"
+    options:
+      - "False Positive Rate in ROC divides FP by massive TN counts, hiding high false-alarm precision drops"
+      - "ROC-AUC ignores threshold ordering"
+      - "PR-AUC works only for regression"
+      - "ROC-AUC requires calibrated probabilities"
+    correctIndex: 0
+    explanation: "Precision directly contrasts TP vs FP without being diluted by millions of easy True Negatives."
+  - id: "imbalanced-metrics-calibration-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Evaluation (Metrics & Calibration)?"
+    options:
+      - "Reporting plain accuracy on 99:1 imbalanced data where a constant 0 predictor scores 99%."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Reporting plain accuracy on 99:1 imbalanced data where a constant 0 predictor scores 99%."
+  - id: "imbalanced-metrics-calibration-q3"
+    type: "mcq"
+    prompt: "Why does Metrics & Calibration matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Evaluation spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Evaluation spanning theory and production implementation."
+  - id: "imbalanced-metrics-calibration-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Evaluation?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Upsampling/SMOTE before cross-validation leaks synthetic neighbors across folds."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Upsampling/SMOTE before cross-validation leaks synthetic neighbors across folds."
+  - id: "imbalanced-metrics-calibration-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Metrics & Calibration?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Applying SMOTE breaks true prior calibration unless odds are adjusted back via Bayes offset."
+    correctIndex: 3
+    explanation: "Key safeguard: Applying SMOTE breaks true prior calibration unless odds are adjusted back via Bayes offset."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Metrics & Calibration: ROC-AUC vs PR-AUC, F1, Brier Score & Platt Scaling" layer="deep">
+On rare-positive tasks (1% fraud), ROC-AUC stays deceptively optimistic due to huge true negatives, whereas PR-AUC and calibration curves track real precision trade-offs. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Evaluation spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Threshold selection should optimize expected business cost rather than defaulting blindly to p = 0.5.
+
+$$
+\text{Brier} = \frac{1}{N}\sum_{i=1}^N (\hat{p}_i - y_i)^2, \quad \text{Precision} = \frac{\text{TP}}{\text{TP}+\text{FP}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="imbalanced-metrics-calibration.py">
+{`from sklearn.metrics import average_precision_score, brier_score_loss
+y = [0, 0, 0, 1]; p = [0.1, 0.2, 0.15, 0.85]
+print('pr_auc:', average_precision_score(y, p), 'brier:', round(brier_score_loss(y, p), 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Reporting plain accuracy on 99:1 imbalanced data where a constant 0 predictor scores 99%.
+- Upsampling/SMOTE before cross-validation leaks synthetic neighbors across folds.
+- Applying SMOTE breaks true prior calibration unless odds are adjusted back via Bayes offset.
+
+## Further Reading
+
+- [Evaluation Reference](https://scikit-learn.org/stable/modules/calibration.html)

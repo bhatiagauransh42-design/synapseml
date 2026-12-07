@@ -1,0 +1,102 @@
+---
+title: "Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking"
+crispSummary: "SFT transforms raw next-token completers into instruction followers by wrapping dialogues in strict chat templates and masking loss labels (-100) on user prompt tokens."
+why_it_matters: "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Fine-Tuning"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","fine-tuning","deep-learning"]
+pointsToRemember:
+  - "Avoid: Computing cross-entropy over user prompt tokens wastes gradient budget on memorizing static questions."
+  - "Avoid: Mismatching EOS stop tokens (e.g., <|eot_id|> vs </s>) causes endless generation loops."
+  - "Avoid: Forgetting identical chat template rendering between SFT training and runtime inference."
+questions:
+  - id: "llm-sft-chat-templates-q1"
+    type: "mcq"
+    prompt: "Why should assistant-only SFT set prompt token label IDs to -100?"
+    options:
+      - "PyTorch CrossEntropyLoss ignore_index=-100 masks prompt tokens out so gradients train strictly on generating desired responses"
+      - "-100 enables FP16 acceleration"
+      - "It clears KV cache"
+      - "It prevents tokenization"
+    correctIndex: 0
+    explanation: "Prompt tokens are inputs, not generation targets; ignore_index=-100 isolates loss onto assistant turns."
+  - id: "llm-sft-chat-templates-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Fine-Tuning (Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking)?"
+    options:
+      - "Computing cross-entropy over user prompt tokens wastes gradient budget on memorizing static questions."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Computing cross-entropy over user prompt tokens wastes gradient budget on memorizing static questions."
+  - id: "llm-sft-chat-templates-q3"
+    type: "mcq"
+    prompt: "Why does Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
+  - id: "llm-sft-chat-templates-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Fine-Tuning?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Mismatching EOS stop tokens (e.g., <|eot_id|> vs </s>) causes endless generation loops."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Mismatching EOS stop tokens (e.g., <|eot_id|> vs </s>) causes endless generation loops."
+  - id: "llm-sft-chat-templates-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting identical chat template rendering between SFT training and runtime inference."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting identical chat template rendering between SFT training and runtime inference."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking" layer="deep">
+SFT transforms raw next-token completers into instruction followers by wrapping dialogues in strict chat templates and masking loss labels (-100) on user prompt tokens. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating Fine-Tuning systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Quality, diversity, and deduplication of ~1k–50k curated examples consistently beat millions of noisy synthetic instructions.
+
+$$
+\mathcal{L}_{\text{SFT}} = -\sum_{t \in \text{assistant}} \log P_\theta(y_t \mid x, y_{<t})
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-sft-chat-templates.py">
+{`labels = [-100, -100, 421, 908, 2]
+active = [x for x in labels if x != -100]
+print('loss_computed_tokens:', len(active))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Computing cross-entropy over user prompt tokens wastes gradient budget on memorizing static questions.
+- Mismatching EOS stop tokens (e.g., &lt;|eot_id|&gt; vs &lt;/s&gt;) causes endless generation loops.
+- Forgetting identical chat template rendering between SFT training and runtime inference.
+
+## Further Reading
+
+- [Fine-Tuning Official Reference](https://huggingface.co/docs/trl/sft_trainer)

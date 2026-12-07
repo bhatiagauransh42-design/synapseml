@@ -1,0 +1,102 @@
+---
+title: "Subword Tokenization: BPE, WordPiece, SentencePiece & Tiktoken Fertility"
+crispSummary: "Byte-Pair Encoding iteratively merges most frequent adjacent byte/character pairs, yielding compact open-vocabulary subwords balancing sequence length against embedding table size."
+why_it_matters: "Core production skill for building, optimizing, and evaluating NLP & LLMs systems."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["NLP & LLMs"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","nlp-llms","deep-learning"]
+pointsToRemember:
+  - "Avoid: Whitespace stripping rules break Python indentation unless Byte-level BPE preserves leading spaces/tabs."
+  - "Avoid: Tokenizing trailing whitespace before generation degrades completion probabilities."
+  - "Avoid: Explaining poor LLM arithmetic without noticing multi-digit numbers split into inconsistent chunks."
+questions:
+  - id: "llm-bpe-tokenization-q1"
+    type: "mcq"
+    prompt: "Why do modern byte-level BPE tokenizers (GPT-4 / Llama-3) almost never emit unknown <UNK> tokens?"
+    options:
+      - "Base vocabulary includes all 256 raw UTF-8 byte values so any Unicode string decomposes losslessly"
+      - "They train on every word ever written"
+      - "They strip punctuation"
+      - "They lowercase all inputs"
+    correctIndex: 0
+    explanation: "256-byte base alphabet guarantees every arbitrary UTF-8 byte sequence tokenizes cleanly without UNK fallback."
+  - id: "llm-bpe-tokenization-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying NLP & LLMs (Subword Tokenization)?"
+    options:
+      - "Whitespace stripping rules break Python indentation unless Byte-level BPE preserves leading spaces/tabs."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Whitespace stripping rules break Python indentation unless Byte-level BPE preserves leading spaces/tabs."
+  - id: "llm-bpe-tokenization-q3"
+    type: "mcq"
+    prompt: "Why does Subword Tokenization matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating NLP & LLMs systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating NLP & LLMs systems."
+  - id: "llm-bpe-tokenization-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in NLP & LLMs?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Tokenizing trailing whitespace before generation degrades completion probabilities."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Tokenizing trailing whitespace before generation degrades completion probabilities."
+  - id: "llm-bpe-tokenization-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Subword Tokenization?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Explaining poor LLM arithmetic without noticing multi-digit numbers split into inconsistent chunks."
+    correctIndex: 3
+    explanation: "Key safeguard: Explaining poor LLM arithmetic without noticing multi-digit numbers split into inconsistent chunks."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Subword Tokenization: BPE, WordPiece, SentencePiece & Tiktoken Fertility" layer="deep">
+Byte-Pair Encoding iteratively merges most frequent adjacent byte/character pairs, yielding compact open-vocabulary subwords balancing sequence length against embedding table size. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating NLP & LLMs systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Lower token fertility (tokens per word) directly speeds inference and shrinks attention quadratic cost.
+
+$$
+|V| \approx 32\text{k–}128\text{k}, \quad \text{UTF-8 Byte Fallback} \implies 0\text{ UNKs}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-bpe-tokenization.py">
+{`text = 'ababab'
+pairs = list(zip(text, text[1:]))
+print('most_common_pair:', max(set(pairs), key=pairs.count))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Whitespace stripping rules break Python indentation unless Byte-level BPE preserves leading spaces/tabs.
+- Tokenizing trailing whitespace before generation degrades completion probabilities.
+- Explaining poor LLM arithmetic without noticing multi-digit numbers split into inconsistent chunks.
+
+## Further Reading
+
+- [NLP & LLMs Official Reference](https://huggingface.co/learn/llm-course/chapter6/5)

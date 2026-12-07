@@ -1,0 +1,104 @@
+---
+title: "Positional Encodings: Sinusoidal, RoPE & ALiBi Extrapolation"
+crispSummary: "Attention itself is permutation-equivariant; Rotary Position Embeddings (RoPE) inject relative offset (m - n) purely by rotating Q and K pairs in 2D complex planes."
+why_it_matters: "Core algorithmic foundation within Transformers spanning theory and production implementation."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Transformers"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","transformers","deep-learning"]
+pointsToRemember:
+  - "Avoid: Adding RoPE to V instead of only Q and K (relative angle vanishes inside QK^T only)."
+  - "Avoid: Extrapolating 4k-context learned absolute positional embeddings directly to 32k contexts fails completely."
+  - "Avoid: Forgetting RoPE theta base increase (e.g., 10,000 -> 500,000) when extending context length."
+questions:
+  - id: "positional-encodings-rope-alibi-q1"
+    type: "mcq"
+    prompt: "Why does applying Rotary Position Embedding (RoPE) to Q and K encode relative position (n - m) automatically?"
+    options:
+      - "The inner product of two rotation matrices R_m and R_n satisfies R_m^T R_n = R_{n-m}"
+      - "RoPE concatenates position scalars to V"
+      - "RoPE uses sinusoidal addition after softmax"
+      - "RoPE removes attention heads"
+    correctIndex: 0
+    explanation: "Orthogonal rotations satisfy R_m^T R_n = R_{n-m}, so attention logits depend strictly on relative token separation."
+  - id: "positional-encodings-rope-alibi-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Transformers (Positional Encodings)?"
+    options:
+      - "Adding RoPE to V instead of only Q and K (relative angle vanishes inside QK^T only)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Adding RoPE to V instead of only Q and K (relative angle vanishes inside QK^T only)."
+  - id: "positional-encodings-rope-alibi-q3"
+    type: "mcq"
+    prompt: "Why does Positional Encodings matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Transformers spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Transformers spanning theory and production implementation."
+  - id: "positional-encodings-rope-alibi-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Transformers?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Extrapolating 4k-context learned absolute positional embeddings directly to 32k contexts fails completely."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Extrapolating 4k-context learned absolute positional embeddings directly to 32k contexts fails completely."
+  - id: "positional-encodings-rope-alibi-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Positional Encodings?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting RoPE theta base increase (e.g., 10,000 -> 500,000) when extending context length."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting RoPE theta base increase (e.g., 10,000 -> 500,000) when extending context length."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Positional Encodings: Sinusoidal, RoPE & ALiBi Extrapolation" layer="deep">
+Attention itself is permutation-equivariant; Rotary Position Embeddings (RoPE) inject relative offset (m - n) purely by rotating Q and K pairs in 2D complex planes. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Transformers spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Unlike fixed learned tables, RoPE preserves relative shift invariance cleanly and scales to long context windows via YaRN / base-theta scaling.
+
+$$
+\langle R_m q, R_n k \rangle = q^\top R_{n - m} k
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="positional-encodings-rope-alibi.py">
+{`import math
+# RoPE rotation preserves vector norm and rotates angle by m * theta
+theta = 0.01; m, qx, qy = 5, 1.0, 0.0
+c, s = math.cos(m*theta), math.sin(m*theta)
+print('rotated:', round(qx*c - qy*s, 4), round(qx*s + qy*c, 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Adding RoPE to V instead of only Q and K (relative angle vanishes inside QK^T only).
+- Extrapolating 4k-context learned absolute positional embeddings directly to 32k contexts fails completely.
+- Forgetting RoPE theta base increase (e.g., 10,000 -&gt; 500,000) when extending context length.
+
+## Further Reading
+
+- [Transformers Reference](https://arxiv.org/abs/2104.09864)

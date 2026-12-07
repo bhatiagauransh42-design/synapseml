@@ -1,0 +1,103 @@
+---
+title: "The Scikit-HEP Ecosystem: vector, hist, particle & PyHF Pipelines"
+crispSummary: "Scikit-HEP modularizes particle physics analysis cleanly into interoperability packages: vector (Lorentz 4-momentum transforms), hist (NumPy-backed Boost histograms), particle (PDG lookups), and pyhf (differentiable statistical fits)."
+why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Physics-ML"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","physics-ml","python-libraries"]
+pointsToRemember:
+  - "Avoid: Computing azimuthal angle differences phi_1 - phi_2 directly without wrapping mod [-pi, +pi]!"
+  - "Avoid: Rolling custom broken histogram binning loops instead of fast C++ Boost-backed hist objects."
+  - "Avoid: Conflating transverse momentum pT with full magnitude |p|."
+questions:
+  - id: "hep-scikit-hep-ecosystem-q1"
+    type: "mcq"
+    prompt: "What classic angular bug occurs when computing Delta-R separation sqrt(deta^2 + dphi^2) naively between two jets?"
+    options:
+      - "Forgetting azimuthal wrap-around across phi = ±pi causes dphi ~ 2*pi instead of ~0"
+      - "eta must wrap mod 2*pi"
+      - "Sqrt returns negative values"
+      - "Vector requires float16"
+    correctIndex: 0
+    explanation: "phi is periodic on [-pi, pi], so raw |phi_1 - phi_2| > pi must be wrapped cleanly back via (dphi + pi) % (2*pi) - pi."
+  - id: "hep-scikit-hep-ecosystem-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Physics-ML (The Scikit-HEP Ecosystem)?"
+    options:
+      - "Computing azimuthal angle differences phi_1 - phi_2 directly without wrapping mod [-pi, +pi]!"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Computing azimuthal angle differences phi_1 - phi_2 directly without wrapping mod [-pi, +pi]!"
+  - id: "hep-scikit-hep-ecosystem-q3"
+    type: "mcq"
+    prompt: "Why does The Scikit-HEP Ecosystem matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Physics-ML practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+  - id: "hep-scikit-hep-ecosystem-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Physics-ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Rolling custom broken histogram binning loops instead of fast C++ Boost-backed hist objects."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Rolling custom broken histogram binning loops instead of fast C++ Boost-backed hist objects."
+  - id: "hep-scikit-hep-ecosystem-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for The Scikit-HEP Ecosystem?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Conflating transverse momentum pT with full magnitude |p|."
+    correctIndex: 3
+    explanation: "Key safeguard: Conflating transverse momentum pT with full magnitude |p|."
+---
+## Concept & Intuition
+
+<TheoryBlock title="The Scikit-HEP Ecosystem: vector, hist, particle & PyHF Pipelines" layer="deep">
+Scikit-HEP modularizes particle physics analysis cleanly into interoperability packages: vector (Lorentz 4-momentum transforms), hist (NumPy-backed Boost histograms), particle (PDG lookups), and pyhf (differentiable statistical fits). Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Physics-ML practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Using dedicated physics libraries eliminates sign bugs in metric tensor (+,-,-,-) boosts and invariant masses.
+
+$$
+\text{uproot} \longrightarrow \text{awkward} + \text{vector} \longrightarrow \text{PyTorch / XGBoost} \longrightarrow \text{hist / pyhf}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="hep-scikit-hep-ecosystem.py">
+{`import math
+# Example deltaR between two particles in (eta, phi) space
+deta, dphi = 0.4, 0.3
+print('deltaR:', round(math.hypot(deta, dphi), 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Computing azimuthal angle differences phi_1 - phi_2 directly without wrapping mod [-pi, +pi]!
+- Rolling custom broken histogram binning loops instead of fast C++ Boost-backed hist objects.
+- Conflating transverse momentum pT with full magnitude |p|.
+
+## Further Reading
+
+- [Physics-ML Reference](https://scikit-hep.org/)

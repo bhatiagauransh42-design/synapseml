@@ -1,0 +1,104 @@
+---
+title: "Adaptive Optimizers: AdamW Decoupled Weight Decay & Cosine LR Schedules"
+crispSummary: "Standard L2 weight penalty inside Adam scales awkwardly with adaptive second moments; AdamW decouples weight decay cleanly, paired with linear warmup and cosine decay."
+why_it_matters: "Core algorithmic foundation within Optimization spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Optimization"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","optimization","deep-learning"]
+pointsToRemember:
+  - "Avoid: Decaying 1D LayerNorm weights and biases with AdamW weight decay (always put 1D params in decay=0)."
+  - "Avoid: Skipping warmup when scaling large batch sizes causes early gradient divergence."
+  - "Avoid: Forgetting gradient accumulation divides loss by accum_steps before backward()."
+questions:
+  - id: "dl-optimizers-adamw-schedules-q1"
+    type: "mcq"
+    prompt: "Which parameter groups should typically be excluded (weight_decay=0.0) in AdamW?"
+    options:
+      - "2D weight matrices in attention"
+      - "Biases and 1D normalization scale/shift weights (LayerNorm/RMSNorm/BatchNorm)"
+      - "Token embedding matrices"
+      - "Output LM heads"
+    correctIndex: 1
+    explanation: "Shrinking scalar normalization gains and biases harms representation scale without regularizing matrix capacity."
+  - id: "dl-optimizers-adamw-schedules-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Optimization (Adaptive Optimizers)?"
+    options:
+      - "Decaying 1D LayerNorm weights and biases with AdamW weight decay (always put 1D params in decay=0)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Decaying 1D LayerNorm weights and biases with AdamW weight decay (always put 1D params in decay=0)."
+  - id: "dl-optimizers-adamw-schedules-q3"
+    type: "mcq"
+    prompt: "Why does Adaptive Optimizers matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Optimization spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Optimization spanning theory and production implementation."
+  - id: "dl-optimizers-adamw-schedules-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Optimization?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Skipping warmup when scaling large batch sizes causes early gradient divergence."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Skipping warmup when scaling large batch sizes causes early gradient divergence."
+  - id: "dl-optimizers-adamw-schedules-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Adaptive Optimizers?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting gradient accumulation divides loss by accum_steps before backward()."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting gradient accumulation divides loss by accum_steps before backward()."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Adaptive Optimizers: AdamW Decoupled Weight Decay & Cosine LR Schedules" layer="deep">
+Standard L2 weight penalty inside Adam scales awkwardly with adaptive second moments; AdamW decouples weight decay cleanly, paired with linear warmup and cosine decay. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Optimization spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Linear LR warmup prevents huge early adaptive steps when Adam second moments are still near zero.
+
+$$
+\theta_{t+1} = (1 - \eta \lambda)\theta_t - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="dl-optimizers-adamw-schedules.py">
+{`import math
+# Cosine learning rate multiplier at step 50/100
+step, total = 50, 100
+lr_mult = 0.5 * (1 + math.cos(math.pi * step / total))
+print('lr_mult:', lr_mult)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Decaying 1D LayerNorm weights and biases with AdamW weight decay (always put 1D params in decay=0).
+- Skipping warmup when scaling large batch sizes causes early gradient divergence.
+- Forgetting gradient accumulation divides loss by accum_steps before backward().
+
+## Further Reading
+
+- [Optimization Reference](https://arxiv.org/abs/1711.05101)

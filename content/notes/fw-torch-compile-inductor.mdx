@@ -1,0 +1,100 @@
+---
+title: "torch.compile, TorchDynamo FX Capture & Kernel Fusion"
+crispSummary: "torch.compile traces Python bytecode into FX graphs via TorchDynamo and compiles fused pointwise/reduction Triton GPU kernels via TorchInductor, bypassing eager Python overhead and VRAM round-trips."
+why_it_matters: "Core production skill for building, optimizing, and evaluating PyTorch systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["PyTorch"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","pytorch","python-libraries"]
+pointsToRemember:
+  - "Avoid: Embedding untraceable dynamic print()/Python dicts inside hot forward blocks triggers constant graph breaks."
+  - "Avoid: Feeding ever-changing sequence shapes without dynamic=True triggers repeated slow recompilations."
+  - "Avoid: Expecting speedups on large compute-bound GEMMs where cuBLAS already saturates tensor cores."
+questions:
+  - id: "fw-torch-compile-inductor-q1"
+    type: "mcq"
+    prompt: "Why does TorchInductor kernel fusion speed up memory-bound ops like LayerNorm + GELU?"
+    options:
+      - "Fused kernels read/write HBM VRAM once in SRAM instead of launching separate kernels reading/writing intermediates"
+      - "It increases float64 precision"
+      - "It replaces CUDA with CPU SIMD"
+      - "It removes normalization"
+    correctIndex: 0
+    explanation: "Reducing HBM memory bandwidth traffic dramatically accelerates bandwidth-limited elementwise and reduction sequences."
+  - id: "fw-torch-compile-inductor-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying PyTorch (torch.compile, TorchDynamo FX Capture & Kernel Fusion)?"
+    options:
+      - "Embedding untraceable dynamic print()/Python dicts inside hot forward blocks triggers constant graph breaks."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Embedding untraceable dynamic print()/Python dicts inside hot forward blocks triggers constant graph breaks."
+  - id: "fw-torch-compile-inductor-q3"
+    type: "mcq"
+    prompt: "Why does torch.compile, TorchDynamo FX Capture & Kernel Fusion matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating PyTorch systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating PyTorch systems."
+  - id: "fw-torch-compile-inductor-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in PyTorch?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Feeding ever-changing sequence shapes without dynamic=True triggers repeated slow recompilations."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Feeding ever-changing sequence shapes without dynamic=True triggers repeated slow recompilations."
+  - id: "fw-torch-compile-inductor-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for torch.compile, TorchDynamo FX Capture & Kernel Fusion?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Expecting speedups on large compute-bound GEMMs where cuBLAS already saturates tensor cores."
+    correctIndex: 3
+    explanation: "Key safeguard: Expecting speedups on large compute-bound GEMMs where cuBLAS already saturates tensor cores."
+---
+## Concept & Intuition
+
+<TheoryBlock title="torch.compile, TorchDynamo FX Capture & Kernel Fusion" layer="deep">
+torch.compile traces Python bytecode into FX graphs via TorchDynamo and compiles fused pointwise/reduction Triton GPU kernels via TorchInductor, bypassing eager Python overhead and VRAM round-trips. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating PyTorch systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Fusing Norm + Activation + Residual adds keeps intermediate tensors strictly inside fast GPU SRAM.
+
+$$
+\text{VRAM Traffic}_{\text{fused}} \ll \text{VRAM Traffic}_{\text{eager}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="fw-torch-compile-inductor.py">
+{`print('torch.compile cuts Python dispatch & memory-bound kernel launches')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Embedding untraceable dynamic print()/Python dicts inside hot forward blocks triggers constant graph breaks.
+- Feeding ever-changing sequence shapes without dynamic=True triggers repeated slow recompilations.
+- Expecting speedups on large compute-bound GEMMs where cuBLAS already saturates tensor cores.
+
+## Further Reading
+
+- [PyTorch Official Reference](https://pytorch.org/tutorials/intermediate/torch_compile_tutorial.html)

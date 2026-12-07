@@ -1,0 +1,103 @@
+---
+title: "Multivariable Jacobians, JVPs & Reverse-Mode VJPs"
+crispSummary: "Forward-mode AD propagates Jacobian-vector products (Jv), while reverse-mode backpropagation propagates vector-Jacobian products (v^T J) in cost independent of parameter count."
+why_it_matters: "Essential numerical and algorithmic building block in Calculus workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Calculus"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","calculus","mathematics"]
+pointsToRemember:
+  - "Avoid: Confusing forward-mode AD efficiency (few inputs, many outputs) with reverse-mode AD (many parameters, scalar loss)."
+  - "Avoid: Materializing explicit n×m dense Jacobian matrices in memory during neural network backward passes."
+  - "Avoid: Neglecting non-differentiable kinks like ReLU(0) where subgradients apply."
+questions:
+  - id: "math-jacobians-vjps-jvps-q1"
+    type: "mcq"
+    prompt: "Why does deep learning overwhelmingly use reverse-mode autodiff (VJPs) over forward-mode (JVPs)?"
+    options:
+      - "Reverse-mode computes gradients for millions of weights with respect to a scalar loss in a single backward pass"
+      - "Forward-mode cannot differentiate polynomials"
+      - "Reverse-mode requires zero memory"
+      - "VJPs avoid the chain rule"
+    correctIndex: 0
+    explanation: "Reverse-mode cost scales with the number of outputs (1 scalar loss), whereas forward-mode scales with the number of inputs (millions/billions of parameters)."
+  - id: "math-jacobians-vjps-jvps-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Calculus (Multivariable Jacobians, JVPs & Reverse-Mode VJPs)?"
+    options:
+      - "Confusing forward-mode AD efficiency (few inputs, many outputs) with reverse-mode AD (many parameters, scalar loss)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Confusing forward-mode AD efficiency (few inputs, many outputs) with reverse-mode AD (many parameters, scalar loss)."
+  - id: "math-jacobians-vjps-jvps-q3"
+    type: "mcq"
+    prompt: "Why does Multivariable Jacobians, JVPs & Reverse-Mode VJPs matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Calculus workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Calculus workflows."
+  - id: "math-jacobians-vjps-jvps-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Calculus?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Materializing explicit n×m dense Jacobian matrices in memory during neural network backward passes."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Materializing explicit n×m dense Jacobian matrices in memory during neural network backward passes."
+  - id: "math-jacobians-vjps-jvps-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Multivariable Jacobians, JVPs & Reverse-Mode VJPs?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Neglecting non-differentiable kinks like ReLU(0) where subgradients apply."
+    correctIndex: 3
+    explanation: "Key safeguard: Neglecting non-differentiable kinks like ReLU(0) where subgradients apply."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Multivariable Jacobians, JVPs & Reverse-Mode VJPs" layer="deep">
+Forward-mode AD propagates Jacobian-vector products (Jv), while reverse-mode backpropagation propagates vector-Jacobian products (v^T J) in cost independent of parameter count. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Calculus workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Since ML losses map millions of parameters to 1 scalar loss (m=1 &lt;&lt; n), reverse-mode VJP computes all parameter gradients in one backward pass.
+
+$$
+\text{JVP}: J v \in \mathbb{R}^m, \quad \text{VJP}: v^\top J \in \mathbb{R}^n
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-jacobians-vjps-jvps.py">
+{`import numpy as np
+# For scalar f(w) = 0.5 * ||w||^2, VJP with v=1 is simply w
+w = np.array([2.0, -3.0])
+print('vjp_grad:', w)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Confusing forward-mode AD efficiency (few inputs, many outputs) with reverse-mode AD (many parameters, scalar loss).
+- Materializing explicit n×m dense Jacobian matrices in memory during neural network backward passes.
+- Neglecting non-differentiable kinks like ReLU(0) where subgradients apply.
+
+## Further Reading
+
+- [Calculus Documentation & Reference](https://pytorch.org/docs/stable/func.html)

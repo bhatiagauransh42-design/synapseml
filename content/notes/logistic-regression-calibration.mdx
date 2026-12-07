@@ -1,0 +1,103 @@
+---
+title: "Logistic Regression, Log-Loss & Well-Calibrated Probabilities"
+crispSummary: "Logistic regression models log-odds linearly and minimizes convex binary cross-entropy, producing naturally well-calibrated probabilities."
+why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Classical ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","classical-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Leaving features completely unregularized on linearly separable data sends weights toward infinity."
+  - "Avoid: Treating raw tree margin scores as calibrated probabilities without Platt or Isotonic scaling."
+  - "Avoid: Computing exp(z) directly on large positive/negative logits without log-sum-exp stabilization."
+questions:
+  - id: "logistic-regression-calibration-q1"
+    type: "mcq"
+    prompt: "What happens to weights in unregularized logistic regression when training classes are perfectly linearly separable?"
+    options:
+      - "Weights converge to zero"
+      - "Weights diverge toward infinity as predictions saturate toward 0 and 1"
+      - "Optimization becomes non-convex"
+      - "Accuracy drops to 50%"
+    correctIndex: 1
+    explanation: "Log-loss approaches 0 monotonically as margin ||w|| -> infinity; L2 regularization prevents divergence."
+  - id: "logistic-regression-calibration-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Classical ML (Logistic Regression, Log-Loss & Well-Calibrated Probabilities)?"
+    options:
+      - "Leaving features completely unregularized on linearly separable data sends weights toward infinity."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Leaving features completely unregularized on linearly separable data sends weights toward infinity."
+  - id: "logistic-regression-calibration-q3"
+    type: "mcq"
+    prompt: "Why does Logistic Regression, Log-Loss & Well-Calibrated Probabilities matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+  - id: "logistic-regression-calibration-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Classical ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Treating raw tree margin scores as calibrated probabilities without Platt or Isotonic scaling."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Treating raw tree margin scores as calibrated probabilities without Platt or Isotonic scaling."
+  - id: "logistic-regression-calibration-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Logistic Regression, Log-Loss & Well-Calibrated Probabilities?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Computing exp(z) directly on large positive/negative logits without log-sum-exp stabilization."
+    correctIndex: 3
+    explanation: "Key safeguard: Computing exp(z) directly on large positive/negative logits without log-sum-exp stabilization."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Logistic Regression, Log-Loss & Well-Calibrated Probabilities" layer="deep">
+Logistic regression models log-odds linearly and minimizes convex binary cross-entropy, producing naturally well-calibrated probabilities. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Classical ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Even though decision boundaries are linear, feature crosses and spline expansions capture smooth nonlinearity.
+
+$$
+\sigma(z) = \frac{1}{1+e^{-z}}, \quad \mathcal{L} = -\sum [y\log\hat{p} + (1-y)\log(1-\hat{p})]
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="logistic-regression-calibration.py">
+{`import math
+z = 2.0
+p = 1.0 / (1.0 + math.exp(-z))
+print('prob:', round(p, 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Leaving features completely unregularized on linearly separable data sends weights toward infinity.
+- Treating raw tree margin scores as calibrated probabilities without Platt or Isotonic scaling.
+- Computing exp(z) directly on large positive/negative logits without log-sum-exp stabilization.
+
+## Further Reading
+
+- [Classical ML Reference](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)

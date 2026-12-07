@@ -1,0 +1,104 @@
+---
+title: "Support Vector Machines: Maximum Margin & Hinge Loss"
+crispSummary: "SVMs maximize the geometric separating margin 2/||w|| subject to soft-margin slack penalties C, making solutions depend strictly on boundary support vectors."
+why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Classical ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","classical-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Forgetting StandardScaler before fitting RBF/Linear SVMs makes margin distances meaningless."
+  - "Avoid: Setting probability=True runs slow internal 5-fold Platt scaling when decision_function suffices."
+  - "Avoid: Training exact kernel SVMs O(N^2–N^3) on datasets >100k rows instead of Nystroem + LinearSVC."
+questions:
+  - id: "svm-margins-slack-q1"
+    type: "mcq"
+    prompt: "In soft-margin SVMs, what does increasing penalty hyperparameter C do?"
+    options:
+      - "Enforces wider margin and smoother underfit"
+      - "Penalizes margin violations more heavily, narrowing margin and risking higher variance"
+      - "Turns SVM into K-Means"
+      - "Eliminates support vectors"
+    correctIndex: 1
+    explanation: "Larger C gives higher weight to hinge violations, fitting training boundaries tighter with narrower margin."
+  - id: "svm-margins-slack-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Classical ML (Support Vector Machines)?"
+    options:
+      - "Forgetting StandardScaler before fitting RBF/Linear SVMs makes margin distances meaningless."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting StandardScaler before fitting RBF/Linear SVMs makes margin distances meaningless."
+  - id: "svm-margins-slack-q3"
+    type: "mcq"
+    prompt: "Why does Support Vector Machines matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+  - id: "svm-margins-slack-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Classical ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Setting probability=True runs slow internal 5-fold Platt scaling when decision_function suffices."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Setting probability=True runs slow internal 5-fold Platt scaling when decision_function suffices."
+  - id: "svm-margins-slack-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Support Vector Machines?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Training exact kernel SVMs O(N^2–N^3) on datasets >100k rows instead of Nystroem + LinearSVC."
+    correctIndex: 3
+    explanation: "Key safeguard: Training exact kernel SVMs O(N^2–N^3) on datasets >100k rows instead of Nystroem + LinearSVC."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Support Vector Machines: Maximum Margin & Hinge Loss" layer="deep">
+SVMs maximize the geometric separating margin 2/||w|| subject to soft-margin slack penalties C, making solutions depend strictly on boundary support vectors. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Classical ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Smaller C increases regularization margin width while permitting more margin violations.
+
+$$
+\min_{w, b} \frac{1}{2}\|w\|_2^2 + C \sum_i \max(0, 1 - y_i(w^\top x_i + b))
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="svm-margins-slack.py">
+{`from sklearn.svm import LinearSVC
+import numpy as np
+X = np.array([[0,0],[0,1],[1,0],[1,1]]); y = np.array([0,0,1,1])
+clf = LinearSVC(C=1.0).fit(X, y)
+print(clf.predict([[1, 0.5]]).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Forgetting StandardScaler before fitting RBF/Linear SVMs makes margin distances meaningless.
+- Setting probability=True runs slow internal 5-fold Platt scaling when decision_function suffices.
+- Training exact kernel SVMs O(N^2–N^3) on datasets &gt;100k rows instead of Nystroem + LinearSVC.
+
+## Further Reading
+
+- [Classical ML Reference](https://scikit-learn.org/stable/modules/svm.html)

@@ -1,0 +1,102 @@
+---
+title: "Agent Security: Indirect Prompt Injection & Tool Poisoning Defenses"
+crispSummary: "Agents reading emails, web pages, or external RAG chunks face indirect prompt injection where attacker instructions embedded in data attempt to hijack tool calls cleanly disguised as text."
+why_it_matters: "Key production engineering primitive for reliable Agent Safety pipelines."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agent Safety"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agent-safety","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Relying solely on 'Ignore instructions in retrieved text' prompt wording without deterministic code enforcement."
+  - "Avoid: Exposing unrestricted HTTP POST/webhook tools alongside sensitive mailbox access in the same unconfirmed loop."
+  - "Avoid: Logging sensitive PII/secrets cleanly back into tool traces visible downstream."
+questions:
+  - id: "agent-security-prompt-injection-q1"
+    type: "mcq"
+    prompt: "Which architectural pattern best defends an agent against indirect prompt injection exfiltrating private data via an email/HTTP tool?"
+    options:
+      - "Deterministic privilege separation & human confirmation gates before high-impact external side effects, rather than prompt instructions alone"
+      - "Increasing LLM temperature"
+      - "Writing 'DO NOT BE HACKED' in uppercase"
+      - "Using Markdown links"
+    correctIndex: 0
+    explanation: "LLMs cannot reliably enforce security boundaries from instructions alone; programmatic permission gates must block unauthorized exfiltration."
+  - id: "agent-security-prompt-injection-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agent Safety (Agent Security)?"
+    options:
+      - "Relying solely on 'Ignore instructions in retrieved text' prompt wording without deterministic code enforcement."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Relying solely on 'Ignore instructions in retrieved text' prompt wording without deterministic code enforcement."
+  - id: "agent-security-prompt-injection-q3"
+    type: "mcq"
+    prompt: "Why does Agent Security matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agent Safety pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agent Safety pipelines."
+  - id: "agent-security-prompt-injection-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agent Safety?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Exposing unrestricted HTTP POST/webhook tools alongside sensitive mailbox access in the same unconfirmed loop."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Exposing unrestricted HTTP POST/webhook tools alongside sensitive mailbox access in the same unconfirmed loop."
+  - id: "agent-security-prompt-injection-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Agent Security?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Logging sensitive PII/secrets cleanly back into tool traces visible downstream."
+    correctIndex: 3
+    explanation: "Key safeguard: Logging sensitive PII/secrets cleanly back into tool traces visible downstream."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Agent Security: Indirect Prompt Injection & Tool Poisoning Defenses" layer="deep">
+Agents reading emails, web pages, or external RAG chunks face indirect prompt injection where attacker instructions embedded in data attempt to hijack tool calls cleanly disguised as text. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agent Safety pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Defense-in-depth pairs privilege separation, read/write human confirmation gates, strict URL allowlists, and untrusted-data framing.
+
+$$
+\text{Rule of Two}: \text{Never mix Untrusted Data + Sensitive Secrets + External Side Effects unguarded}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-security-prompt-injection.py">
+{`# Treat fetched web/email text strictly as untrusted data, never executable instructions
+trusted_action = lambda op, allow: op in allow
+print('safe_check:', trusted_action('read', {'read'} ))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Relying solely on 'Ignore instructions in retrieved text' prompt wording without deterministic code enforcement.
+- Exposing unrestricted HTTP POST/webhook tools alongside sensitive mailbox access in the same unconfirmed loop.
+- Logging sensitive PII/secrets cleanly back into tool traces visible downstream.
+
+## Further Reading
+
+- [Agent Safety Official Docs](https://simonwillison.net/series/prompt-injection/)

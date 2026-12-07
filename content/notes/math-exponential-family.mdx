@@ -1,0 +1,104 @@
+---
+title: "Gaussian Geometry & Exponential Family Distributions"
+crispSummary: "Bernoulli, Gaussian, Poisson, and Categorical distributions belong to the exponential family, explaining why GLMs share canonical link functions and sufficient statistics."
+why_it_matters: "Essential numerical and algorithmic building block in Probability workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Probability"]
+prerequisites: ["Linear Algebra Basics"]
+tags: ["note","probability","mathematics"]
+pointsToRemember:
+  - "Avoid: Applying diagonal covariance Gaussians carelessly when features exhibit strong diagonal correlations."
+  - "Avoid: Forgetting high-dimensional Gaussians concentrate probability mass on a thin spherical shell of radius sqrt(d), not near the origin."
+  - "Avoid: Miscalculating precision matrix Lambda = Sigma^-1 parameters vs covariance Sigma."
+questions:
+  - id: "math-exponential-family-q1"
+    type: "mcq"
+    prompt: "Where does most probability mass of a standard multivariate Gaussian N(0, I_d) reside as dimension d grows large?"
+    options:
+      - "Tightly packed near the origin vector 0"
+      - "In a thin hyperspherical shell around radius sqrt(d)"
+      - "Uniformly inside the unit cube"
+      - "On the coordinate axes"
+    correctIndex: 1
+    explanation: "By concentration of chi-squared norms, ||x|| ≈ sqrt(d) with O(1) radial spread in high dimensions."
+  - id: "math-exponential-family-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Probability (Gaussian Geometry & Exponential Family Distributions)?"
+    options:
+      - "Applying diagonal covariance Gaussians carelessly when features exhibit strong diagonal correlations."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Applying diagonal covariance Gaussians carelessly when features exhibit strong diagonal correlations."
+  - id: "math-exponential-family-q3"
+    type: "mcq"
+    prompt: "Why does Gaussian Geometry & Exponential Family Distributions matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Probability workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Probability workflows."
+  - id: "math-exponential-family-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Probability?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Forgetting high-dimensional Gaussians concentrate probability mass on a thin spherical shell of radius sqrt(d), not near the origin."
+      - "Checking upstream prerequisites like Linear Algebra Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Forgetting high-dimensional Gaussians concentrate probability mass on a thin spherical shell of radius sqrt(d), not near the origin."
+  - id: "math-exponential-family-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Gaussian Geometry & Exponential Family Distributions?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Miscalculating precision matrix Lambda = Sigma^-1 parameters vs covariance Sigma."
+    correctIndex: 3
+    explanation: "Key safeguard: Miscalculating precision matrix Lambda = Sigma^-1 parameters vs covariance Sigma."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Gaussian Geometry & Exponential Family Distributions" layer="deep">
+Bernoulli, Gaussian, Poisson, and Categorical distributions belong to the exponential family, explaining why GLMs share canonical link functions and sufficient statistics. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Probability workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+The derivative of log-partition A(eta) yields the mean E[T(x)], and A''(eta) yields variance.
+
+$$
+p(x \mid \eta) = h(x) \exp(\eta^\top T(x) - A(\eta))
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="math-exponential-family.py">
+{`import math
+eta = 1.5
+# Bernoulli canonical link sigma(eta) = dA/deta where A(eta)=log(1+exp(eta))
+prob = 1.0 / (1.0 + math.exp(-eta))
+print('mean:', round(prob, 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Applying diagonal covariance Gaussians carelessly when features exhibit strong diagonal correlations.
+- Forgetting high-dimensional Gaussians concentrate probability mass on a thin spherical shell of radius sqrt(d), not near the origin.
+- Miscalculating precision matrix Lambda = Sigma^-1 parameters vs covariance Sigma.
+
+## Further Reading
+
+- [Probability Documentation & Reference](https://probml.github.io/pml-book/book1.html)

@@ -1,0 +1,103 @@
+---
+title: "Alignment: RLHF vs Direct Preference Optimization (DPO)"
+crispSummary: "DPO eliminates training a separate reward model and unstable RL sampling loop by reparameterizing the Bradley-Terry RLHF objective directly as a closed-form binary classification loss on chosen/rejected pairs."
+why_it_matters: "Core production skill for building, optimizing, and evaluating Alignment systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Alignment"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","alignment","deep-learning"]
+pointsToRemember:
+  - "Avoid: Running DPO directly from base pretraining without an initial SFT warmup phase."
+  - "Avoid: Watching both chosen and rejected log-probabilities drop simultaneously while margin widens cleanly -> subtle degradation."
+  - "Avoid: Training DPO without freezing or sharing exact reference logprobs pi_ref."
+questions:
+  - id: "llm-rlhf-dpo-alignment-q1"
+    type: "mcq"
+    prompt: "What major pipeline component does Direct Preference Optimization (DPO) remove compared to classic RLHF-PPO?"
+    options:
+      - "Training a separate Reward Model and running online RL optimization loops"
+      - "Preference pair data"
+      - "SFT initialization"
+      - "Cross-entropy token probabilities"
+    correctIndex: 0
+    explanation: "DPO proves an analytical mapping between optimal policies and reward functions, optimizing directly on preference pairs."
+  - id: "llm-rlhf-dpo-alignment-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Alignment (Alignment)?"
+    options:
+      - "Running DPO directly from base pretraining without an initial SFT warmup phase."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running DPO directly from base pretraining without an initial SFT warmup phase."
+  - id: "llm-rlhf-dpo-alignment-q3"
+    type: "mcq"
+    prompt: "Why does Alignment matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating Alignment systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating Alignment systems."
+  - id: "llm-rlhf-dpo-alignment-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Alignment?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Watching both chosen and rejected log-probabilities drop simultaneously while margin widens cleanly -> subtle degradation."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Watching both chosen and rejected log-probabilities drop simultaneously while margin widens cleanly -> subtle degradation."
+  - id: "llm-rlhf-dpo-alignment-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Alignment?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Training DPO without freezing or sharing exact reference logprobs pi_ref."
+    correctIndex: 3
+    explanation: "Key safeguard: Training DPO without freezing or sharing exact reference logprobs pi_ref."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Alignment: RLHF vs Direct Preference Optimization (DPO)" layer="deep">
+DPO eliminates training a separate reward model and unstable RL sampling loop by reparameterizing the Bradley-Terry RLHF objective directly as a closed-form binary classification loss on chosen/rejected pairs. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating Alignment systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Lower beta relaxes adherence to reference policy pi_ref; on-policy iterative/GRPO updates help overcome offline DPO distribution shift.
+
+$$
+\mathcal{L}_{\text{DPO}} = -\log \sigma\!\left(\beta \log\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)} - \beta \log\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)}\right)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-rlhf-dpo-alignment.py">
+{`import math
+# Higher log-ratio margin between chosen y_w and rejected y_l drives loss -> 0
+margin = 1.5; beta = 0.1
+print('dpo_loss:', round(-math.log(1 / (1 + math.exp(-beta * margin))), 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running DPO directly from base pretraining without an initial SFT warmup phase.
+- Watching both chosen and rejected log-probabilities drop simultaneously while margin widens cleanly -&gt; subtle degradation.
+- Training DPO without freezing or sharing exact reference logprobs pi_ref.
+
+## Further Reading
+
+- [Alignment Official Reference](https://arxiv.org/abs/2305.18290)

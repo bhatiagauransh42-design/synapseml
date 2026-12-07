@@ -1,0 +1,100 @@
+---
+title: "TensorFlow 2, @tf.function & Multi-Backend Keras 3"
+crispSummary: "Keras 3 decouples high-level neural architecture definitions from execution engines, letting identical models run on JAX, PyTorch, or TensorFlow/TFLite runtimes."
+why_it_matters: "Core production skill for building, optimizing, and evaluating TensorFlow / Keras systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["TensorFlow / Keras"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","tensorflow-keras","python-libraries"]
+pointsToRemember:
+  - "Avoid: Calling Python side effects (e.g., list.append) inside @tf.function runs only during trace time, not per step."
+  - "Avoid: Passing Python ints instead of tf.Tensor triggers expensive graph retracing on every call."
+  - "Avoid: Deploying unquantized SavedModels onto mobile instead of TFLite / LiteRT INT8."
+questions:
+  - id: "fw-tensorflow-keras3-q1"
+    type: "mcq"
+    prompt: "In TensorFlow's @tf.function tracing, what happens if a plain Python print('step') sits inside the function body?"
+    options:
+      - "Prints on every execution step"
+      - "Executes only during concrete graph tracing when signatures/shapes change, not on cached graph replays"
+      - "Raises SyntaxError"
+      - "Logs to TensorBoard automatically"
+    correctIndex: 1
+    explanation: "Python statements run only at graph trace time; tf.print() must be used to emit runtime tensor logs."
+  - id: "fw-tensorflow-keras3-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying TensorFlow / Keras (TensorFlow 2, @tf.function & Multi-Backend Keras 3)?"
+    options:
+      - "Calling Python side effects (e.g., list.append) inside @tf.function runs only during trace time, not per step."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Calling Python side effects (e.g., list.append) inside @tf.function runs only during trace time, not per step."
+  - id: "fw-tensorflow-keras3-q3"
+    type: "mcq"
+    prompt: "Why does TensorFlow 2, @tf.function & Multi-Backend Keras 3 matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating TensorFlow / Keras systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating TensorFlow / Keras systems."
+  - id: "fw-tensorflow-keras3-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in TensorFlow / Keras?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Passing Python ints instead of tf.Tensor triggers expensive graph retracing on every call."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Passing Python ints instead of tf.Tensor triggers expensive graph retracing on every call."
+  - id: "fw-tensorflow-keras3-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for TensorFlow 2, @tf.function & Multi-Backend Keras 3?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Deploying unquantized SavedModels onto mobile instead of TFLite / LiteRT INT8."
+    correctIndex: 3
+    explanation: "Key safeguard: Deploying unquantized SavedModels onto mobile instead of TFLite / LiteRT INT8."
+---
+## Concept & Intuition
+
+<TheoryBlock title="TensorFlow 2, @tf.function & Multi-Backend Keras 3" layer="deep">
+Keras 3 decouples high-level neural architecture definitions from execution engines, letting identical models run on JAX, PyTorch, or TensorFlow/TFLite runtimes. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating TensorFlow / Keras systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+@tf.function traces Python ops into AutoGraph static XLA computation graphs for fast SavedModel deployment.
+
+$$
+\text{Keras 3 Model} \longrightarrow \{\text{JAX}, \text{PyTorch}, \text{TensorFlow}\}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="fw-tensorflow-keras3.py">
+{`print('Keras 3 backend-agnostic ops unify JAX/PyTorch/TF workflows')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Calling Python side effects (e.g., list.append) inside @tf.function runs only during trace time, not per step.
+- Passing Python ints instead of tf.Tensor triggers expensive graph retracing on every call.
+- Deploying unquantized SavedModels onto mobile instead of TFLite / LiteRT INT8.
+
+## Further Reading
+
+- [TensorFlow / Keras Official Reference](https://keras.io/keras_3/)

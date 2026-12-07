@@ -1,0 +1,103 @@
+---
+title: "Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction"
+crispSummary: "Random Forests average bootstrap-resampled deep trees restricted to random subsets m ~ sqrt(p) of candidate features per split, decorrelating tree errors."
+why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Classical ML"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","classical-ml","core-ml"]
+pointsToRemember:
+  - "Avoid: Evaluating impurity-based feature_importances_ over high-cardinality IDs instead of permutation importance."
+  - "Avoid: Expecting Random Forests to extrapolate linear trends outside training target bounds."
+  - "Avoid: Tuning max_features=1.0 turns Random Forest back into plain correlated Bagging."
+questions:
+  - id: "random-forests-bagging-q1"
+    type: "mcq"
+    prompt: "Approximately what fraction of unique training rows appears in each bootstrap sample of size N (large N)?"
+    options:
+      - "50%"
+      - "63.2% (1 - 1/e)"
+      - "90%"
+      - "100%"
+    correctIndex: 1
+    explanation: "Probability a row is never drawn in N draws is (1 - 1/N)^N -> 1/e ≈ 36.8%, leaving ~63.2% included."
+  - id: "random-forests-bagging-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Classical ML (Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction)?"
+    options:
+      - "Evaluating impurity-based feature_importances_ over high-cardinality IDs instead of permutation importance."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Evaluating impurity-based feature_importances_ over high-cardinality IDs instead of permutation importance."
+  - id: "random-forests-bagging-q3"
+    type: "mcq"
+    prompt: "Why does Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
+  - id: "random-forests-bagging-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Classical ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Expecting Random Forests to extrapolate linear trends outside training target bounds."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Expecting Random Forests to extrapolate linear trends outside training target bounds."
+  - id: "random-forests-bagging-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Tuning max_features=1.0 turns Random Forest back into plain correlated Bagging."
+    correctIndex: 3
+    explanation: "Key safeguard: Tuning max_features=1.0 turns Random Forest back into plain correlated Bagging."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction" layer="deep">
+Random Forests average bootstrap-resampled deep trees restricted to random subsets m ~ sqrt(p) of candidate features per split, decorrelating tree errors. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Classical ML spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Reducing pairwise tree correlation rho matters far more once B exceeds ~100 trees.
+
+$$
+\operatorname{Var}\!\left(\frac{1}{B}\sum_{b=1}^B T_b\right) = \rho \sigma^2 + \frac{1 - \rho}{B} \sigma^2
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="random-forests-bagging.py">
+{`from sklearn.ensemble import RandomForestClassifier
+X = [[0,0],[0,1],[1,0],[1,1]]; y = [0,0,1,1]
+rf = RandomForestClassifier(n_estimators=20, oob_score=True, random_state=0).fit(X, y)
+print('oob:', round(rf.oob_score_, 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Evaluating impurity-based feature_importances_ over high-cardinality IDs instead of permutation importance.
+- Expecting Random Forests to extrapolate linear trends outside training target bounds.
+- Tuning max_features=1.0 turns Random Forest back into plain correlated Bagging.
+
+## Further Reading
+
+- [Classical ML Reference](https://scikit-learn.org/stable/modules/ensemble.html#forest)

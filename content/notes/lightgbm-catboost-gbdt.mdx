@@ -1,0 +1,102 @@
+---
+title: "LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats)"
+crispSummary: "LightGBM grows leaf-wise histograms with Exclusive Feature Bundling for speed; CatBoost uses symmetric oblivious trees and ordered permutation target statistics to prevent target leakage."
+why_it_matters: "Core algorithmic foundation within Ensembles spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Ensembles"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","ensembles","core-ml"]
+pointsToRemember:
+  - "Avoid: Using unrestricted LightGBM leaf-wise growth (large num_leaves) on tiny datasets overfits rapidly."
+  - "Avoid: Computing naive mean target encoding outside CatBoost without out-of-fold smoothing."
+  - "Avoid: Mixing max_depth and num_leaves inconsistently (keep num_leaves < 2^max_depth)."
+questions:
+  - id: "lightgbm-catboost-gbdt-q1"
+    type: "mcq"
+    prompt: "How does CatBoost prevent prediction shift / target leakage when encoding high-cardinality categorical features?"
+    options:
+      - "One-hot encodes 100k categories"
+      - "Computes target statistics sequentially along random permutations using only strictly preceding rows"
+      - "Drops all categorical columns"
+      - "Uses PCA on category strings"
+    correctIndex: 1
+    explanation: "Ordered target statistics ensure row i never uses its own label y_i when encoding its categorical feature."
+  - id: "lightgbm-catboost-gbdt-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Ensembles (LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats))?"
+    options:
+      - "Using unrestricted LightGBM leaf-wise growth (large num_leaves) on tiny datasets overfits rapidly."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using unrestricted LightGBM leaf-wise growth (large num_leaves) on tiny datasets overfits rapidly."
+  - id: "lightgbm-catboost-gbdt-q3"
+    type: "mcq"
+    prompt: "Why does LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats) matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Ensembles spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Ensembles spanning theory and production implementation."
+  - id: "lightgbm-catboost-gbdt-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Ensembles?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Computing naive mean target encoding outside CatBoost without out-of-fold smoothing."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Computing naive mean target encoding outside CatBoost without out-of-fold smoothing."
+  - id: "lightgbm-catboost-gbdt-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Mixing max_depth and num_leaves inconsistently (keep num_leaves < 2^max_depth)."
+    correctIndex: 3
+    explanation: "Key safeguard: Mixing max_depth and num_leaves inconsistently (keep num_leaves < 2^max_depth)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats)" layer="deep">
+LightGBM grows leaf-wise histograms with Exclusive Feature Bundling for speed; CatBoost uses symmetric oblivious trees and ordered permutation target statistics to prevent target leakage. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Ensembles spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Oblivious symmetric trees use the identical split criterion across an entire depth level, yielding cache-friendly prediction.
+
+$$
+\text{Ordered Stat}(x_{i,k}) = \frac{\sum_{j < i} \mathbf{1}(x_{j,k}=x_{i,k}) y_j + a P}{\sum_{j < i} \mathbf{1}(x_{j,k}=x_{i,k}) + a}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="lightgbm-catboost-gbdt.py">
+{`# Histogram binning cuts unique values from N floats to <= 256 discrete bins
+bins = 256
+print('max_byte_per_feature:', bins.bit_length() - 1)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using unrestricted LightGBM leaf-wise growth (large num_leaves) on tiny datasets overfits rapidly.
+- Computing naive mean target encoding outside CatBoost without out-of-fold smoothing.
+- Mixing max_depth and num_leaves inconsistently (keep num_leaves &lt; 2^max_depth).
+
+## Further Reading
+
+- [Ensembles Reference](https://lightgbm.readthedocs.io/en/latest/Features.html)

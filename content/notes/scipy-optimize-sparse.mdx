@@ -1,0 +1,102 @@
+---
+title: "SciPy Numerical Optimization, Sparse Solvers & Statistical Tests"
+crispSummary: "SciPy exposes BFGS/L-BFGS-B quasi-Newton optimizers, sparse eigenvalue decompositions (svds/eigsh), KD-trees, and exact statistical tests in compiled Fortran/C."
+why_it_matters: "Essential numerical and algorithmic building block in SciPy workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["SciPy"]
+prerequisites: ["Python Basics"]
+tags: ["note","scipy","python-libraries"]
+pointsToRemember:
+  - "Avoid: Passing a Python objective without analytic gradient jac=forces expensive finite-difference evaluations."
+  - "Avoid: Converting large CSR matrices via .toarray() inside scipy.sparse workflows triggers OOM."
+  - "Avoid: Using Nelder-Mead on >20 dimensional smooth problems instead of L-BFGS-B."
+questions:
+  - id: "scipy-optimize-sparse-q1"
+    type: "mcq"
+    prompt: "Which SciPy optimizer approximates curvature using limited-memory secant updates ideal for high-dimensional smooth losses?"
+    options:
+      - "Nelder-Mead"
+      - "L-BFGS-B"
+      - "brute"
+      - "bisect"
+    correctIndex: 1
+    explanation: "L-BFGS-B stores only m recent displacement/gradient pairs to approximate H^{-1} in O(md) space."
+  - id: "scipy-optimize-sparse-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying SciPy (SciPy Numerical Optimization, Sparse Solvers & Statistical Tests)?"
+    options:
+      - "Passing a Python objective without analytic gradient jac=forces expensive finite-difference evaluations."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Passing a Python objective without analytic gradient jac=forces expensive finite-difference evaluations."
+  - id: "scipy-optimize-sparse-q3"
+    type: "mcq"
+    prompt: "Why does SciPy Numerical Optimization, Sparse Solvers & Statistical Tests matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in SciPy workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in SciPy workflows."
+  - id: "scipy-optimize-sparse-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in SciPy?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Converting large CSR matrices via .toarray() inside scipy.sparse workflows triggers OOM."
+      - "Checking upstream prerequisites like Python Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Converting large CSR matrices via .toarray() inside scipy.sparse workflows triggers OOM."
+  - id: "scipy-optimize-sparse-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for SciPy Numerical Optimization, Sparse Solvers & Statistical Tests?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using Nelder-Mead on >20 dimensional smooth problems instead of L-BFGS-B."
+    correctIndex: 3
+    explanation: "Key safeguard: Using Nelder-Mead on >20 dimensional smooth problems instead of L-BFGS-B."
+---
+## Concept & Intuition
+
+<TheoryBlock title="SciPy Numerical Optimization, Sparse Solvers & Statistical Tests" layer="deep">
+SciPy exposes BFGS/L-BFGS-B quasi-Newton optimizers, sparse eigenvalue decompositions (svds/eigsh), KD-trees, and exact statistical tests in compiled Fortran/C. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in SciPy workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+L-BFGS approximates the inverse Hessian from the last m gradient differences in O(m d) memory.
+
+$$
+x_{k+1} = x_k - \alpha_k H_k^{-1} \nabla f(x_k)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="scipy-optimize-sparse.py">
+{`from scipy.optimize import minimize
+res = minimize(lambda x: (x[0] - 3.0)**2, x0=[0.0])
+print(round(float(res.x[0]), 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Passing a Python objective without analytic gradient jac=forces expensive finite-difference evaluations.
+- Converting large CSR matrices via .toarray() inside scipy.sparse workflows triggers OOM.
+- Using Nelder-Mead on &gt;20 dimensional smooth problems instead of L-BFGS-B.
+
+## Further Reading
+
+- [SciPy Documentation & Reference](https://docs.scipy.org/doc/scipy/tutorial/optimize.html)

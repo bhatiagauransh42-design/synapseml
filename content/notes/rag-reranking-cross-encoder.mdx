@@ -1,0 +1,101 @@
+---
+title: "Two-Stage Reranking: Bi-Encoder Recall + Cross-Encoder / ColBERT Precision"
+crispSummary: "Bi-encoders retrieve top-100 candidates quickly in isolation, whereas a cross-encoder jointly attends across query + document tokens over the top-20 to maximize precision before LLM generation."
+why_it_matters: "Core production skill for building, optimizing, and evaluating RAG systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["RAG"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","rag","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Running cross-encoders over all 100k documents instead of filtering via top-50/100 retrieval first."
+  - "Avoid: Skipping deduplication before reranking wastes scarce prompt window on repeated chunk variants."
+  - "Avoid: Ignoring P99 latency budget when cascading multi-stage rerankers."
+questions:
+  - id: "rag-reranking-cross-encoder-q1"
+    type: "mcq"
+    prompt: "Why are Cross-Encoders significantly more accurate than Bi-Encoders yet reserved only for Stage-2 reranking?"
+    options:
+      - "Cross-encoders compute full cross-attention between every query and document token jointly, preventing pre-indexing embeddings offline"
+      - "Cross-encoders run only on CPU"
+      - "Bi-encoders cannot use cosine similarity"
+      - "Cross-encoders have smaller vocabularies"
+    correctIndex: 0
+    explanation: "Because representations depend jointly on (query, doc), Cross-Encoders cannot precompute document vectors independently."
+  - id: "rag-reranking-cross-encoder-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying RAG (Two-Stage Reranking)?"
+    options:
+      - "Running cross-encoders over all 100k documents instead of filtering via top-50/100 retrieval first."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running cross-encoders over all 100k documents instead of filtering via top-50/100 retrieval first."
+  - id: "rag-reranking-cross-encoder-q3"
+    type: "mcq"
+    prompt: "Why does Two-Stage Reranking matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating RAG systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating RAG systems."
+  - id: "rag-reranking-cross-encoder-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in RAG?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Skipping deduplication before reranking wastes scarce prompt window on repeated chunk variants."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Skipping deduplication before reranking wastes scarce prompt window on repeated chunk variants."
+  - id: "rag-reranking-cross-encoder-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Two-Stage Reranking?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring P99 latency budget when cascading multi-stage rerankers."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring P99 latency budget when cascading multi-stage rerankers."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Two-Stage Reranking: Bi-Encoder Recall + Cross-Encoder / ColBERT Precision" layer="deep">
+Bi-encoders retrieve top-100 candidates quickly in isolation, whereas a cross-encoder jointly attends across query + document tokens over the top-20 to maximize precision before LLM generation. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating RAG systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+ColBERT late interaction hits a sweet spot by precomputing token-level vectors offline and scoring MaxSim quickly online.
+
+$$
+\text{Stage 1 (Bi-Enc)}: \mathcal{O}(1)\text{ lookup} \longrightarrow \text{Stage 2 (Cross-Enc)}: \mathcal{O}(K \cdot L^2)\text{ full attn}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="rag-reranking-cross-encoder.py">
+{`# MaxSim intuition: sum over query tokens of max similarity with any doc token
+print('late interaction balances bi-encoder speed with token-level precision')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running cross-encoders over all 100k documents instead of filtering via top-50/100 retrieval first.
+- Skipping deduplication before reranking wastes scarce prompt window on repeated chunk variants.
+- Ignoring P99 latency budget when cascading multi-stage rerankers.
+
+## Further Reading
+
+- [RAG Official Reference](https://sbert.net/examples/applications/cross-encoder/README.html)

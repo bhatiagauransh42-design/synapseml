@@ -1,0 +1,104 @@
+---
+title: "Interview Question: Production Playbook for Severe Class Imbalance (0.1% Positive)"
+crispSummary: "Never blind-fix imbalance with vanilla accuracy or naive pre-split SMOTE! Keep true base-rate priors during validation, evaluate PR-AUC/F-beta/expected-profit curves, tune class weights/Focal Loss cleanly, and recalibrate outputs."
+why_it_matters: "High-impact Interview Prep practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Interview Prep"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","interview-prep","core-ml"]
+pointsToRemember:
+  - "Avoid: Running SMOTE before train/test split creates near-duplicate synthetic points shared across validation and training."
+  - "Avoid: Assuming downsampling majority class preserves true predicted probabilities without Bayes prior correction."
+  - "Avoid: Choosing SMOTE on 500-dim sparse/categorical data where Euclidean linear interpolation makes nonsense samples."
+questions:
+  - id: "interview-class-imbalance-strategy-q1"
+    type: "mcq"
+    prompt: "After training a classifier with 10x downsampled negative rows, how do you recover true calibrated production probabilities analytically?"
+    options:
+      - "Add log(sampling_rate_neg) prior odds adjustment to predicted log-odds (or apply isotonic/Platt recalibration on un-sampled validation data)"
+      - "Multiply probability by 10 directly"
+      - "Retrain on 100% negatives only"
+      - "Set decision threshold fixed at 0.5"
+    correctIndex: 0
+    explanation: "Bayes rule shifts log-odds cleanly by +log(r_pos / r_neg) without needing retraining."
+  - id: "interview-class-imbalance-strategy-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Interview Prep (Interview Question)?"
+    options:
+      - "Running SMOTE before train/test split creates near-duplicate synthetic points shared across validation and training."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running SMOTE before train/test split creates near-duplicate synthetic points shared across validation and training."
+  - id: "interview-class-imbalance-strategy-q3"
+    type: "mcq"
+    prompt: "Why does Interview Question matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Interview Prep practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Interview Prep practice tested in production engineering and technical interviews."
+  - id: "interview-class-imbalance-strategy-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Interview Prep?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Assuming downsampling majority class preserves true predicted probabilities without Bayes prior correction."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Assuming downsampling majority class preserves true predicted probabilities without Bayes prior correction."
+  - id: "interview-class-imbalance-strategy-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Interview Question?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Choosing SMOTE on 500-dim sparse/categorical data where Euclidean linear interpolation makes nonsense samples."
+    correctIndex: 3
+    explanation: "Key safeguard: Choosing SMOTE on 500-dim sparse/categorical data where Euclidean linear interpolation makes nonsense samples."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Interview Question: Production Playbook for Severe Class Imbalance (0.1% Positive)" layer="deep">
+Never blind-fix imbalance with vanilla accuracy or naive pre-split SMOTE! Keep true base-rate priors during validation, evaluate PR-AUC/F-beta/expected-profit curves, tune class weights/Focal Loss cleanly, and recalibrate outputs. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Interview Prep practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Downsampling abundant negatives speeds training while analytical log-odds intercept offset log(p_orig/p_samp) restores calibrated priors.
+
+$$
+\mathcal{L}_{\text{Focal}}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-class-imbalance-strategy.py">
+{`import math
+# Analytical calibration adjustment after negative downsampling factor r = N_neg_sampled / N_neg_orig
+p_samp = 0.8; r = 0.1
+logit_adj = math.log(p_samp / (1 - p_samp)) + math.log(r)
+print('recalibrated_prob:', round(1 / (1 + math.exp(-logit_adj)), 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running SMOTE before train/test split creates near-duplicate synthetic points shared across validation and training.
+- Assuming downsampling majority class preserves true predicted probabilities without Bayes prior correction.
+- Choosing SMOTE on 500-dim sparse/categorical data where Euclidean linear interpolation makes nonsense samples.
+
+## Further Reading
+
+- [Interview Prep Reference](https://scikit-learn.org/stable/modules/calibration.html)

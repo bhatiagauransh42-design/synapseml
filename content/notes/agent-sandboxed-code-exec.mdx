@@ -1,0 +1,102 @@
+---
+title: "Sandboxed Code Execution for Coding & Data-Analysis Agents"
+crispSummary: "Coding agents must execute generated scripts inside ephemeral OS/microVM/container sandboxes with read-only base images, strict CPU/RAM/timeout caps, and disabled outbound network access."
+why_it_matters: "Key production engineering primitive for reliable Agent Safety pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agent Safety"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agent-safety","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Running exec(llm_code) directly inside the Next.js/FastAPI server process leaks .env API keys trivially."
+  - "Avoid: Forgetting ulimit / timeout enforcement lets infinite while-loops DoS worker hosts."
+  - "Avoid: Passing host environment variables untouched into child subprocesses."
+questions:
+  - id: "agent-sandboxed-code-exec-q1"
+    type: "mcq"
+    prompt: "Why must LLM-generated code run inside an isolated container/microVM with stripped environment variables and blocked egress?"
+    options:
+      - "Untrusted generated or prompt-injected code could read host .env secrets or exfiltrate private data via network calls"
+      - "Python syntax forbids local execution"
+      - "MicroVMs make NumPy 10x faster"
+      - "Containers remove syntax errors"
+    correctIndex: 0
+    explanation: "Sandboxing + minimal env + zero egress contains arbitrary code execution and prompt-injection payloads."
+  - id: "agent-sandboxed-code-exec-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agent Safety (Sandboxed Code Execution for Coding & Data-Analysis Agents)?"
+    options:
+      - "Running exec(llm_code) directly inside the Next.js/FastAPI server process leaks .env API keys trivially."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running exec(llm_code) directly inside the Next.js/FastAPI server process leaks .env API keys trivially."
+  - id: "agent-sandboxed-code-exec-q3"
+    type: "mcq"
+    prompt: "Why does Sandboxed Code Execution for Coding & Data-Analysis Agents matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agent Safety pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agent Safety pipelines."
+  - id: "agent-sandboxed-code-exec-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agent Safety?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Forgetting ulimit / timeout enforcement lets infinite while-loops DoS worker hosts."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Forgetting ulimit / timeout enforcement lets infinite while-loops DoS worker hosts."
+  - id: "agent-sandboxed-code-exec-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Sandboxed Code Execution for Coding & Data-Analysis Agents?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Passing host environment variables untouched into child subprocesses."
+    correctIndex: 3
+    explanation: "Key safeguard: Passing host environment variables untouched into child subprocesses."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Sandboxed Code Execution for Coding & Data-Analysis Agents" layer="deep">
+Coding agents must execute generated scripts inside ephemeral OS/microVM/container sandboxes with read-only base images, strict CPU/RAM/timeout caps, and disabled outbound network access. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agent Safety pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Never execute LLM-generated Python directly via raw exec() on an application host carrying secrets or production DB credentials.
+
+$$
+\text{Isolation}: \text{No Host FS} + \text{No Egress} + \text{cgroups/Timeout}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-sandboxed-code-exec.py">
+{`import subprocess, sys
+p = subprocess.run([sys.executable, '-I', '-c', 'print(2+2)'], capture_output=True, text=True, timeout=3)
+print('sandbox_out:', p.stdout.strip())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running exec(llm_code) directly inside the Next.js/FastAPI server process leaks .env API keys trivially.
+- Forgetting ulimit / timeout enforcement lets infinite while-loops DoS worker hosts.
+- Passing host environment variables untouched into child subprocesses.
+
+## Further Reading
+
+- [Agent Safety Official Docs](https://www.anthropic.com/engineering/building-effective-agents)

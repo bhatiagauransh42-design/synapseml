@@ -1,0 +1,103 @@
+---
+title: "Production Monitoring: Data/Concept Drift, PSI, KS Tests & Shadow Deploys"
+crispSummary: "Models decay silently as upstream schemas shift (data drift) or real-world user behavior changes (concept drift); Population Stability Index (PSI) and shadow/canary rollouts catch regressions before full traffic exposure."
+why_it_matters: "High-impact Monitoring practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["Monitoring"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","monitoring","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Alerting purely on model error rate when ground-truth labels arrive days or weeks late (track feature PSI & prediction drift immediately)."
+  - "Avoid: Letting silent NaN/default-zero imputation bugs pass unnoticed at feature join time."
+  - "Avoid: Switching 100% live traffic onto new models immediately without shadow mirroring or canary percentage ramp."
+questions:
+  - id: "mlops-drift-monitoring-shadow-q1"
+    type: "mcq"
+    prompt: "Why monitor input feature PSI and prediction distribution drift continuously even when ground-truth labels are delayed by weeks?"
+    options:
+      - "Input/prediction shifts appear immediately at inference time, flagging upstream pipeline breaks or distribution changes long before delayed labels arrive"
+      - "PSI predicts exact test AUC without labels"
+      - "Delayed labels cannot be stored"
+      - "Monitoring disables overfitting"
+    correctIndex: 0
+    explanation: "Immediate covariate and score monitoring catches silent ETL/schema/distribution failures without waiting weeks for delayed conversions/fraud chargebacks."
+  - id: "mlops-drift-monitoring-shadow-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Monitoring (Production Monitoring)?"
+    options:
+      - "Alerting purely on model error rate when ground-truth labels arrive days or weeks late (track feature PSI & prediction drift immediately)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Alerting purely on model error rate when ground-truth labels arrive days or weeks late (track feature PSI & prediction drift immediately)."
+  - id: "mlops-drift-monitoring-shadow-q3"
+    type: "mcq"
+    prompt: "Why does Production Monitoring matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Monitoring practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Monitoring practice tested in production engineering and technical interviews."
+  - id: "mlops-drift-monitoring-shadow-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Monitoring?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Letting silent NaN/default-zero imputation bugs pass unnoticed at feature join time."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Letting silent NaN/default-zero imputation bugs pass unnoticed at feature join time."
+  - id: "mlops-drift-monitoring-shadow-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Production Monitoring?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Switching 100% live traffic onto new models immediately without shadow mirroring or canary percentage ramp."
+    correctIndex: 3
+    explanation: "Key safeguard: Switching 100% live traffic onto new models immediately without shadow mirroring or canary percentage ramp."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Production Monitoring: Data/Concept Drift, PSI, KS Tests & Shadow Deploys" layer="deep">
+Models decay silently as upstream schemas shift (data drift) or real-world user behavior changes (concept drift); Population Stability Index (PSI) and shadow/canary rollouts catch regressions before full traffic exposure. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Monitoring practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+PSI &lt; 0.1 indicates stable feature distribution; PSI &gt; 0.25 signals strong drift requiring investigation.
+
+$$
+\text{PSI} = \sum_{b=1}^B (P_b - Q_b)\ln\!\left(\frac{P_b}{Q_b}\right)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-drift-monitoring-shadow.py">
+{`import math
+p, q = [0.5, 0.5], [0.7, 0.3]
+psi = sum((p[i]-q[i])*math.log(p[i]/q[i]) for i in range(2))
+print('psi:', round(psi, 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Alerting purely on model error rate when ground-truth labels arrive days or weeks late (track feature PSI & prediction drift immediately).
+- Letting silent NaN/default-zero imputation bugs pass unnoticed at feature join time.
+- Switching 100% live traffic onto new models immediately without shadow mirroring or canary percentage ramp.
+
+## Further Reading
+
+- [Monitoring Reference](https://www.evidentlyai.com/ml-in-production/data-drift)

@@ -1,0 +1,102 @@
+---
+title: "Data Structures for ML: Top-k Heaps, Tries & Sparse CSR Matrices"
+crispSummary: "Exact Top-k ranking runs in O(N log k) with min-heaps, prefix tokenizers use Tries, and high-dimensional one-hot data relies on CSR sparse storage."
+why_it_matters: "Essential numerical and algorithmic building block in DSA for ML workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["DSA for ML"]
+prerequisites: ["Python Basics"]
+tags: ["note","dsa-for-ml","python-libraries"]
+pointsToRemember:
+  - "Avoid: Calling full sorted() on 1M candidate embeddings instead of heapq/argpartition wastes O(N log N) work."
+  - "Avoid: Densifying a 100k-vocab TF-IDF matrix blows up RAM from megabytes to tens of gigabytes."
+  - "Avoid: Using Python sets instead of Trie/DAFSAs when matching multi-token phrases."
+questions:
+  - id: "dsa-for-ml-heaps-sparse-q1"
+    type: "mcq"
+    prompt: "What is the time complexity of finding the top k highest-scoring items out of N candidates using a min-heap?"
+    options:
+      - "O(N * k)"
+      - "O(N log N)"
+      - "O(N log k)"
+      - "O(k log k)"
+    correctIndex: 2
+    explanation: "Maintaining a heap of size k over N items takes O(log k) per element -> O(N log k) total."
+  - id: "dsa-for-ml-heaps-sparse-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying DSA for ML (Data Structures for ML)?"
+    options:
+      - "Calling full sorted() on 1M candidate embeddings instead of heapq/argpartition wastes O(N log N) work."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Calling full sorted() on 1M candidate embeddings instead of heapq/argpartition wastes O(N log N) work."
+  - id: "dsa-for-ml-heaps-sparse-q3"
+    type: "mcq"
+    prompt: "Why does Data Structures for ML matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in DSA for ML workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in DSA for ML workflows."
+  - id: "dsa-for-ml-heaps-sparse-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in DSA for ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Densifying a 100k-vocab TF-IDF matrix blows up RAM from megabytes to tens of gigabytes."
+      - "Checking upstream prerequisites like Python Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Densifying a 100k-vocab TF-IDF matrix blows up RAM from megabytes to tens of gigabytes."
+  - id: "dsa-for-ml-heaps-sparse-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Data Structures for ML?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using Python sets instead of Trie/DAFSAs when matching multi-token phrases."
+    correctIndex: 3
+    explanation: "Key safeguard: Using Python sets instead of Trie/DAFSAs when matching multi-token phrases."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Data Structures for ML: Top-k Heaps, Tries & Sparse CSR Matrices" layer="deep">
+Exact Top-k ranking runs in O(N log k) with min-heaps, prefix tokenizers use Tries, and high-dimensional one-hot data relies on CSR sparse storage. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in DSA for ML workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Compressed Sparse Row stores only non-zero values, column indices, and row pointers.
+
+$$
+\mathcal{O}(N \log k) < \mathcal{O}(N \log N), \quad \text{CSR nnz} \ll m \cdot n
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="dsa-for-ml-heaps-sparse.py">
+{`import heapq
+scores = [(0.2, 'a'), (0.91, 'b'), (0.75, 'c'), (0.88, 'd')]
+print(heapq.nlargest(2, scores))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Calling full sorted() on 1M candidate embeddings instead of heapq/argpartition wastes O(N log N) work.
+- Densifying a 100k-vocab TF-IDF matrix blows up RAM from megabytes to tens of gigabytes.
+- Using Python sets instead of Trie/DAFSAs when matching multi-token phrases.
+
+## Further Reading
+
+- [DSA for ML Documentation & Reference](https://docs.scipy.org/doc/scipy/reference/sparse.html)

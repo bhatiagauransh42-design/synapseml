@@ -1,0 +1,102 @@
+---
+title: "Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping"
+crispSummary: "Backpropagation applies chain rule products across L layers; repeated Jacobian singular values <1 vanish gradients toward zero while >1 explode numerically."
+why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Deep Learning"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","deep-learning","deep-learning"]
+pointsToRemember:
+  - "Avoid: Stacking deep sigmoid networks causes gradient norms to shrink by <= 0.25 per layer."
+  - "Avoid: Clipping per-element tensor values instead of total L2 norm alters the gradient direction."
+  - "Avoid: Retaining computation graphs across mini-batches via non-detached loss logging leaks GPU memory."
+questions:
+  - id: "backprop-vanishing-gradients-q1"
+    type: "mcq"
+    prompt: "What is the maximum derivative of the standard logistic sigmoid activation sigma(x)?"
+    options:
+      - "1.0"
+      - "0.5"
+      - "0.25"
+      - "e"
+    correctIndex: 2
+    explanation: "sigma'(x) = sigma(x)(1-sigma(x)) peaks at x=0 with 0.5 * 0.5 = 0.25, causing severe gradient attenuation in deep nets."
+  - id: "backprop-vanishing-gradients-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Deep Learning (Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping)?"
+    options:
+      - "Stacking deep sigmoid networks causes gradient norms to shrink by <= 0.25 per layer."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Stacking deep sigmoid networks causes gradient norms to shrink by <= 0.25 per layer."
+  - id: "backprop-vanishing-gradients-q3"
+    type: "mcq"
+    prompt: "Why does Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+  - id: "backprop-vanishing-gradients-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Deep Learning?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Clipping per-element tensor values instead of total L2 norm alters the gradient direction."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Clipping per-element tensor values instead of total L2 norm alters the gradient direction."
+  - id: "backprop-vanishing-gradients-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Retaining computation graphs across mini-batches via non-detached loss logging leaks GPU memory."
+    correctIndex: 3
+    explanation: "Key safeguard: Retaining computation graphs across mini-batches via non-detached loss logging leaks GPU memory."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping" layer="deep">
+Backpropagation applies chain rule products across L layers; repeated Jacobian singular values &lt;1 vanish gradients toward zero while &gt;1 explode numerically. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Gradient norm clipping caps total update vector norm while preserving update direction.
+
+$$
+\frac{\partial L}{\partial h_1} = \frac{\partial L}{\partial h_L} \prod_{l=1}^{L-1} \frac{\partial h_{l+1}}{\partial h_l}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="backprop-vanishing-gradients.py">
+{`import math
+# Max sigmoid derivative sigma(0)*(1-sigma(0)) = 0.25 -> vanishes across 20 layers
+print('0.25^20:', f'{0.25**20:.2e}')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Stacking deep sigmoid networks causes gradient norms to shrink by &lt;= 0.25 per layer.
+- Clipping per-element tensor values instead of total L2 norm alters the gradient direction.
+- Retaining computation graphs across mini-batches via non-detached loss logging leaks GPU memory.
+
+## Further Reading
+
+- [Deep Learning Reference](https://cs231n.stanford.edu/)

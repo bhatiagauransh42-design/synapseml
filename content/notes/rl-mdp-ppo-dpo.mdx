@@ -1,0 +1,102 @@
+---
+title: "Reinforcement Learning: MDPs, Bellman Optimality, PPO & GRPO / DPO"
+crispSummary: "Markov Decision Processes model sequential credit assignment via value functions; clipped PPO stabilizes policy updates, while DPO and GRPO align LLMs with preference pairs or group rewards cleanly."
+why_it_matters: "Core algorithmic foundation within Reinforcement Learning spanning theory and production implementation."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Reinforcement Learning"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","reinforcement-learning","deep-learning"]
+pointsToRemember:
+  - "Avoid: Optimizing RLHF reward models without a beta * KL(pi || pi_ref) anchor causes reward hacking."
+  - "Avoid: Shuffling trajectory states before GAE advantage estimation breaks temporal bootstrapping."
+  - "Avoid: Neglecting entropy collapse when policies lock prematurely onto one deterministic response."
+questions:
+  - id: "rl-mdp-ppo-dpo-q1"
+    type: "mcq"
+    prompt: "What role does the clipping ratio clip(r_t, 1-eps, 1+eps) play in PPO?"
+    options:
+      - "Prevents excessively large destructive policy steps away from the behavior policy in a single update"
+      - "Encrypts advantage values"
+      - "Eliminates discount factor gamma"
+      - "Converts offline datasets into environments"
+    correctIndex: 0
+    explanation: "Clipping acts as a first-order trust region removing incentive for probability ratio r_t to stray outside [1-eps, 1+eps]."
+  - id: "rl-mdp-ppo-dpo-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Reinforcement Learning (Reinforcement Learning)?"
+    options:
+      - "Optimizing RLHF reward models without a beta * KL(pi || pi_ref) anchor causes reward hacking."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Optimizing RLHF reward models without a beta * KL(pi || pi_ref) anchor causes reward hacking."
+  - id: "rl-mdp-ppo-dpo-q3"
+    type: "mcq"
+    prompt: "Why does Reinforcement Learning matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Reinforcement Learning spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Reinforcement Learning spanning theory and production implementation."
+  - id: "rl-mdp-ppo-dpo-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Reinforcement Learning?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Shuffling trajectory states before GAE advantage estimation breaks temporal bootstrapping."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Shuffling trajectory states before GAE advantage estimation breaks temporal bootstrapping."
+  - id: "rl-mdp-ppo-dpo-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Reinforcement Learning?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Neglecting entropy collapse when policies lock prematurely onto one deterministic response."
+    correctIndex: 3
+    explanation: "Key safeguard: Neglecting entropy collapse when policies lock prematurely onto one deterministic response."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Reinforcement Learning: MDPs, Bellman Optimality, PPO & GRPO / DPO" layer="deep">
+Markov Decision Processes model sequential credit assignment via value functions; clipped PPO stabilizes policy updates, while DPO and GRPO align LLMs with preference pairs or group rewards cleanly. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Reinforcement Learning spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+KL penalties against the reference policy prevent reward hacking and degenerate text output collapse.
+
+$$
+L_{\text{CLIP}}(\theta) = \mathbb{E}\big[\min(r_t(\theta)\hat{A}_t, \operatorname{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}_t)\big]
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="rl-mdp-ppo-dpo.py">
+{`# Clipped PPO ratio
+r, adv, eps = 1.3, 1.0, 0.2
+print('ppo_surrogate:', min(r * adv, max(1-eps, min(1+eps, r)) * adv))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Optimizing RLHF reward models without a beta * KL(pi || pi_ref) anchor causes reward hacking.
+- Shuffling trajectory states before GAE advantage estimation breaks temporal bootstrapping.
+- Neglecting entropy collapse when policies lock prematurely onto one deterministic response.
+
+## Further Reading
+
+- [Reinforcement Learning Reference](https://lilianweng.github.io/posts/2018-04-08-policy-gradient/)

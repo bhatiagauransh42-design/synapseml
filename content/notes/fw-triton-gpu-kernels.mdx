@@ -1,0 +1,100 @@
+---
+title: "Writing Custom GPU Kernels with OpenAI Triton"
+crispSummary: "Triton lets Python developers write block-level tiled GPU kernels (such as FlashAttention and fused RMSNorm) with automatic shared-memory coalescing and SRAM optimization—at near-CUDA speed."
+why_it_matters: "Core production skill for building, optimizing, and evaluating GPU Computing systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["GPU Computing"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","gpu-computing","deep-learning"]
+pointsToRemember:
+  - "Avoid: Non-coalesced strided loads along non-inner dimensions destroy GPU memory throughput."
+  - "Avoid: Using block sizes too small leaves tensor cores idle, while oversized blocks spill SRAM registers."
+  - "Avoid: Neglecting tl.program_id grid edge masking (mask = offsets < n_elements) corrupts adjacent memory."
+questions:
+  - id: "fw-triton-gpu-kernels-q1"
+    type: "mcq"
+    prompt: "Why must Triton kernels pass boundary mask arguments to tl.load / tl.store?"
+    options:
+      - "Because grid block sizes are powers of 2 and often exceed non-power-of-2 tensor lengths on the final tile"
+      - "To disable SRAM"
+      - "To enable Python debugging"
+      - "To force float64 rounding"
+    correctIndex: 0
+    explanation: "Masking out-of-bounds lane indices prevents segfaults and invalid memory writes on trailing blocks."
+  - id: "fw-triton-gpu-kernels-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying GPU Computing (Writing Custom GPU Kernels with OpenAI Triton)?"
+    options:
+      - "Non-coalesced strided loads along non-inner dimensions destroy GPU memory throughput."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Non-coalesced strided loads along non-inner dimensions destroy GPU memory throughput."
+  - id: "fw-triton-gpu-kernels-q3"
+    type: "mcq"
+    prompt: "Why does Writing Custom GPU Kernels with OpenAI Triton matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating GPU Computing systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating GPU Computing systems."
+  - id: "fw-triton-gpu-kernels-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in GPU Computing?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Using block sizes too small leaves tensor cores idle, while oversized blocks spill SRAM registers."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Using block sizes too small leaves tensor cores idle, while oversized blocks spill SRAM registers."
+  - id: "fw-triton-gpu-kernels-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Writing Custom GPU Kernels with OpenAI Triton?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Neglecting tl.program_id grid edge masking (mask = offsets < n_elements) corrupts adjacent memory."
+    correctIndex: 3
+    explanation: "Key safeguard: Neglecting tl.program_id grid edge masking (mask = offsets < n_elements) corrupts adjacent memory."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Writing Custom GPU Kernels with OpenAI Triton" layer="deep">
+Triton lets Python developers write block-level tiled GPU kernels (such as FlashAttention and fused RMSNorm) with automatic shared-memory coalescing and SRAM optimization—at near-CUDA speed. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating GPU Computing systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Thinking at the tile/program-ID block granularity abstracts raw CUDA warp-level thread synchronization cleanly.
+
+$$
+\text{Speedup} \approx \frac{\text{HBM Bytes}_{\text{eager}}}{\text{HBM Bytes}_{\text{fused block}}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="fw-triton-gpu-kernels.py">
+{`print('Triton tiles tensor blocks directly into GPU SRAM per thread block')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Non-coalesced strided loads along non-inner dimensions destroy GPU memory throughput.
+- Using block sizes too small leaves tensor cores idle, while oversized blocks spill SRAM registers.
+- Neglecting tl.program_id grid edge masking (mask = offsets &lt; n_elements) corrupts adjacent memory.
+
+## Further Reading
+
+- [GPU Computing Official Reference](https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html)

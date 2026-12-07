@@ -1,0 +1,102 @@
+---
+title: "Evaluating Agents: Final-State Assertions vs Trajectory & Tool Evals"
+crispSummary: "Agents have non-deterministic paths; strong eval suites check both verifiable final state (DB row / passing pytest suite) AND trajectory efficiency (tool selection, unnecessary hops, token cost)."
+why_it_matters: "Key production engineering primitive for reliable Evals pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Evals"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","evals","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Mocking all tools optimistically in unit tests without running realistic sandboxed environment regressions."
+  - "Avoid: Matching exact brittle text strings on intermediate thoughts instead of end-state postconditions."
+  - "Avoid: Ignoring Pass^k variance when stochastic temperatures cause flaky failures."
+questions:
+  - id: "agent-evals-trajectory-q1"
+    type: "mcq"
+    prompt: "What does Pass^k (pass-power-k, e.g. tau-bench) measure that Pass@k hides?"
+    options:
+      - "Consistent reliability across ALL k independent trials (p^k) rather than getting lucky once in k attempts"
+      - "GPU memory speed"
+      - "Tokenizer compression ratio"
+      - "Prompt token count"
+    correctIndex: 0
+    explanation: "Pass^k requires every trial out of k runs to succeed, directly exposing reliability regressions in stochastic agents."
+  - id: "agent-evals-trajectory-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Evals (Evaluating Agents)?"
+    options:
+      - "Mocking all tools optimistically in unit tests without running realistic sandboxed environment regressions."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Mocking all tools optimistically in unit tests without running realistic sandboxed environment regressions."
+  - id: "agent-evals-trajectory-q3"
+    type: "mcq"
+    prompt: "Why does Evaluating Agents matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Evals pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Evals pipelines."
+  - id: "agent-evals-trajectory-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Evals?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Matching exact brittle text strings on intermediate thoughts instead of end-state postconditions."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Matching exact brittle text strings on intermediate thoughts instead of end-state postconditions."
+  - id: "agent-evals-trajectory-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Evaluating Agents?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring Pass^k variance when stochastic temperatures cause flaky failures."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring Pass^k variance when stochastic temperatures cause flaky failures."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Evaluating Agents: Final-State Assertions vs Trajectory & Tool Evals" layer="deep">
+Agents have non-deterministic paths; strong eval suites check both verifiable final state (DB row / passing pytest suite) AND trajectory efficiency (tool selection, unnecessary hops, token cost). Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Evals pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+While research papers celebrate Pass@5 (at least 1 success in 5 tries), enterprise workflows require Pass^k consistency.
+
+$$
+\text{Pass@k} \quad \text{vs.} \quad \text{Pass\^k (consistent k/k reliability)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-evals-trajectory.py">
+{`# Pass^k = p^k drops rapidly when single-run consistency p < 0.9
+p = 0.8
+print('pass@1:', p, 'pass^3:', round(p**3, 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Mocking all tools optimistically in unit tests without running realistic sandboxed environment regressions.
+- Matching exact brittle text strings on intermediate thoughts instead of end-state postconditions.
+- Ignoring Pass^k variance when stochastic temperatures cause flaky failures.
+
+## Further Reading
+
+- [Evals Official Docs](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)

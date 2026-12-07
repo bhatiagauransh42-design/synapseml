@@ -1,0 +1,104 @@
+---
+title: "Graph Neural Networks: Message Passing, GCN & Graph Attention (GAT)"
+crispSummary: "GNNs compute permutation-equivariant node embeddings via iterative local neighborhood aggregation, weighting neighbors either by normalized degree (GCN) or learned attention (GAT)."
+why_it_matters: "Core algorithmic foundation within Architectures spanning theory and production implementation."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Architectures"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","architectures","deep-learning"]
+pointsToRemember:
+  - "Avoid: Randomly splitting graph edges or nodes carelessly across transductive tasks leaks neighbors into test metrics."
+  - "Avoid: Stacking 10+ pure GCN layers without residual connections collapses node representations (over-smoothing)."
+  - "Avoid: Using sum/mean aggregators inconsistently when graph structural isomorphism matters (GIN needs sum)."
+questions:
+  - id: "gnn-mpnn-gcn-gat-q1"
+    type: "mcq"
+    prompt: "Why does stacking too many vanilla GCN message-passing layers degrade node classification accuracy?"
+    options:
+      - "Over-smoothing: repeated neighborhood averaging converges all connected nodes toward nearly identical embeddings"
+      - "Graphs become acyclic"
+      - "Adjacency matrices turn sparse"
+      - "ReLU becomes convex"
+    correctIndex: 0
+    explanation: "Deep Laplacian smoothing acts as low-pass filtering, erasing distinct node features across k-hop neighborhoods."
+  - id: "gnn-mpnn-gcn-gat-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Architectures (Graph Neural Networks)?"
+    options:
+      - "Randomly splitting graph edges or nodes carelessly across transductive tasks leaks neighbors into test metrics."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Randomly splitting graph edges or nodes carelessly across transductive tasks leaks neighbors into test metrics."
+  - id: "gnn-mpnn-gcn-gat-q3"
+    type: "mcq"
+    prompt: "Why does Graph Neural Networks matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Architectures spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Architectures spanning theory and production implementation."
+  - id: "gnn-mpnn-gcn-gat-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Architectures?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Stacking 10+ pure GCN layers without residual connections collapses node representations (over-smoothing)."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Stacking 10+ pure GCN layers without residual connections collapses node representations (over-smoothing)."
+  - id: "gnn-mpnn-gcn-gat-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Graph Neural Networks?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using sum/mean aggregators inconsistently when graph structural isomorphism matters (GIN needs sum)."
+    correctIndex: 3
+    explanation: "Key safeguard: Using sum/mean aggregators inconsistently when graph structural isomorphism matters (GIN needs sum)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Graph Neural Networks: Message Passing, GCN & Graph Attention (GAT)" layer="deep">
+GNNs compute permutation-equivariant node embeddings via iterative local neighborhood aggregation, weighting neighbors either by normalized degree (GCN) or learned attention (GAT). Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Architectures spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Stacking too many GNN layers causes over-smoothing where distant node features converge toward indistinguishable averages.
+
+$$
+h_v^{(k+1)} = \phi\!\left(h_v^{(k)}, \bigoplus_{u \in \mathcal{N}(v)} \psi(h_v^{(k)}, h_u^{(k)}, e_{uv})\right)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="gnn-mpnn-gcn-gat.py">
+{`import numpy as np
+# Symmetric degree normalization D^{-1/2} A_hat D^{-1/2}
+A_hat = np.array([[1.,1.,0.],[1.,1.,1.],[0.,1.,1.]])
+d_inv_sqrt = np.diag(1.0 / np.sqrt(A_hat.sum(axis=1)))
+print('norm_adj_row0:', (d_inv_sqrt @ A_hat @ d_inv_sqrt)[0].round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Randomly splitting graph edges or nodes carelessly across transductive tasks leaks neighbors into test metrics.
+- Stacking 10+ pure GCN layers without residual connections collapses node representations (over-smoothing).
+- Using sum/mean aggregators inconsistently when graph structural isomorphism matters (GIN needs sum).
+
+## Further Reading
+
+- [Architectures Reference](https://distill.pub/2021/gnn-intro/)

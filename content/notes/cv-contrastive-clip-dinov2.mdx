@@ -1,0 +1,102 @@
+---
+title: "Self-Supervised Vision: Contrastive CLIP & DINOv2 Dense Features"
+crispSummary: "CLIP aligns paired image-text embeddings via symmetric InfoNCE contrastive loss enabling zero-shot classification, while DINOv2 distills self-supervised crops into strong dense spatial visual features."
+why_it_matters: "Key production engineering primitive for reliable Computer Vision pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Computer Vision"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","computer-vision","deep-learning"]
+pointsToRemember:
+  - "Avoid: Forgetting CLIP image normalization constants distorts pretrained zero-shot logit alignment."
+  - "Avoid: Using single prompt templates ('dog') instead of ensembles ('a photo of a dog') hurts zero-shot accuracy."
+  - "Avoid: Expecting CLIP global pooled vectors to excel at fine-grained counting or spatial left/right relations without spatial patch tokens."
+questions:
+  - id: "cv-contrastive-clip-dinov2-q1"
+    type: "mcq"
+    prompt: "Why do CLIP-like contrastive models use a symmetric cross-entropy loss across both image-to-text and text-to-image axes?"
+    options:
+      - "Pairs matching captions to images and images to captions jointly inside one N×N similarity matrix"
+      - "Images lack spatial dimensions"
+      - "To eliminate temperature tau"
+      - "To replace softmax with MSE"
+    correctIndex: 0
+    explanation: "Symmetric InfoNCE maximizes diagonal true pairs while pushing off-diagonal mismatches apart along both rows and columns."
+  - id: "cv-contrastive-clip-dinov2-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Computer Vision (Self-Supervised Vision)?"
+    options:
+      - "Forgetting CLIP image normalization constants distorts pretrained zero-shot logit alignment."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting CLIP image normalization constants distorts pretrained zero-shot logit alignment."
+  - id: "cv-contrastive-clip-dinov2-q3"
+    type: "mcq"
+    prompt: "Why does Self-Supervised Vision matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Computer Vision pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Computer Vision pipelines."
+  - id: "cv-contrastive-clip-dinov2-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Computer Vision?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Using single prompt templates ('dog') instead of ensembles ('a photo of a dog') hurts zero-shot accuracy."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Using single prompt templates ('dog') instead of ensembles ('a photo of a dog') hurts zero-shot accuracy."
+  - id: "cv-contrastive-clip-dinov2-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Self-Supervised Vision?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Expecting CLIP global pooled vectors to excel at fine-grained counting or spatial left/right relations without spatial patch tokens."
+    correctIndex: 3
+    explanation: "Key safeguard: Expecting CLIP global pooled vectors to excel at fine-grained counting or spatial left/right relations without spatial patch tokens."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Self-Supervised Vision: Contrastive CLIP & DINOv2 Dense Features" layer="deep">
+CLIP aligns paired image-text embeddings via symmetric InfoNCE contrastive loss enabling zero-shot classification, while DINOv2 distills self-supervised crops into strong dense spatial visual features. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Computer Vision pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Frozen DINOv2 / SigLIP backbones serve as strong universal visual encoders for downstream segmentation, retrieval, and VLMs.
+
+$$
+s_{ij} = \tau \cdot \frac{v_i^\top t_j}{\|v_i\|\|t_j\|}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="cv-contrastive-clip-dinov2.py">
+{`import numpy as np
+img_emb = np.array([0.8, 0.6]); txt_emb = np.array([0.8, 0.6])
+print('cosine:', round(float(img_emb @ txt_emb), 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Forgetting CLIP image normalization constants distorts pretrained zero-shot logit alignment.
+- Using single prompt templates ('dog') instead of ensembles ('a photo of a dog') hurts zero-shot accuracy.
+- Expecting CLIP global pooled vectors to excel at fine-grained counting or spatial left/right relations without spatial patch tokens.
+
+## Further Reading
+
+- [Computer Vision Official Docs](https://arxiv.org/abs/2103.00020)

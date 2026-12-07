@@ -1,0 +1,101 @@
+---
+title: "Vision-Language Models (VLMs): Patch Projectors & Interleaved Contexts"
+crispSummary: "Modern VLMs connect a pretrained ViT/SigLIP visual encoder to an LLM decoder via a lightweight MLP/cross-attention projector so image patch tokens live seamlessly inside causal text sequences."
+why_it_matters: "Key production engineering primitive for reliable Computer Vision pipelines."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Computer Vision"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","computer-vision","deep-learning"]
+pointsToRemember:
+  - "Avoid: Downscaling high-DPI documents/charts aggressively to 224x224 blurs table digits into hallucinations."
+  - "Avoid: Feeding hundreds of high-res frames blindly into VLM video calls spikes context tokens linearly."
+  - "Avoid: Skipping projector alignment warmup before unfreezing full LLM/ViT weights destabilizes early vision training."
+questions:
+  - id: "cv-multimodal-vlms-q1"
+    type: "mcq"
+    prompt: "How do modern VLMs like LLaVA/Qwen-VL preserve small text legibility in high-resolution screenshots?"
+    options:
+      - "Divide high-res images into dynamic sub-crops (AnyRes tiling) alongside a resized global thumbnail"
+      - "Blur pixels with 5x5 Gaussian"
+      - "Crop center 224x224 only"
+      - "Convert pixels to ASCII strings"
+    correctIndex: 0
+    explanation: "Dynamic tiling preserves native resolution patches without triggering catastrophic global downsampling loss."
+  - id: "cv-multimodal-vlms-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Computer Vision (Vision-Language Models (VLMs))?"
+    options:
+      - "Downscaling high-DPI documents/charts aggressively to 224x224 blurs table digits into hallucinations."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Downscaling high-DPI documents/charts aggressively to 224x224 blurs table digits into hallucinations."
+  - id: "cv-multimodal-vlms-q3"
+    type: "mcq"
+    prompt: "Why does Vision-Language Models (VLMs) matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Computer Vision pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Computer Vision pipelines."
+  - id: "cv-multimodal-vlms-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Computer Vision?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Feeding hundreds of high-res frames blindly into VLM video calls spikes context tokens linearly."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Feeding hundreds of high-res frames blindly into VLM video calls spikes context tokens linearly."
+  - id: "cv-multimodal-vlms-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Vision-Language Models (VLMs)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Skipping projector alignment warmup before unfreezing full LLM/ViT weights destabilizes early vision training."
+    correctIndex: 3
+    explanation: "Key safeguard: Skipping projector alignment warmup before unfreezing full LLM/ViT weights destabilizes early vision training."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Vision-Language Models (VLMs): Patch Projectors & Interleaved Contexts" layer="deep">
+Modern VLMs connect a pretrained ViT/SigLIP visual encoder to an LLM decoder via a lightweight MLP/cross-attention projector so image patch tokens live seamlessly inside causal text sequences. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Computer Vision pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+High-resolution AnyRes tiling splits large images/documents into dynamic grid crops so small OCR text remains legible.
+
+$$
+E_{\text{vision}} = \operatorname{MLP}(\operatorname{ViT}(I)) \in \mathbb{R}^{P \times d_{\text{LLM}}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="cv-multimodal-vlms.py">
+{`tiles_x, tiles_y, patch_toks = 2, 2, 256
+print('total_visual_tokens:', (tiles_x * tiles_y + 1) * patch_toks)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Downscaling high-DPI documents/charts aggressively to 224x224 blurs table digits into hallucinations.
+- Feeding hundreds of high-res frames blindly into VLM video calls spikes context tokens linearly.
+- Skipping projector alignment warmup before unfreezing full LLM/ViT weights destabilizes early vision training.
+
+## Further Reading
+
+- [Computer Vision Official Docs](https://huggingface.co/blog/vlms)

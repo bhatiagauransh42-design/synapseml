@@ -1,0 +1,100 @@
+---
+title: "Interview Question: Comparing L1, L2, Dropout & Early Stopping Equivalence"
+crispSummary: "In quadratic losses optimized from zero, stopping gradient descent early tracks smooth isotropic shrinkage mirroring L2 Ridge penalty tau ~ 1/(eta * t); Dropout acts approximately as adaptive L2 scaling proportional to feature variance."
+why_it_matters: "High-impact Interview Prep practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Interview Prep"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","interview-prep","core-ml"]
+pointsToRemember:
+  - "Avoid: Assuming L2 penalty is non-differentiable or produces exact zeros like L1."
+  - "Avoid: Forgetting to turn off Dropout scaling/masking at inference (model.eval() handles PyTorch inverted-dropout)."
+  - "Avoid: Applying Dropout directly inside BatchNorm layers without variance shift awareness."
+questions:
+  - id: "interview-regularization-dropout-earlystop-q1"
+    type: "mcq"
+    prompt: "In PyTorch/Keras inverted dropout with drop probability p, how are kept activations scaled during training?"
+    options:
+      - "Multiplied by 1 / (1 - p) during training so test-time forward passes require zero rescaling"
+      - "Multiplied by p at test time"
+      - "Normalized to unit norm"
+      - "Divided by batch size"
+    correctIndex: 0
+    explanation: "Inverted dropout scales surviving activations by 1/(1-p) during training so inference runs identity without scaling math."
+  - id: "interview-regularization-dropout-earlystop-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Interview Prep (Interview Question)?"
+    options:
+      - "Assuming L2 penalty is non-differentiable or produces exact zeros like L1."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Assuming L2 penalty is non-differentiable or produces exact zeros like L1."
+  - id: "interview-regularization-dropout-earlystop-q3"
+    type: "mcq"
+    prompt: "Why does Interview Question matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Interview Prep practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Interview Prep practice tested in production engineering and technical interviews."
+  - id: "interview-regularization-dropout-earlystop-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Interview Prep?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Forgetting to turn off Dropout scaling/masking at inference (model.eval() handles PyTorch inverted-dropout)."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Forgetting to turn off Dropout scaling/masking at inference (model.eval() handles PyTorch inverted-dropout)."
+  - id: "interview-regularization-dropout-earlystop-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Interview Question?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Applying Dropout directly inside BatchNorm layers without variance shift awareness."
+    correctIndex: 3
+    explanation: "Key safeguard: Applying Dropout directly inside BatchNorm layers without variance shift awareness."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Interview Question: Comparing L1, L2, Dropout & Early Stopping Equivalence" layer="deep">
+In quadratic losses optimized from zero, stopping gradient descent early tracks smooth isotropic shrinkage mirroring L2 Ridge penalty tau ~ 1/(eta * t); Dropout acts approximately as adaptive L2 scaling proportional to feature variance. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Interview Prep practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Contrasting algebraic mechanisms cleanly demonstrates deep grasp of regularization in interviews.
+
+$$
+\tau_{\text{effective}} \approx \frac{1}{\eta \cdot T}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-regularization-dropout-earlystop.py">
+{`print('Early stopping acts along high-curvature eigen-directions first, matching L2 spectral filtering')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Assuming L2 penalty is non-differentiable or produces exact zeros like L1.
+- Forgetting to turn off Dropout scaling/masking at inference (model.eval() handles PyTorch inverted-dropout).
+- Applying Dropout directly inside BatchNorm layers without variance shift awareness.
+
+## Further Reading
+
+- [Interview Prep Reference](https://www.deeplearningbook.org/)

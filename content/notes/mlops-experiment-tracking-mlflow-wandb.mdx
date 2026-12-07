@@ -1,0 +1,101 @@
+---
+title: "Experiment Tracking & Model Registry: MLflow & Weights & Biases"
+crispSummary: "Logging git commit hashes, dataset hashes, exact seed/hyperparameters, validation metrics, and signed artifact binaries turns chaotic notebook experiments into reproducible model lineage."
+why_it_matters: "High-impact MLOps practice tested in production engineering and technical interviews."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["MLOps"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","mlops","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Overwriting model weights in place ('model_final_v2_real.pt') destroys experiment traceability."
+  - "Avoid: Logging only training loss instead of seeded CV metrics and confusion slices."
+  - "Avoid: Promoting challenger models blindly to production without checking slice regressions."
+questions:
+  - id: "mlops-experiment-tracking-mlflow-wandb-q1"
+    type: "mcq"
+    prompt: "Which minimum quartet of artifacts guarantees end-to-end experiment lineage in MLflow/W&B?"
+    options:
+      - "Random epochs, screenshots, PDF reports, CSS themes"
+      - "Git code commit SHA, immutable dataset hash/version, exact hyperparameters, and logged model/eval artifacts"
+      - "GPU serial number only"
+      - "Only final accuracy float"
+    correctIndex: 1
+    explanation: "Reproducing an unexpected production shift requires tracing exact code, data snapshot, config, and weights."
+  - id: "mlops-experiment-tracking-mlflow-wandb-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying MLOps (Experiment Tracking & Model Registry)?"
+    options:
+      - "Overwriting model weights in place ('model_final_v2_real.pt') destroys experiment traceability."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Overwriting model weights in place ('model_final_v2_real.pt') destroys experiment traceability."
+  - id: "mlops-experiment-tracking-mlflow-wandb-q3"
+    type: "mcq"
+    prompt: "Why does Experiment Tracking & Model Registry matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact MLOps practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact MLOps practice tested in production engineering and technical interviews."
+  - id: "mlops-experiment-tracking-mlflow-wandb-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in MLOps?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Logging only training loss instead of seeded CV metrics and confusion slices."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Logging only training loss instead of seeded CV metrics and confusion slices."
+  - id: "mlops-experiment-tracking-mlflow-wandb-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Experiment Tracking & Model Registry?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Promoting challenger models blindly to production without checking slice regressions."
+    correctIndex: 3
+    explanation: "Key safeguard: Promoting challenger models blindly to production without checking slice regressions."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Experiment Tracking & Model Registry: MLflow & Weights & Biases" layer="deep">
+Logging git commit hashes, dataset hashes, exact seed/hyperparameters, validation metrics, and signed artifact binaries turns chaotic notebook experiments into reproducible model lineage. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact MLOps practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Model registries promote staged aliases (challenger -&gt; champion) atomically once eval gates clear.
+
+$$
+\text{Run ID} \longrightarrow (\text{Code SHA},\; \text{Data Hash},\; \text{Hyperparams},\; \text{Artifact URI})
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-experiment-tracking-mlflow-wandb.py">
+{`run_meta = {'git_sha': 'abc123', 'data_hash': 'sha256:9f', 'val_auc': 0.942}
+print(run_meta)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Overwriting model weights in place ('model_final_v2_real.pt') destroys experiment traceability.
+- Logging only training loss instead of seeded CV metrics and confusion slices.
+- Promoting challenger models blindly to production without checking slice regressions.
+
+## Further Reading
+
+- [MLOps Reference](https://mlflow.org/docs/latest/tracking.html)

@@ -1,0 +1,102 @@
+---
+title: "ReAct Agent Control Loops: Thought, Action, Observation & Termination"
+crispSummary: "ReAct interleaves internal reasoning traces with explicit environment tool actions and observations inside a bounded loop until reaching a stop condition or max-step circuit breaker."
+why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agentic AI"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agentic-ai","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Running unbounded while(True) agent loops without max_steps and token-cost circuit breakers."
+  - "Avoid: Feeding raw 50KB stack traces or HTML dumps into observation messages blows up context immediately."
+  - "Avoid: Using an open-ended agent where a deterministic 3-step workflow graph is simpler and cheaper."
+questions:
+  - id: "agent-react-control-loops-q1"
+    type: "mcq"
+    prompt: "If each tool-calling step has a 95% reliability rate independently, what is cumulative success probability over a 10-step ReAct trajectory?"
+    options:
+      - "95%"
+      - "~60% (0.95^10 ≈ 0.599)"
+      - "50%"
+      - "99%"
+    correctIndex: 1
+    explanation: "Independent step failures compound multiplicatively (0.95^10 ≈ 0.599), making shorter trajectories and verification essential."
+  - id: "agent-react-control-loops-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agentic AI (ReAct Agent Control Loops)?"
+    options:
+      - "Running unbounded while(True) agent loops without max_steps and token-cost circuit breakers."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running unbounded while(True) agent loops without max_steps and token-cost circuit breakers."
+  - id: "agent-react-control-loops-q3"
+    type: "mcq"
+    prompt: "Why does ReAct Agent Control Loops matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agentic AI pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agentic AI pipelines."
+  - id: "agent-react-control-loops-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agentic AI?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Feeding raw 50KB stack traces or HTML dumps into observation messages blows up context immediately."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Feeding raw 50KB stack traces or HTML dumps into observation messages blows up context immediately."
+  - id: "agent-react-control-loops-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for ReAct Agent Control Loops?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using an open-ended agent where a deterministic 3-step workflow graph is simpler and cheaper."
+    correctIndex: 3
+    explanation: "Key safeguard: Using an open-ended agent where a deterministic 3-step workflow graph is simpler and cheaper."
+---
+## Concept & Intuition
+
+<TheoryBlock title="ReAct Agent Control Loops: Thought, Action, Observation & Termination" layer="deep">
+ReAct interleaves internal reasoning traces with explicit environment tool actions and observations inside a bounded loop until reaching a stop condition or max-step circuit breaker. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agentic AI pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Compounding per-step success p_step across T steps gives reliability p_step^T, making step minimization and recovery crucial.
+
+$$
+\tau = (s_0, a_0, o_1, \dots, a_{T-1}, o_T), \quad T \le T_{\max}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-react-control-loops.py">
+{`p_step = 0.95
+for steps in [1, 5, 10]:
+    print(f'steps={steps}:', round(p_step ** steps, 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running unbounded while(True) agent loops without max_steps and token-cost circuit breakers.
+- Feeding raw 50KB stack traces or HTML dumps into observation messages blows up context immediately.
+- Using an open-ended agent where a deterministic 3-step workflow graph is simpler and cheaper.
+
+## Further Reading
+
+- [Agentic AI Official Docs](https://www.anthropic.com/engineering/building-effective-agents)

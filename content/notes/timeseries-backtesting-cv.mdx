@@ -1,0 +1,102 @@
+---
+title: "Time Series Cross-Validation: Expanding Windows & Purged/Embargoed Splits"
+crispSummary: "Standard shuffled K-Fold violates causality by training on tomorrow to predict yesterday; always evaluate forecasts with rolling/expanding temporal origins—plus purge gaps when labels overlap future horizons."
+why_it_matters: "Key production engineering primitive for reliable Time Series pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Time Series"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","time-series","core-ml"]
+pointsToRemember:
+  - "Avoid: Shuffling rows in KFold/train_test_split creates wildly inflated accuracy on autocorrelated sequences."
+  - "Avoid: Evaluating 1-step-ahead RMSE when business actually forecasts 28-day horizons."
+  - "Avoid: Forgetting embargo gaps when multi-day labels overlap across train/test boundary."
+questions:
+  - id: "timeseries-backtesting-cv-q1"
+    type: "mcq"
+    prompt: "Why does shuffled 5-fold cross-validation invalidate financial or weather forecasting benchmarks?"
+    options:
+      - "Training folds contain observations immediately adjacent in time BEFORE and AFTER validation points, exploiting smooth temporal autocorrelation"
+      - "Sklearn KFold throws ValueError on floats"
+      - "Shuffling doubles validation variance"
+      - "Linear models forbid shuffling"
+    correctIndex: 0
+    explanation: "Interpolation from neighboring future timestamps leaks future trend information impossible at live prediction time."
+  - id: "timeseries-backtesting-cv-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Time Series (Time Series Cross-Validation)?"
+    options:
+      - "Shuffling rows in KFold/train_test_split creates wildly inflated accuracy on autocorrelated sequences."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Shuffling rows in KFold/train_test_split creates wildly inflated accuracy on autocorrelated sequences."
+  - id: "timeseries-backtesting-cv-q3"
+    type: "mcq"
+    prompt: "Why does Time Series Cross-Validation matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Time Series pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Time Series pipelines."
+  - id: "timeseries-backtesting-cv-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Time Series?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Evaluating 1-step-ahead RMSE when business actually forecasts 28-day horizons."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Evaluating 1-step-ahead RMSE when business actually forecasts 28-day horizons."
+  - id: "timeseries-backtesting-cv-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Time Series Cross-Validation?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting embargo gaps when multi-day labels overlap across train/test boundary."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting embargo gaps when multi-day labels overlap across train/test boundary."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Time Series Cross-Validation: Expanding Windows & Purged/Embargoed Splits" layer="deep">
+Standard shuffled K-Fold violates causality by training on tomorrow to predict yesterday; always evaluate forecasts with rolling/expanding temporal origins—plus purge gaps when labels overlap future horizons. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Time Series pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Overlapping multi-day forward return targets require purging shared-horizon training rows around the split boundary.
+
+$$
+\text{Fold } k: \quad \text{Train } [t_0, T_k] \xrightarrow{\text{embargo } \Delta} \text{Val } [T_k + \Delta, T_{k+1}]
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="timeseries-backtesting-cv.py">
+{`series = list(range(10))
+for split in [5, 7]:
+    print('train:', series[:split], 'val:', series[split:split+2])`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Shuffling rows in KFold/train_test_split creates wildly inflated accuracy on autocorrelated sequences.
+- Evaluating 1-step-ahead RMSE when business actually forecasts 28-day horizons.
+- Forgetting embargo gaps when multi-day labels overlap across train/test boundary.
+
+## Further Reading
+
+- [Time Series Official Docs](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html)

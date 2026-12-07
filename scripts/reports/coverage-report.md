@@ -1,7 +1,7 @@
 # SynapseML Knowledge Base Coverage Report
 
-- **Last Updated**: 2026-12-07T19:12:14.936Z
-- **Total Validated Items**: 793
+- **Last Updated**: 2026-12-07T19:20:07.500Z
+- **Total Validated Items**: 953
 - **Duplicates Merged**: 11
 - **Stale (>2yr Non-Classic) Repos Dropped**: 77
 - **Dead Links Dropped**: 0
@@ -18,21 +18,21 @@
 - `paper`: **251**
 - `kaggle`: **12**
 - `dataset`: **44**
-- `note`: **17**
+- `note`: **177**
 - `model`: **44**
 
 ## Counts by Module
-- `python-libraries`: **229**
-- `mathematics`: **35**
-- `deep-learning`: **488**
-- `core-ml`: **110**
-- `ml-system-design`: **81**
-- `agentic-ai`: **180**
+- `python-libraries`: **257**
+- `mathematics`: **55**
+- `deep-learning`: **527**
+- `core-ml`: **139**
+- `ml-system-design`: **104**
+- `agentic-ai`: **201**
 
 ## Counts by Difficulty
-- `beginner`: **31**
-- `intermediate`: **593**
-- `advanced`: **169**
+- `beginner`: **69**
+- `intermediate`: **679**
+- `advanced`: **205**
 
 ## Top Topics Covered
 - deep-learning: 238
@@ -41,26 +41,26 @@
 - computer-vision: 66
 - agentic-ai: 48
 - core-ml: 45
+- Classical ML: 44
 - data-science: 44
 - Datasets: 44
 - Recent Research: 44
 - Models: 44
 - ai-agents: 42
+- Deep Learning: 40
 - llm: 39
-- Classical ML: 36
-- Transformers: 36
-- Deep Learning: 35
+- Transformers: 38
+- Physics-ML: 38
+- Computer Vision: 37
+- Ensembles: 36
+- Fine-Tuning: 36
+- Agentic AI: 35
 - LLMs: 34
-- Ensembles: 34
+- RAG: 33
 - artificial-intelligence: 33
-- Fine-Tuning: 33
-- RAG: 30
-- Physics-ML: 30
-- Scientific Computing: 30
-- Computer Vision: 30
-- Generative AI: 30
+- Generative AI: 33
+- Scientific Computing: 31
 - agent: 29
-- Agentic AI: 29
 - agents: 28
 - chatgpt: 25
 - python: 24

@@ -1,0 +1,104 @@
+---
+title: "Principal Component Analysis (PCA) & Variance Explained"
+crispSummary: "PCA projects centered data onto orthogonal directions maximizing captured variance, strictly equivalent to keeping top-k right singular vectors of centered X."
+why_it_matters: "Core algorithmic foundation within Dimensionality Reduction spanning theory and production implementation."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Dimensionality Reduction"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","dimensionality-reduction","core-ml"]
+pointsToRemember:
+  - "Avoid: Skipping StandardScaler when columns mix millimeters and kilograms lets one large-scale column hijack PC1."
+  - "Avoid: Fitting PCA on all data before train/test split leaks test covariance structure."
+  - "Avoid: Assuming uncorrelated PCA components imply downstream supervised target separation (LDA/PLS account for y)."
+questions:
+  - id: "pca-kernel-pca-q1"
+    type: "mcq"
+    prompt: "When should features be standardized to unit variance before applying PCA?"
+    options:
+      - "Whenever input features have different physical units or vastly different variance scales"
+      - "Never; PCA is scale-invariant"
+      - "Only for binary labels"
+      - "After inverse_transform"
+    correctIndex: 0
+    explanation: "PCA maximizes raw variance, so high-magnitude arbitrary units dominate unless features are standardized."
+  - id: "pca-kernel-pca-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Dimensionality Reduction (Principal Component Analysis (PCA) & Variance Explained)?"
+    options:
+      - "Skipping StandardScaler when columns mix millimeters and kilograms lets one large-scale column hijack PC1."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Skipping StandardScaler when columns mix millimeters and kilograms lets one large-scale column hijack PC1."
+  - id: "pca-kernel-pca-q3"
+    type: "mcq"
+    prompt: "Why does Principal Component Analysis (PCA) & Variance Explained matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Dimensionality Reduction spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Dimensionality Reduction spanning theory and production implementation."
+  - id: "pca-kernel-pca-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Dimensionality Reduction?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Fitting PCA on all data before train/test split leaks test covariance structure."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Fitting PCA on all data before train/test split leaks test covariance structure."
+  - id: "pca-kernel-pca-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Principal Component Analysis (PCA) & Variance Explained?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Assuming uncorrelated PCA components imply downstream supervised target separation (LDA/PLS account for y)."
+    correctIndex: 3
+    explanation: "Key safeguard: Assuming uncorrelated PCA components imply downstream supervised target separation (LDA/PLS account for y)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Principal Component Analysis (PCA) & Variance Explained" layer="deep">
+PCA projects centered data onto orthogonal directions maximizing captured variance, strictly equivalent to keeping top-k right singular vectors of centered X. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Dimensionality Reduction spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Always inspect cumulative explained variance ratio before selecting latent dimension k.
+
+$$
+\max_{v:\|v\|=1} v^\top \Sigma v = \lambda_1, \quad Z = X V_k
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="pca-kernel-pca.py">
+{`from sklearn.decomposition import PCA
+import numpy as np
+X = np.random.default_rng(0).normal(size=(50, 5))
+pca = PCA(n_components=2).fit(X)
+print('explained_ratio:', pca.explained_variance_ratio_.round(3).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Skipping StandardScaler when columns mix millimeters and kilograms lets one large-scale column hijack PC1.
+- Fitting PCA on all data before train/test split leaks test covariance structure.
+- Assuming uncorrelated PCA components imply downstream supervised target separation (LDA/PLS account for y).
+
+## Further Reading
+
+- [Dimensionality Reduction Reference](https://scikit-learn.org/stable/modules/decomposition.html#pca)

@@ -1,0 +1,103 @@
+---
+title: "Profiling ML Pipelines: cProfile, Scalene & PyTorch Profiler"
+crispSummary: "Optimize only measured bottlenecks: distinguish CPU tokenization/I/O starvation from GPU kernel saturation before rewriting training code."
+why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Python Core"]
+prerequisites: ["Python Basics"]
+tags: ["note","python-core","python-libraries"]
+pointsToRemember:
+  - "Avoid: Benchmarking CUDA operations without torch.cuda.synchronize() measures async launch overhead, not kernel runtime."
+  - "Avoid: Micro-optimizing CPU math while 80% of epoch wall time waits on synchronous disk PNG decoding."
+  - "Avoid: Running line profilers in production tight loops with heavy instrumentation overhead."
+questions:
+  - id: "python-profiling-bottlenecks-q1"
+    type: "mcq"
+    prompt: "Why must GPU benchmarks call torch.cuda.synchronize() before reading wall-clock timers?"
+    options:
+      - "To clear VRAM cache"
+      - "Because CUDA kernel launches are asynchronous from the CPU host thread"
+      - "To force FP64 precision"
+      - "To disable cuDNN"
+    correctIndex: 1
+    explanation: "CPU returns immediately after queueing CUDA kernels; synchronize() blocks until GPU execution actually finishes."
+  - id: "python-profiling-bottlenecks-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Python Core (Profiling ML Pipelines)?"
+    options:
+      - "Benchmarking CUDA operations without torch.cuda.synchronize() measures async launch overhead, not kernel runtime."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Benchmarking CUDA operations without torch.cuda.synchronize() measures async launch overhead, not kernel runtime."
+  - id: "python-profiling-bottlenecks-q3"
+    type: "mcq"
+    prompt: "Why does Profiling ML Pipelines matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Python Core workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Python Core workflows."
+  - id: "python-profiling-bottlenecks-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Python Core?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Micro-optimizing CPU math while 80% of epoch wall time waits on synchronous disk PNG decoding."
+      - "Checking upstream prerequisites like Python Basics"
+    correctIndex: 2
+    explanation: "Always avoid: Micro-optimizing CPU math while 80% of epoch wall time waits on synchronous disk PNG decoding."
+  - id: "python-profiling-bottlenecks-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Profiling ML Pipelines?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Running line profilers in production tight loops with heavy instrumentation overhead."
+    correctIndex: 3
+    explanation: "Key safeguard: Running line profilers in production tight loops with heavy instrumentation overhead."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Profiling ML Pipelines: cProfile, Scalene & PyTorch Profiler" layer="deep">
+Optimize only measured bottlenecks: distinguish CPU tokenization/I/O starvation from GPU kernel saturation before rewriting training code. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Python Core workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+DataLoader worker starvation appears as long idle gaps between CUDA kernels in trace timelines.
+
+$$
+\text{GPU Util} < 50\% \implies \text{Input / CPU Bottleneck}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="python-profiling-bottlenecks.py">
+{`import time
+t0 = time.perf_counter()
+s = sum(range(10000))
+print('elapsed_us', round((time.perf_counter() - t0) * 1e6, 1))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Benchmarking CUDA operations without torch.cuda.synchronize() measures async launch overhead, not kernel runtime.
+- Micro-optimizing CPU math while 80% of epoch wall time waits on synchronous disk PNG decoding.
+- Running line profilers in production tight loops with heavy instrumentation overhead.
+
+## Further Reading
+
+- [Python Core Documentation & Reference](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html)

@@ -1,0 +1,101 @@
+---
+title: "Modern Python Packaging, Virtual Environments & Reproducible ML Repos"
+crispSummary: "Declarative pyproject.toml manifests, locked dependency graphs (uv/pip-compile), and modular src/ layouts prevent 'works on my machine' ML failures."
+why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Python Core"]
+prerequisites: []
+tags: ["note","python-core","python-libraries"]
+pointsToRemember:
+  - "Avoid: Running pip install inside system global Python breaks OS tools and leaks unrecorded packages."
+  - "Avoid: Unpinned requirements.txt files break silently months later on major library releases."
+  - "Avoid: Skipping src/__init__.py or relative imports creates fragile path hacks like sys.path.append('..')."
+questions:
+  - id: "python-typing-packaging-q1"
+    type: "mcq"
+    prompt: "What is the main advantage of a lockfile (e.g., uv.lock or pinned constraints) over bare requirements.txt?"
+    options:
+      - "It speeds up matrix multiplication"
+      - "It pins exact transitive dependency versions and hashes for deterministic builds"
+      - "It bypasses virtual environments"
+      - "It converts Python to WebAssembly"
+    correctIndex: 1
+    explanation: "Lockfiles freeze direct and transitive package versions so environments rebuild bit-identically."
+  - id: "python-typing-packaging-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Python Core (Modern Python Packaging, Virtual Environments & Reproducible ML Repos)?"
+    options:
+      - "Running pip install inside system global Python breaks OS tools and leaks unrecorded packages."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running pip install inside system global Python breaks OS tools and leaks unrecorded packages."
+  - id: "python-typing-packaging-q3"
+    type: "mcq"
+    prompt: "Why does Modern Python Packaging, Virtual Environments & Reproducible ML Repos matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Python Core workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Python Core workflows."
+  - id: "python-typing-packaging-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Python Core?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Unpinned requirements.txt files break silently months later on major library releases."
+      - "Checking upstream prerequisites like basic Python and linear algebra"
+    correctIndex: 2
+    explanation: "Always avoid: Unpinned requirements.txt files break silently months later on major library releases."
+  - id: "python-typing-packaging-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Modern Python Packaging, Virtual Environments & Reproducible ML Repos?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Skipping src/__init__.py or relative imports creates fragile path hacks like sys.path.append('..')."
+    correctIndex: 3
+    explanation: "Key safeguard: Skipping src/__init__.py or relative imports creates fragile path hacks like sys.path.append('..')."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Modern Python Packaging, Virtual Environments & Reproducible ML Repos" layer="deep">
+Declarative pyproject.toml manifests, locked dependency graphs (uv/pip-compile), and modular src/ layouts prevent 'works on my machine' ML failures. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Python Core workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Pinning transitive dependencies alongside CUDA/cuDNN versions avoids subtle numerical drift.
+
+$$
+\text{Lockfile} + \text{Seed} + \text{Container} \implies \text{Reproducible Run}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="python-typing-packaging.py">
+{`import sys
+print('python_version', sys.version_info[:2])`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running pip install inside system global Python breaks OS tools and leaks unrecorded packages.
+- Unpinned requirements.txt files break silently months later on major library releases.
+- Skipping src/__init__.py or relative imports creates fragile path hacks like sys.path.append('..').
+
+## Further Reading
+
+- [Python Core Documentation & Reference](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)

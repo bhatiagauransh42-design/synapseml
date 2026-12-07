@@ -1,0 +1,103 @@
+---
+title: "NumPy Strided Memory, Contiguous Views & Broadcasting Rules"
+crispSummary: "NumPy arrays pair raw memory with shape and byte-stride metadata, enabling O(1) transposes and shape-compatible broadcasting without loops."
+why_it_matters: "Essential numerical and algorithmic building block in NumPy workflows."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["NumPy"]
+prerequisites: []
+tags: ["note","numpy","python-libraries"]
+pointsToRemember:
+  - "Avoid: Forgetting keepdims=True in axis reductions causes subtle broadcasting bugs on square matrices."
+  - "Avoid: Assuming fancy indexing X[[0, 2]] returns a view when it actually allocates a copy."
+  - "Avoid: Mixing Fortran-order arrays with C-order tight kernels without ascontiguousarray()."
+questions:
+  - id: "numpy-broadcasting-strides-q1"
+    type: "mcq"
+    prompt: "Do shapes (64, 1, 128) and (32, 128) broadcast cleanly in NumPy?"
+    options:
+      - "No, leading dimensions differ"
+      - "Yes, resulting in shape (64, 32, 128)"
+      - "Yes, resulting in shape (64, 1, 128)"
+      - "Only if copied with .copy()"
+    correctIndex: 1
+    explanation: "Aligning trailing dims: 128==128, 1 broadcasts to 32, 64 stays 64 -> (64, 32, 128)."
+  - id: "numpy-broadcasting-strides-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying NumPy (NumPy Strided Memory, Contiguous Views & Broadcasting Rules)?"
+    options:
+      - "Forgetting keepdims=True in axis reductions causes subtle broadcasting bugs on square matrices."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting keepdims=True in axis reductions causes subtle broadcasting bugs on square matrices."
+  - id: "numpy-broadcasting-strides-q3"
+    type: "mcq"
+    prompt: "Why does NumPy Strided Memory, Contiguous Views & Broadcasting Rules matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in NumPy workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in NumPy workflows."
+  - id: "numpy-broadcasting-strides-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in NumPy?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Assuming fancy indexing X[[0, 2]] returns a view when it actually allocates a copy."
+      - "Checking upstream prerequisites like basic Python and linear algebra"
+    correctIndex: 2
+    explanation: "Always avoid: Assuming fancy indexing X[[0, 2]] returns a view when it actually allocates a copy."
+  - id: "numpy-broadcasting-strides-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for NumPy Strided Memory, Contiguous Views & Broadcasting Rules?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Mixing Fortran-order arrays with C-order tight kernels without ascontiguousarray()."
+    correctIndex: 3
+    explanation: "Key safeguard: Mixing Fortran-order arrays with C-order tight kernels without ascontiguousarray()."
+---
+## Concept & Intuition
+
+<TheoryBlock title="NumPy Strided Memory, Contiguous Views & Broadcasting Rules" layer="deep">
+NumPy arrays pair raw memory with shape and byte-stride metadata, enabling O(1) transposes and shape-compatible broadcasting without loops. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in NumPy workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Two dimensions broadcast when equal or one of them equals 1, trailing right-to-left.
+
+$$
+\text{offset}(i, j) = i \cdot s_0 + j \cdot s_1
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="numpy-broadcasting-strides.py">
+{`import numpy as np
+X = np.array([[1.0, 2.0], [4.0, 6.0]])
+mean = X.mean(axis=0, keepdims=True)
+print((X - mean).round(2))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Forgetting keepdims=True in axis reductions causes subtle broadcasting bugs on square matrices.
+- Assuming fancy indexing X[[0, 2]] returns a view when it actually allocates a copy.
+- Mixing Fortran-order arrays with C-order tight kernels without ascontiguousarray().
+
+## Further Reading
+
+- [NumPy Documentation & Reference](https://numpy.org/doc/stable/user/basics.broadcasting.html)

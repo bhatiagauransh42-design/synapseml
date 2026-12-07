@@ -1,0 +1,102 @@
+---
+title: "Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse"
+crispSummary: "Building graphs with COO/DOK triplets then converting to CSR enables fast row slicing, sparse matrix-vector products, PageRank, and truncated SVD over millions of edges."
+why_it_matters: "Core production skill for building, optimizing, and evaluating SciPy systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["SciPy"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","scipy","python-libraries"]
+pointsToRemember:
+  - "Avoid: Inserting individual elements incrementally into an already-built CSR matrix is O(nnz) slow (build in COO first)."
+  - "Avoid: Calling mean-centering X - X.mean(axis=0) turns a sparse matrix dense immediately."
+  - "Avoid: Converting large CSR matrices to Pandas DataFrame unnecessarily."
+questions:
+  - id: "fw-scipy-sparse-linalg-q1"
+    type: "mcq"
+    prompt: "Why should you construct sparse adjacency matrices in COO format before converting .tocsr()?"
+    options:
+      - "COO appends (row, col, val) triplets in O(1), while mutating compressed CSR arrays shifts offsets expensively"
+      - "CSR cannot multiply vectors"
+      - "COO supports autograd"
+      - "CSR is only for 1D arrays"
+    correctIndex: 0
+    explanation: "Compressed row/col pointers make incremental writes O(nnz); batch construct in COO/LIL then convert once."
+  - id: "fw-scipy-sparse-linalg-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying SciPy (Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse)?"
+    options:
+      - "Inserting individual elements incrementally into an already-built CSR matrix is O(nnz) slow (build in COO first)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Inserting individual elements incrementally into an already-built CSR matrix is O(nnz) slow (build in COO first)."
+  - id: "fw-scipy-sparse-linalg-q3"
+    type: "mcq"
+    prompt: "Why does Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating SciPy systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating SciPy systems."
+  - id: "fw-scipy-sparse-linalg-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in SciPy?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Calling mean-centering X - X.mean(axis=0) turns a sparse matrix dense immediately."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Calling mean-centering X - X.mean(axis=0) turns a sparse matrix dense immediately."
+  - id: "fw-scipy-sparse-linalg-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Converting large CSR matrices to Pandas DataFrame unnecessarily."
+    correctIndex: 3
+    explanation: "Key safeguard: Converting large CSR matrices to Pandas DataFrame unnecessarily."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse" layer="deep">
+Building graphs with COO/DOK triplets then converting to CSR enables fast row slicing, sparse matrix-vector products, PageRank, and truncated SVD over millions of edges. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating SciPy systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+CSR supports O(nnz) row operations and SpMV, whereas CSC excels at fast column slicing.
+
+$$
+\text{nnz}(A) \cdot (8 + 4)\text{B} \ll m \cdot n \cdot 8\text{B}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="fw-scipy-sparse-linalg.py">
+{`from scipy.sparse import csr_matrix
+A = csr_matrix([[0, 2, 0], [0, 0, 3]])
+print('nnz:', A.nnz, 'dot:', (A @ [1, 2, 3]).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Inserting individual elements incrementally into an already-built CSR matrix is O(nnz) slow (build in COO first).
+- Calling mean-centering X - X.mean(axis=0) turns a sparse matrix dense immediately.
+- Converting large CSR matrices to Pandas DataFrame unnecessarily.
+
+## Further Reading
+
+- [SciPy Official Reference](https://docs.scipy.org/doc/scipy/reference/sparse.html)

@@ -1,0 +1,102 @@
+---
+title: "Classical Time Series: Stationarity, ETS, ARIMA & Seasonal Decomposition"
+crispSummary: "Classical forecasting separates level, trend, and seasonality (STL/ETS) and uses differencing + AR/MA lags in ARIMA once unit-root non-stationarity is removed."
+why_it_matters: "Key production engineering primitive for reliable Time Series pipelines."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Time Series"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","time-series","core-ml"]
+pointsToRemember:
+  - "Avoid: Fitting plain ARIMA to untransformed series with strong multiplicative seasonality/trends fails badly."
+  - "Avoid: Confusing autocorrelation (ACF, shows MA truncation) with partial autocorrelation (PACF, shows AR order)."
+  - "Avoid: Ignoring holiday calendar effects (Easter/Diwali) shifting year-over-year dates cleanly."
+questions:
+  - id: "timeseries-arima-ets-q1"
+    type: "mcq"
+    prompt: "Why do time series pipelines apply log transform before seasonal differencing when variance grows with series magnitude?"
+    options:
+      - "Logs stabilize multiplicative variance into homoscedastic additive residuals"
+      - "Logs increase training speed 100x"
+      - "Differencing cannot accept floats"
+      - "ARIMA requires negative outputs"
+    correctIndex: 0
+    explanation: "Box-Cox / log transformations stabilize heteroscedastic variance before modeling linear dynamics."
+  - id: "timeseries-arima-ets-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Time Series (Classical Time Series)?"
+    options:
+      - "Fitting plain ARIMA to untransformed series with strong multiplicative seasonality/trends fails badly."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Fitting plain ARIMA to untransformed series with strong multiplicative seasonality/trends fails badly."
+  - id: "timeseries-arima-ets-q3"
+    type: "mcq"
+    prompt: "Why does Classical Time Series matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Time Series pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Time Series pipelines."
+  - id: "timeseries-arima-ets-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Time Series?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Confusing autocorrelation (ACF, shows MA truncation) with partial autocorrelation (PACF, shows AR order)."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Confusing autocorrelation (ACF, shows MA truncation) with partial autocorrelation (PACF, shows AR order)."
+  - id: "timeseries-arima-ets-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Classical Time Series?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring holiday calendar effects (Easter/Diwali) shifting year-over-year dates cleanly."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring holiday calendar effects (Easter/Diwali) shifting year-over-year dates cleanly."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Classical Time Series: Stationarity, ETS, ARIMA & Seasonal Decomposition" layer="deep">
+Classical forecasting separates level, trend, and seasonality (STL/ETS) and uses differencing + AR/MA lags in ARIMA once unit-root non-stationarity is removed. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Time Series pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Differencing y_t - y_&#123;t-1&#125; stabilizes trending means, while log transforms stabilize variance proportional to level.
+
+$$
+(1 - \sum \phi_i B^i)(1 - B)^d y_t = (1 + \sum \theta_j B^j)\epsilon_t
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="timeseries-arima-ets.py">
+{`y = [10, 12, 15, 19]
+diff1 = [y[i] - y[i-1] for i in range(1, len(y))]
+print('diff1:', diff1)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Fitting plain ARIMA to untransformed series with strong multiplicative seasonality/trends fails badly.
+- Confusing autocorrelation (ACF, shows MA truncation) with partial autocorrelation (PACF, shows AR order).
+- Ignoring holiday calendar effects (Easter/Diwali) shifting year-over-year dates cleanly.
+
+## Further Reading
+
+- [Time Series Official Docs](https://otexts.com/fpp3/)

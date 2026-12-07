@@ -1,0 +1,102 @@
+---
+title: "High-Performance Pandas: Indexing, GroupBy, Windowing & Parquet"
+crispSummary: "Vectorized Pandas transforms, categorical dtypes, time-aware rolling windows, and Parquet pushdown predicates keep tabular ETL responsive."
+why_it_matters: "Essential numerical and algorithmic building block in Pandas workflows."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["Pandas"]
+prerequisites: []
+tags: ["note","pandas","python-libraries"]
+pointsToRemember:
+  - "Avoid: Using df.iterrows() loops over millions of rows instead of vectorized Series arithmetic or NumPy."
+  - "Avoid: Leaving string join keys as object dtype instead of category or pyarrow strings."
+  - "Avoid: Calling pd.merge without validating cardinality (validate='many_to_one') silently explodes row counts."
+questions:
+  - id: "pandas-eda-vectorization-q1"
+    type: "mcq"
+    prompt: "Which Pandas indexing pattern prevents SettingWithCopyWarning and silent bugs?"
+    options:
+      - "df[df.x > 0]['y'] = 1"
+      - "df.loc[df.x > 0, 'y'] = 1"
+      - "for i, row in df.iterrows(): row['y'] = 1"
+      - "df.iloc[:, :]['y'] = 1"
+    correctIndex: 1
+    explanation: "df.loc[row_sel, col] performs single-step indexing directly on the original DataFrame."
+  - id: "pandas-eda-vectorization-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Pandas (High-Performance Pandas)?"
+    options:
+      - "Using df.iterrows() loops over millions of rows instead of vectorized Series arithmetic or NumPy."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using df.iterrows() loops over millions of rows instead of vectorized Series arithmetic or NumPy."
+  - id: "pandas-eda-vectorization-q3"
+    type: "mcq"
+    prompt: "Why does High-Performance Pandas matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Essential numerical and algorithmic building block in Pandas workflows."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Essential numerical and algorithmic building block in Pandas workflows."
+  - id: "pandas-eda-vectorization-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Pandas?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Leaving string join keys as object dtype instead of category or pyarrow strings."
+      - "Checking upstream prerequisites like basic Python and linear algebra"
+    correctIndex: 2
+    explanation: "Always avoid: Leaving string join keys as object dtype instead of category or pyarrow strings."
+  - id: "pandas-eda-vectorization-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for High-Performance Pandas?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Calling pd.merge without validating cardinality (validate='many_to_one') silently explodes row counts."
+    correctIndex: 3
+    explanation: "Key safeguard: Calling pd.merge without validating cardinality (validate='many_to_one') silently explodes row counts."
+---
+## Concept & Intuition
+
+<TheoryBlock title="High-Performance Pandas: Indexing, GroupBy, Windowing & Parquet" layer="deep">
+Vectorized Pandas transforms, categorical dtypes, time-aware rolling windows, and Parquet pushdown predicates keep tabular ETL responsive. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+
+Essential numerical and algorithmic building block in Pandas workflows.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Chained assignment df[mask]['col'] = v mutates temporary copies; always use df.loc[mask, 'col'] = v.
+
+$$
+\text{Parquet Columnar Scan} \ll \text{CSV Row Parsing}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="pandas-eda-vectorization.py">
+{`import pandas as pd
+df = pd.DataFrame({'user': ['a', 'a', 'b'], 'val': [10, 20, 5]})
+print(df.groupby('user')['val'].mean().to_dict())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using df.iterrows() loops over millions of rows instead of vectorized Series arithmetic or NumPy.
+- Leaving string join keys as object dtype instead of category or pyarrow strings.
+- Calling pd.merge without validating cardinality (validate='many_to_one') silently explodes row counts.
+
+## Further Reading
+
+- [Pandas Documentation & Reference](https://pandas.pydata.org/docs/user_guide/enhancingperf.html)

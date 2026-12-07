@@ -1,0 +1,102 @@
+---
+title: "Simulation-Based Inference (SBI) & Neural Likelihood Ratios"
+crispSummary: "When complex simulators p(x | theta) have intractable analytic likelihoods, training a classifier separating (theta, x) ~ p(x|theta) from marginal (theta, x) ~ p(theta)p(x) recovers exact likelihood ratios via Bayes' rule!"
+why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Physics-ML"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","physics-ml","mathematics"]
+pointsToRemember:
+  - "Avoid: Using uncalibrated raw classifier logits or neural scores directly in likelihood ratios without calibration."
+  - "Avoid: Assuming classifier extrapolation holds outside simulation parameter prior support."
+  - "Avoid: Discarding event simulation weights cleanly when weighting cross-sections."
+questions:
+  - id: "hep-simulation-based-inference-q1"
+    type: "mcq"
+    prompt: "How does the Likelihood-Ratio Trick in Simulation-Based Inference convert binary classification into hypothesis likelihood ratios?"
+    options:
+      - "An optimal binary Bayes classifier output satisfies s*(x) / (1 - s*(x)) = p(x|H1) / p(x|H0)"
+      - "Cross-entropy computes MSE"
+      - "Classification removes prior theta"
+      - "Logistic outputs equal eigenvalues"
+    correctIndex: 0
+    explanation: "Odds ratio of optimal Bayes posterior probabilities equals exact density ratio p_1(x)/p_0(x) for equal priors."
+  - id: "hep-simulation-based-inference-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Physics-ML (Simulation-Based Inference (SBI) & Neural Likelihood Ratios)?"
+    options:
+      - "Using uncalibrated raw classifier logits or neural scores directly in likelihood ratios without calibration."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using uncalibrated raw classifier logits or neural scores directly in likelihood ratios without calibration."
+  - id: "hep-simulation-based-inference-q3"
+    type: "mcq"
+    prompt: "Why does Simulation-Based Inference (SBI) & Neural Likelihood Ratios matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Physics-ML practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+  - id: "hep-simulation-based-inference-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Physics-ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Assuming classifier extrapolation holds outside simulation parameter prior support."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Assuming classifier extrapolation holds outside simulation parameter prior support."
+  - id: "hep-simulation-based-inference-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Simulation-Based Inference (SBI) & Neural Likelihood Ratios?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Discarding event simulation weights cleanly when weighting cross-sections."
+    correctIndex: 3
+    explanation: "Key safeguard: Discarding event simulation weights cleanly when weighting cross-sections."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Simulation-Based Inference (SBI) & Neural Likelihood Ratios" layer="deep">
+When complex simulators p(x | theta) have intractable analytic likelihoods, training a classifier separating (theta, x) ~ p(x|theta) from marginal (theta, x) ~ p(theta)p(x) recovers exact likelihood ratios via Bayes' rule! Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Physics-ML practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Likelihood-ratio trick turns parameter inference in particle physics & cosmology cleanly into calibrated binary classification.
+
+$$
+r(x \mid \theta) = \frac{p(x \mid \theta)}{p_{\text{ref}}(x)} = \frac{\hat{s}(x, \theta)}{1 - \hat{s}(x, \theta)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="hep-simulation-based-inference.py">
+{`s = 0.8 # classifier score distinguishing signal/theta vs reference
+r = s / (1.0 - s)
+print('likelihood_ratio:', round(r, 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using uncalibrated raw classifier logits or neural scores directly in likelihood ratios without calibration.
+- Assuming classifier extrapolation holds outside simulation parameter prior support.
+- Discarding event simulation weights cleanly when weighting cross-sections.
+
+## Further Reading
+
+- [Physics-ML Reference](https://arxiv.org/abs/1911.01429)

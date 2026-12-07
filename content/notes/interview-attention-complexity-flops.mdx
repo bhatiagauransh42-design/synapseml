@@ -1,0 +1,101 @@
+---
+title: "Interview Math: Transformer Attention FLOPs, Parameters & Context Bottlenecks"
+crispSummary: "Compute budget per token scales ~6 N total params (2N forward + 4N backward); Self-attention costs O(L^2 d) quadratically vs linear O(L d^2) in MLP/QKV projections—crossing over once context L > ~6d."
+why_it_matters: "High-impact Interview Prep practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Interview Prep"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","interview-prep","deep-learning"]
+pointsToRemember:
+  - "Avoid: Confusing 2*N forward inference FLOPs with 6*N full forward+backward training FLOPs."
+  - "Avoid: Saying attention is always the dominant FLOP cost even on short L=512 sequences where 8*L*d^2 linear projections dominate."
+  - "Avoid: Forgetting KV cache only stores K and V (factor of 2, not 3 or 4)."
+questions:
+  - id: "interview-attention-complexity-flops-q1"
+    type: "mcq"
+    prompt: "For a sequence of length L and model hidden dim d (L << d, e.g., L=512, d=4096), which component uses more FLOPs in a Transformer layer?"
+    options:
+      - "The O(L * d^2) linear QKV/Out/FFN matrix projections dominate O(L^2 * d) attention scores cleanly"
+      - "SoftMax normalization"
+      - "The quadratic O(L^2 * d) QK^T attention map"
+      - "Positional addition"
+    correctIndex: 0
+    explanation: "Attention scores scale as 4*L^2*d while QKV+Out+FFN GEMMs scale ~24*L*d^2; quadratic attention only dominates once L exceeds several d."
+  - id: "interview-attention-complexity-flops-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Interview Prep (Interview Math)?"
+    options:
+      - "Confusing 2*N forward inference FLOPs with 6*N full forward+backward training FLOPs."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Confusing 2*N forward inference FLOPs with 6*N full forward+backward training FLOPs."
+  - id: "interview-attention-complexity-flops-q3"
+    type: "mcq"
+    prompt: "Why does Interview Math matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Interview Prep practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Interview Prep practice tested in production engineering and technical interviews."
+  - id: "interview-attention-complexity-flops-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Interview Prep?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Saying attention is always the dominant FLOP cost even on short L=512 sequences where 8*L*d^2 linear projections dominate."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Saying attention is always the dominant FLOP cost even on short L=512 sequences where 8*L*d^2 linear projections dominate."
+  - id: "interview-attention-complexity-flops-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Interview Math?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting KV cache only stores K and V (factor of 2, not 3 or 4)."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting KV cache only stores K and V (factor of 2, not 3 or 4)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Interview Math: Transformer Attention FLOPs, Parameters & Context Bottlenecks" layer="deep">
+Compute budget per token scales ~6 N total params (2N forward + 4N backward); Self-attention costs O(L^2 d) quadratically vs linear O(L d^2) in MLP/QKV projections—crossing over once context L &gt; ~6d. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Interview Prep practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+On-the-fly whiteboarding of attention FLOPs and KV-cache VRAM instantly impresses senior system interviewers.
+
+$$
+\text{Train FLOPs/step} \approx 6 \cdot N_{\text{params}} \cdot B_{\text{tokens}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-attention-complexity-flops.py">
+{`N_b = 70e9; tokens = 2e12
+print('train_flops:', f'{6 * N_b * tokens:.2e}')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Confusing 2*N forward inference FLOPs with 6*N full forward+backward training FLOPs.
+- Saying attention is always the dominant FLOP cost even on short L=512 sequences where 8*L*d^2 linear projections dominate.
+- Forgetting KV cache only stores K and V (factor of 2, not 3 or 4).
+
+## Further Reading
+
+- [Interview Prep Reference](https://kipp.ly/transformer-inference-arithmetic/)

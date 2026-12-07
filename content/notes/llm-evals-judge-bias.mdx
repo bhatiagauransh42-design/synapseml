@@ -1,0 +1,102 @@
+---
+title: "LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases"
+crispSummary: "Production AI relies on automated evaluation harnesses combining deterministic assertions (regex/SQL/code tests), golden regression datasets, and calibrated LLM judges."
+why_it_matters: "Core production skill for building, optimizing, and evaluating Evals systems."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["Evals"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","evals","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Deploying LLM judges without auditing against human expert agreement (Cohen's kappa)."
+  - "Avoid: Letting judges see verbose fluff and reward longer answers unfairly over concise correct answers."
+  - "Avoid: Using the exact same model family as both generator and unchecked sole judge (self-preference bias)."
+questions:
+  - id: "llm-evals-judge-bias-q1"
+    type: "mcq"
+    prompt: "How do you eliminate position bias when using an LLM-as-a-Judge to compare Candidate A vs Candidate B?"
+    options:
+      - "Evaluate both orderings (A, B) and (B, A) and treat ties as inconclusive unless wins hold consistently"
+      - "Use temperature=2.0"
+      - "Hide question text from the judge"
+      - "Compare embeddings only"
+    correctIndex: 0
+    explanation: "LLM judges frequently favor the first-presented option; symmetric position swapping cancels ordering artifacts."
+  - id: "llm-evals-judge-bias-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Evals (LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases)?"
+    options:
+      - "Deploying LLM judges without auditing against human expert agreement (Cohen's kappa)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Deploying LLM judges without auditing against human expert agreement (Cohen's kappa)."
+  - id: "llm-evals-judge-bias-q3"
+    type: "mcq"
+    prompt: "Why does LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating Evals systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating Evals systems."
+  - id: "llm-evals-judge-bias-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Evals?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Letting judges see verbose fluff and reward longer answers unfairly over concise correct answers."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Letting judges see verbose fluff and reward longer answers unfairly over concise correct answers."
+  - id: "llm-evals-judge-bias-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using the exact same model family as both generator and unchecked sole judge (self-preference bias)."
+    correctIndex: 3
+    explanation: "Key safeguard: Using the exact same model family as both generator and unchecked sole judge (self-preference bias)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases" layer="deep">
+Production AI relies on automated evaluation harnesses combining deterministic assertions (regex/SQL/code tests), golden regression datasets, and calibrated LLM judges. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating Evals systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Swapping A/B order and pinning integer rubrics eliminates position bias and verbosity bias in pairwise judge comparisons.
+
+$$
+\text{De-biased Win Rate} = \frac{1}{2}\big(\text{Judge}(A, B) + (1 - \text{Judge}(B, A))\big)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-evals-judge-bias.py">
+{`# Position bias check: only count win if consistent under (A, B) and swapped (B, A)
+win_ab, win_ba_flip = True, True
+print('consistent_win:', win_ab and win_ba_flip)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Deploying LLM judges without auditing against human expert agreement (Cohen's kappa).
+- Letting judges see verbose fluff and reward longer answers unfairly over concise correct answers.
+- Using the exact same model family as both generator and unchecked sole judge (self-preference bias).
+
+## Further Reading
+
+- [Evals Official Reference](https://platform.openai.com/docs/guides/evals)

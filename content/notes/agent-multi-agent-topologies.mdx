@@ -1,0 +1,101 @@
+---
+title: "Multi-Agent Patterns: Supervisor, Handoff, Swarm & Consensus Topologies"
+crispSummary: "Splitting bloated 30-tool monolith agents into focused specialists (e.g., Researcher, Coder, Verifier) isolates context windows and lets cheaper models run sub-tasks—using Supervisor routing or Peer handoffs."
+why_it_matters: "Key production engineering primitive for reliable Multi-Agent Systems pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Multi-Agent Systems"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","multi-agent-systems","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Spawn-explosion: nesting recursive subagents without clear termination contracts or shared state schema."
+  - "Avoid: Passing lossy paraphrased summaries instead of raw file paths/IDs across handoffs drops critical facts."
+  - "Avoid: Chaining 5 redundant agent hops where a single model call takes 1/5th the latency."
+questions:
+  - id: "agent-multi-agent-topologies-q1"
+    type: "mcq"
+    prompt: "What is the strongest systems engineering justification for splitting one monolithic agent into isolated subagents?"
+    options:
+      - "Isolating noisy intermediate tool outputs/contexts and scoping least-privilege tools per role"
+      - "Because single LLMs cannot process lists"
+      - "To guarantee zero latency"
+      - "To eliminate system prompts"
+    correctIndex: 0
+    explanation: "Context isolation prevents irrelevant search/debug logs from polluting main planning context while limiting destructive tool permissions."
+  - id: "agent-multi-agent-topologies-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Multi-Agent Systems (Multi-Agent Patterns)?"
+    options:
+      - "Spawn-explosion: nesting recursive subagents without clear termination contracts or shared state schema."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Spawn-explosion: nesting recursive subagents without clear termination contracts or shared state schema."
+  - id: "agent-multi-agent-topologies-q3"
+    type: "mcq"
+    prompt: "Why does Multi-Agent Patterns matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Multi-Agent Systems pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Multi-Agent Systems pipelines."
+  - id: "agent-multi-agent-topologies-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Multi-Agent Systems?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Passing lossy paraphrased summaries instead of raw file paths/IDs across handoffs drops critical facts."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Passing lossy paraphrased summaries instead of raw file paths/IDs across handoffs drops critical facts."
+  - id: "agent-multi-agent-topologies-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Multi-Agent Patterns?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Chaining 5 redundant agent hops where a single model call takes 1/5th the latency."
+    correctIndex: 3
+    explanation: "Key safeguard: Chaining 5 redundant agent hops where a single model call takes 1/5th the latency."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Multi-Agent Patterns: Supervisor, Handoff, Swarm & Consensus Topologies" layer="deep">
+Splitting bloated 30-tool monolith agents into focused specialists (e.g., Researcher, Coder, Verifier) isolates context windows and lets cheaper models run sub-tasks—using Supervisor routing or Peer handoffs. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Multi-Agent Systems pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Use subagents primarily when context isolation or specialized tool boundaries truly help—not merely for org-chart roleplay.
+
+$$
+\text{Supervisor} \longleftrightarrow \{\text{Specialist}_1, \dots, \text{Specialist}_k\}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-multi-agent-topologies.py">
+{`workers = {'researcher': 'read-only', 'coder': 'write', 'verifier': 'tests'}
+print('roles:', list(workers.keys()))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Spawn-explosion: nesting recursive subagents without clear termination contracts or shared state schema.
+- Passing lossy paraphrased summaries instead of raw file paths/IDs across handoffs drops critical facts.
+- Chaining 5 redundant agent hops where a single model call takes 1/5th the latency.
+
+## Further Reading
+
+- [Multi-Agent Systems Official Docs](https://langchain-ai.github.io/langgraph/concepts/multi_agent/)

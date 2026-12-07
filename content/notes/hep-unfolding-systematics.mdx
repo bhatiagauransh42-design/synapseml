@@ -1,0 +1,100 @@
+---
+title: "Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods"
+crispSummary: "Real detector physics models must propagate systematic calibration uncertainties cleanly using parameterized nuisance parameters (nu) and uncertainty-aware / pivoted classifiers."
+why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Physics-ML"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","physics-ml","mathematics"]
+pointsToRemember:
+  - "Avoid: Treating statistical Monte Carlo error alone as total uncertainty while omitting large systematic shifts."
+  - "Avoid: Tuning decision cuts strictly on central nominal MC samples where jet energy scale shifts spike false signals."
+  - "Avoid: Ignoring asymmetric +/- 1-sigma systematic interpolation templates in fits."
+questions:
+  - id: "hep-unfolding-systematics-q1"
+    type: "mcq"
+    prompt: "Why incorporate systematic nuisance parameters into HEP ML objectives or profile likelihood fits?"
+    options:
+      - "Prevents classifiers from exploiting poorly modeled detector calibration quirks and ensures calibrated uncertainty bounds"
+      - "Eliminates the need for real data"
+      - "Turns non-convex losses convex"
+      - "Speeds up PyTorch DataLoader"
+    correctIndex: 0
+    explanation: "Robust statistical inference requires profiling over detector systematics rather than relying strictly on idealized simulations."
+  - id: "hep-unfolding-systematics-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Physics-ML (Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods)?"
+    options:
+      - "Treating statistical Monte Carlo error alone as total uncertainty while omitting large systematic shifts."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Treating statistical Monte Carlo error alone as total uncertainty while omitting large systematic shifts."
+  - id: "hep-unfolding-systematics-q3"
+    type: "mcq"
+    prompt: "Why does Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Physics-ML practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+  - id: "hep-unfolding-systematics-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Physics-ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Tuning decision cuts strictly on central nominal MC samples where jet energy scale shifts spike false signals."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Tuning decision cuts strictly on central nominal MC samples where jet energy scale shifts spike false signals."
+  - id: "hep-unfolding-systematics-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring asymmetric +/- 1-sigma systematic interpolation templates in fits."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring asymmetric +/- 1-sigma systematic interpolation templates in fits."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods" layer="deep">
+Real detector physics models must propagate systematic calibration uncertainties cleanly using parameterized nuisance parameters (nu) and uncertainty-aware / pivoted classifiers. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Physics-ML practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Training pivoted adversaries or parameter-conditioned networks prevents models from cheating via poorly calibrated systematic features.
+
+$$
+\lambda(\mu) = \frac{\max_{\nu} L(\mu, \nu)}{\max_{\mu, \nu} L(\mu, \nu)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="hep-unfolding-systematics.py">
+{`print('Profile likelihood ratios profile over nuisance uncertainties nu conservatively')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Treating statistical Monte Carlo error alone as total uncertainty while omitting large systematic shifts.
+- Tuning decision cuts strictly on central nominal MC samples where jet energy scale shifts spike false signals.
+- Ignoring asymmetric +/- 1-sigma systematic interpolation templates in fits.
+
+## Further Reading
+
+- [Physics-ML Reference](https://pyhf.readthedocs.io/en/stable/)

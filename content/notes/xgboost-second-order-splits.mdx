@@ -1,0 +1,103 @@
+---
+title: "XGBoost: Second-Order Taylor Splits & Exact Sparsity Handling"
+crispSummary: "XGBoost fits regression trees to second-order loss curvature (gradient g_i and Hessian h_i), scoring candidate splits in closed form with explicit L2 leaf regularization lambda."
+why_it_matters: "Core algorithmic foundation within Ensembles spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Ensembles"]
+prerequisites: ["Linear Algebra & NumPy"]
+tags: ["note","ensembles","core-ml"]
+pointsToRemember:
+  - "Avoid: Imputing missing NaNs manually before XGBoost destroys its learned missing-direction split signal."
+  - "Avoid: Skipping early_stopping_rounds overfits iteration count quickly."
+  - "Avoid: Leaving tree_method='exact' on multi-million-row tables instead of 'hist'."
+questions:
+  - id: "xgboost-second-order-splits-q1"
+    type: "mcq"
+    prompt: "In XGBoost, what is the closed-form optimal leaf weight w*_j given gradient sum G_j, Hessian sum H_j, and L2 penalty lambda?"
+    options:
+      - "-G_j / (H_j + lambda)"
+      - "G_j * H_j"
+      - "-lambda / G_j"
+      - "-(G_j + H_j)"
+    correctIndex: 0
+    explanation: "Setting d/dw_j of [G_j w + 0.5 (H_j + lambda) w^2] = 0 gives w*_j = -G_j / (H_j + lambda)."
+  - id: "xgboost-second-order-splits-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Ensembles (XGBoost)?"
+    options:
+      - "Imputing missing NaNs manually before XGBoost destroys its learned missing-direction split signal."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Imputing missing NaNs manually before XGBoost destroys its learned missing-direction split signal."
+  - id: "xgboost-second-order-splits-q3"
+    type: "mcq"
+    prompt: "Why does XGBoost matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Ensembles spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Ensembles spanning theory and production implementation."
+  - id: "xgboost-second-order-splits-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Ensembles?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Skipping early_stopping_rounds overfits iteration count quickly."
+      - "Checking upstream prerequisites like Linear Algebra & NumPy"
+    correctIndex: 2
+    explanation: "Always avoid: Skipping early_stopping_rounds overfits iteration count quickly."
+  - id: "xgboost-second-order-splits-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for XGBoost?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Leaving tree_method='exact' on multi-million-row tables instead of 'hist'."
+    correctIndex: 3
+    explanation: "Key safeguard: Leaving tree_method='exact' on multi-million-row tables instead of 'hist'."
+---
+## Concept & Intuition
+
+<TheoryBlock title="XGBoost: Second-Order Taylor Splits & Exact Sparsity Handling" layer="deep">
+XGBoost fits regression trees to second-order loss curvature (gradient g_i and Hessian h_i), scoring candidate splits in closed form with explicit L2 leaf regularization lambda. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Ensembles spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Default branch directions for NaN values are learned per split directly from gain maximization.
+
+$$
+\text{Gain} = \frac{1}{2}\left[\frac{G_L^2}{H_L + \lambda} + \frac{G_R^2}{H_R + \lambda} - \frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="xgboost-second-order-splits.py">
+{`import numpy as np
+g, h, lam = -4.0, 2.0, 1.0
+w_leaf = -g / (h + lam)
+print('optimal_leaf_weight:', round(w_leaf, 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Imputing missing NaNs manually before XGBoost destroys its learned missing-direction split signal.
+- Skipping early_stopping_rounds overfits iteration count quickly.
+- Leaving tree_method='exact' on multi-million-row tables instead of 'hist'.
+
+## Further Reading
+
+- [Ensembles Reference](https://xgboost.readthedocs.io/en/stable/tutorials/model.html)

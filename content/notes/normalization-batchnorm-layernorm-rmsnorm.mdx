@@ -1,0 +1,103 @@
+---
+title: "Normalization Layers: BatchNorm vs LayerNorm vs RMSNorm"
+crispSummary: "BatchNorm normalizes across the mini-batch (creating train/eval mismatch and small-batch noise), whereas LayerNorm and faster RMSNorm normalize per token independently of batch size."
+why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Deep Learning"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","deep-learning","deep-learning"]
+pointsToRemember:
+  - "Avoid: Forgetting model.eval() leaves BatchNorm using noisy mini-batch stats instead of running averages."
+  - "Avoid: Putting LayerNorm after residual addition (Post-LN) without LR warmup causes gradient instability vs Pre-LN."
+  - "Avoid: Synchronizing BatchNorm across GPUs without SyncBatchNorm degrades distributed object detection."
+questions:
+  - id: "normalization-batchnorm-layernorm-rmsnorm-q1"
+    type: "mcq"
+    prompt: "What normalization computation does RMSNorm skip relative to standard LayerNorm?"
+    options:
+      - "Mean computation and subtraction (re-centering)"
+      - "Division by root mean square"
+      - "Learnable gamma scaling"
+      - "Epsilon stability offset"
+    correctIndex: 0
+    explanation: "RMSNorm normalizes solely by root-mean-square magnitude without subtracting mean or adding beta shift."
+  - id: "normalization-batchnorm-layernorm-rmsnorm-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Deep Learning (Normalization Layers)?"
+    options:
+      - "Forgetting model.eval() leaves BatchNorm using noisy mini-batch stats instead of running averages."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting model.eval() leaves BatchNorm using noisy mini-batch stats instead of running averages."
+  - id: "normalization-batchnorm-layernorm-rmsnorm-q3"
+    type: "mcq"
+    prompt: "Why does Normalization Layers matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+  - id: "normalization-batchnorm-layernorm-rmsnorm-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Deep Learning?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Putting LayerNorm after residual addition (Post-LN) without LR warmup causes gradient instability vs Pre-LN."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Putting LayerNorm after residual addition (Post-LN) without LR warmup causes gradient instability vs Pre-LN."
+  - id: "normalization-batchnorm-layernorm-rmsnorm-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Normalization Layers?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Synchronizing BatchNorm across GPUs without SyncBatchNorm degrades distributed object detection."
+    correctIndex: 3
+    explanation: "Key safeguard: Synchronizing BatchNorm across GPUs without SyncBatchNorm degrades distributed object detection."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Normalization Layers: BatchNorm vs LayerNorm vs RMSNorm" layer="deep">
+BatchNorm normalizes across the mini-batch (creating train/eval mismatch and small-batch noise), whereas LayerNorm and faster RMSNorm normalize per token independently of batch size. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+RMSNorm removes mean-recentering bias subtraction, cutting normalization overhead while matching LLM perplexity.
+
+$$
+\operatorname{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^d x_i^2 + \epsilon}} \odot \gamma
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="normalization-batchnorm-layernorm-rmsnorm.py">
+{`import numpy as np
+x = np.array([1.0, 2.0, 3.0])
+rms = np.sqrt(np.mean(x**2) + 1e-6)
+print('rmsnorm:', (x / rms).round(4).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Forgetting model.eval() leaves BatchNorm using noisy mini-batch stats instead of running averages.
+- Putting LayerNorm after residual addition (Post-LN) without LR warmup causes gradient instability vs Pre-LN.
+- Synchronizing BatchNorm across GPUs without SyncBatchNorm degrades distributed object detection.
+
+## Further Reading
+
+- [Deep Learning Reference](https://arxiv.org/abs/1910.07467)

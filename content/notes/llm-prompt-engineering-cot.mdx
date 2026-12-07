@@ -1,0 +1,101 @@
+---
+title: "Systematic Prompt Engineering: Decomposition, Few-Shot & Self-Consistency"
+crispSummary: "High-leverage prompting clarifies role constraints, provides diverse concrete input-output exemplars, decomposes multi-step reasoning cleanly, and avoids contradictory edge-case rules."
+why_it_matters: "Core production skill for building, optimizing, and evaluating Prompt Engineering systems."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Prompt Engineering"]
+prerequisites: ["Python","Deep Learning Basics"]
+tags: ["note","prompt-engineering","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Packing 50 conflicting 'NEVER do X' negative rules instead of positive clear examples confuses models."
+  - "Avoid: Tweaking phrasing heuristically without versioning prompts alongside fixed eval test cases."
+  - "Avoid: Injecting untrusted user documents directly into trusted system instruction slots."
+questions:
+  - id: "llm-prompt-engineering-cot-q1"
+    type: "mcq"
+    prompt: "How does Self-Consistency decoding boost reasoning accuracy over single greedy Chain-of-Thought?"
+    options:
+      - "Samples multiple diverse reasoning paths at temp > 0 and selects the majority-voted final answer"
+      - "Uses greedy temperature=0 with beam=1"
+      - "Prunes prompt exemplars automatically"
+      - "Finetunes LoRA weights inline"
+    correctIndex: 0
+    explanation: "Diverse reasoning chains marginalize away occasional single-path arithmetic slips via majority consensus."
+  - id: "llm-prompt-engineering-cot-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Prompt Engineering (Systematic Prompt Engineering)?"
+    options:
+      - "Packing 50 conflicting 'NEVER do X' negative rules instead of positive clear examples confuses models."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Packing 50 conflicting 'NEVER do X' negative rules instead of positive clear examples confuses models."
+  - id: "llm-prompt-engineering-cot-q3"
+    type: "mcq"
+    prompt: "Why does Systematic Prompt Engineering matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core production skill for building, optimizing, and evaluating Prompt Engineering systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core production skill for building, optimizing, and evaluating Prompt Engineering systems."
+  - id: "llm-prompt-engineering-cot-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Prompt Engineering?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Tweaking phrasing heuristically without versioning prompts alongside fixed eval test cases."
+      - "Checking upstream prerequisites like Python"
+    correctIndex: 2
+    explanation: "Always avoid: Tweaking phrasing heuristically without versioning prompts alongside fixed eval test cases."
+  - id: "llm-prompt-engineering-cot-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Systematic Prompt Engineering?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Injecting untrusted user documents directly into trusted system instruction slots."
+    correctIndex: 3
+    explanation: "Key safeguard: Injecting untrusted user documents directly into trusted system instruction slots."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Systematic Prompt Engineering: Decomposition, Few-Shot & Self-Consistency" layer="deep">
+High-leverage prompting clarifies role constraints, provides diverse concrete input-output exemplars, decomposes multi-step reasoning cleanly, and avoids contradictory edge-case rules. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+
+Core production skill for building, optimizing, and evaluating Prompt Engineering systems.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Majority voting over sampled reasoning trajectories improves accuracy robustly on verifiable math/logic tasks.
+
+$$
+\text{Self-Consistency}: \arg\max_y \sum_{m=1}^M \mathbf{1}(\text{extract}(r_m) = y)
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="llm-prompt-engineering-cot.py">
+{`votes = ['42', '42', '41', '42']
+print('majority:', max(set(votes), key=votes.count))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Packing 50 conflicting 'NEVER do X' negative rules instead of positive clear examples confuses models.
+- Tweaking phrasing heuristically without versioning prompts alongside fixed eval test cases.
+- Injecting untrusted user documents directly into trusted system instruction slots.
+
+## Further Reading
+
+- [Prompt Engineering Official Reference](https://www.anthropic.com/engineering/building-effective-agents)

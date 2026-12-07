@@ -1,0 +1,104 @@
+---
+title: "Physics-Informed Features: Four-Momentum Conservation & Invariant Mass"
+crispSummary: "Incorporating exact special-relativity symmetries—invariant mass M^2 = E^2 - ||p||^2 and boost invariance—gives classifiers high signal/background discrimination while avoiding spurious detector coordinate correlations."
+why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Physics-ML"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","physics-ml","mathematics"]
+pointsToRemember:
+  - "Avoid: Allowing classifiers to see absolute calorimeter phi coordinates leaks detector sector dead-zones instead of true physics."
+  - "Avoid: Computing sculpted invariant mass correlations (mass-sculpting) destroys flat sideband background estimation (use adversary/decorrelated loss)."
+  - "Avoid: Mixing units (MeV vs GeV) between Monte Carlo samples and collision datasets."
+questions:
+  - id: "hep-lorentz-invariance-features-q1"
+    type: "mcq"
+    prompt: "Why is 'mass sculpting' dangerous when training a boosted-jet classifier over invariant-mass sidebands?"
+    options:
+      - "If classifier scores correlate strongly with jet mass m_J, cutting on score creates fake bump peaks inside background distributions"
+      - "It increases float32 RAM"
+      - "It forces zero momentum"
+      - "It deletes QCD jets"
+    correctIndex: 0
+    explanation: "Standard ABCD/bump-hunt background fits assume smooth mass shapes; sculpting mimics synthetic signal peaks."
+  - id: "hep-lorentz-invariance-features-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Physics-ML (Physics-Informed Features)?"
+    options:
+      - "Allowing classifiers to see absolute calorimeter phi coordinates leaks detector sector dead-zones instead of true physics."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Allowing classifiers to see absolute calorimeter phi coordinates leaks detector sector dead-zones instead of true physics."
+  - id: "hep-lorentz-invariance-features-q3"
+    type: "mcq"
+    prompt: "Why does Physics-Informed Features matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Physics-ML practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Physics-ML practice tested in production engineering and technical interviews."
+  - id: "hep-lorentz-invariance-features-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Physics-ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Computing sculpted invariant mass correlations (mass-sculpting) destroys flat sideband background estimation (use adversary/decorrelated loss)."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Computing sculpted invariant mass correlations (mass-sculpting) destroys flat sideband background estimation (use adversary/decorrelated loss)."
+  - id: "hep-lorentz-invariance-features-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Physics-Informed Features?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Mixing units (MeV vs GeV) between Monte Carlo samples and collision datasets."
+    correctIndex: 3
+    explanation: "Key safeguard: Mixing units (MeV vs GeV) between Monte Carlo samples and collision datasets."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Physics-Informed Features: Four-Momentum Conservation & Invariant Mass" layer="deep">
+Incorporating exact special-relativity symmetries—invariant mass M^2 = E^2 - ||p||^2 and boost invariance—gives classifiers high signal/background discrimination while avoiding spurious detector coordinate correlations. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Physics-ML practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Using rotationally invariant pairwise Delta-R and relative pT fractions stabilizes neural taggers across collider runs.
+
+$$
+m_{\text{inv}}^2 = (E_1 + E_2)^2 - \|\vec{p}_1 + \vec{p}_2\|_2^2
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="hep-lorentz-invariance-features.py">
+{`import math
+# Two massless photons: m^2 = 2 * pt1 * pt2 * (cosh(deta) - cos(dphi))
+pt1, pt2, deta, dphi = 60.0, 55.0, 0.5, 2.8
+m2 = 2 * pt1 * pt2 * (math.cosh(deta) - math.cos(dphi))
+print('diphoton_mass_gev:', round(math.sqrt(m2), 2))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Allowing classifiers to see absolute calorimeter phi coordinates leaks detector sector dead-zones instead of true physics.
+- Computing sculpted invariant mass correlations (mass-sculpting) destroys flat sideband background estimation (use adversary/decorrelated loss).
+- Mixing units (MeV vs GeV) between Monte Carlo samples and collision datasets.
+
+## Further Reading
+
+- [Physics-ML Reference](https://hsf-training.github.io/analysis-essentials/)

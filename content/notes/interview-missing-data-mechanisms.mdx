@@ -1,0 +1,102 @@
+---
+title: "Data Integrity Interview: MCAR, MAR, MNAR Missingness & Imputation Choice"
+crispSummary: "Always distinguish Missing Completely At Random (MCAR), Missing At Random (MAR: conditional on observed covariates), and Missing Not At Random (MNAR: value missingness itself carries signal, such as skipped sensitive income boxes!)."
+why_it_matters: "High-impact Feature Engineering practice tested in production engineering and technical interviews."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Feature Engineering"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","feature-engineering","core-ml"]
+pointsToRemember:
+  - "Avoid: Dropping rows with dropna() silently biases datasets when missingness correlates strongly with negative outcomes (MNAR)."
+  - "Avoid: Imputing mean without adding missingness indicator column erases valuable MNAR signal."
+  - "Avoid: Running KNNImputer or IterativeImputer before CV train/test splits leaks test distributions."
+questions:
+  - id: "interview-missing-data-mechanisms-q1"
+    type: "mcq"
+    prompt: "Suppose high-income applicants disproportionately leave the 'annual_income' field blank (MNAR). What imputation practice preserves this predictive signal?"
+    options:
+      - "Impute within training folds AND include a binary missing_annual_income indicator feature (or use tree native missingness)"
+      - "Drop every row with missing income"
+      - "Fill with test set mean"
+      - "Replace blanks with random strings"
+    correctIndex: 0
+    explanation: "Missingness indicator flags explicitly let downstream linear/neural models exploit MNAR structural non-response signal."
+  - id: "interview-missing-data-mechanisms-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Feature Engineering (Data Integrity Interview)?"
+    options:
+      - "Dropping rows with dropna() silently biases datasets when missingness correlates strongly with negative outcomes (MNAR)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Dropping rows with dropna() silently biases datasets when missingness correlates strongly with negative outcomes (MNAR)."
+  - id: "interview-missing-data-mechanisms-q3"
+    type: "mcq"
+    prompt: "Why does Data Integrity Interview matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Feature Engineering practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Feature Engineering practice tested in production engineering and technical interviews."
+  - id: "interview-missing-data-mechanisms-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Feature Engineering?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Imputing mean without adding missingness indicator column erases valuable MNAR signal."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Imputing mean without adding missingness indicator column erases valuable MNAR signal."
+  - id: "interview-missing-data-mechanisms-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Data Integrity Interview?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Running KNNImputer or IterativeImputer before CV train/test splits leaks test distributions."
+    correctIndex: 3
+    explanation: "Key safeguard: Running KNNImputer or IterativeImputer before CV train/test splits leaks test distributions."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Data Integrity Interview: MCAR, MAR, MNAR Missingness & Imputation Choice" layer="deep">
+Always distinguish Missing Completely At Random (MCAR), Missing At Random (MAR: conditional on observed covariates), and Missing Not At Random (MNAR: value missingness itself carries signal, such as skipped sensitive income boxes!). Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Feature Engineering practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+When data is MNAR, always append explicit binary missing-indicator flags alongside median/MICE/GBDT imputation so models preserve signal.
+
+$$
+\text{MNAR}: P(M \mid X_{\text{obs}}, X_{\text{miss}}) \neq P(M \mid X_{\text{obs}})
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-missing-data-mechanisms.py">
+{`vals = [10.0, None, 20.0]
+indicator = [1 if v is None else 0 for v in vals]
+print('missing_flags:', indicator)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Dropping rows with dropna() silently biases datasets when missingness correlates strongly with negative outcomes (MNAR).
+- Imputing mean without adding missingness indicator column erases valuable MNAR signal.
+- Running KNNImputer or IterativeImputer before CV train/test splits leaks test distributions.
+
+## Further Reading
+
+- [Feature Engineering Reference](https://scikit-learn.org/stable/modules/impute.html)

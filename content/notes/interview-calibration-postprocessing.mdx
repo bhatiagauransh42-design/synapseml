@@ -1,0 +1,103 @@
+---
+title: "Interview Deep Dive: Temperature Scaling, Isotonic Calibration & Expected Calibration Error"
+crispSummary: "Deep neural nets often achieve strong top-1 accuracy yet output severely overconfident softmax scores; post-hoc 1-parameter Temperature Scaling T > 1 smooths logits preserving argmax accuracy identically while slashing ECE."
+why_it_matters: "High-impact Evaluation practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["mathematics"]
+topics: ["Evaluation"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","evaluation","mathematics"]
+pointsToRemember:
+  - "Avoid: Fitting Temperature T on the training set (which has near-zero loss) instead of held-out validation logits!"
+  - "Avoid: Fitting unregularized Isotonic Regression on tiny 100-row validation sets causes overfit step jumps."
+  - "Avoid: Thinking Temperature Scaling changes classification argmax predictions (multiplying all logits by 1/T preserves exact ordering!)."
+questions:
+  - id: "interview-calibration-postprocessing-q1"
+    type: "mcq"
+    prompt: "Does applying post-hoc single-scalar Temperature Scaling z / T (T > 0) change a classifier's top-1 argmax accuracy?"
+    options:
+      - "Never; dividing all logits evenly by positive scalar T strictly preserves ranking order while calibrating softmax confidences"
+      - "Always flips top-1 predictions"
+      - "Only improves recall"
+      - "Requires retraining all layers"
+    correctIndex: 0
+    explanation: "Strict monotonic division by T > 0 cannot alter argmax class ordering, giving safe free calibration."
+  - id: "interview-calibration-postprocessing-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Evaluation (Interview Deep Dive)?"
+    options:
+      - "Fitting Temperature T on the training set (which has near-zero loss) instead of held-out validation logits!"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Fitting Temperature T on the training set (which has near-zero loss) instead of held-out validation logits!"
+  - id: "interview-calibration-postprocessing-q3"
+    type: "mcq"
+    prompt: "Why does Interview Deep Dive matter across mathematics workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Evaluation practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Evaluation practice tested in production engineering and technical interviews."
+  - id: "interview-calibration-postprocessing-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Evaluation?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Fitting unregularized Isotonic Regression on tiny 100-row validation sets causes overfit step jumps."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Fitting unregularized Isotonic Regression on tiny 100-row validation sets causes overfit step jumps."
+  - id: "interview-calibration-postprocessing-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Interview Deep Dive?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Thinking Temperature Scaling changes classification argmax predictions (multiplying all logits by 1/T preserves exact ordering!)."
+    correctIndex: 3
+    explanation: "Key safeguard: Thinking Temperature Scaling changes classification argmax predictions (multiplying all logits by 1/T preserves exact ordering!)."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Interview Deep Dive: Temperature Scaling, Isotonic Calibration & Expected Calibration Error" layer="deep">
+Deep neural nets often achieve strong top-1 accuracy yet output severely overconfident softmax scores; post-hoc 1-parameter Temperature Scaling T &gt; 1 smooths logits preserving argmax accuracy identically while slashing ECE. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Evaluation practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Isotonic regression fits arbitrary non-decreasing piecewise-constant curves when miscalibration is non-monotonic (needs &gt;= ~1k val rows).
+
+$$
+\hat{p} = \operatorname{softmax}(z / T), \quad T \text{ fitted on Val NLL}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-calibration-postprocessing.py">
+{`import numpy as np
+z = np.array([3.0, 1.0]); T = 2.0
+p_uncal = np.exp(z)/np.exp(z).sum(); p_cal = np.exp(z/T)/np.exp(z/T).sum()
+print('top_prob_before_after:', round(float(p_uncal[0]), 3), round(float(p_cal[0]), 3))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Fitting Temperature T on the training set (which has near-zero loss) instead of held-out validation logits!
+- Fitting unregularized Isotonic Regression on tiny 100-row validation sets causes overfit step jumps.
+- Thinking Temperature Scaling changes classification argmax predictions (multiplying all logits by 1/T preserves exact ordering!).
+
+## Further Reading
+
+- [Evaluation Reference](https://arxiv.org/abs/1706.04599)

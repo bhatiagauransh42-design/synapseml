@@ -1,0 +1,101 @@
+---
+title: "Production SLAs: TTFT, Inter-Token Latency (ITL) & Concurrency Modeling"
+crispSummary: "Interactive streaming UX splits latency cleanly into Time-To-First-Token (TTFT, prefill compute-bound) and Inter-Token Latency (ITL, decode memory-bandwidth-bound); measure P95/P99 rather than deceptive averages."
+why_it_matters: "High-impact Serving practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["Serving"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","serving","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Reporting mean latency while P99 exceeds SLA timeouts 10x."
+  - "Avoid: Returning non-streaming synchronous HTTP responses on 10-second agent workflows risks gateway timeouts."
+  - "Avoid: Caching only exact strings instead of normalized/prefix caches misses repeated system prompts."
+questions:
+  - id: "mlops-latency-ttft-itl-q1"
+    type: "mcq"
+    prompt: "Which metric captures prefill compute delay before the user sees the very first streamed token?"
+    options:
+      - "ITL (Inter-Token Latency)"
+      - "TTFT (Time-To-First-Token)"
+      - "Perplexity"
+      - "Batch Throughput"
+    correctIndex: 1
+    explanation: "TTFT measures queueing + prompt prefill time until token #1 starts streaming."
+  - id: "mlops-latency-ttft-itl-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Serving (Production SLAs)?"
+    options:
+      - "Reporting mean latency while P99 exceeds SLA timeouts 10x."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Reporting mean latency while P99 exceeds SLA timeouts 10x."
+  - id: "mlops-latency-ttft-itl-q3"
+    type: "mcq"
+    prompt: "Why does Production SLAs matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Serving practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Serving practice tested in production engineering and technical interviews."
+  - id: "mlops-latency-ttft-itl-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Serving?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Returning non-streaming synchronous HTTP responses on 10-second agent workflows risks gateway timeouts."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Returning non-streaming synchronous HTTP responses on 10-second agent workflows risks gateway timeouts."
+  - id: "mlops-latency-ttft-itl-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Production SLAs?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Caching only exact strings instead of normalized/prefix caches misses repeated system prompts."
+    correctIndex: 3
+    explanation: "Key safeguard: Caching only exact strings instead of normalized/prefix caches misses repeated system prompts."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Production SLAs: TTFT, Inter-Token Latency (ITL) & Concurrency Modeling" layer="deep">
+Interactive streaming UX splits latency cleanly into Time-To-First-Token (TTFT, prefill compute-bound) and Inter-Token Latency (ITL, decode memory-bandwidth-bound); measure P95/P99 rather than deceptive averages. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Serving practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Tail amplification in fan-out parallel calls scales P(all K &lt; S) = 0.99^K, eroding system P99 rapidly.
+
+$$
+T_{\text{total}} = \text{Queue} + \text{TTFT} + (N_{\text{out}} - 1)\cdot \text{ITL}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-latency-ttft-itl.py">
+{`ttft_ms, itl_ms, n_out = 180, 18, 200
+print('total_stream_s:', round((ttft_ms + (n_out-1)*itl_ms) / 1000, 2))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Reporting mean latency while P99 exceeds SLA timeouts 10x.
+- Returning non-streaming synchronous HTTP responses on 10-second agent workflows risks gateway timeouts.
+- Caching only exact strings instead of normalized/prefix caches misses repeated system prompts.
+
+## Further Reading
+
+- [Serving Reference](https://huyenchip.com/)

@@ -1,0 +1,103 @@
+---
+title: "Competition Debugging: Leak Audits, Seed Stability & Metric Alignment"
+crispSummary: "Whenever local CV scores jump suspiciously high (>0.99 AUC immediately), halt and audit for group duplicates, target leakage, unaligned ID ordering, and exact competition evaluation metric parity."
+why_it_matters: "High-impact Kaggle practice tested in production engineering and technical interviews."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["core-ml"]
+topics: ["Kaggle"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","kaggle","core-ml"]
+pointsToRemember:
+  - "Avoid: Training MSE directly on skewed targets when the competition scores RMSLE or MAPE."
+  - "Avoid: Ignoring repeated entity IDs shared between random CV folds (use StratifiedGroupKFold)."
+  - "Avoid: Blending unstable fold predictions without saving exact fold indices cleanly."
+questions:
+  - id: "kaggle-tabular-leakage-audit-q1"
+    type: "mcq"
+    prompt: "How do you train standard XGBoost/LightGBM MSE cleanly to optimize a competition scored on RMSLE?"
+    options:
+      - "Train on transformed target z = log1p(y) using MSE, then invert predictions via expm1(z_hat) bounded >= 0"
+      - "Square all features"
+      - "Switch to classification accuracy"
+      - "Divide labels by max(y)"
+    correctIndex: 0
+    explanation: "MSE on log(1+y) mathematically equals squared logarithmic error, guaranteeing exact RMSLE alignment."
+  - id: "kaggle-tabular-leakage-audit-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Kaggle (Competition Debugging)?"
+    options:
+      - "Training MSE directly on skewed targets when the competition scores RMSLE or MAPE."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Training MSE directly on skewed targets when the competition scores RMSLE or MAPE."
+  - id: "kaggle-tabular-leakage-audit-q3"
+    type: "mcq"
+    prompt: "Why does Competition Debugging matter across core-ml workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Kaggle practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Kaggle practice tested in production engineering and technical interviews."
+  - id: "kaggle-tabular-leakage-audit-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Kaggle?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Ignoring repeated entity IDs shared between random CV folds (use StratifiedGroupKFold)."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Ignoring repeated entity IDs shared between random CV folds (use StratifiedGroupKFold)."
+  - id: "kaggle-tabular-leakage-audit-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Competition Debugging?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Blending unstable fold predictions without saving exact fold indices cleanly."
+    correctIndex: 3
+    explanation: "Key safeguard: Blending unstable fold predictions without saving exact fold indices cleanly."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Competition Debugging: Leak Audits, Seed Stability & Metric Alignment" layer="deep">
+Whenever local CV scores jump suspiciously high (&gt;0.99 AUC immediately), halt and audit for group duplicates, target leakage, unaligned ID ordering, and exact competition evaluation metric parity. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Kaggle practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Training directly on transformed log1p(y) under MSE aligns gradient descent exactly with Kaggle RMSLE evaluations.
+
+$$
+\text{Loss}_{\text{train}} \approx \text{Metric}_{\text{competition}} \quad (\text{e.g., RMSLE on } \log(1+y))
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="kaggle-tabular-leakage-audit.py">
+{`import numpy as np
+y = np.array([10.0, 100.0])
+y_log = np.log1p(y)
+print('expm1_roundtrip:', np.expm1(y_log).tolist())`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Training MSE directly on skewed targets when the competition scores RMSLE or MAPE.
+- Ignoring repeated entity IDs shared between random CV folds (use StratifiedGroupKFold).
+- Blending unstable fold predictions without saving exact fold indices cleanly.
+
+## Further Reading
+
+- [Kaggle Reference](https://www.kaggle.com/learn/intermediate-machine-learning)

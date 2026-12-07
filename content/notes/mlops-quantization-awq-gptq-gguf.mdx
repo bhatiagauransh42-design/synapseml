@@ -1,0 +1,102 @@
+---
+title: "Inference Quantization: PTQ, AWQ Activation-Aware Weight Quant & GGUF"
+crispSummary: "Quantizing LLM weights from FP16 to INT4/FP8 cuts VRAM footprint ~3–4x and accelerates bandwidth-bound token generation; AWQ protects the ~1% salient weight channels scaled by activation magnitudes without retraining."
+why_it_matters: "High-impact Serving practice tested in production engineering and technical interviews."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["Serving"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","serving","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Using naive uniform absmax per-tensor INT4 quantization destroys accuracy cleanly (use per-group 128 + AWQ/GPTQ)."
+  - "Avoid: Quantizing a tiny 0.5B model too aggressively often hurts reasoning accuracy sharply compared to 70B models."
+  - "Avoid: Benchmarking quantized throughput without verifying downstream task evaluation regressions."
+questions:
+  - id: "mlops-quantization-awq-gptq-gguf-q1"
+    type: "mcq"
+    prompt: "What core insight lets AWQ preserve near-FP16 LLM accuracy at 4-bit weights?"
+    options:
+      - "A tiny ~1% fraction of weight channels matching large activation magnitudes disproportionately preserves accuracy; protecting them via scaling slashes quantization loss"
+      - "Deletes 99% of weights"
+      - "Trains from scratch in INT4"
+      - "Converts layers to CPU only"
+    correctIndex: 0
+    explanation: "Scaling weight channels informed by calibration activation magnitudes avoids severe quantization error on salient channels."
+  - id: "mlops-quantization-awq-gptq-gguf-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Serving (Inference Quantization)?"
+    options:
+      - "Using naive uniform absmax per-tensor INT4 quantization destroys accuracy cleanly (use per-group 128 + AWQ/GPTQ)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using naive uniform absmax per-tensor INT4 quantization destroys accuracy cleanly (use per-group 128 + AWQ/GPTQ)."
+  - id: "mlops-quantization-awq-gptq-gguf-q3"
+    type: "mcq"
+    prompt: "Why does Inference Quantization matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Serving practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Serving practice tested in production engineering and technical interviews."
+  - id: "mlops-quantization-awq-gptq-gguf-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Serving?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Quantizing a tiny 0.5B model too aggressively often hurts reasoning accuracy sharply compared to 70B models."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Quantizing a tiny 0.5B model too aggressively often hurts reasoning accuracy sharply compared to 70B models."
+  - id: "mlops-quantization-awq-gptq-gguf-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Inference Quantization?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Benchmarking quantized throughput without verifying downstream task evaluation regressions."
+    correctIndex: 3
+    explanation: "Key safeguard: Benchmarking quantized throughput without verifying downstream task evaluation regressions."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Inference Quantization: PTQ, AWQ Activation-Aware Weight Quant & GGUF" layer="deep">
+Quantizing LLM weights from FP16 to INT4/FP8 cuts VRAM footprint ~3–4x and accelerates bandwidth-bound token generation; AWQ protects the ~1% salient weight channels scaled by activation magnitudes without retraining. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Serving practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Keep activation outliers / KV cache safely at FP8 or INT8 while compressing weight matrices cleanly to INT4.
+
+$$
+W_{\text{quant}} = \Delta \cdot \operatorname{round}\!\left(\frac{W}{\Delta}\right), \quad \text{AWQ scales salient } s_j
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-quantization-awq-gptq-gguf.py">
+{`# Weight footprint savings for 8B model
+params_b = 8
+print('fp16_gb:', params_b * 2, 'int4_awq_gb:', params_b * 0.5)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using naive uniform absmax per-tensor INT4 quantization destroys accuracy cleanly (use per-group 128 + AWQ/GPTQ).
+- Quantizing a tiny 0.5B model too aggressively often hurts reasoning accuracy sharply compared to 70B models.
+- Benchmarking quantized throughput without verifying downstream task evaluation regressions.
+
+## Further Reading
+
+- [Serving Reference](https://arxiv.org/abs/2306.00978)

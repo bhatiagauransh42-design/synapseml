@@ -1,0 +1,100 @@
+---
+title: "Speaker Diarization, Voice Embeddings & Neural Audio Codecs"
+crispSummary: "Speaker diarization partitions 'who spoke when' by clustering window x-vector/ECAPA-TDNN speaker embeddings via agglomerative/spectral clustering; modern neural TTS tokenizes waveforms with Residual Vector Quantization (RVQ)."
+why_it_matters: "Key production engineering primitive for reliable Speech & Audio pipelines."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Speech & Audio"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","speech-audio","deep-learning"]
+pointsToRemember:
+  - "Avoid: Running diarization on overlapping multi-speaker speech without overlap-aware permutation handling."
+  - "Avoid: Evaluating WER without Speaker-Attributed DER misses speaker confusion errors cleanly."
+  - "Avoid: Training neural TTS on noisy unnormalized room acoustics yields metallic artifacts."
+questions:
+  - id: "audio-diarization-tts-q1"
+    type: "mcq"
+    prompt: "What metric evaluates Speaker Diarization accuracy (counting false alarm, missed speech, and speaker confusion)?"
+    options:
+      - "BLEU"
+      - "DER (Diarization Error Rate)"
+      - "mAP"
+      - "Brier Score"
+    correctIndex: 1
+    explanation: "DER sums missed speech, false alarm speech, and speaker confusion durations normalized by total speech time."
+  - id: "audio-diarization-tts-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Speech & Audio (Speaker Diarization, Voice Embeddings & Neural Audio Codecs)?"
+    options:
+      - "Running diarization on overlapping multi-speaker speech without overlap-aware permutation handling."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Running diarization on overlapping multi-speaker speech without overlap-aware permutation handling."
+  - id: "audio-diarization-tts-q3"
+    type: "mcq"
+    prompt: "Why does Speaker Diarization, Voice Embeddings & Neural Audio Codecs matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Speech & Audio pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Speech & Audio pipelines."
+  - id: "audio-diarization-tts-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Speech & Audio?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Evaluating WER without Speaker-Attributed DER misses speaker confusion errors cleanly."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Evaluating WER without Speaker-Attributed DER misses speaker confusion errors cleanly."
+  - id: "audio-diarization-tts-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Speaker Diarization, Voice Embeddings & Neural Audio Codecs?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Training neural TTS on noisy unnormalized room acoustics yields metallic artifacts."
+    correctIndex: 3
+    explanation: "Key safeguard: Training neural TTS on noisy unnormalized room acoustics yields metallic artifacts."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Speaker Diarization, Voice Embeddings & Neural Audio Codecs" layer="deep">
+Speaker diarization partitions 'who spoke when' by clustering window x-vector/ECAPA-TDNN speaker embeddings via agglomerative/spectral clustering; modern neural TTS tokenizes waveforms with Residual Vector Quantization (RVQ). Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Speech & Audio pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Residual VQ codecs discretize continuous audio into layered coarse-to-fine codebooks compatible with Transformer language models.
+
+$$
+\text{Speech} \xrightarrow{\text{VAD + ECAPA Emb}} \text{Cluster} \implies \{\text{Speaker}_1, \dots, \text{Speaker}_K\}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="audio-diarization-tts.py">
+{`print('Speaker diarization combines VAD + fixed-dim embeddings + spectral clustering')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Running diarization on overlapping multi-speaker speech without overlap-aware permutation handling.
+- Evaluating WER without Speaker-Attributed DER misses speaker confusion errors cleanly.
+- Training neural TTS on noisy unnormalized room acoustics yields metallic artifacts.
+
+## Further Reading
+
+- [Speech & Audio Official Docs](https://huggingface.co/pyannote/speaker-diarization-3.1)

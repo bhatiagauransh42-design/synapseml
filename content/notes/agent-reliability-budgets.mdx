@@ -1,0 +1,101 @@
+---
+title: "Production Agent Reliability: Retries, Circuit Breakers & Cost Budgets"
+crispSummary: "Every agent execution thread needs strict step/token/dollar budgets, jittered exponential backoff on transient 429/5xx tool faults, and automatic escalation paths when confidence stalls."
+why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["Agentic AI"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","agentic-ai","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Retrying identical malformed non-transient arguments blindly without exponential backoff or spin detection."
+  - "Avoid: Allowing parallel fan-out subagents without sharing a unified parent dollar/token budget."
+  - "Avoid: Hiding latency waterfalls instead of instrumenting OpenTelemetry spans per tool & LLM call."
+questions:
+  - id: "agent-reliability-budgets-q1"
+    type: "mcq"
+    prompt: "How do production agent runtimes catch 'insanity loops' where an agent keeps invoking the exact same failing tool call?"
+    options:
+      - "Hash recent (tool, args) invocations and break/re-route if an identical failing call repeats consecutively"
+      - "Disable caching"
+      - "Increase max_tokens to 128k"
+      - "Drop error messages"
+    correctIndex: 0
+    explanation: "Loop/repeat detection halts deterministic spin cycles immediately and forces fallback or user escalation."
+  - id: "agent-reliability-budgets-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Agentic AI (Production Agent Reliability)?"
+    options:
+      - "Retrying identical malformed non-transient arguments blindly without exponential backoff or spin detection."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Retrying identical malformed non-transient arguments blindly without exponential backoff or spin detection."
+  - id: "agent-reliability-budgets-q3"
+    type: "mcq"
+    prompt: "Why does Production Agent Reliability matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable Agentic AI pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable Agentic AI pipelines."
+  - id: "agent-reliability-budgets-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Agentic AI?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Allowing parallel fan-out subagents without sharing a unified parent dollar/token budget."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Allowing parallel fan-out subagents without sharing a unified parent dollar/token budget."
+  - id: "agent-reliability-budgets-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Production Agent Reliability?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Hiding latency waterfalls instead of instrumenting OpenTelemetry spans per tool & LLM call."
+    correctIndex: 3
+    explanation: "Key safeguard: Hiding latency waterfalls instead of instrumenting OpenTelemetry spans per tool & LLM call."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Production Agent Reliability: Retries, Circuit Breakers & Cost Budgets" layer="deep">
+Every agent execution thread needs strict step/token/dollar budgets, jittered exponential backoff on transient 429/5xx tool faults, and automatic escalation paths when confidence stalls. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable Agentic AI pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Deduplicating identical repeated failing tool calls catches spin-loops in 2 iterations instead of exhausting all 25.
+
+$$
+\text{Budget}: \sum_t (\text{tokens}_{in} c_{in} + \text{tokens}_{out} c_{out}) \le B_{\max}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-reliability-budgets.py">
+{`seen_calls = set(); call = ('sql', 'SELECT 1')
+print('loop_detected:', call in seen_calls)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Retrying identical malformed non-transient arguments blindly without exponential backoff or spin detection.
+- Allowing parallel fan-out subagents without sharing a unified parent dollar/token budget.
+- Hiding latency waterfalls instead of instrumenting OpenTelemetry spans per tool & LLM call.
+
+## Further Reading
+
+- [Agentic AI Official Docs](https://huyenchip.com/2025/01/07/agents.html)

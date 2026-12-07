@@ -1,0 +1,102 @@
+---
+title: "Dataset Versioning & Reproducible DAGs with DVC & Object Storage"
+crispSummary: "Git handles kilobytes of code cleanly while struggling with gigabytes of parquet/images; DVC tracks tiny content-addressed hash pointers (.dvc) in git while storing deduplicated blobs in S3/R2."
+why_it_matters: "High-impact MLOps practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["MLOps"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","mlops","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Committing hundreds of megabytes of CSVs or checkpoints directly to Git bloats repo clone history permanently."
+  - "Avoid: Modifying mutable 'latest/train.parquet' blobs in place without content hashing breaks historical runs."
+  - "Avoid: Forgetting dvc.lock dependencies causes silent stale downstream feature caches."
+questions:
+  - id: "mlops-dvc-data-versioning-q1"
+    type: "mcq"
+    prompt: "How does DVC version multi-gigabyte training datasets cleanly alongside Git?"
+    options:
+      - "Commits lightweight metadata pointer files with content hashes to Git while syncing large binary blobs to remote S3/object storage"
+      - "Compresses MP4 videos inside .git/objects"
+      - "Replaces Python with C++"
+      - "Uploads datasets publicly by default"
+    correctIndex: 0
+    explanation: "Git tracks deterministic tiny pointer hashes while heavy storage stays safely out-of-band in remote object stores."
+  - id: "mlops-dvc-data-versioning-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying MLOps (Dataset Versioning & Reproducible DAGs with DVC & Object Storage)?"
+    options:
+      - "Committing hundreds of megabytes of CSVs or checkpoints directly to Git bloats repo clone history permanently."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Committing hundreds of megabytes of CSVs or checkpoints directly to Git bloats repo clone history permanently."
+  - id: "mlops-dvc-data-versioning-q3"
+    type: "mcq"
+    prompt: "Why does Dataset Versioning & Reproducible DAGs with DVC & Object Storage matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact MLOps practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact MLOps practice tested in production engineering and technical interviews."
+  - id: "mlops-dvc-data-versioning-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in MLOps?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Modifying mutable 'latest/train.parquet' blobs in place without content hashing breaks historical runs."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Modifying mutable 'latest/train.parquet' blobs in place without content hashing breaks historical runs."
+  - id: "mlops-dvc-data-versioning-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Dataset Versioning & Reproducible DAGs with DVC & Object Storage?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting dvc.lock dependencies causes silent stale downstream feature caches."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting dvc.lock dependencies causes silent stale downstream feature caches."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Dataset Versioning & Reproducible DAGs with DVC & Object Storage" layer="deep">
+Git handles kilobytes of code cleanly while struggling with gigabytes of parquet/images; DVC tracks tiny content-addressed hash pointers (.dvc) in git while storing deduplicated blobs in S3/R2. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact MLOps practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Rolling back a git commit cleanly restores exact code AND matching historical training dataset snapshot.
+
+$$
+\text{Git}: \text{train.parquet.dvc (SHA-256)} \longrightarrow \text{Remote S3/R2 Content Store}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-dvc-data-versioning.py">
+{`import hashlib
+raw = b'col1,col2\n1,2\n'
+print('dvc_style_hash:', hashlib.sha256(raw).hexdigest()[:12])`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Committing hundreds of megabytes of CSVs or checkpoints directly to Git bloats repo clone history permanently.
+- Modifying mutable 'latest/train.parquet' blobs in place without content hashing breaks historical runs.
+- Forgetting dvc.lock dependencies causes silent stale downstream feature caches.
+
+## Further Reading
+
+- [MLOps Reference](https://dvc.org/doc)

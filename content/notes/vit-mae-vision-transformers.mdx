@@ -1,0 +1,101 @@
+---
+title: "Vision Transformers (ViT) & Masked Autoencoders (MAE)"
+crispSummary: "ViT splits images into fixed P×P patch tokens processed identically to language tokens; Masked Autoencoders mask 75% of patches during self-supervised pretraining for rapid visual representation learning."
+why_it_matters: "Core algorithmic foundation within Computer Vision spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Computer Vision"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","computer-vision","deep-learning"]
+pointsToRemember:
+  - "Avoid: Evaluating ViT at new image resolution without 2D bicubic interpolation of positional embeddings."
+  - "Avoid: Training ViT from scratch on small 10k-image datasets without MixUp, CutMix, or pretrained backbones."
+  - "Avoid: Applying MAE masking ratio too low (e.g. 15% like BERT) lets pixel redundancy trivialize reconstruction."
+questions:
+  - id: "vit-mae-vision-transformers-q1"
+    type: "mcq"
+    prompt: "Why do Masked Autoencoders (MAE) mask ~75% of image patches compared to ~15% in BERT?"
+    options:
+      - "Spatial pixel redundancy in images is much higher than language; sparse masking prevents trivial local interpolation"
+      - "75% reduces CUDA thread count"
+      - "Images lack positional encodings"
+      - "MAE uses convolutions only"
+    correctIndex: 0
+    explanation: "Adjacent pixels correlate strongly, so aggressive 75% masking forces the encoder to learn global semantic structure."
+  - id: "vit-mae-vision-transformers-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Computer Vision (Vision Transformers (ViT) & Masked Autoencoders (MAE))?"
+    options:
+      - "Evaluating ViT at new image resolution without 2D bicubic interpolation of positional embeddings."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Evaluating ViT at new image resolution without 2D bicubic interpolation of positional embeddings."
+  - id: "vit-mae-vision-transformers-q3"
+    type: "mcq"
+    prompt: "Why does Vision Transformers (ViT) & Masked Autoencoders (MAE) matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Computer Vision spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Computer Vision spanning theory and production implementation."
+  - id: "vit-mae-vision-transformers-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Computer Vision?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Training ViT from scratch on small 10k-image datasets without MixUp, CutMix, or pretrained backbones."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Training ViT from scratch on small 10k-image datasets without MixUp, CutMix, or pretrained backbones."
+  - id: "vit-mae-vision-transformers-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Vision Transformers (ViT) & Masked Autoencoders (MAE)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Applying MAE masking ratio too low (e.g. 15% like BERT) lets pixel redundancy trivialize reconstruction."
+    correctIndex: 3
+    explanation: "Key safeguard: Applying MAE masking ratio too low (e.g. 15% like BERT) lets pixel redundancy trivialize reconstruction."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Vision Transformers (ViT) & Masked Autoencoders (MAE)" layer="deep">
+ViT splits images into fixed P×P patch tokens processed identically to language tokens; Masked Autoencoders mask 75% of patches during self-supervised pretraining for rapid visual representation learning. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Computer Vision spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+ViTs lack convolutional inductive locality biases, requiring stronger augmentations or pretraining data compared to ResNets on small sets.
+
+$$
+N_{\text{patches}} = \frac{H \cdot W}{P^2}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="vit-mae-vision-transformers.py">
+{`H, W, P = 224, 224, 16
+print('vit_tokens:', (H // P) * (W // P))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Evaluating ViT at new image resolution without 2D bicubic interpolation of positional embeddings.
+- Training ViT from scratch on small 10k-image datasets without MixUp, CutMix, or pretrained backbones.
+- Applying MAE masking ratio too low (e.g. 15% like BERT) lets pixel redundancy trivialize reconstruction.
+
+## Further Reading
+
+- [Computer Vision Reference](https://arxiv.org/abs/2010.11929)

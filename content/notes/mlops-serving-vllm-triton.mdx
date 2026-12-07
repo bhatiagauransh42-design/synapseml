@@ -1,0 +1,100 @@
+---
+title: "High-Throughput Serving: Continuous Batching, Triton & TensorRT-LLM"
+crispSummary: "Static request batching forces fast short generations to wait idle behind the slowest longest sequence in the batch; Continuous Iteration-Level Batching injects new requests seamlessly at every decoding token step."
+why_it_matters: "High-impact Serving practice tested in production engineering and technical interviews."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["Serving"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","serving","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Wrapping bare single-request HuggingFace model.generate() inside Flask/FastAPI instead of continuous batching engines (vLLM/TGI)."
+  - "Avoid: Ignoring OOM risks when concurrent requests spike KV-cache utilization simultaneously."
+  - "Avoid: Serving unquantized BF16 models on bandwidth-bound inference when FP8/AWQ cuts latency ~2x cleanly."
+questions:
+  - id: "mlops-serving-vllm-triton-q1"
+    type: "mcq"
+    prompt: "Why does iteration-level Continuous Batching outperform naive static batching in LLM serving?"
+    options:
+      - "Completed requests exit immediately and queued requests enter per decode step, eliminating idle padding waits behind long generations"
+      - "It forces all outputs to equal max_tokens"
+      - "It disables KV caching"
+      - "It uses CPU threads only"
+    correctIndex: 0
+    explanation: "Scheduling dynamically per token step avoids GPU bubbles waiting for the longest sequence in a batch to emit EOS."
+  - id: "mlops-serving-vllm-triton-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Serving (High-Throughput Serving)?"
+    options:
+      - "Wrapping bare single-request HuggingFace model.generate() inside Flask/FastAPI instead of continuous batching engines (vLLM/TGI)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Wrapping bare single-request HuggingFace model.generate() inside Flask/FastAPI instead of continuous batching engines (vLLM/TGI)."
+  - id: "mlops-serving-vllm-triton-q3"
+    type: "mcq"
+    prompt: "Why does High-Throughput Serving matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact Serving practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact Serving practice tested in production engineering and technical interviews."
+  - id: "mlops-serving-vllm-triton-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Serving?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Ignoring OOM risks when concurrent requests spike KV-cache utilization simultaneously."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Ignoring OOM risks when concurrent requests spike KV-cache utilization simultaneously."
+  - id: "mlops-serving-vllm-triton-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for High-Throughput Serving?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Serving unquantized BF16 models on bandwidth-bound inference when FP8/AWQ cuts latency ~2x cleanly."
+    correctIndex: 3
+    explanation: "Key safeguard: Serving unquantized BF16 models on bandwidth-bound inference when FP8/AWQ cuts latency ~2x cleanly."
+---
+## Concept & Intuition
+
+<TheoryBlock title="High-Throughput Serving: Continuous Batching, Triton & TensorRT-LLM" layer="deep">
+Static request batching forces fast short generations to wait idle behind the slowest longest sequence in the batch; Continuous Iteration-Level Batching injects new requests seamlessly at every decoding token step. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact Serving practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Chunked prefill prevents massive 16k-token prompt arrivals from stalling ongoing low-latency token decode streams.
+
+$$
+\text{Throughput}_{\text{continuous}} \approx 5\text{–}15\times \text{Throughput}_{\text{static batch}}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="mlops-serving-vllm-triton.py">
+{`print('Continuous iteration-level batching eliminates head-of-line padding stalls')`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Wrapping bare single-request HuggingFace model.generate() inside Flask/FastAPI instead of continuous batching engines (vLLM/TGI).
+- Ignoring OOM risks when concurrent requests spike KV-cache utilization simultaneously.
+- Serving unquantized BF16 models on bandwidth-bound inference when FP8/AWQ cuts latency ~2x cleanly.
+
+## Further Reading
+
+- [Serving Reference](https://docs.vllm.ai/en/latest/)

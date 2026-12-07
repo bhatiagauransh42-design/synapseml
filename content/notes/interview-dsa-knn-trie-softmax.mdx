@@ -1,0 +1,104 @@
+---
+title: "DSA for ML Coding: Numerical Log-Sum-Exp & Priority-Queue Cosine Top-k"
+crispSummary: "Coding interviews test numerically stable log-softmax using max subtraction (preventing exp(1000) = inf overflow) and exact Top-k similarity search using O(N log k) min-heaps cleanly."
+why_it_matters: "High-impact DSA for ML practice tested in production engineering and technical interviews."
+difficulty: "beginner"
+estimated_time: "15 min"
+last_updated: "2026-12-07"
+modules: ["python-libraries"]
+topics: ["DSA for ML"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","dsa-for-ml","python-libraries"]
+pointsToRemember:
+  - "Avoid: Calling np.exp(x) directly on logits [1000, 1001] overflows immediately to inf -> nan."
+  - "Avoid: Returning full O(N log N) sorted array when only top k items are needed."
+  - "Avoid: Forgetting zero-vector division guards (eps=1e-12) in cosine similarity."
+questions:
+  - id: "interview-dsa-knn-trie-softmax-q1"
+    type: "mcq"
+    prompt: "Why does subtracting max(x) from every logit before exp() keep Softmax outputs mathematically unchanged yet prevent NaN?"
+    options:
+      - "A common additive constant c inside exp(x_i - c) multiplies numerator and denominator identically by e^-c, cancelling out while bounding max exponent <= 0"
+      - "It shifts output probabilities up"
+      - "It enforces ReLU positivity"
+      - "It removes division by sum"
+    correctIndex: 0
+    explanation: "exp(x_i - m) / sum exp(x_j - m) = e^-m exp(x_i) / (e^-m sum exp(x_j)) = softmax(x) with zero overflow risk."
+  - id: "interview-dsa-knn-trie-softmax-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying DSA for ML (DSA for ML Coding)?"
+    options:
+      - "Calling np.exp(x) directly on logits [1000, 1001] overflows immediately to inf -> nan."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Calling np.exp(x) directly on logits [1000, 1001] overflows immediately to inf -> nan."
+  - id: "interview-dsa-knn-trie-softmax-q3"
+    type: "mcq"
+    prompt: "Why does DSA for ML Coding matter across python-libraries workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact DSA for ML practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact DSA for ML practice tested in production engineering and technical interviews."
+  - id: "interview-dsa-knn-trie-softmax-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in DSA for ML?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Returning full O(N log N) sorted array when only top k items are needed."
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Returning full O(N log N) sorted array when only top k items are needed."
+  - id: "interview-dsa-knn-trie-softmax-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for DSA for ML Coding?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting zero-vector division guards (eps=1e-12) in cosine similarity."
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting zero-vector division guards (eps=1e-12) in cosine similarity."
+---
+## Concept & Intuition
+
+<TheoryBlock title="DSA for ML Coding: Numerical Log-Sum-Exp & Priority-Queue Cosine Top-k" layer="deep">
+Coding interviews test numerically stable log-softmax using max subtraction (preventing exp(1000) = inf overflow) and exact Top-k similarity search using O(N log k) min-heaps cleanly. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact DSA for ML practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Subtracting m guarantees largest exponent is e^0 = 1.0, preventing float overflow while remaining exact for gradient backprop.
+
+$$
+\log \sum_i e^{x_i} = m + \log \sum_i e^{x_i - m}, \quad m = \max_i x_i
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-dsa-knn-trie-softmax.py">
+{`import numpy as np
+x = np.array([1000.0, 1001.0, 999.0])
+m = x.max()
+lse = m + np.log(np.sum(np.exp(x - m)))
+print('stable_lse:', round(float(lse), 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Calling np.exp(x) directly on logits [1000, 1001] overflows immediately to inf -&gt; nan.
+- Returning full O(N log N) sorted array when only top k items are needed.
+- Forgetting zero-vector division guards (eps=1e-12) in cosine similarity.
+
+## Further Reading
+
+- [DSA for ML Reference](https://numpy.org/doc/stable/)

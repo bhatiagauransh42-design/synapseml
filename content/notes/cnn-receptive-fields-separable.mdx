@@ -1,0 +1,102 @@
+---
+title: "Convolutions, Receptive Fields, Dilations & Depthwise Separable Convs"
+crispSummary: "2D convolutions enforce spatial translation equivariance and weight sharing; stacking k=3 kernels achieves larger receptive fields with fewer parameters, while depthwise-separable layers cut FLOPs ~8x."
+why_it_matters: "Core algorithmic foundation within Computer Vision spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Computer Vision"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","computer-vision","deep-learning"]
+pointsToRemember:
+  - "Avoid: Using huge 7x7 kernels blindly instead of three stacked 3x3 layers (49 vs 27 params/channel, more nonlinearities)."
+  - "Avoid: Checkerboard artifacts from strided transposed convolutions instead of bilinear resize + 3x3 conv."
+  - "Avoid: Ignoring padding border bias on dense semantic segmentation maps."
+questions:
+  - id: "cnn-receptive-fields-separable-q1"
+    type: "mcq"
+    prompt: "Roughly how much compute does replacing a standard 3x3 convolution with a depthwise + 1x1 pointwise separable convolution save (for large C_out)?"
+    options:
+      - "~2x"
+      - "~8–9x reduction (1/9 + 1/C_out)"
+      - "No savings"
+      - "Increases compute 3x"
+    correctIndex: 1
+    explanation: "Depthwise filters compute 1 spatial kernel per channel and 1x1 pointwise mixes channels, shrinking FLOPs to ~1/9th."
+  - id: "cnn-receptive-fields-separable-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Computer Vision (Convolutions, Receptive Fields, Dilations & Depthwise Separable Convs)?"
+    options:
+      - "Using huge 7x7 kernels blindly instead of three stacked 3x3 layers (49 vs 27 params/channel, more nonlinearities)."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using huge 7x7 kernels blindly instead of three stacked 3x3 layers (49 vs 27 params/channel, more nonlinearities)."
+  - id: "cnn-receptive-fields-separable-q3"
+    type: "mcq"
+    prompt: "Why does Convolutions, Receptive Fields, Dilations & Depthwise Separable Convs matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Computer Vision spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Computer Vision spanning theory and production implementation."
+  - id: "cnn-receptive-fields-separable-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Computer Vision?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Checkerboard artifacts from strided transposed convolutions instead of bilinear resize + 3x3 conv."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Checkerboard artifacts from strided transposed convolutions instead of bilinear resize + 3x3 conv."
+  - id: "cnn-receptive-fields-separable-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Convolutions, Receptive Fields, Dilations & Depthwise Separable Convs?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring padding border bias on dense semantic segmentation maps."
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring padding border bias on dense semantic segmentation maps."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Convolutions, Receptive Fields, Dilations & Depthwise Separable Convs" layer="deep">
+2D convolutions enforce spatial translation equivariance and weight sharing; stacking k=3 kernels achieves larger receptive fields with fewer parameters, while depthwise-separable layers cut FLOPs ~8x. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Computer Vision spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Effective receptive fields decay like a Gaussian concentrated near the center rather than spanning the theoretical box uniformly.
+
+$$
+R_L = R_{L-1} + (k_L - 1)\prod_{i=1}^{L-1} s_i
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="cnn-receptive-fields-separable.py">
+{`# Compare standard 3x3 params (C_in*C_out*9) vs depthwise separable (C_in*9 + C_in*C_out)
+c = 64
+print('std:', c*c*9, 'dw_sep:', c*9 + c*c)`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Using huge 7x7 kernels blindly instead of three stacked 3x3 layers (49 vs 27 params/channel, more nonlinearities).
+- Checkerboard artifacts from strided transposed convolutions instead of bilinear resize + 3x3 conv.
+- Ignoring padding border bias on dense semantic segmentation maps.
+
+## Further Reading
+
+- [Computer Vision Reference](https://cs231n.stanford.edu/)

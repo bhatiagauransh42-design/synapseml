@@ -1,0 +1,101 @@
+---
+title: "Model Context Protocol (MCP): Servers, Tools, Resources & Transports"
+crispSummary: "MCP standardizes client-server communication across AI hosts so tools (executable functions), resources (read-only context URIs), and prompt templates share one open JSON-RPC interface over stdio or Streamable HTTP."
+why_it_matters: "Key production engineering primitive for reliable MCP pipelines."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["agentic-ai"]
+topics: ["MCP"]
+prerequisites: ["LLMs & Python"]
+tags: ["note","mcp","agentic-ai"]
+pointsToRemember:
+  - "Avoid: Treating third-party unverified MCP tool descriptions as trusted instructions opens indirect prompt-injection holes."
+  - "Avoid: Exposing unrestricted filesystem/shell write tools on shared multi-tenant MCP endpoints."
+  - "Avoid: Blocking stdio MCP servers by printing debug logs to stdout instead of stderr."
+questions:
+  - id: "agent-mcp-protocol-q1"
+    type: "mcq"
+    prompt: "When building a local stdio MCP server in Python/Node, why must diagnostic logging go strictly to stderr instead of stdout?"
+    options:
+      - "stdout carries structured JSON-RPC 2.0 protocol messages; stray prints corrupt packet framing"
+      - "stderr is encrypted automatically"
+      - "stdout buffers forever"
+      - "MCP forbids logs completely"
+    correctIndex: 0
+    explanation: "Over stdio transport, stdout is the JSON-RPC wire channel; any non-protocol print breaks client parsing."
+  - id: "agent-mcp-protocol-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying MCP (Model Context Protocol (MCP))?"
+    options:
+      - "Treating third-party unverified MCP tool descriptions as trusted instructions opens indirect prompt-injection holes."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Treating third-party unverified MCP tool descriptions as trusted instructions opens indirect prompt-injection holes."
+  - id: "agent-mcp-protocol-q3"
+    type: "mcq"
+    prompt: "Why does Model Context Protocol (MCP) matter across agentic-ai workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Key production engineering primitive for reliable MCP pipelines."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Key production engineering primitive for reliable MCP pipelines."
+  - id: "agent-mcp-protocol-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in MCP?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Exposing unrestricted filesystem/shell write tools on shared multi-tenant MCP endpoints."
+      - "Checking upstream prerequisites like LLMs & Python"
+    correctIndex: 2
+    explanation: "Always avoid: Exposing unrestricted filesystem/shell write tools on shared multi-tenant MCP endpoints."
+  - id: "agent-mcp-protocol-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Model Context Protocol (MCP)?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Blocking stdio MCP servers by printing debug logs to stdout instead of stderr."
+    correctIndex: 3
+    explanation: "Key safeguard: Blocking stdio MCP servers by printing debug logs to stdout instead of stderr."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Model Context Protocol (MCP): Servers, Tools, Resources & Transports" layer="deep">
+MCP standardizes client-server communication across AI hosts so tools (executable functions), resources (read-only context URIs), and prompt templates share one open JSON-RPC interface over stdio or Streamable HTTP. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+
+Key production engineering primitive for reliable MCP pipelines.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+MCP eliminates M×N custom integration glue between M models and N data sources.
+
+$$
+\text{Host App (LLM Client)} \xleftrightarrow{\text{JSON-RPC 2.0 (stdio/HTTP)}} \text{MCP Server (Tools/Resources)}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="agent-mcp-protocol.py">
+{`rpc = {'jsonrpc': '2.0', 'method': 'tools/call', 'params': {'name': 'query_kb'}}
+print(rpc['method'])`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Treating third-party unverified MCP tool descriptions as trusted instructions opens indirect prompt-injection holes.
+- Exposing unrestricted filesystem/shell write tools on shared multi-tenant MCP endpoints.
+- Blocking stdio MCP servers by printing debug logs to stdout instead of stderr.
+
+## Further Reading
+
+- [MCP Official Docs](https://modelcontextprotocol.io/introduction)

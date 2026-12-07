@@ -1,0 +1,102 @@
+---
+title: "Activations: ReLU, Dead Neurons, GELU & SwiGLU Gated Units"
+crispSummary: "ReLU solves positive saturation with zero gradient decay; smooth probabilistic GELU and multiplicative SwiGLU units consistently improve Transformer pretraining perplexity."
+why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["deep-learning"]
+topics: ["Deep Learning"]
+prerequisites: ["Backpropagation & PyTorch"]
+tags: ["note","deep-learning","deep-learning"]
+pointsToRemember:
+  - "Avoid: Forgetting SwiGLU uses three weight matrices instead of two when matching 4*d_model MLP budgets."
+  - "Avoid: Large learning rates pushing all ReLU pre-activations negative permanently kill ReLU units."
+  - "Avoid: Replacing softmax final classification logits unnecessarily with ReLU."
+questions:
+  - id: "activations-relu-gelu-swiglu-q1"
+    type: "mcq"
+    prompt: "Why do modern LLMs using SwiGLU shrink intermediate FFN dimension from 4*d to ~2.67*d?"
+    options:
+      - "SwiGLU adds a third projection matrix (gate, up, down), so ~8d/3 preserves parameter and FLOP count"
+      - "To fit batch norm"
+      - "Because 4*d overflows float16"
+      - "SwiGLU removes residual connections"
+    correctIndex: 0
+    explanation: "With 3 linear projections of size (d, d_ff), setting d_ff = 8d/3 keeps total FFN parameters equal to 2 * d * 4d."
+  - id: "activations-relu-gelu-swiglu-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Deep Learning (Activations)?"
+    options:
+      - "Forgetting SwiGLU uses three weight matrices instead of two when matching 4*d_model MLP budgets."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting SwiGLU uses three weight matrices instead of two when matching 4*d_model MLP budgets."
+  - id: "activations-relu-gelu-swiglu-q3"
+    type: "mcq"
+    prompt: "Why does Activations matter across deep-learning workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
+  - id: "activations-relu-gelu-swiglu-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Deep Learning?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Large learning rates pushing all ReLU pre-activations negative permanently kill ReLU units."
+      - "Checking upstream prerequisites like Backpropagation & PyTorch"
+    correctIndex: 2
+    explanation: "Always avoid: Large learning rates pushing all ReLU pre-activations negative permanently kill ReLU units."
+  - id: "activations-relu-gelu-swiglu-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Activations?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Replacing softmax final classification logits unnecessarily with ReLU."
+    correctIndex: 3
+    explanation: "Key safeguard: Replacing softmax final classification logits unnecessarily with ReLU."
+---
+## Concept & Intuition
+
+<TheoryBlock title="Activations: ReLU, Dead Neurons, GELU & SwiGLU Gated Units" layer="deep">
+ReLU solves positive saturation with zero gradient decay; smooth probabilistic GELU and multiplicative SwiGLU units consistently improve Transformer pretraining perplexity. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+
+Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Gated linear units require reducing hidden width from 4d to (8/3)d to match FLOP/parameter budgets across 3 projections.
+
+$$
+\operatorname{SwiGLU}(x) = (\operatorname{SiLU}(x W_1) \odot (x V)) W_2
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="activations-relu-gelu-swiglu.py">
+{`import math
+def silu(x): return x / (1.0 + math.exp(-x))
+print('silu(1.0):', round(silu(1.0), 4))`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Forgetting SwiGLU uses three weight matrices instead of two when matching 4*d_model MLP budgets.
+- Large learning rates pushing all ReLU pre-activations negative permanently kill ReLU units.
+- Replacing softmax final classification logits unnecessarily with ReLU.
+
+## Further Reading
+
+- [Deep Learning Reference](https://arxiv.org/abs/2002.05202)

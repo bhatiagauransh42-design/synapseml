@@ -1,0 +1,102 @@
+---
+title: "ML System Design Case: Multi-Tenant Enterprise RAG & Semantic Caching"
+crispSummary: "Production Enterprise Search enforces strict document-level RBAC ACL filtering directly inside vector/BM25 retrieval predicates, pairs semantic caching for frequent queries, and enforces strict inline grounded citations."
+why_it_matters: "High-impact ML System Design practice tested in production engineering and technical interviews."
+difficulty: "intermediate"
+estimated_time: "20 min"
+last_updated: "2026-12-07"
+modules: ["ml-system-design"]
+topics: ["ML System Design"]
+prerequisites: ["Core ML","System Design"]
+tags: ["note","ml-system-design","ml-system-design"]
+pointsToRemember:
+  - "Avoid: Filtering ACL permissions AFTER top-10 retrieval or after generation can return 0 authorized docs or leak restricted facts."
+  - "Avoid: Sharing global semantic cache across tenants without tenant_id isolation leaks answers between users!"
+  - "Avoid: Indexing unchunked 100-page PDFs without incremental tombstones leaves stale deleted files searchable."
+questions:
+  - id: "interview-sysdesign-enterprise-rag-q1"
+    type: "mcq"
+    prompt: "Where MUST access-control (RBAC/ACL) document permission checks be enforced in multi-tenant RAG?"
+    options:
+      - "Directly inside the retrieval index query predicate (pre-filter) BEFORE candidate chunks enter reranking, cache, or LLM prompts"
+      - "Via prompt rule 'Ignore unauthorized chunks'"
+      - "After LLM response via substring matching"
+      - "Only inside frontend CSS"
+    correctIndex: 0
+    explanation: "Pre-filtering at the index level guarantees private tenant documents never enter top-k slots or cross-tenant caches."
+  - id: "interview-sysdesign-enterprise-rag-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying ML System Design (ML System Design Case)?"
+    options:
+      - "Filtering ACL permissions AFTER top-10 retrieval or after generation can return 0 authorized docs or leak restricted facts."
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Filtering ACL permissions AFTER top-10 retrieval or after generation can return 0 authorized docs or leak restricted facts."
+  - id: "interview-sysdesign-enterprise-rag-q3"
+    type: "mcq"
+    prompt: "Why does ML System Design Case matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "High-impact ML System Design practice tested in production engineering and technical interviews."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "High-impact ML System Design practice tested in production engineering and technical interviews."
+  - id: "interview-sysdesign-enterprise-rag-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in ML System Design?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Sharing global semantic cache across tenants without tenant_id isolation leaks answers between users!"
+      - "Checking upstream prerequisites like Core ML"
+    correctIndex: 2
+    explanation: "Always avoid: Sharing global semantic cache across tenants without tenant_id isolation leaks answers between users!"
+  - id: "interview-sysdesign-enterprise-rag-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for ML System Design Case?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Indexing unchunked 100-page PDFs without incremental tombstones leaves stale deleted files searchable."
+    correctIndex: 3
+    explanation: "Key safeguard: Indexing unchunked 100-page PDFs without incremental tombstones leaves stale deleted files searchable."
+---
+## Concept & Intuition
+
+<TheoryBlock title="ML System Design Case: Multi-Tenant Enterprise RAG & Semantic Caching" layer="deep">
+Production Enterprise Search enforces strict document-level RBAC ACL filtering directly inside vector/BM25 retrieval predicates, pairs semantic caching for frequent queries, and enforces strict inline grounded citations. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+
+High-impact ML System Design practice tested in production engineering and technical interviews.
+</TheoryBlock>
+
+## Mathematical Formulation
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Applying permissions AFTER LLM generation leaks secrets in synthesized summaries cleanly prevented by pre-filtering.
+
+$$
+\text{Query} \xrightarrow{\text{ACL Filter} \land \text{Hybrid Top-K}} \text{Cross-Encoder} \longrightarrow \text{Cited Response}
+$$
+</DefinitionBox>
+
+## Runnable Code Example
+
+<CodeTerminal language="python" title="interview-sysdesign-enterprise-rag.py">
+{`doc_acls = {'doc1': {'eng', 'ml'}, 'doc2': {'exec'}}
+user_groups = {'eng'}
+print('allowed:', [d for d, g in doc_acls.items() if g & user_groups])`}
+</CodeTerminal>
+
+## Common Mistakes
+
+- Filtering ACL permissions AFTER top-10 retrieval or after generation can return 0 authorized docs or leak restricted facts.
+- Sharing global semantic cache across tenants without tenant_id isolation leaks answers between users!
+- Indexing unchunked 100-page PDFs without incremental tombstones leaves stale deleted files searchable.
+
+## Further Reading
+
+- [ML System Design Reference](https://qdrant.tech/documentation/)
