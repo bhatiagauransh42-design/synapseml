@@ -216,3 +216,35 @@ export async function loadTopicMdx(category: string, slug: string) {
     compiledContent,
   };
 }
+
+export async function loadKbNoteMdx(slug: string) {
+  const filePath = path.join(process.cwd(), "content", "notes", `${slug}.mdx`);
+  const raw = await fs.readFile(filePath, "utf8");
+  const { data, content } = matter(raw);
+  const frontmatter = data as TopicFrontmatter & {
+    difficulty?: string;
+    estimated_time?: string;
+    modules?: string[];
+    topics?: string[];
+    prerequisites?: string[];
+    why_it_matters?: string;
+  };
+  const headings = extractHeadingsFromMdx(content);
+
+  const { content: compiledContent } = await compileMDX({
+    source: content,
+    components: mdxComponents,
+    options: {
+      mdxOptions: {
+        remarkPlugins: [remarkGfm, remarkMath],
+        rehypePlugins: [rehypeKatex],
+      },
+    },
+  });
+
+  return {
+    frontmatter,
+    headings,
+    compiledContent,
+  };
+}

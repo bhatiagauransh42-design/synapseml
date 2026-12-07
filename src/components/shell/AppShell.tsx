@@ -93,10 +93,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Return to Sanctuary
             </Link>
             <Link
+              href="/explore"
+              className="text-xs tracking-wider uppercase text-[#c9a24d] hover:text-[#f2eadc]"
+            >
+              Explore Hub
+            </Link>
+            <Link
+              href="/paths"
+              className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
+            >
+              Learning Paths
+            </Link>
+            <Link
               href="/resources"
               className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
             >
-              Knowledge Vault
+              Vault
             </Link>
           </div>
 
@@ -164,6 +176,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </p>
               ) : (
                 <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const dest = query.trim()
+                        ? `/explore?q=${encodeURIComponent(query.trim())}`
+                        : "/explore";
+                      setSearchOpen(false);
+                      setQuery("");
+                      router.push(dest);
+                    }}
+                    className="mb-2 flex w-full items-center justify-between border-b border-[#171411]/15 px-3 py-2.5 text-left hover:bg-[#171411]/8"
+                  >
+                    <span className="font-temple-serif text-sm font-semibold text-[#a62c2b]">
+                      Search Full Knowledge Hub (Notes, Repos, Papers, Kaggle) →
+                    </span>
+                    <span className="text-[11px] font-mono text-[#171411]/70">
+                      /explore
+                    </span>
+                  </button>
+
                   {filteredTopics.map((t) => (
                     <button
                       key={`${t.category}-${t.slug}`}

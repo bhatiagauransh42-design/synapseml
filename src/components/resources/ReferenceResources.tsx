@@ -1,16 +1,19 @@
 import React from "react";
-import { BookOpen, ExternalLink, FlaskConical, Globe } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Compass, ExternalLink, FlaskConical, Globe } from "lucide-react";
 import {
   CURATED_WEB_RESOURCES,
   FOUNDATIONAL_BOOKS,
   RESEARCH_PLATFORMS,
 } from "@/data/resources";
+import { getRecommendedResourcesForModule } from "@/lib/kb-data";
 
 interface ReferenceResourcesProps {
   category: string;
 }
 
 export function ReferenceResources({ category }: ReferenceResourcesProps) {
+  const recommendedHub = getRecommendedResourcesForModule(category, 6);
   const relevantBooks = FOUNDATIONAL_BOOKS.filter((b) =>
     b.categories.includes(category)
   );
@@ -131,6 +134,44 @@ export function ReferenceResources({ category }: ReferenceResourcesProps) {
           ))}
         </div>
       </div>
+      {/* Knowledge Hub Recommended Resources */}
+      {recommendedHub.length > 0 && (
+        <div>
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#c9a24d] mb-3">
+            <span className="flex items-center gap-2">
+              <Compass className="h-3.5 w-3.5" />
+              <span>Recommended Hub Notes, Repos & Papers ({category})</span>
+            </span>
+            <Link href="/explore" className="text-[11px] hover:underline">
+              Explore Full Database →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {recommendedHub.map((item) => {
+              const href = item.url.startsWith("/topics/")
+                ? item.url
+                : `/resources/${encodeURIComponent(item.id)}`;
+              return (
+                <Link
+                  key={item.id}
+                  href={href}
+                  className="group rounded-xl border border-[var(--border)] bg-[var(--background)]/50 p-3.5 hover:border-[#c9a24d]/60 transition-colors"
+                >
+                  <div className="text-[10px] font-mono uppercase text-[#c9a24d]">
+                    {item.type.replace("_", " ")} · {item.difficulty} · {item.source}
+                  </div>
+                  <h3 className="text-sm font-semibold group-hover:text-[#c9a24d] mt-1 line-clamp-1">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">
+                    {item.summary}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

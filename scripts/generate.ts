@@ -114,6 +114,9 @@ export async function buildDatabase({ checkLinks = false }: { checkLinks?: boole
       if (!file.endsWith(".json")) continue;
       const arr = JSON.parse(fs.readFileSync(path.join(RAW_DIR, file), "utf8")) as unknown[];
       for (const rawItem of arr) {
+        if (rawItem && typeof rawItem === "object" && "id" in rawItem) {
+          (rawItem as { id: string }).id = String((rawItem as { id: string }).id).replace(/[^a-zA-Z0-9._-]+/g, "-");
+        }
         const res = ResourceItemSchema.safeParse(rawItem);
         if (res.success) {
           candidates.push(res.data);

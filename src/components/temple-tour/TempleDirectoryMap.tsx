@@ -226,14 +226,30 @@ export function TempleDirectoryMap({
             );
           })}
 
-          <div className="pt-4 flex items-center justify-between text-xs border-t border-[#c9a24d]/20">
-            <Link
-              href="/resources"
-              onClick={onClose}
-              className="brush-link text-[#c9a24d]"
-            >
-              Knowledge Vault
-            </Link>
+          <div className="pt-4 flex flex-wrap items-center justify-between gap-4 text-xs border-t border-[#c9a24d]/20">
+            <div className="flex items-center gap-5">
+              <Link
+                href="/explore"
+                onClick={onClose}
+                className="brush-link text-[#c9a24d]"
+              >
+                Explore Hub
+              </Link>
+              <Link
+                href="/paths"
+                onClick={onClose}
+                className="brush-link text-[#f2eadc]"
+              >
+                Learning Paths
+              </Link>
+              <Link
+                href="/resources"
+                onClick={onClose}
+                className="text-[#b5aa97] hover:text-[#f2eadc]"
+              >
+                Vault
+              </Link>
+            </div>
             <span className="text-[#b5aa97]/70">
               Press / anywhere to search
             </span>
