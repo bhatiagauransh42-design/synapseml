@@ -1,0 +1,53 @@
+---
+title: "Case Study: Enterprise RAG & Agentic Search Platform"
+crispSummary: "Perplexity-scale Enterprise RAG combines pre-filtered RBAC security, Semantic Caching, Hybrid Retrieval (BM25 + Dense Vectors via Reciprocal Rank Fusion), Cross-Encoder reranking, and RAGAS faithfulness guardrails."
+pointsToRemember:
+  - "Always apply ACL/RBAC metadata filters BEFORE vector search (pre-filtering) to prevent unauthorized document leakage."
+  - "Hybrid Search (BM25 + Dense) merged via Reciprocal Rank Fusion (RRF) handles both semantic intent and exact SKU/error-code matches."
+  - "Cross-Encoder reranking (50 → 6 chunks) prevents 'Lost-in-the-Middle' degradation in the LLM context window."
+  - "Semantic Caching (cosine > 0.96) cuts LLM inference cost and latency by 25–40% on recurring enterprise queries."
+questions:
+  - id: "rag-q1"
+    type: "mcq"
+    prompt: "Why is Reciprocal Rank Fusion (RRF) preferred over raw score addition when combining BM25 and Dense Cosine Similarity?"
+    options:
+      - "BM25 scores are unbounded (e.g. 0 to 45+) while cosine similarity is in [-1, 1]; RRF uses rank positions so no brittle score calibration is needed"
+      - "RRF eliminates the need for embeddings"
+      - "RRF runs inside the browser"
+      - "BM25 and cosine similarity have identical distributions"
+    correctIndex: 0
+    explanation: "RRF(d) = Σ 1 / (k + rank_i(d)) is scale-invariant, cleanly fusing heterogeneous retrievers without tuning arbitrary normalization weights."
+    mathDerivation: "\\operatorname{RRF}(d) = \\sum_{r \\in \\{\\text{BM25}, \\text{Dense}\\}} \\frac{1}{60 + \\operatorname{rank}_r(d)}"
+---
+
+## Interactive Enterprise RAG Architecture
+
+Explore the 5-stage Enterprise RAG pipeline below. Click any node to inspect security boundaries, caching thresholds, and reranking latency budgets.
+
+<SystemArchitectureFlow architectureId="enterprise-rag" />
+
+## Retrieval & Grounding Deep Dive
+
+<DefinitionBox title="Pre-Filtering vs. Post-Filtering Security" variant="warning">
+Never retrieve Top-50 chunks globally and then filter out unauthorized documents afterward—if all 50 belong to restricted teams, the user gets **zero** results. Always push RBAC bitset filters into the Vector DB query engine.
+</DefinitionBox>
+
+<TheoryBlock title="Continuous Evaluation with RAGAS" layer="deep">
+Production RAG pipelines track three orthogonal metrics on a golden evaluation suite:
+1. **Context Recall**: Did the hybrid retriever fetch the ground-truth evidence?
+2. **Context Precision**: Were relevant chunks ranked at the top by the Cross-Encoder?
+3. **Answer Faithfulness**: Is every claim in the generated answer entailed by the retrieved context (zero hallucination)?
+</TheoryBlock>
+
+<CodeTerminal language="python" title="reciprocal_rank_fusion.py">
+{`def reciprocal_rank_fusion(ranked_lists: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
+    scores: dict[str, float] = {}
+    for doc_list in ranked_lists:
+        for rank, doc_id in enumerate(doc_list, start=1):
+            scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank)
+    return sorted(scores.items(), key=lambda x: x[1], reverse=True)
+
+bm25_hits = ["doc_A", "doc_C", "doc_B"]
+dense_hits = ["doc_B", "doc_A", "doc_D"]
+print(reciprocal_rank_fusion([bm25_hits, dense_hits]))`}
+</CodeTerminal>

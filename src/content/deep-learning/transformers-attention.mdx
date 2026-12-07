@@ -1,0 +1,58 @@
+---
+title: "Scaled Dot-Product Attention & Transformers"
+crispSummary: "Self-attention lets every token directly attend to every other token in O(1) path length. Dividing by √d_k prevents softmax saturation, while KV-caching turns autoregressive decoding from O(T²) into O(T) per step."
+pointsToRemember:
+  - "Attention(Q, K, V) = softmax(QKᵀ / √d_k) V."
+  - "Scaling by 1/√d_k keeps dot-product variance at 1 when Q, K have unit variance."
+  - "Causal masking sets upper-triangular future scores to -∞ before softmax."
+  - "FlashAttention tiles Q, K, V in GPU SRAM to avoid O(T²) HBM memory reads/writes."
+questions:
+  - id: "tr-q1"
+    type: "code-fill"
+    prompt: "Complete the Scaled Dot-Product Attention formula in PyTorch."
+    codeTemplate: |
+      import math, torch
+      import torch.nn.functional as F
+
+      def scaled_dot_product_attention(Q, K, V):
+          d_k = Q.size(-1)
+          scores = (Q @ K.transpose(-2, -1)) / math.___(d_k)
+          weights = F.___(scores, dim=-1)
+          return weights @ V
+    answers: ["sqrt", "softmax"]
+    explanation: "Scores are scaled by 1 / sqrt(d_k) before applying softmax along the last key dimension."
+    mathDerivation: "\\operatorname{Attention}(Q,K,V) = \\operatorname{softmax}\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V"
+---
+
+## Scaled Dot-Product Attention
+
+<DefinitionBox title="Why Divide by √d_k?" variant="intuition">
+If $q, k \in \mathbb{R}^{d_k}$ have independent entries with mean 0 and variance 1, their dot product $q \cdot k = \sum_{i=1}^{d_k} q_i k_i$ has variance $d_k$. For large $d_k$ (e.g., 128), large magnitudes push softmax into flat regions with near-zero gradients. Dividing by $\sqrt{d_k}$ restores unit variance.
+</DefinitionBox>
+
+<TheoryBlock title="KV-Cache & Multi-Query / Grouped-Query Attention (GQA)" layer="deep">
+During autoregressive generation, previously computed $K$ and $V$ tensors for tokens $1 \dots t-1$ do not change. Caching them in GPU VRAM avoids recomputing $O(T^2)$ attention at each step. **Grouped-Query Attention (GQA)** shares $K, V$ heads across groups of $Q$ heads (e.g., 8 KV heads for 64 Q heads), slashing KV-cache memory by 8x!
+</TheoryBlock>
+
+<CodeTerminal language="python" title="multi_head_attention.py">
+{`import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class SelfAttention(nn.Module):
+    def __init__(self, d_model: int, n_heads: int):
+        super().__init__()
+        self.n_heads = n_heads
+        self.head_dim = d_model // n_heads
+        self.qkv = nn.Linear(d_model, 3 * d_model, bias=False)
+        self.proj = nn.Linear(d_model, d_model, bias=False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        B, T, C = x.shape
+        q, k, v = self.qkv(x).chunk(3, dim=-1)
+        q = q.view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        k = k.view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        v = v.view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        return self.proj(out.transpose(1, 2).contiguous().view(B, T, C))`}
+</CodeTerminal>

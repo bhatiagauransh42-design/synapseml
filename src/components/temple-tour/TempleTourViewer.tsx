@@ -1,0 +1,873 @@
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Viewer } from "@photo-sphere-viewer/core";
+import { CubemapTilesAdapter } from "@photo-sphere-viewer/cubemap-tiles-adapter";
+import {
+  TEMPLE_STATIONS,
+  getStationById,
+  type InWorldMark,
+  type TempleStation,
+} from "@/data/templeStations";
+import { getTopicBySlug } from "@/data/curriculum";
+import {
+  getScrollsByStation,
+  type KnowledgeScrollItem,
+} from "@/data/scrolls";
+import { useReadingMode } from "@/components/providers/ReadingModeProvider";
+import { AmbientLifeCanvas } from "./AmbientLifeCanvas";
+import { TempleDirectoryMap } from "./TempleDirectoryMap";
+import { cn } from "@/lib/utils";
+
+interface TempleTourViewerProps {
+  stationId: string;
+}
+
+interface ProjectedMark extends InWorldMark {
+  x: number;
+  y: number;
+  visible: boolean;
+}
+
+const RENDERED_STATIONS = new Set([
+  "overview",
+  "chumon",
+  "bridge",
+  "pavilion",
+  "pagoda",
+  "hondo",
+  "shoro",
+]);
+
+export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
+  const router = useRouter();
+  const { isCompleted, completedSlugs } = useReadingMode();
+
+  const station: TempleStation = useMemo(
+    () => getStationById(stationId) ?? TEMPLE_STATIONS[0],
+    [stationId]
+  );
+
+  const stationScrolls = useMemo(
+    () => getScrollsByStation(station.id),
+    [station.id]
+  );
+
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const viewerRef = useRef<Viewer | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const [isMobile, setIsMobile] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [ext, setExt] = useState<"avif" | "webp">("avif");
+  const [flightTarget, setFlightTarget] = useState<TempleStation | null>(null);
+  const [inkWipe, setInkWipe] = useState(false);
+
+  // HUD & overlays
+  const [hudVisible, setHudVisible] = useState(true);
+  const [showArrivalTitle, setShowArrivalTitle] = useState(true);
+  const [windVisible, setWindVisible] = useState(false);
+  const [directoryOpen, setDirectoryOpen] = useState(false);
+  const [scrollOpen, setScrollOpen] = useState(false);
+  const [selectedTopicSlug, setSelectedTopicSlug] = useState<string | null>(
+    null
+  );
+  const [selectedScroll, setSelectedScroll] =
+    useState<KnowledgeScrollItem | null>(null);
+
+  // Projected in-world marks + guiding wind screen position
+  const [marks, setMarks] = useState<ProjectedMark[]>([]);
+  const [windPos, setWindPos] = useState<{ x: number; y: number; visible: boolean }>({
+    x: 0,
+    y: 0,
+    visible: false,
+  });
+
+  // Custom cursor
+  const [cursor, setCursor] = useState({ x: -100, y: -100, active: false });
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) =>
+      setPrefersReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+
+    // Detect AVIF support (fallback to WebP if unsupported)
+    const img = new Image();
+    img.onload = () => setExt(img.width === 1 ? "avif" : "webp");
+    img.onerror = () => setExt("webp");
+    img.src =
+      "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAABAA0ABoAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfAAAA";
+
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  // Open specific scroll if linked from `/` search
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const scrollId = params.get("scroll");
+    if (scrollId) {
+      const hit = stationScrolls.find((s) => s.id === scrollId);
+      if (hit) {
+        setSelectedScroll(hit);
+        setScrollOpen(true);
+      }
+    }
+  }, [stationScrolls]);
+
+  // Station arrival brush-stroke title held ~3s, then fades away
+  useEffect(() => {
+    setShowArrivalTitle(true);
+    const timer = setTimeout(() => setShowArrivalTitle(false), 3200);
+    return () => clearTimeout(timer);
+  }, [station.id]);
+
+  // HUD auto-fade after ~4s idle + Guiding Wind reveal after ~3.5s idle
+  useEffect(() => {
+    let hudTimer: ReturnType<typeof setTimeout>;
+    let windTimer: ReturnType<typeof setTimeout>;
+
+    const resetTimers = () => {
+      setHudVisible(true);
+      clearTimeout(hudTimer);
+      clearTimeout(windTimer);
+      hudTimer = setTimeout(() => {
+        if (!scrollOpen && !directoryOpen && station.id !== "overview") {
+          setHudVisible(false);
+        }
+      }, 4000);
+      windTimer = setTimeout(() => {
+        if (station.nextLink) setWindVisible(true);
+      }, 3500);
+    };
+
+    resetTimers();
+    const onMove = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const interactive = !!target?.closest("a, button, [data-interactive]");
+      setCursor({ x: e.clientX, y: e.clientY, active: interactive });
+      resetTimers();
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      clearTimeout(hudTimer);
+      clearTimeout(windTimer);
+      window.removeEventListener("mousemove", onMove);
+    };
+  }, [scrollOpen, directoryOpen, station.id, station.nextLink]);
+
+  const navigateToStation = useCallback(
+    (targetId: string) => {
+      const target = getStationById(targetId);
+      if (!target) return;
+
+      const isSequentialNext =
+        station.nextLink?.targetStationId === targetId &&
+        Boolean(station.nextLink?.flightVideoUrl);
+
+      if (prefersReducedMotion || !isSequentialNext || !station.nextLink) {
+        setInkWipe(true);
+        setTimeout(() => {
+          router.push(target.id === "overview" ? "/" : `/stations/${target.id}`);
+          setTimeout(() => setInkWipe(false), 260);
+        }, 380);
+        return;
+      }
+
+      setFlightTarget(target);
+    },
+    [prefersReducedMotion, router, station]
+  );
+
+  // Keyboard shortcuts: Esc closes washi scroll / directory, M toggles directory, Space triggers Guiding Wind
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.key === "Escape") {
+        setScrollOpen(false);
+        setDirectoryOpen(false);
+      } else if (e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        setDirectoryOpen((prev) => !prev);
+      } else if (e.code === "Space" && station.nextLink && !directoryOpen) {
+        e.preventDefault();
+        if (!windVisible) {
+          setWindVisible(true);
+        } else {
+          navigateToStation(station.nextLink.targetStationId);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [directoryOpen, navigateToStation, station.nextLink, windVisible]);
+
+  // Project spherical coordinates (yaw, pitch) to 2D screen space
+  const projectSpherical = useCallback(
+    (
+      viewer: Viewer,
+      yaw: number,
+      pitch: number
+    ): { x: number; y: number; visible: boolean } => {
+      try {
+        const visible = viewer.dataHelper.isPointVisible({ yaw, pitch });
+        if (!visible) return { x: 0, y: 0, visible: false };
+        const pt = viewer.dataHelper.sphericalCoordsToViewerCoords({ yaw, pitch });
+        return { x: pt.x, y: pt.y, visible: true };
+      } catch {
+        return { x: 0, y: 0, visible: false };
+      }
+    },
+    []
+  );
+
+  // Initialize Photo Sphere Viewer (full-bleed, wide FOV, >=1 texel/pixel zoom floor)
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    let disposed = false;
+    let viewer: Viewer | null = null;
+
+    const assetId = RENDERED_STATIONS.has(station.id) ? station.id : "chumon";
+    const tier = isMobile ? "mobile" : "desktop";
+    const faceSize = 2048;
+    const nbTiles = 4;
+
+    // Guarantee >= 1 texel per device pixel at screen center
+    const minFov = Math.min(
+      85,
+      Math.max(
+        42,
+        Math.ceil((2 * Math.atan(window.innerHeight / faceSize) * 180) / Math.PI)
+      )
+    );
+
+    const updateProjections = (v: Viewer) => {
+      if (disposed) return;
+      if (station.inWorldMarks) {
+        setMarks(
+          station.inWorldMarks.map((m) => ({
+            ...m,
+            ...projectSpherical(v, m.yaw, m.pitch),
+          }))
+        );
+      } else {
+        setMarks([]);
+      }
+      if (station.nextLink) {
+        setWindPos(
+          projectSpherical(v, station.nextLink.yaw, station.nextLink.pitch)
+        );
+      }
+    };
+
+    const rafId = requestAnimationFrame(() => {
+      if (disposed) return;
+
+      viewer = new Viewer({
+        container: el,
+        adapter: CubemapTilesAdapter,
+        panorama: {
+          faceSize,
+          nbTiles,
+          flipTopBottom: true,
+          baseUrl: {
+            left: `/temple/panos/${assetId}/base/left.${ext}`,
+            front: `/temple/panos/${assetId}/base/front.${ext}`,
+            right: `/temple/panos/${assetId}/base/right.${ext}`,
+            back: `/temple/panos/${assetId}/base/back.${ext}`,
+            top: `/temple/panos/${assetId}/base/top.${ext}`,
+            bottom: `/temple/panos/${assetId}/base/bottom.${ext}`,
+          },
+          tileUrl: (face: string, col: number, row: number) =>
+            `/temple/panos/${assetId}/${tier}/${face}_${col}_${row}.${ext}`,
+        },
+        defaultYaw: station.initialYaw,
+        defaultPitch: station.initialPitch,
+        minFov,
+        maxFov: 95,
+        defaultZoomLvl: 12, // ~88 deg wide FOV so full scene is visible
+        navbar: false,
+        touchmoveTwoFingers: false,
+        mousewheelCtrlKey: false,
+      });
+
+      viewer.addEventListener("ready", () => updateProjections(viewer!));
+      viewer.addEventListener("position-updated", () =>
+        updateProjections(viewer!)
+      );
+      viewer.addEventListener("zoom-updated", () => updateProjections(viewer!));
+
+      viewerRef.current = viewer;
+    });
+
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      if (viewer) {
+        try {
+          viewer.destroy();
+        } catch {
+          // Ignore teardown errors
+        }
+      }
+      viewerRef.current = null;
+    };
+  }, [ext, isMobile, projectSpherical, station]);
+
+  const topicsForStation = useMemo(() => {
+    return station.topicSlugs
+      .map((slug) => getTopicBySlug(station.categorySlug, slug))
+      .filter(Boolean);
+  }, [station]);
+
+  const selectedTopic = useMemo(() => {
+    if (!selectedTopicSlug) return topicsForStation[0] ?? null;
+    return (
+      topicsForStation.find((t) => t?.topic.slug === selectedTopicSlug) ??
+      topicsForStation[0] ??
+      null
+    );
+  }, [selectedTopicSlug, topicsForStation]);
+
+  return (
+    <div
+      className="relative h-[100dvh] w-[100vw] overflow-hidden bg-[#0e0c0a] text-[#f2eadc] select-none"
+      style={{ cursor: isMobile ? "auto" : "none" }}
+    >
+      {/* Full-Bleed 360° Panorama */}
+      <div
+        ref={containerRef}
+        className="h-full w-full"
+        aria-label={`360-degree panorama of ${station.name}`}
+      />
+
+      {/* Ambient Petals, Dust Motes & Faint Mist */}
+      <AmbientLifeCanvas reducedMotion={prefersReducedMotion} />
+
+      {/* Page-Level Vignette & Film Grain matching flight clips */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-10 temple-vignette"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-10 temple-grain"
+      />
+
+      {/* Preload Neighboring Flight Clip */}
+      {station.nextLink?.flightVideoUrl && !prefersReducedMotion && (
+        <video
+          preload="auto"
+          muted
+          playsInline
+          className="hidden"
+          src={station.nextLink.flightVideoUrl}
+        />
+      )}
+
+      {/* Minimal Persistent Corner HUD: Hanko Seal (M) + Thin Progress Line */}
+      <div
+        className={cn(
+          "fixed top-5 right-6 z-30 flex items-center gap-4 transition-opacity duration-700 temple-ease",
+          hudVisible || directoryOpen ? "opacity-100" : "opacity-25 hover:opacity-100"
+        )}
+      >
+        {/* Thin progress mark */}
+        <div
+          className="hidden sm:flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#f2eadc]/80"
+          title="Sanctuary Progress"
+        >
+          <span>{completedSlugs.length}/17</span>
+          <span className="h-[1px] w-12 bg-[#f2eadc]/25 relative overflow-hidden">
+            <span
+              className="absolute inset-y-0 left-0 bg-[#c9a24d]"
+              style={{ width: `${(completedSlugs.length / 17) * 100}%` }}
+            />
+          </span>
+        </div>
+
+        {/* Small Hanko Seal / Temple Directory Trigger */}
+        <button
+          type="button"
+          onClick={() => setDirectoryOpen(true)}
+          aria-label="Open Temple Directory (M)"
+          title="Temple Directory (M) · Search (/)"
+          className="hanko-seal h-9 w-9 text-sm font-semibold transition-transform duration-300 hover:scale-105"
+        >
+          {station.kanji}
+        </button>
+      </div>
+
+      {/* Overview Opening Title + Single "Enter" Action */}
+      {station.id === "overview" && (
+        <div className="pointer-events-none fixed inset-0 z-20 flex flex-col items-start justify-end p-8 sm:p-14 bg-gradient-to-tr from-[#0e0c0a]/75 via-[#0e0c0a]/20 to-transparent">
+          <div className="pointer-events-auto max-w-xl animate-brush-reveal">
+            <div className="text-[11px] uppercase tracking-[0.34em] text-[#c9a24d]">
+              Golden Temple Sanctuary · Machine Learning
+            </div>
+            <h1 className="font-temple-serif text-4xl sm:text-6xl font-medium tracking-tight text-[#f2eadc] mt-2 drop-shadow-[0_2px_14px_rgba(14,12,10,0.9)]">
+              SynapseML
+            </h1>
+            <p className="mt-3 text-sm text-[#f2eadc]/90 max-w-md leading-relaxed drop-shadow-[0_1px_10px_rgba(14,12,10,0.95)]">
+              Walk the sunlit precinct from the South Gate to the Bell Tower.
+              Follow the wind to begin.
+            </p>
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => navigateToStation("chumon")}
+                className="brush-link text-sm text-[#f2eadc] hover:text-[#c9a24d]"
+              >
+                Enter Sanctuary →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Subtle Key-Hint Whisper (auto-fades with HUD) */}
+      <div
+        className={cn(
+          "pointer-events-none fixed bottom-6 right-8 z-20 hidden sm:flex items-center gap-4 text-[10px] uppercase tracking-[0.22em] text-[#f2eadc]/65 transition-opacity duration-700 temple-ease",
+          hudVisible && !scrollOpen && !directoryOpen ? "opacity-100" : "opacity-0"
+        )}
+      >
+        <span>Drag to Look</span>
+        <span>·</span>
+        <span>M Directory</span>
+        <span>·</span>
+        <span>/ Search</span>
+      </div>
+
+      {/* Station Arrival Title Card: Brush-Stroke Reveal (~3s then fades) */}
+      {station.id !== "overview" && showArrivalTitle && (
+        <div className="pointer-events-none fixed top-12 left-8 sm:left-14 z-20 animate-brush-reveal">
+          <div className="text-[11px] uppercase tracking-[0.28em] text-[#c9a24d]">
+            Station {station.order} of 6 · {station.japaneseName}
+          </div>
+          <h1 className="font-temple-serif text-3xl sm:text-5xl font-medium text-[#f2eadc] mt-1 drop-shadow-[0_2px_14px_rgba(14,12,10,0.9)]">
+            {station.name}
+          </h1>
+          <div className="mt-2 h-[1px] w-48 bg-gradient-to-r from-[#a62c2b] via-[#c9a24d] to-transparent" />
+        </div>
+      )}
+
+      {/* In-World Lesson & Scroll Marks (Lantern / Bell / Ema Plaque) */}
+      {marks.map((m) => {
+        if (!m.visible) return null;
+        const lit = m.topicSlug ? isCompleted(m.topicSlug) : false;
+        return (
+          <button
+            key={m.id}
+            type="button"
+            data-interactive="true"
+            onClick={() => {
+              if (m.topicSlug) setSelectedTopicSlug(m.topicSlug);
+              setSelectedScroll(null);
+              setScrollOpen(true);
+            }}
+            style={{
+              left: `${m.x}px`,
+              top: `${m.y}px`,
+              transform: "translate(-50%, -50%)",
+            }}
+            className="group fixed z-20 flex flex-col items-center focus:outline-none"
+          >
+            {/* Bespoke In-World Silhouette Mark with faint lantern glow */}
+            <span
+              className={cn(
+                "relative flex h-9 w-9 items-center justify-center rounded-full transition-all duration-500 temple-ease",
+                lit
+                  ? "bg-[#c9a24d]/20 shadow-[0_0_22px_rgba(201,162,77,0.7)]"
+                  : "bg-[#0e0c0a]/35 shadow-[0_0_18px_rgba(242,234,220,0.22)] group-hover:scale-110 group-hover:bg-[#0e0c0a]/55"
+              )}
+            >
+              {m.kind === "lantern" && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={lit ? "#c9a24d" : "#f2eadc"} strokeWidth="1.4">
+                  <path d="M12 2v3M8 6h8l1.5 4v6L16 19H8l-1.5-3v-6L8 6Z" />
+                  <circle cx="12" cy="12.5" r="2" fill={lit ? "#c9a24d" : "rgba(242,234,220,0.6)"} stroke="none" />
+                </svg>
+              )}
+              {m.kind === "ema" && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={lit ? "#c9a24d" : "#f2eadc"} strokeWidth="1.4">
+                  <path d="M12 3L4 8.5V19h16V8.5L12 3Z" />
+                  <path d="M9 12h6M9 15h4" strokeOpacity="0.7" />
+                </svg>
+              )}
+              {m.kind === "bell" && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={lit ? "#c9a24d" : "#f2eadc"} strokeWidth="1.4">
+                  <path d="M12 3v2M7 16c0-4.5 2-8 5-8s5 3.5 5 8l1.5 2.5h-13L7 16Z" />
+                  <circle cx="12" cy="20" r="1.2" fill={lit ? "#c9a24d" : "#f2eadc"} stroke="none" />
+                </svg>
+              )}
+            </span>
+
+            {/* Ink-brush label drawn on hover (no boxed rectangle) */}
+            <span className="mt-1.5 pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 temple-ease whitespace-nowrap bg-gradient-to-r from-[#0e0c0a]/90 via-[#0e0c0a]/75 to-transparent px-3.5 py-1.5 text-left">
+              <span className="block font-temple-serif text-xs tracking-wide text-[#f2eadc] drop-shadow">
+                {m.title}
+              </span>
+              <span className="block text-[10px] text-[#c9a24d]">
+                {m.subtitle}
+              </span>
+              <span className="mt-1 block h-[1px] w-full bg-gradient-to-r from-[#a62c2b] via-[#c9a24d]/70 to-transparent" />
+            </span>
+          </button>
+        );
+      })}
+
+      {/* Guiding Wind: Animated Golden Leaf & Wind-Streak Ribbons (no box) */}
+      {station.nextLink && windVisible && windPos.visible && station.id !== "overview" && (
+        <button
+          type="button"
+          data-interactive="true"
+          onClick={() => navigateToStation(station.nextLink!.targetStationId)}
+          style={{
+            left: `${windPos.x}px`,
+            top: `${windPos.y}px`,
+            transform: "translate(-50%, -50%)",
+          }}
+          className="group fixed z-20 flex flex-col items-center gap-1 focus:outline-none"
+          aria-label={`Follow guiding wind: ${station.nextLink.label}`}
+        >
+          <svg
+            width="130"
+            height="42"
+            viewBox="0 0 130 42"
+            className="overflow-visible opacity-90 group-hover:opacity-100 transition-opacity"
+          >
+            <path
+              d="M4 28 Q 36 8, 72 20 T 124 10"
+              fill="none"
+              stroke="url(#windGrad)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              className="animate-wind-flow"
+            />
+            <path
+              d="M16 35 Q 48 16, 82 25 T 122 20"
+              fill="none"
+              stroke="rgba(201,162,77,0.5)"
+              strokeWidth="1"
+              strokeLinecap="round"
+              className="animate-wind-flow"
+            />
+            <ellipse
+              cx="94"
+              cy="14"
+              rx="4.2"
+              ry="1.7"
+              transform="rotate(-16 94 14)"
+              fill="#c9a24d"
+            />
+            <ellipse
+              cx="56"
+              cy="22"
+              rx="3"
+              ry="1.2"
+              transform="rotate(-10 56 22)"
+              fill="#f2eadc"
+              opacity="0.75"
+            />
+            <defs>
+              <linearGradient id="windGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="rgba(242,234,220,0)" />
+                <stop offset="50%" stopColor="rgba(201,162,77,0.92)" />
+                <stop offset="100%" stopColor="rgba(242,234,220,0.95)" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span className="brush-link text-[11px] text-[#f2eadc] drop-shadow-[0_2px_10px_rgba(14,12,10,0.95)]">
+            {station.nextLink.label} · Space
+          </span>
+        </button>
+      )}
+
+      {/* Opaque Washi Scroll Panel with Lacquered Scroll Dowel & Ink-Bleed Edge */}
+      {scrollOpen && (
+        <aside
+          aria-label="Lesson and Station Scrolls"
+          className={cn(
+            "fixed z-40 washi-paper overflow-y-auto shadow-2xl transition-transform duration-500 temple-ease",
+            "bottom-0 left-0 right-0 max-h-[75dvh] p-6 sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[28vw] sm:min-w-[330px] sm:max-h-none sm:px-8 sm:py-7 ink-bleed-edge"
+          )}
+        >
+          {/* Top Lacquered Cedar & Bronze Scroll Roller Accent */}
+          <div className="mb-5 flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#c9a24d]" />
+            <span className="h-[3px] flex-1 bg-gradient-to-r from-[#171411] via-[#3a2d22] to-[#171411]" />
+            <span className="h-2 w-2 rounded-full bg-[#c9a24d]" />
+          </div>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-[#a62c2b] font-medium">
+                {station.sectionTitle}
+              </div>
+              <h2 className="font-temple-serif text-xl font-semibold text-[#171411] mt-1">
+                {selectedScroll ? selectedScroll.title : selectedTopic?.topic.title ?? station.name}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setScrollOpen(false)}
+              className="text-xs text-[#171411]/65 hover:text-[#a62c2b] shrink-0"
+            >
+              Esc
+            </button>
+          </div>
+
+          <div className="ink-divider my-4" />
+
+          {/* Selected Scroll Detail OR Selected Lesson Detail */}
+          {selectedScroll ? (
+            <div className="space-y-3 text-sm text-[#171411]">
+              <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-wider">
+                <span className="text-[#a62c2b] font-medium">
+                  {selectedScroll.type.replace("_", " ")} · {selectedScroll.difficulty}
+                </span>
+                {selectedScroll.reviewStatus !== "approved" && (
+                  <span className="border border-[#a62c2b] px-1.5 py-0.5 text-[#a62c2b]">
+                    Needs Review · Non-Authoritative
+                  </span>
+                )}
+              </div>
+              <p className="text-xs leading-relaxed text-[#171411]/85">
+                {selectedScroll.summary}
+              </p>
+              {selectedScroll.bodyMdx && (
+                <div className="border-l-2 border-[#a62c2b]/40 pl-3 text-xs leading-relaxed text-[#171411]/75 whitespace-pre-line">
+                  {selectedScroll.bodyMdx}
+                </div>
+              )}
+              {selectedScroll.codeSnippet && (
+                <pre className="bg-[#171411] text-[#f2eadc] p-3 text-[11px] font-mono overflow-x-auto">
+                  <code>{selectedScroll.codeSnippet}</code>
+                </pre>
+              )}
+              <div className="pt-2 border-t border-[#171411]/15 text-[11px] text-[#171411]/75 space-y-1">
+                <div>
+                  <strong className="text-[#171411]">Sources:</strong>{" "}
+                  {selectedScroll.sources.map((src, i) => (
+                    <React.Fragment key={src.url + i}>
+                      {i > 0 && " · "}
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-[#a62c2b]"
+                      >
+                        {src.source_name} ({src.license})
+                      </a>
+                    </React.Fragment>
+                  ))}
+                </div>
+                <div className="flex justify-between pt-1">
+                  <a
+                    href={selectedScroll.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="brush-link text-[11px] text-[#a62c2b]"
+                  >
+                    Open Source
+                  </a>
+                  <a
+                    href={`mailto:curriculum@synapseml.local?subject=${encodeURIComponent(
+                      `Report scroll issue: ${selectedScroll.id}`
+                    )}`}
+                    className="underline text-[#171411]/60 hover:text-[#a62c2b]"
+                  >
+                    Report a problem
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedScroll(null)}
+                className="text-xs underline text-[#171411]/70 hover:text-[#a62c2b]"
+              >
+                ← Back to station lessons
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {selectedTopic && (
+                <div className="space-y-2.5">
+                  <p className="text-xs leading-relaxed text-[#171411]/85">
+                    {selectedTopic.topic.description}
+                  </p>
+                  <div className="flex items-center justify-between text-[11px] text-[#171411]/65">
+                    <span>{selectedTopic.topic.readingTime}</span>
+                    <Link
+                      href={`/topics/${selectedTopic.topic.category}/${selectedTopic.topic.slug}`}
+                      className="brush-link text-xs text-[#a62c2b]"
+                    >
+                      Open Lesson →
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* Station Lessons */}
+              {topicsForStation.length > 0 && (
+                <div className="pt-3 border-t border-[#171411]/15 space-y-1.5">
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#171411]/60">
+                    Lessons at this Station
+                  </div>
+                  {topicsForStation.map((entry) => {
+                    if (!entry) return null;
+                    const { topic } = entry;
+                    const lit = isCompleted(topic.slug);
+                    const active = selectedTopic?.topic.slug === topic.slug;
+                    return (
+                      <button
+                        key={topic.slug}
+                        type="button"
+                        onClick={() => setSelectedTopicSlug(topic.slug)}
+                        className={cn(
+                          "w-full text-left px-3 py-2 border-l-2 transition-colors",
+                          active
+                            ? "border-[#a62c2b] bg-[#171411]/8"
+                            : "border-transparent hover:border-[#171411]/30"
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#171411]">
+                          <span className="truncate">{topic.title}</span>
+                          {lit && <span className="text-[#a62c2b] text-[10px]">Lit</span>}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Ingested Station Scrolls */}
+              {stationScrolls.length > 0 && (
+                <div className="pt-3 border-t border-[#171411]/15 space-y-1.5">
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#a62c2b]">
+                    Station Scrolls ({stationScrolls.length})
+                  </div>
+                  {stationScrolls.map((sc) => (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      onClick={() => setSelectedScroll(sc)}
+                      className="w-full text-left px-3 py-2 border-l border-[#171411]/20 hover:border-[#a62c2b] hover:bg-[#171411]/6 transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-[#171411] truncate">
+                          {sc.title}
+                        </span>
+                        {sc.reviewStatus === "needs_review" && (
+                          <span className="shrink-0 text-[9px] uppercase text-[#a62c2b]">
+                            Needs Review
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[10px] text-[#171411]/65 truncate">
+                        Sources: {sc.sourceName} · {sc.license}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </aside>
+      )}
+
+      {/* Full-Screen Ink-Wash Temple Directory (M) */}
+      <TempleDirectoryMap
+        open={directoryOpen}
+        currentStationId={station.id}
+        completedSlugs={completedSlugs}
+        onClose={() => setDirectoryOpen(false)}
+        onSelectStation={(st) => {
+          setDirectoryOpen(false);
+          if (st.id !== station.id) navigateToStation(st.id);
+        }}
+      />
+
+      {/* Pre-Rendered Camera Flight Clip with Ink-Wipe Mask */}
+      {flightTarget && station.nextLink && (
+        <div className="fixed inset-0 z-50 bg-[#0e0c0a]">
+          <video
+            ref={videoRef}
+            src={station.nextLink.flightVideoUrl}
+            poster={station.nextLink.flightPosterUrl}
+            autoPlay
+            muted
+            playsInline
+            onEnded={() => {
+              setInkWipe(true);
+              setFlightTarget(null);
+              router.push(`/stations/${flightTarget.id}`);
+              setTimeout(() => setInkWipe(false), 320);
+            }}
+            onError={() => {
+              setFlightTarget(null);
+              router.push(`/stations/${flightTarget.id}`);
+            }}
+            className="h-full w-full object-cover"
+          />
+          <div className="fixed inset-0 pointer-events-none temple-vignette" />
+          <div className="fixed inset-0 pointer-events-none temple-grain" />
+          <div className="fixed bottom-8 right-8">
+            <button
+              type="button"
+              onClick={() => {
+                setFlightTarget(null);
+                router.push(`/stations/${flightTarget.id}`);
+              }}
+              className="brush-link text-xs text-[#f2eadc]"
+            >
+              Skip Walk
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Ink-Wipe Transition Curtain */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none fixed inset-0 z-[60] bg-[#0e0c0a] transition-opacity duration-500 temple-ease",
+          inkWipe ? "opacity-100" : "opacity-0"
+        )}
+      />
+
+      {/* Custom Ring Cursor (desktop) */}
+      {!isMobile && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none fixed z-[80] rounded-full border border-[#f2eadc]/80 transition-transform duration-150 temple-ease",
+            cursor.active
+              ? "h-8 w-8 border-[#c9a24d] bg-[#c9a24d]/10"
+              : "h-4 w-4"
+          )}
+          style={{
+            left: `${cursor.x}px`,
+            top: `${cursor.y}px`,
+            transform: "translate(-50%, -50%)",
+          }}
+        />
+      )}
+    </div>
+  );
+}

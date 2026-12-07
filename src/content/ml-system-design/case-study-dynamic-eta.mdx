@@ -1,0 +1,50 @@
+---
+title: "Case Study: Dynamic ETA & Surge Pricing Engine"
+crispSummary: "Uber-scale spatio-temporal ML combines HMM map-matching, H3 hexagonal spatial indexing, and a Spatio-Temporal GNN + GBDT predicting residual Δ_ETA over routing baselines, governed by damped surge control."
+pointsToRemember:
+  - "H3 hexagonal grids ensure all 6 neighbors are equidistant, eliminating square-grid diagonal distortion."
+  - "Predict the residual Δ_ETA = Actual_ETA - Routing_Baseline_ETA rather than raw ETA from scratch."
+  - "Quantile (Pinball) Loss provides both median ETA (q=0.5) and upper-bound confidence (q=0.9)."
+  - "Performative feedback loops: surge pricing alters future demand, requiring exploration bandits and rate-of-change damping."
+questions:
+  - id: "eta-q1"
+    type: "mcq"
+    prompt: "Why do ride-sharing ETA systems train ML models to predict the residual Δ_ETA = Actual - Baseline_Route_Time instead of predicting raw travel time directly?"
+    options:
+      - "Graph routing algorithms already encode exact road distances and speed limits; residual learning focuses ML capacity purely on live traffic, intersections, and pickup friction"
+      - "Residual models require no training data"
+      - "Raw travel time cannot be represented as a float"
+      - "Residual models ignore weather features"
+    correctIndex: 0
+    explanation: "Predicting Δ_ETA lets deterministic Contraction Hierarchies handle topology/distance while the GNN+GBDT models non-linear congestion and curb-pickup delays—generalizing cleanly to unseen routes."
+---
+
+## Interactive Dynamic ETA & Surge Architecture
+
+Click any node (**GPS Telemetry**, **H3 Hexagonal Index**, **Road Graph**, **Spatio-Temporal GNN**, **Surge Controller**) to inspect spatial partitioning, residual modeling, and marketplace equilibrium trade-offs.
+
+<SystemArchitectureFlow architectureId="dynamic-eta" />
+
+## Spatio-Temporal Modeling & Feedback Control
+
+<DefinitionBox title="Why Hexagons (H3) Beat Squares" variant="intuition">
+In a square grid, diagonal neighbors are $\sqrt{2} \approx 1.414\times$ farther than orthogonal neighbors. In a **hexagonal grid (Uber H3)**, all 6 adjacent cells share an identical center-to-center distance, making spatial convolutions and $k$-ring surge smoothing isotropic.
+</DefinitionBox>
+
+<TheoryBlock title="Quantile Loss & Performative Prediction" layer="deep">
+Showing an understated ETA destroys rider trust; showing a wildly overstated ETA causes riders to abandon checkout. Training with Pinball (Quantile) Loss:
+$$\mathcal{L}_q(y, \hat{y}) = \max\big(q(y - \hat{y}), (q - 1)(y - \hat{y})\big)$$
+yields calibrated uncertainty intervals. Meanwhile, the Surge Controller applies spatial smoothing across 1-ring H3 neighbors and bounds $|\Delta \text{Surge} / \text{min}| \le 0.3$ to prevent oscillatory marketplace instability.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="pinball_quantile_loss.py">
+{`import numpy as np
+
+def pinball_loss(y_true: np.ndarray, y_pred: np.ndarray, q: float = 0.9) -> float:
+    err = y_true - y_pred
+    return float(np.mean(np.maximum(q * err, (q - 1.0) * err)))
+
+y = np.array([12.0, 15.5, 9.0])
+y_hat = np.array([13.0, 14.0, 10.0])
+print("q=0.90 Pinball Loss:", pinball_loss(y, y_hat, q=0.9))`}
+</CodeTerminal>

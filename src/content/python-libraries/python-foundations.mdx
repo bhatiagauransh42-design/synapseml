@@ -1,0 +1,120 @@
+---
+title: "Pythonic Data Engineering & Scientific Computing"
+crispSummary: "Production ML pipelines rely on lazy generators, strict type annotations, OOP abstractions, and C-backed vectorization rather than naive Python loops. Synthesizing Python.org, FreeCodeCamp (300h), LearnPython.org, Kaggle, and Real Python gives you complete mastery from core syntax to scientific computing."
+pointsToRemember:
+  - "Use generators (yield) for streaming multi-gigabyte datasets in O(1) RAM instead of materializing full lists."
+  - "Dict and Set lookups are O(1) average time via hash tables; list membership checks (x in my_list) are O(N)."
+  - "Python's GIL restricts CPU-bound threads; use multiprocessing or C-extension libraries (NumPy/PyTorch) that release the GIL."
+  - "Dataclasses, Protocols, and typing annotations prevent silent shape/schema bugs in ML training configs."
+  - "Use itertools, collections.Counter, and context managers (with) for clean, leak-free ETL scripts."
+questions:
+  - id: "py-q1"
+    type: "mcq"
+    prompt: "Why does streaming a 50GB JSONL dataset with a Python generator function prevent Out-Of-Memory (OOM) crashes?"
+    options:
+      - "Generators automatically compress strings with gzip"
+      - "Generators yield one item at a time lazily, keeping memory usage O(1) instead of O(N)"
+      - "Generators bypass the Python interpreter and run on the GPU"
+      - "Generators store objects on disk in swap space"
+    correctIndex: 1
+    explanation: "A generator pauses execution at `yield` and resumes on `next()`, holding only the current record in RAM rather than allocating a list of all N records."
+  - id: "py-q2"
+    type: "mcq"
+    prompt: "Which built-in Python data structure provides O(1) average-time membership testing (`token in vocab`) for a 100,000-word NLP vocabulary?"
+    options:
+      - "list"
+      - "tuple"
+      - "set"
+      - "deque"
+    correctIndex: 2
+    explanation: "Python `set` and `dict` are implemented as open-addressing hash tables, giving O(1) amortized lookup regardless of vocabulary size, whereas `list` and `tuple` require O(N) linear scan."
+  - id: "py-q3"
+    type: "code-fill"
+    prompt: "Complete the streaming batch generator using `yield` and `itertools.islice` from the Python Standard Library."
+    codeTemplate: |
+      from itertools import ___
+      from typing import Iterator
+
+      def chunked_stream(iterable, batch_size: int) -> Iterator[list]:
+          it = iter(iterable)
+          while batch := list(islice(it, ___)):
+              ___ batch
+    answers: ["islice", "batch_size", "yield"]
+    explanation: "itertools.islice consumes at most `batch_size` items per iteration without loading the full stream into RAM, and `yield` emits each batch lazily."
+---
+
+## Scanned Python Curriculum Roadmap (Python.org · FreeCodeCamp · Kaggle · Real Python)
+
+<TheoryBlock title="How the Top Python Resources Fit Together" layer="crisp">
+1. **LearnPython.org**: Browser-based interactive sandbox for variables, loops, list comprehensions, decorators, and closures.
+2. **Python.org Official Documentation**: Authoritative reference for the Standard Library (`collections`, `itertools`, `functools`, `pathlib`, `dataclasses`, `concurrent.futures`).
+3. **FreeCodeCamp (300-Hour Scientific Computing)**: Covers Functions, OOP (`Category` / `Polygon` classes), RegEx parsing, Sockets/APIs, and Probability simulation projects.
+4. **Kaggle Learn**: Data-centric Python micro-courses focused on Pandas, EDA, and Scikit-Learn competition workflows.
+5. **Real Python**: Deep dives into memory models, descriptors, async I/O, and NumPy/Pandas internals.
+</TheoryBlock>
+
+## Time & Space Complexity of Core Python Data Structures
+
+| Data Structure | Lookup (`x in ds`) | Append / Push | Insert at Start | Memory Overhead | Primary ML Use Case |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `list` | $O(N)$ | $O(1)$ amortized | $O(N)$ | Medium (pointer array) | Ordered batches, metric logs |
+| `tuple` | $O(N)$ | Immutable | Immutable | Low | Tensor shapes `(B, T, C)`, dict keys |
+| `set` | $O(1)$ avg | $O(1)$ avg | N/A | High (hash table) | Vocabulary deduplication, fast membership |
+| `dict` | $O(1)$ avg | $O(1)$ avg | N/A (ordered) | High (hash table) | Token-to-ID maps `stoi`, JSON records |
+| `collections.deque` | $O(N)$ | $O(1)$ | $O(1)$ | Medium | Replay buffers in Reinforcement Learning |
+
+## Memory-Efficient Streaming, OOP & Type Safety
+
+<DefinitionBox title="Generators vs. Eager Lists" variant="intuition">
+A list comprehension `[process(x) for x in rows]` allocates $O(N)$ memory upfront. A generator `(process(x) for x in rows)` evaluates lazily in $O(1)$ memory—essential when tokenizing large LLM corpora or reading multi-gigabyte Parquet/JSONL shards.
+</DefinitionBox>
+
+<TheoryBlock title="Object-Oriented Pipelines & Context Managers" layer="deep">
+In production ML, wrapping preprocessing transforms or dataset connections inside classes with `__enter__` / `__exit__` (context managers) and `@dataclass(frozen=True)` guarantees deterministic resource cleanup and immutable experiment configs. Using `collections.Counter` and `re` (Regular Expressions) also accelerates text normalization before tokenization.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="production_python_etl.py">
+{`import re
+from collections import Counter
+from dataclasses import dataclass
+from itertools import islice
+from typing import Iterator
+
+TOKEN_RE = re.compile(r"[a-z0-9]+")
+
+@dataclass(frozen=True)
+class CorpusConfig:
+    vocab_size: int = 32_000
+    batch_size: int = 64
+    min_freq: int = 2
+
+def clean_and_tokenize(lines: Iterator[str]) -> Iterator[list[str]]:
+    for line in lines:
+        yield TOKEN_RE.findall(line.lower())
+
+def build_vocab(lines: Iterator[str], cfg: CorpusConfig) -> dict[str, int]:
+    counts: Counter[str] = Counter()
+    for tokens in clean_and_tokenize(lines):
+        counts.update(tokens)
+    most_common = [w for w, c in counts.most_common(cfg.vocab_size) if c >= cfg.min_freq]
+    return {word: idx + 2 for idx, word in enumerate(most_common)}
+
+def stream_batches(items: Iterator, batch_size: int) -> Iterator[list]:
+    it = iter(items)
+    while batch := list(islice(it, batch_size)):
+        yield batch`}
+</CodeTerminal>
+
+<CodeTerminal language="python" title="multiprocessing_gil_bypass.py">
+{`from concurrent.futures import ProcessPoolExecutor
+import math
+
+def heavy_feature_hash(record_id: int) -> float:
+    # CPU-bound pure Python work benefits from ProcessPoolExecutor (bypasses GIL)
+    return sum(math.sin(record_id * i) for i in range(1, 500))
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor() as pool:
+        results = list(pool.map(heavy_feature_hash, range(1000), chunksize=50))
+    print("Processed:", len(results))`}
+</CodeTerminal>

@@ -1,0 +1,100 @@
+---
+title: "NumPy Broadcasting & High-Performance Pandas"
+crispSummary: "NumPy achieves 50x–200x speedups over Python loops via contiguous C-array memory layouts, strided views, and broadcasting. Combined with Pandas method chaining, categorical dtypes, and Polars/Arrow, you can clean and transform millions of rows cleanly."
+pointsToRemember:
+  - "Broadcasting aligns shapes from right to left: dimensions match if they are equal or one of them is 1."
+  - "Slicing a NumPy array returns a zero-copy view (O(1) memory); fancy/boolean indexing returns a copy."
+  - "Never iterate over a Pandas DataFrame with .iterrows(); use vectorized ops, .map(), .groupby(), or .to_numpy()."
+  - "Use .loc[row_mask, col] for label-based assignment to avoid SettingWithCopyWarning."
+  - "Converting low-cardinality string columns to `category` dtype cuts Pandas RAM usage by 5x–20x."
+questions:
+  - id: "np-q1"
+    type: "code-fill"
+    prompt: "Use NumPy broadcasting to compute pairwise squared Euclidean distances between X (N×D) and Y (M×D) without Python loops."
+    codeTemplate: |
+      import numpy as np
+      # X: (N, D), Y: (M, D) -> diff: (N, M, D)
+      diff = X[:, np.___, :] - Y[np.newaxis, :, :]
+      sq_dists = np.sum(diff ** 2, axis=___)
+    answers: ["newaxis", "-1"]
+    explanation: "Inserting np.newaxis turns X into (N, 1, D) and Y into (1, M, D). Broadcasting produces (N, M, D), and summing along axis=-1 (or axis=2) yields the (N, M) distance matrix."
+  - id: "np-q2"
+    type: "mcq"
+    prompt: "Which Pandas indexing pattern guarantees label-based selection without triggering chained-assignment bugs?"
+    options:
+      - "df[df['age'] > 30]['salary'] = 100"
+      - "df.loc[df['age'] > 30, 'salary'] = 100"
+      - "df.iloc[df['age'] > 30]['salary'] = 100"
+      - "df.iterrows()"
+    correctIndex: 1
+    explanation: "Chained indexing `df[mask][col] = val` may mutate a temporary copy. Single-step `df.loc[mask, col] = val` modifies the DataFrame in place reliably."
+  - id: "np-q3"
+    type: "code-fill"
+    prompt: "Complete the Kaggle-style Pandas pipeline to impute missing prices with the median and compute group mean."
+    codeTemplate: |
+      df["price"] = df["price"].___(df["price"].median())
+      summary = df.___("category", as_index=False)["price"].mean()
+    answers: ["fillna", "groupby"]
+    explanation: "`.fillna()` imputes NaN values and `.groupby('category', as_index=False)` aggregates cleanly into a flat DataFrame."
+---
+
+## NumPy Strides & Broadcasting Rules
+
+<DefinitionBox title="The Broadcasting Contract" variant="definition">
+Two arrays are broadcast-compatible when, comparing dimensions from **trailing (rightmost) to leading**, each pair of dimensions is either equal or one of them is `1`. Missing leading dimensions are implicitly treated as `1`.
+</DefinitionBox>
+
+<TheoryBlock title="Zero-Copy Views vs. Fancy Indexing Copies" layer="deep">
+A NumPy `ndarray` is a lightweight metadata header pointing to a contiguous 1D buffer in RAM plus `shape` and `strides` tuples. Transposing (`A.T`), reshaping (`A.reshape(-1, 4)`), or slicing (`A[::2]`) only modifies the `strides` metadata in $O(1)$ time without copying bytes. By contrast, boolean masking (`A[A > 0]`) or integer array indexing (`A[[0, 3, 5]]`) allocates a fresh copy in memory.
+</TheoryBlock>
+
+## Pandas vs. NumPy vs. Polars (Scanned Comparison)
+
+| Engine | Memory Model | Execution | Best Dataset Size | Key Strength |
+| :--- | :--- | :--- | :--- | :--- |
+| **NumPy** | Contiguous C/Fortran typed arrays | Single-threaded SIMD / BLAS | Fits in RAM | Matrix math, broadcasting, ML tensor interop |
+| **Pandas 2.x** | BlockManager / PyArrow | Eager, single-threaded | < 5–10 GB | Rich time-series, EDA, Scikit-Learn ecosystem |
+| **Polars** | Apache Arrow columnar | Lazy query optimizer + Rust multi-core | 5 GB – 100+ GB | 10x–30x faster Parquet scans, joins & groupbys |
+
+<CodeTerminal language="python" title="numpy_broadcasting_patterns.py">
+{`import numpy as np
+
+# 1. Z-score standardization across features (N, D)
+X = np.random.randn(10_000, 64)
+mean = X.mean(axis=0, keepdims=True)   # (1, 64)
+std = X.std(axis=0, keepdims=True)     # (1, 64)
+X_norm = (X - mean) / (std + 1e-8)
+
+# 2. Numerically stable Softmax using broadcasting
+logits = np.array([[2.0, 1.0, 0.1], [0.5, 2.5, 0.2]])
+shifted = logits - logits.max(axis=-1, keepdims=True)
+probs = np.exp(shifted) / np.exp(shifted).sum(axis=-1, keepdims=True)
+print("Row sums:", probs.sum(axis=-1))`}
+</CodeTerminal>
+
+<CodeTerminal language="python" title="idiomatic_pandas_eda.py">
+{`import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({
+    "merchant": np.random.choice(["stripe", "adyen", "square"], size=50_000),
+    "amount": np.random.exponential(45.0, size=50_000),
+    "is_fraud": np.random.binomial(1, 0.015, size=50_000),
+})
+
+# Convert low-cardinality strings to category dtype to slash memory
+df["merchant"] = df["merchant"].astype("category")
+
+# Idiomatic method chaining (Real Python / Kaggle style)
+summary = (
+    df.assign(log_amount=lambda d: np.log1p(d["amount"]))
+      .groupby("merchant", observed=True, as_index=False)
+      .agg(
+          tx_count=("amount", "count"),
+          avg_amount=("amount", "mean"),
+          fraud_rate=("is_fraud", "mean"),
+      )
+      .sort_values("fraud_rate", ascending=False)
+)
+print(summary)`}
+</CodeTerminal>

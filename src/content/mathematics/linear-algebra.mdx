@@ -1,0 +1,74 @@
+---
+title: "Linear Algebra: Eigendecomposition, SVD & Matrix Calculus"
+crispSummary: "Every dataset is a matrix and every linear layer is a basis transformation. Eigendecomposition diagonalizes square symmetric operators, while Singular Value Decomposition (SVD) factorizes any rectangular matrix into orthogonal rotations and non-negative singular values."
+pointsToRemember:
+  - "Symmetric positive semi-definite matrices (like covariance XᵀX) always have real, non-negative eigenvalues and orthogonal eigenvectors."
+  - "SVD generalizes eigendecomposition to any m×n matrix: A = UΣVᵀ."
+  - "Truncated SVD (keeping top-k singular values) gives the optimal rank-k approximation under Frobenius and Spectral norms (Eckart-Young-Mirsky theorem)."
+  - "Matrix condition number κ(A) = σ_max / σ_min governs numerical stability and gradient descent convergence speed."
+questions:
+  - id: "la-q1"
+    type: "mcq"
+    prompt: "Which theorem guarantees that keeping the top-k singular values in SVD yields the closest possible rank-k matrix approximation under the Frobenius norm?"
+    options:
+      - "Gauss-Markov Theorem"
+      - "Eckart-Young-Mirsky Theorem"
+      - "Cayley-Hamilton Theorem"
+      - "Borel-Cantelli Lemma"
+    correctIndex: 1
+    explanation: "The Eckart-Young-Mirsky theorem proves that the truncated SVD A_k = Σ_{i=1}^k σ_i u_i v_iᵀ minimizes ||A - B||_F over all matrices B of rank ≤ k."
+    mathDerivation: "\\min_{\\operatorname{rank}(B) \\le k} \\|A - B\\|_F = \\sqrt{\\sum_{i=k+1}^{\\min(m,n)} \\sigma_i^2}"
+  - id: "la-q2"
+    type: "code-fill"
+    prompt: "Complete the NumPy code to compute a rank-k truncated SVD reconstruction of matrix A."
+    codeTemplate: |
+      import numpy as np
+      U, S, Vt = np.linalg.___(A, full_matrices=False)
+      k = 10
+      A_k = (U[:, :k] * ___) @ Vt[:k, :]
+    answers: ["svd", "S[:k]"]
+    explanation: "np.linalg.svd(..., full_matrices=False) returns thin U (m×r), 1D singular values S (r,), and Vt (r×n). Multiplying U[:, :k] by S[:k] scales each column before multiplying by Vt[:k, :]."
+    mathDerivation: "A_k = U_{:,:k} \\operatorname{diag}(\\sigma_1, \\dots, \\sigma_k) V_{:k,:}^\\top"
+---
+
+## Spectral Theorem & Eigendecomposition
+
+<DefinitionBox title="Spectral Theorem for Symmetric Matrices" variant="theorem">
+If $A \in \mathbb{R}^{n \times n}$ is symmetric ($A = A^\top$), then $A$ is orthogonally diagonalizable: $A = Q \Lambda Q^\top$, where $Q^\top Q = I$ and $\Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ contains real eigenvalues.
+</DefinitionBox>
+
+<TheoryBlock title="Why Symmetric Matrices Dominate Machine Learning" layer="deep">
+In Machine Learning, we constantly encounter covariance matrices $\Sigma = \frac{1}{n} X^\top X$, Gram/kernel matrices $K = X X^\top$, and Hessian matrices $H = \nabla^2 L(\theta)$. Because all three are symmetric (and $\Sigma, K$ are positive semi-definite), their eigenvalues are guaranteed to be real and non-negative ($\lambda_i \ge 0$).
+
+Geometrically, multiplying a vector $v$ by $A$ stretches $v$ along $n$ mutually perpendicular principal axes ($q_1, \dots, q_n$) without any rotational shear. This is the exact mathematical foundation of Principal Component Analysis (PCA) and spectral clustering.
+</TheoryBlock>
+
+## Singular Value Decomposition (SVD)
+
+<TheoryBlock title="Factorizing Rectangular Matrices" layer="crisp">
+Real-world feature matrices $X \in \mathbb{R}^{m \times n}$ are rarely square ($m$ samples $\times$ $n$ features). SVD factorizes any matrix $X$ as:
+
+$$X = U \Sigma V^\top$$
+
+where $U \in \mathbb{R}^{m \times m}$ and $V \in \mathbb{R}^{n \times n}$ are orthogonal, and $\Sigma \in \mathbb{R}^{m \times n}$ is diagonal with singular values $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$.
+</TheoryBlock>
+
+<DefinitionBox title="Connection to PCA & Low-Rank LoRA" variant="intuition">
+The right singular vectors $V$ of centered data $X$ are identical to the eigenvectors of $X^\top X$, and $\sigma_i^2 / (m - 1)$ are the variance eigenvalues. Modern LLM fine-tuning (LoRA) exploits low-rank matrix factorization $\Delta W = B A$ directly inspired by SVD's low-rank structure.
+</DefinitionBox>
+
+<CodeTerminal language="python" title="svd_low_rank.py">
+{`import numpy as np
+
+rng = np.random.default_rng(42)
+X = rng.normal(size=(100, 20))
+
+# Thin SVD
+U, S, Vt = np.linalg.svd(X, full_matrices=False)
+
+# Rank-5 approximation
+k = 5
+X_approx = (U[:, :k] * S[:k]) @ Vt[:k, :]
+rel_error = np.linalg.norm(X - X_approx, "fro") / np.linalg.norm(X, "fro")
+print(f"Rank-{k} relative Frobenius error: {rel_error:.4f}")`}
+</CodeTerminal>

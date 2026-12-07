@@ -1,0 +1,55 @@
+---
+title: "ReAct Reasoning, Tool Calling & Agent Loops"
+crispSummary: "Agentic AI augments LLMs with an iterative control loop: Thought (reasoning trace) → Action (structured tool call) → Observation (deterministic environment feedback) → Final Answer."
+pointsToRemember:
+  - "ReAct interleaves Chain-of-Thought reasoning with external tool execution to ground answers in live state."
+  - "Strict JSON-schema tool definitions + bounded max_iterations prevent infinite agent loops."
+  - "Deterministic verification (SQL, Python sandbox, APIs) eliminates arithmetic and factual hallucinations."
+questions:
+  - id: "ag-q1"
+    type: "mcq"
+    prompt: "What is the primary role of the 'Observation' step in a ReAct agent loop?"
+    options:
+      - "To fine-tune the LLM weights on the fly"
+      - "To inject deterministic external tool output back into the context window so the next Thought is grounded in real state"
+      - "To compress the user's prompt"
+      - "To replace the system prompt"
+    correctIndex: 1
+    explanation: "The Observation appends the actual tool return value (e.g., DB query result, API error, or metric) into the message history so subsequent reasoning relies on verified evidence rather than parametric guesses."
+---
+
+## Interactive ReAct Agent Loop Visualizer
+
+Select a scenario below and step through **Thought → Action (Tool Call) → Observation → Final Answer**—or click **Auto-Play Loop** to watch the agent diagnose production drift and GPU serving SLAs.
+
+<AgentLoopVisualizer />
+
+## Designing Reliable Tool-Use Loops
+
+<DefinitionBox title="The ReAct Control Loop" variant="definition">
+At iteration $t$, given trajectory history $H_t = (q, \tau_1, a_1, o_1, \dots)$, the policy $\pi_\theta$ samples a thought $\tau_t$ and either a tool action $a_t \in \mathcal{A}$ or terminal answer $y$:
+$$\tau_t, a_t \sim \pi_\theta(\cdot \mid H_t), \qquad o_t = \operatorname{Env}(a_t), \qquad H_{t+1} = H_t \cup \{\tau_t, a_t, o_t\}$$
+</DefinitionBox>
+
+<TheoryBlock title="Production Guardrails for Autonomous Agents" layer="deep">
+In production, unconstrained loops fail via runaway token spend or repeated tool errors. Always enforce:
+1. **Max Step Budget ($T_{\max}$)** and wall-clock timeout.
+2. **Idempotent / Read-Only vs. Mutating Tool Gates** (requiring human-in-the-loop approval for destructive actions).
+3. **Structured Output Validation** (Pydantic / JSON Schema) with automatic retry on parse error.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="react_loop_skeleton.py">
+{`def run_agent_loop(query: str, tools: dict, max_steps: int = 8) -> str:
+    history = [{"role": "user", "content": query}]
+    for step in range(max_steps):
+        response = llm_with_tools(history, schemas=list(tools.keys()))
+        if response.final_answer:
+            return response.final_answer
+
+        tool_fn = tools[response.tool_name]
+        observation = tool_fn(**response.tool_args)
+        history.append({"role": "assistant", "tool_call": response.raw})
+        history.append({"role": "tool", "content": str(observation)})
+
+    raise TimeoutError("Agent exceeded max_steps budget")`}
+</CodeTerminal>

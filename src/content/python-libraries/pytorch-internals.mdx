@@ -1,0 +1,94 @@
+---
+title: "PyTorch Autograd, Tensors & Custom nn.Module"
+crispSummary: "PyTorch builds a dynamic Directed Acyclic Graph (DAG) during the forward pass, recording tensor operations so loss.backward() computes exact gradients via reverse-mode autodiff. Mastering Datasets, DataLoaders, AMP mixed precision, and torch.compile unlocks production GPU throughput."
+pointsToRemember:
+  - "Always call optimizer.zero_grad(set_to_none=True) before backward() so gradients don't accumulate across batches."
+  - "Use torch.no_grad() or torch.inference_mode() during evaluation to skip building the autograd graph and save VRAM."
+  - "In-place operations (e.g., x.add_(1)) on tensors requiring grad can break autograd's saved-tensor version checks."
+  - "Use DataLoader(pin_memory=True, num_workers=4) to overlap CPU data loading with GPU compute."
+  - "torch.amp.autocast('cuda', dtype=torch.bfloat16) halves activation VRAM while keeping master weights in FP32."
+questions:
+  - id: "pt-q1"
+    type: "code-fill"
+    prompt: "Complete the standard PyTorch training step with zeroing gradients, backward pass, and optimizer step."
+    codeTemplate: |
+      optimizer.___(set_to_none=True)
+      preds = model(x_batch)
+      loss = criterion(preds, y_batch)
+      loss.___()
+      optimizer.step()
+    answers: ["zero_grad", "backward"]
+    explanation: "optimizer.zero_grad(set_to_none=True) clears previous gradients efficiently, and loss.backward() traverses the dynamic DAG to populate .grad on all leaf parameters."
+  - id: "pt-q2"
+    type: "mcq"
+    prompt: "Why should you wrap validation/test loops in `with torch.inference_mode():` instead of running without it?"
+    options:
+      - "It automatically increases batch size"
+      - "It disables autograd graph construction and version tracking, cutting VRAM usage and speeding up forward passes"
+      - "It converts all weights to INT4"
+      - "It runs the model on CPU only"
+    correctIndex: 1
+    explanation: "Without inference_mode/no_grad, PyTorch stores every intermediate activation tensor for a potential backward() call, quickly causing OOM during evaluation."
+---
+
+## Dynamic Computation Graphs (Define-by-Run)
+
+<DefinitionBox title="Autograd & Leaf Tensors" variant="definition">
+Any tensor with `requires_grad=True` created by the user (e.g., `nn.Parameter`) is a **leaf tensor**. Intermediate tensors store a `grad_fn` pointer back to the operation that created them, forming a dynamic DAG destroyed after `.backward()` unless `retain_graph=True`.
+</DefinitionBox>
+
+<TheoryBlock title="Custom nn.Module, DataLoader & Mixed Precision" layer="deep">
+From the **Official PyTorch Documentation**:
+- **`Dataset` & `DataLoader`**: Separate data indexing (`__len__`, `__getitem__`) from multi-worker batching, shuffling, and pinned-memory host-to-device transfers.
+- **`torch.amp.autocast`**: Runs GEMMs (`Linear`, `Conv2d`) in `bfloat16`/`float16` while keeping numerically sensitive reductions (`LayerNorm`, `Softmax`, `CrossEntropyLoss`) in `float32`.
+- **`torch.compile`**: Fuses element-wise operations via TorchInductor to reduce GPU memory-bandwidth bottlenecks.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="pytorch_production_loop.py">
+{`import torch
+import torch.nn as nn
+from torch.utils.data import Dataset, DataLoader
+
+class TabularDataset(Dataset):
+    def __init__(self, X: torch.Tensor, y: torch.Tensor):
+        self.X, self.y = X, y
+
+    def __len__(self) -> int:
+        return len(self.X)
+
+    def __getitem__(self, idx: int):
+        return self.X[idx], self.y[idx]
+
+class ResidualMLP(nn.Module):
+    def __init__(self, dim: int):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(dim, dim * 4),
+            nn.GELU(),
+            nn.Linear(dim * 4, dim),
+        )
+        self.norm = nn.LayerNorm(dim)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x + self.net(self.norm(x))
+
+# Training loop with gradient clipping & inference_mode eval
+model = ResidualMLP(64)
+optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)
+criterion = nn.MSELoss()
+
+loader = DataLoader(TabularDataset(torch.randn(512, 64), torch.randn(512, 64)), batch_size=64, shuffle=True)
+
+model.train()
+for xb, yb in loader:
+    optimizer.zero_grad(set_to_none=True)
+    loss = criterion(model(xb), yb)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+    optimizer.step()
+
+model.eval()
+with torch.inference_mode():
+    val_loss = criterion(model(torch.randn(32, 64)), torch.randn(32, 64))
+    print("Eval loss:", val_loss.item())`}
+</CodeTerminal>

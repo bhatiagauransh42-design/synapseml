@@ -1,0 +1,52 @@
+---
+title: "Case Study: Real-Time Fraud Detection & Risk Scoring"
+crispSummary: "Stripe-scale payment fraud detection must score transactions synchronously in <50ms p99 under extreme class imbalance (0.1% fraud), combining Flink streaming velocity features, Redis, and an XGBoost + GNN ensemble."
+pointsToRemember:
+  - "Synchronous checkout SLA (<50ms p99) forbids multi-hop GNN traversal at request time; pre-compute graph embeddings asynchronously."
+  - "Streaming velocity features (e.g., tx_count_5m, unique_cards_per_device_1h) are the highest-signal predictors."
+  - "Asymmetric cost matrix: False Negatives cost full chargeback + fees; False Positives churn legitimate customers."
+  - "Chargeback labels arrive 30–90 days late—monitor Population Stability Index (PSI) for immediate drift detection."
+questions:
+  - id: "fraud-q1"
+    type: "mcq"
+    prompt: "How do production FinTech systems incorporate Graph Neural Network (GNN) fraud-ring signals while still meeting a strict <50ms p99 checkout SLA?"
+    options:
+      - "Run 5-hop neighborhood sampling synchronously on every credit card swipe"
+      - "Compute/update entity GNN embeddings asynchronously in streaming/mini-batch jobs, store them in Redis, and fuse them with fast tabular XGBoost at inference time"
+      - "Disable GNNs and only use regex rules"
+      - "Block all transactions until an overnight Spark job finishes"
+    correctIndex: 1
+    explanation: "Real-time multi-hop graph queries suffer from super-node fan-out latency spikes. Pre-materializing entity embeddings into Redis gives <4ms lookup while retaining ring-detection power."
+---
+
+## Interactive Fraud Detection System Architecture
+
+Click each component (**Payment Auth Gateway**, **Kafka + Flink**, **Redis Online Feature Store**, **XGBoost + GNN Ensemble**, **Policy Engine & Shadow Canary**) to inspect its SLA, bottlenecks, and mathematical trade-offs.
+
+<SystemArchitectureFlow architectureId="fraud-detection" />
+
+## End-to-End Case Study Breakdown
+
+<DefinitionBox title="Problem Formulation & Cost-Sensitive Thresholding" variant="tradeoff">
+With 0.1% fraud prevalence, a naive classifier predicting "Not Fraud" achieves 99.9% accuracy and 0% recall. Instead, we calibrate $P(\text{fraud} \mid x)$ and optimize Expected Dollar Value:
+$$\text{Block if } P(\text{fraud} \mid x) \cdot \text{Amount} > (1 - P(\text{fraud} \mid x)) \cdot \text{Margin\_LTV}$$
+</DefinitionBox>
+
+<TheoryBlock title="Handling Delayed Labels & Concept Drift" layer="deep">
+Adversaries adapt within hours, but chargeback disputes take 30–90 days to settle. Production fraud platforms pair:
+1. **Immediate Feature Drift Monitoring**: Population Stability Index (PSI) on top-20 features every 15 minutes.
+2. **Shadow / Canary Deployment**: Route 5% mirrored traffic to challenger models before promoting.
+3. **Deterministic Circuit Breakers**: If Redis or Triton latency exceeds 35ms, gracefully degrade to low-latency rule fallbacks.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="psi_drift_monitor.py">
+{`import numpy as np
+
+def compute_psi(expected_dist: np.ndarray, actual_dist: np.ndarray, eps: float = 1e-6) -> float:
+    e = np.clip(expected_dist, eps, None)
+    a = np.clip(actual_dist, eps, None)
+    return float(np.sum((a - e) * np.log(a / e)))
+
+# PSI < 0.1: nominal | 0.1-0.25: moderate shift | > 0.25: critical drift alert
+print("PSI:", compute_psi(np.array([0.5, 0.3, 0.2]), np.array([0.2, 0.3, 0.5])))`}
+</CodeTerminal>

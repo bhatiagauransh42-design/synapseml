@@ -1,0 +1,130 @@
+# Weekly Ingestion Changelog
+
+## Run `run-9dce3db2` (2026-12-06T10:47:09.774029+00:00)
+
+- INGESTED `hf-paper:2612.04936` [link_only] (LINK-ONLY) -> `pagoda`
+- INGESTED `hf-paper:2610.10703` [link_only] (LINK-ONLY) -> `pagoda`
+- INGESTED `hf-dataset:IaLoverSpaghetti__LocaIAinHTML` [link_only] (UNKNOWN) -> `shoro`
+- INGESTED `hf-dataset:Salesforce__wikitext` [full_text] (CC-BY-SA-3.0) -> `shoro`
+- INGESTED `github:scikit-learn__scikit-learn` [full_text] (BSD-3-CLAUSE) -> `pavilion`
+- INGESTED `github:huggingface__transformers` [full_text] (APACHE-2.0) -> `pagoda`
+- INGESTED `github:langchain-ai__langgraph` [full_text] (MIT) -> `hondo`
+- INGESTED `github:vllm-project__vllm` [full_text] (APACHE-2.0) -> `shoro`
+- INGESTED `docs:pytorch-docs:pytorch-autograd-mechani` [link_only] (PROPRIETARY) -> `chumon`
+- INGESTED `docs:scikit-learn-docs:3.1.-cross-validation:-e` [link_only] (BSD-3-CLAUSE) -> `pavilion`
+- INGESTED `docs:numpy-docs:broadcasting` [link_only] (BSD-3-CLAUSE) -> `chumon`
+- INGESTED `openalex:W2626778328` [link_only] (CC0-1.0) -> `pagoda`
+- INGESTED `openalex:W2295598076` [link_only] (CC0-1.0) -> `pagoda`
+- INGESTED `openalex:W3094502228` [link_only] (CC0-1.0) -> `pagoda`
+- INGESTED `synth:practice:svd-reconstruction` [synthesized] (CC-BY-SA-4.0) -> `bridge`
+- INGESTED `synth:practice:leak-free-cv` [synthesized] (BSD-3-CLAUSE) -> `pavilion`
+
+## Run `run-cb826b8b` (2026-12-06T10:49:58.362013+00:00)
+
+- INGESTED `arxiv:2010.11450` [link_only] (ARXIV-METADATA) -> `pagoda`
+- INGESTED `arxiv:2204.00043` [link_only] (ARXIV-METADATA) -> `pagoda`
+- INGESTED `arxiv:2206.13356` [link_only] (ARXIV-METADATA) -> `pagoda`
+- INGESTED `arxiv:2210.08367` [link_only] (ARXIV-METADATA) -> `pagoda`
+- INGESTED `hf-paper:2612.04936` [link_only] (LINK-ONLY) -> `pagoda`
+- INGESTED `hf-paper:2610.10703` [link_only] (LINK-ONLY) -> `pagoda`
+- INGESTED `hf-dataset:IaLoverSpaghetti__LocaIAinHTML` [link_only] (UNKNOWN) -> `shoro`
+- INGESTED `hf-dataset:Salesforce__wikitext` [full_text] (CC-BY-SA-3.0) -> `shoro`
+- INGESTED `github:scikit-learn__scikit-learn` [full_text] (BSD-3-CLAUSE) -> `pavilion`
+- INGESTED `github:huggingface__transformers` [full_text] (APACHE-2.0) -> `pagoda`
+- INGESTED `github:langchain-ai__langgraph` [full_text] (MIT) -> `hondo`
+- INGESTED `github:vllm-project__vllm` [full_text] (APACHE-2.0) -> `shoro`
+- INGESTED `docs:pytorch-docs:pytorch-autograd-mechani` [link_only] (PROPRIETARY) -> `chumon`
+- INGESTED `docs:scikit-learn-docs:3.1.-cross-validation:-e` [link_only] (BSD-3-CLAUSE) -> `pavilion`
+- INGESTED `docs:numpy-docs:broadcasting` [link_only] (BSD-3-CLAUSE) -> `chumon`
+- INGESTED `openalex:W2626778328` [link_only] (CC0-1.0) -> `pagoda`
+- INGESTED `openalex:W2295598076` [link_only] (CC0-1.0) -> `pagoda`
+- INGESTED `openalex:W3094502228` [link_only] (CC0-1.0) -> `pagoda`
+- INGESTED `synth:practice:svd-reconstruction` [synthesized] (CC-BY-SA-4.0) -> `bridge`
+- INGESTED `synth:practice:leak-free-cv` [synthesized] (BSD-3-CLAUSE) -> `pavilion`
+
+## Run `run-2831ec67` (2026-12-06T12:15:58.686317+00:00)
+
+- INGESTED `arxiv:2010.11450` [link_only] (ARXIV-METADATA) -> `bridge`
+- INGESTED `arxiv:2204.00043` [link_only] (ARXIV-METADATA) -> `bridge`
+- INGESTED `arxiv:2206.13356` [link_only] (ARXIV-METADATA) -> `shoro`
+- INGESTED `arxiv:2210.08367` [link_only] (ARXIV-METADATA) -> `bridge`
+- INGESTED `arxiv:2302.01186` [link_only] (ARXIV-METADATA) -> `bridge`
+- INGESTED `arxiv:2304.01424` [link_only] (ARXIV-METADATA) -> `hondo`
+- INGESTED `arxiv:2305.18205` [link_only] (ARXIV-METADATA) -> `pagoda`
+- INGESTED `arxiv:2305.19337` [link_only] (ARXIV-METADATA) -> `pagoda`
+- INGESTED `arxiv:2306.17797` [link_only] (ARXIV-METADATA) -> `pagoda`
+- INGESTED `arxiv:2308.02452` [link_only] (ARXIV-METADATA) -> `bridge`
+- INGESTED `arxiv:2308.08406` [link_only] (ARXIV-METADATA) -> `shoro`
+- INGESTED `arxiv:2309.07810` [link_only] (ARXIV-METADATA) -> `bridge`
+- INGESTED `arxiv:2311.13050` [link_only] (ARXIV-METADATA) -> `bridge`
+- INGESTED `arxiv:2311.17885` [link_only] (ARXIV-METADATA) -> `hondo`
+- INGESTED `arxiv:2312.13130` [link_only] (ARXIV-METADATA) -> `hondo`
+- INGESTED `arxiv:2401.00691` [link_only] (ARXIV-METADATA) -> `hondo`
+- INGESTED `hf-paper:2612.04936` [link_only] (LINK-ONLY) -> `hondo`
+- INGESTED `hf-paper:2610.10703` [link_only] (LINK-ONLY) -> `shoro`
+- INGESTED `hf-paper:2612.02599` [link_only] (LINK-ONLY) -> `hondo`
+- INGESTED `hf-paper:2612.06280` [link_only] (LINK-ONLY) -> `shoro`
+- INGESTED `hf-paper:2612.06207` [link_only] (LINK-ONLY) -> `shoro`
+- INGESTED `hf-paper:2612.04874` [link_only] (LINK-ONLY) -> `hondo`
+- INGESTED `hf-dataset:IaLoverSpaghetti__LocaIAinHTML` [link_only] (UNKNOWN) -> `shoro`
+- INGESTED `hf-dataset:Salesforce__wikitext` [full_text] (CC-BY-SA-3.0) -> `shoro`
+- INGESTED `hf-dataset:huggingface__documentation-images` [link_only] (CC-BY-NC-SA-4.0) -> `shoro`
+- INGESTED `hf-dataset:agibot-world__AgiBotWorld2026` [link_only] (CC-BY-NC-SA-4.0) -> `shoro`
+- INGESTED `hf-dataset:axisrobotics__Franka-Datasets-v2` [link_only] (UNKNOWN) -> `shoro`
+- INGESTED `hf-dataset:allenai__objaverse` [link_only] (ODC-BY) -> `shoro`
+- INGESTED `hf-model:sentence-transformers__all-MiniLM-L6-v2` [link_only] (UNKNOWN) -> `pagoda`
+- INGESTED `hf-model:argmaxinc__whisperkit-coreml` [link_only] (UNKNOWN) -> `pagoda`
+- INGESTED `hf-model:autogluon__chronos-2` [link_only] (UNKNOWN) -> `pagoda`
+- INGESTED `hf-model:cross-encoder__ms-marco-MiniLM-L6-v2` [link_only] (UNKNOWN) -> `pagoda`
+- INGESTED `github:numpy__numpy` [link_only] (NOASSERTION) -> `chumon`
+- INGESTED `github:pandas-dev__pandas` [full_text] (BSD-3-CLAUSE) -> `chumon`
+- INGESTED `github:pytorch__pytorch` [link_only] (NOASSERTION) -> `chumon`
+- INGESTED `github:google__jax` [full_text] (APACHE-2.0) -> `chumon`
+- INGESTED `github:scikit-learn__scikit-learn` [full_text] (BSD-3-CLAUSE) -> `pavilion`
+- INGESTED `github:dmlc__xgboost` [full_text] (APACHE-2.0) -> `pavilion`
+- INGESTED `github:microsoft__LightGBM` [full_text] (MIT) -> `pavilion`
+- INGESTED `github:huggingface__transformers` [full_text] (APACHE-2.0) -> `pagoda`
+- INGESTED `github:langchain-ai__langgraph` [full_text] (MIT) -> `hondo`
+- INGESTED `github:run-llama__llama_index` [full_text] (MIT) -> `hondo`
+- INGESTED `github:modelcontextprotocol__python-sdk` [full_text] (MIT) -> `hondo`
+- INGESTED `github:vllm-project__vllm` [full_text] (APACHE-2.0) -> `shoro`
+- INGESTED `github:mlflow__mlflow` [full_text] (APACHE-2.0) -> `shoro`
+- INGESTED `github:qdrant__qdrant` [full_text] (APACHE-2.0) -> `shoro`
+- INGESTED `github:josephmisiti__awesome-machine-learning` [link_only] (NOASSERTION) -> `pavilion`
+- INGESTED `github:eugeneyan__applied-ml` [full_text] (MIT) -> `shoro`
+- INGESTED `docs:pytorch-docs:pytorch-autograd-mechanics` [link_only] (PROPRIETARY) -> `chumon`
+- INGESTED `docs:pytorch-docs:pytorch-torch.compile-guide` [link_only] (BSD-3-CLAUSE) -> `chumon`
+- DEDUPED `docs:numpy-docs:numpy-broadcasting-rules` (matches `docs:numpy-docs:broadcasting`)
+- INGESTED `docs:pandas-docs:pandas-merge,-join-&-concate` [link_only] (BSD-3-CLAUSE) -> `chumon`
+- DEDUPED `docs:scikit-learn-docs:scikit-learn-cross-validatio` (matches `docs:scikit-learn-docs:3.1.-cross-validation:-e`)
+- INGESTED `docs:scikit-learn-docs:scikit-learn-linear-models` [link_only] (BSD-3-CLAUSE) -> `pavilion`
+- INGESTED `docs:scikit-learn-docs:scikit-learn-gradient-boosti` [link_only] (BSD-3-CLAUSE) -> `pavilion`
+- INGESTED `docs:scipy-docs:scipy-linear-algebra-(scipy.` [link_only] (BSD-3-CLAUSE) -> `bridge`
+- INGESTED `docs:scipy-docs:scipy-optimization-&-root-fi` [link_only] (BSD-3-CLAUSE) -> `bridge`
+- INGESTED `docs:hf-docs:hugging-face-transformers-at` [link_only] (APACHE-2.0) -> `pagoda`
+- INGESTED `docs:langgraph-docs:langgraph-agentic-workflows` [link_only] (MIT) -> `hondo`
+- INGESTED `docs:vllm-docs:vllm-pagedattention-&-servin` [link_only] (APACHE-2.0) -> `shoro`
+- INGESTED `openalex:W2626778328` [link_only] (CC0-1.0) -> `pagoda`
+- INGESTED `openalex:W2112796928` [link_only] (CC0-1.0) -> `pagoda`
+- INGESTED `openalex:W2179438025` [link_only] (CC0-1.0) -> `bridge`
+- INGESTED `openalex:W2582743722` [link_only] (CC0-1.0) -> `bridge`
+- INGESTED `openalex:W2911964244` [link_only] (CC0-1.0) -> `pavilion`
+- INGESTED `openalex:W2163605009` [link_only] (CC0-1.0) -> `pavilion`
+- INGESTED `openalex:W3030163527` [link_only] (CC0-1.0) -> `hondo`
+- INGESTED `openalex:W4327810158` [link_only] (CC0-1.0) -> `hondo`
+- INGESTED `openalex:W2295598076` [link_only] (CC0-1.0) -> `shoro`
+- INGESTED `openalex:W2112796928` [link_only] (CC0-1.0) -> `shoro`
+- INGESTED `openalex-concept:C22789450` [full_text] (CC0-1.0) -> `bridge`
+- INGESTED `openalex-concept:C171752962` [full_text] (CC0-1.0) -> `bridge`
+- INGESTED `openalex-concept:C206688291` [full_text] (CC0-1.0) -> `pavilion`
+- INGESTED `openalex-concept:C155032097` [full_text] (CC0-1.0) -> `pagoda`
+- INGESTED `openalex-concept:C23123220` [full_text] (CC0-1.0) -> `hondo`
+- INGESTED `openalex-concept:C557471498` [full_text] (CC0-1.0) -> `shoro`
+- INGESTED `synth:practice:numpy-broadcasting` [synthesized] (BSD-3-CLAUSE) -> `chumon`
+- INGESTED `synth:practice:svd-reconstruction` [synthesized] (CC0-1.0) -> `bridge`
+- INGESTED `synth:practice:kl-divergence` [synthesized] (CC0-1.0) -> `bridge`
+- INGESTED `synth:practice:leak-free-cv` [synthesized] (BSD-3-CLAUSE) -> `pavilion`
+- INGESTED `synth:practice:scaled-attention` [synthesized] (APACHE-2.0) -> `pagoda`
+- INGESTED `synth:practice:rag-cosine-topk` [synthesized] (MIT) -> `hondo`
+- INGESTED `synth:practice:p99-latency-budget` [synthesized] (APACHE-2.0) -> `shoro`
+

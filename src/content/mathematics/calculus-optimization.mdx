@@ -1,0 +1,60 @@
+---
+title: "Multivariable Calculus, Jacobians & Hessians"
+crispSummary: "Training neural networks is applied multivariable calculus. The gradient points in the direction of steepest ascent, the Jacobian generalizes derivatives to vector-valued layers, and the Hessian measures local curvature to determine optimal step sizes."
+pointsToRemember:
+  - "The gradient ∇f(x) is perpendicular to the level sets (contours) of f and points in the direction of steepest ascent."
+  - "Backpropagation is reverse-mode automatic differentiation: it computes vector-Jacobian products (VJPs) in O(1) backward passes for scalar losses."
+  - "A twice-differentiable function is convex iff its Hessian ∇²f(x) is positive semi-definite everywhere."
+  - "The Hessian's largest eigenvalue λ_max sets the maximum stable learning rate η < 2 / λ_max."
+questions:
+  - id: "calc-q1"
+    type: "mcq"
+    prompt: "Why do neural network frameworks (PyTorch, JAX) default to reverse-mode autodiff (VJPs) rather than forward-mode autodiff (JVPs)?"
+    options:
+      - "Forward-mode cannot differentiate ReLU activations"
+      - "ML training optimizes a scalar loss (m=1) with millions of parameters (n ≫ 1), which reverse-mode computes in a single backward pass"
+      - "Reverse-mode uses zero memory for intermediate activations"
+      - "Forward-mode only works on convex functions"
+    correctIndex: 1
+    explanation: "Reverse-mode autodiff costs O(m) passes where m is the output dimension. Since ML loss L: ℝⁿ → ℝ has m = 1 and n = millions/billions, reverse-mode computes all ∂L/∂wᵢ in one backward pass."
+    mathDerivation: "\\nabla_\\theta L = \\left(\\frac{\\partial L}{\\partial z_L}\\right) \\frac{\\partial z_L}{\\partial z_{L-1}} \\cdots \\frac{\\partial z_1}{\\partial \\theta}"
+---
+
+## Gradients, Jacobians & The Chain Rule
+
+<DefinitionBox title="The Jacobian Matrix" variant="definition">
+For a vector-valued function $f: \mathbb{R}^n \to \mathbb{R}^m$, the Jacobian $J_f \in \mathbb{R}^{m \times n}$ collects all first-order partial derivatives:
+$$J_{ij} = \frac{\partial f_i}{\partial x_j}$$
+</DefinitionBox>
+
+<TheoryBlock title="Vector-Jacobian Products (VJP) in Deep Learning" layer="deep">
+When composing layers $y = f_L(f_{L-1}(\dots f_1(x)\dots))$ into a scalar loss $L(y) \in \mathbb{R}$, we never materialize full $m \times n$ Jacobian matrices in memory. Instead, reverse-mode autodiff propagates an upstream cotangent vector $v = \frac{\partial L}{\partial y} \in \mathbb{R}^{1 \times m}$ backward via Vector-Jacobian Products:
+
+$$v^\top J_f = \left[ \sum_{i=1}^m v_i \frac{\partial f_i}{\partial x_1}, \dots, \sum_{i=1}^m v_i \frac{\partial f_i}{\partial x_n} \right]$$
+
+This reduces memory and compute from $O(n^2)$ to $O(n)$ per layer.
+</TheoryBlock>
+
+## Second-Order Curvature & The Hessian
+
+<TheoryBlock title="Convexity & Taylor Approximation" layer="crisp">
+Around a point $\theta$, the second-order Taylor expansion of loss $L(\theta + \delta)$ is:
+
+$$L(\theta + \delta) \approx L(\theta) + \nabla L(\theta)^\top \delta + \frac{1}{2} \delta^\top H \delta$$
+
+where $H = \nabla^2 L(\theta)$ is the symmetric Hessian matrix. If $H \succeq 0$ (all eigenvalues $\lambda_i \ge 0$), $L$ is locally convex.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="pytorch_jacobian_hessian.py">
+{`import torch
+from torch.autograd.functional import jacobian, hessian
+
+def loss_fn(w):
+    return 0.5 * w[0]**2 + 4.5 * w[1]**2
+
+w = torch.tensor([-2.0, 1.5])
+H = hessian(loss_fn, w)
+eigenvalues = torch.linalg.eigvalsh(H)
+print("Hessian:\n", H)
+print("Max stable learning rate (2 / lambda_max):", (2.0 / eigenvalues.max()).item())`}
+</CodeTerminal>

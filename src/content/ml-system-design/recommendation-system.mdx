@@ -1,0 +1,54 @@
+---
+title: "Large-Scale Recommendation System (Netflix Scale)"
+crispSummary: "Industrial recommenders use a multi-stage funnel—Candidate Generation (10M → 500 via Two-Tower + HNSW), Heavy Ranking (500 → 50 via DCN-v2), and Re-Ranking (MMR diversity)—to serve 50k QPS under 120ms p99."
+pointsToRemember:
+  - "Multi-stage funnel trades recall/compute at each stage: O(log N) ANN retrieval -> O(500) heavy neural ranker -> O(K²) slate diversity."
+  - "Two-Tower models decouple user and item encoders so item embeddings can be pre-indexed in a Vector DB."
+  - "Online Feature Stores (Redis) + Offline Lakehouse (Iceberg) guarantee point-in-time training-serving parity."
+  - "Inverse Propensity Scoring (IPS) debiases position bias in logged click data."
+questions:
+  - id: "rec-q1"
+    type: "mcq"
+    prompt: "Why do Two-Tower retrieval models avoid cross-attention between user features and item features inside the first-stage encoder?"
+    options:
+      - "Cross-attention cannot run on GPUs"
+      - "Decoupling user tower u(x) and item tower v(y) allows all 10M item embeddings to be pre-computed offline and indexed in HNSW for sub-20ms inner-product search"
+      - "Two-Tower models only work for text"
+      - "Cross-attention has zero parameters"
+    correctIndex: 1
+    explanation: "If user and item interacted inside the encoder, you'd have to run 10M neural forward passes per user request. Decoupling into ⟨u(x), v(y)⟩ lets us index v(y) in HNSW and only run u(x) once at query time."
+    mathDerivation: "s(x, y) = \\langle u(x), v(y) \\rangle \\implies \\text{Top-}K \\text{ via HNSW in } O(\\log N \\cdot d)"
+---
+
+## Interactive Netflix-Scale Architecture Explorer
+
+Click any node in the React Flow graph below (**Feature Store**, **Vector DB**, **Heavy Ranker**, **Re-Ranker**, **Kafka**) to open the sliding architecture panel with its **Crisp Theory**, **Scaling Bottlenecks**, and **Mathematical Trade-offs**.
+
+<SystemArchitectureFlow architectureId="netflix-recsys" />
+
+## Latency Budget & Funnel Math
+
+<DefinitionBox title="The Multi-Stage Funnel Trade-off" variant="tradeoff">
+Running a 10M-parameter Deep & Cross Network (DCN-v2) across 10,000,000 catalog items per request would require $10^7$ forward passes (~500 seconds). By narrowing $10^7 \to 500 \to 50 \to 20$, we keep total p99 latency under **120 ms**.
+</DefinitionBox>
+
+<TheoryBlock title="Training-Serving Skew & Point-in-Time Joins" layer="deep">
+The #1 silent failure in production recommenders is **training-serving skew**: computing a 7-day rolling watch-count differently in Spark (offline) vs. Flink/Redis (online), or leaking future clicks into historical training rows. A unified Feature Store enforces identical transformation logic and point-in-time (`ASOF`) joins.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="two_tower_retrieval.py">
+{`import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class TwoTowerModel(nn.Module):
+    def __init__(self, user_dim: int, item_dim: int, emb_dim: int = 128):
+        super().__init__()
+        self.user_tower = nn.Sequential(nn.Linear(user_dim, 256), nn.ReLU(), nn.Linear(256, emb_dim))
+        self.item_tower = nn.Sequential(nn.Linear(item_dim, 256), nn.ReLU(), nn.Linear(256, emb_dim))
+
+    def forward(self, u_feat: torch.Tensor, i_feat: torch.Tensor) -> torch.Tensor:
+        u = F.normalize(self.user_tower(u_feat), dim=-1)
+        v = F.normalize(self.item_tower(i_feat), dim=-1)
+        return u @ v.T  # In-batch cosine similarity matrix`}
+</CodeTerminal>

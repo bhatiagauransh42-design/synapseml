@@ -1,0 +1,80 @@
+---
+title: "Decision Trees, Bagging & Gradient Boosted Trees"
+crispSummary: "Decision trees recursively partition feature space using axis-aligned splits. Random Forests reduce variance via Bagging; XGBoost, LightGBM, and CatBoost reduce bias sequentially using second-order Newton boosting."
+pointsToRemember:
+  - "Bagging (Random Forest) trains independent trees on bootstrap samples + random feature subsets to slash variance."
+  - "Boosting (XGBoost) trains trees sequentially, each fitting the negative gradient (pseudo-residuals) of the previous ensemble."
+  - "XGBoost uses a second-order Taylor expansion (gradient g_i and hessian h_i) for exact optimal leaf weights and split gains."
+  - "Always wrap preprocessing (Imputer, Scaler, OneHotEncoder) inside sklearn.pipeline.Pipeline to prevent cross-validation data leakage."
+questions:
+  - id: "tree-q1"
+    type: "mcq"
+    prompt: "In XGBoost, what is the optimal leaf weight w*_j for leaf j given first-order gradients g_i, second-order hessians h_i, and L2 regularization λ?"
+    options:
+      - "-Σg_i / (Σh_i + λ)"
+      - "Σh_i / (Σg_i + λ)"
+      - "-Σg_i / n"
+      - "λ * Σg_i"
+    correctIndex: 0
+    explanation: "Minimizing the regularized second-order objective Σ [g_i w_j + 0.5(h_i + λ)w_j²] with respect to w_j yields w*_j = -Σg_i / (Σh_i + λ)."
+    mathDerivation: "w_j^* = -\\frac{\\sum_{i \\in I_j} g_i}{\\sum_{i \\in I_j} h_i + \\lambda}"
+  - id: "tree-q2"
+    type: "code-fill"
+    prompt: "Complete the leak-free Scikit-Learn Pipeline with StandardScaler and RandomForestClassifier."
+    codeTemplate: |
+      from sklearn.pipeline import ___
+      from sklearn.preprocessing import StandardScaler
+      from sklearn.ensemble import RandomForestClassifier
+
+      pipe = make_pipeline(___(), RandomForestClassifier(n_estimators=200))
+      pipe.fit(X_train, y_train)
+    answers: ["make_pipeline", "StandardScaler"]
+    explanation: "make_pipeline chains transformers and estimators so StandardScaler fits only on each training fold during cross-validation, preventing data leakage."
+---
+
+## Impurity & Splitting Criteria
+
+<DefinitionBox title="Gini Impurity vs. Shannon Entropy" variant="definition">
+For class probabilities $p_k$ in a node:
+$$G = 1 - \sum_{k=1}^K p_k^2, \qquad H = -\sum_{k=1}^K p_k \log_2 p_k$$
+Both reach 0 for pure nodes and peak at uniform distributions.
+</DefinitionBox>
+
+## Random Forest vs. XGBoost vs. LightGBM vs. CatBoost
+
+| Library | Tree Growth Strategy | Categorical Handling | Speed / Memory | Best Use Case |
+| :--- | :--- | :--- | :--- | :--- |
+| **Random Forest** | Independent parallel trees (Bagging) | Needs One-Hot / Ordinal | Medium | Low-tuning baseline, variance reduction |
+| **XGBoost** | Level-wise (depth-wise) histogram | Experimental / One-Hot | Fast (GPU `hist`) | Structured tabular competitions & FinTech |
+| **LightGBM** | Leaf-wise (best-first) + GOSS | Native integer categorical | Fastest on 10M+ rows | High-volume click/ads & ranking tables |
+| **CatBoost** | Oblivious (symmetric) trees | Ordered target statistics | Fast inference | High-cardinality raw categoricals |
+
+<TheoryBlock title="Second-Order Gradient Boosting (XGBoost)" layer="deep">
+At boosting round $t$, XGBoost approximates the loss $\mathcal{L}^{(t)}$ via a second-order Taylor expansion around $\hat{y}_i^{(t-1)}$:
+$$\tilde{\mathcal{L}}^{(t)} \approx \sum_{i=1}^n \left[ g_i f_t(x_i) + \frac{1}{2} h_i f_t^2(x_i) \right] + \gamma T + \frac{1}{2} \lambda \sum_{j=1}^T w_j^2$$
+where $g_i = \partial_{\hat{y}} l(y_i, \hat{y})$ and $h_i = \partial_{\hat{y}}^2 l(y_i, \hat{y})$. This closed-form leaf score enables fast histogram-based split finding across tabular datasets.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="ml_mastery_spot_check.py">
+{`from sklearn.datasets import make_classification
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+import xgboost as xgb
+
+X, y = make_classification(n_samples=2000, n_features=20, random_state=42)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+# Machine Learning Mastery Spot-Checking Harness
+models = {
+    "LogReg": make_pipeline(StandardScaler(), LogisticRegression()),
+    "RandomForest": RandomForestClassifier(n_estimators=200, random_state=42),
+    "XGBoost": xgb.XGBClassifier(n_estimators=200, tree_method="hist", eval_metric="logloss"),
+}
+
+for name, clf in models.items():
+    scores = cross_val_score(clf, X, y, cv=cv, scoring="roc_auc")
+    print(f"{name:14s} | ROC-AUC: {scores.mean():.4f} ± {scores.std():.4f}")`}
+</CodeTerminal>

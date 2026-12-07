@@ -1,0 +1,42 @@
+---
+title: "Multi-Agent Orchestration & Episodic Memory"
+crispSummary: "Complex workflows outgrow a single context window. Multi-agent systems decompose work across specialized subagents with isolated contexts, shared message boards, and tiered memory (working, episodic, semantic)."
+pointsToRemember:
+  - "Context isolation prevents tool-output pollution from degrading reasoning in long-horizon tasks."
+  - "Supervisor-worker topologies centralize planning; peer-to-peer swarms maximize parallelism."
+  - "Memory tiers: Working (context window), Episodic (past trajectories), Semantic (vector/graph knowledge base)."
+questions:
+  - id: "ma-q1"
+    type: "mcq"
+    prompt: "Why do multi-agent architectures isolate each subagent in its own context window instead of sharing one giant prompt?"
+    options:
+      - "LLMs cannot read more than 100 tokens"
+      - "Context isolation prevents irrelevant intermediate tool logs from causing 'Lost-in-the-Middle' attention dilution and quadratic KV-cache cost"
+      - "Subagents don't use tokens"
+      - "It guarantees zero latency"
+    correctIndex: 1
+    explanation: "Keeping each specialist subagent's context focused on its slice of work keeps attention sharp, reduces token cost, and allows parallel execution."
+---
+
+## Supervisor-Worker vs. Swarm Topologies
+
+<DefinitionBox title="Context Isolation Principle" variant="intuition">
+Every subagent is a context boundary: it receives a crisp brief, executes noisy search/tool calls in its own isolated context, and returns only a distilled, verified artifact to the coordinator.
+</DefinitionBox>
+
+<TheoryBlock title="Memory Hierarchies in Agentic Systems" layer="deep">
+- **Working Memory**: Active prompt + recent tool observations inside the context window.
+- **Episodic Memory**: Summarized outcomes of past runs (what worked, which API failed) retrieved by task similarity.
+- **Semantic Memory**: Curated domain knowledge stored in Hybrid Vector + Graph databases.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="supervisor_fanout.py">
+{`import asyncio
+
+async def run_parallel_specialists(task: str, specialists: list):
+    # Fan out independent sub-tasks concurrently
+    results = await asyncio.gather(
+        *(agent.run(task) for agent in specialists)
+    )
+    return "\n---\n".join(results)`}
+</CodeTerminal>

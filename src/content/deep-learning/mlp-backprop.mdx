@@ -1,0 +1,54 @@
+---
+title: "Multi-Layer Perceptrons & Backpropagation"
+crispSummary: "MLPs stack affine transformations and non-linear activations to approximate arbitrary continuous functions. Backpropagation applies the chain rule layer-by-layer to compute exact parameter gradients."
+pointsToRemember:
+  - "Without non-linear activations (ReLU, GELU), stacking linear layers collapses into a single linear matrix."
+  - "He initialization (Var(W) = 2 / n_in) preserves activation variance across deep ReLU layers."
+  - "Residual connections (x + F(x)) create direct gradient highways, preventing vanishing gradients."
+questions:
+  - id: "mlp-q1"
+    type: "mcq"
+    prompt: "Why does He initialization set weight variance to 2 / n_in for ReLU networks instead of Xavier's 1 / n_in?"
+    options:
+      - "ReLU doubles the learning rate"
+      - "ReLU zeros out negative pre-activations (~50% of neurons), halving the output variance, so scaling by 2 compensates"
+      - "He initialization removes the need for biases"
+      - "Xavier initialization only works for convolutional layers"
+    correctIndex: 1
+    explanation: "Assuming symmetric pre-activations around 0, ReLU(z) = max(0, z) kills half the distribution, reducing variance by 1/2. Setting Var(W) = 2/n_in restores unit variance forward and backward."
+    mathDerivation: "\\operatorname{Var}(y) = \\frac{1}{2} n_{\\text{in}} \\operatorname{Var}(W) \\operatorname{Var}(x) = \\operatorname{Var}(x) \\iff \\operatorname{Var}(W) = \\frac{2}{n_{\\text{in}}}"
+---
+
+## Interactive MLP Forward & Backprop Trainer
+
+Configure **Epochs** and **Learning Rate**, then click **Train MLP** to watch forward activation passes (emerald) and backward gradient updates (amber) adjust weight edge thicknesses and signs in real time.
+
+<NeuralNetworkMLPVisualizer />
+
+## Backpropagation Equations
+
+<DefinitionBox title="The Four Fundamental Backprop Equations" variant="theorem">
+For layer $l$ with pre-activation $z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}$ and activation $a^{(l)} = \sigma(z^{(l)})$:
+$$\delta^{(l)} = \left((W^{(l+1)})^\top \delta^{(l+1)}\right) \odot \sigma'(z^{(l)}), \qquad \frac{\partial L}{\partial W^{(l)}} = \delta^{(l)} (a^{(l-1)})^\top$$
+</DefinitionBox>
+
+<TheoryBlock title="Universal Approximation vs. Depth" layer="deep">
+Cybenko's Universal Approximation Theorem proves a single wide hidden layer can approximate any continuous function on a compact domain—but it may require exponentially many neurons. Deep architectures compose hierarchical features exponentially more efficiently.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="manual_backprop_numpy.py">
+{`import numpy as np
+
+def relu(z):
+    return np.maximum(0.0, z)
+
+def relu_grad(z):
+    return (z > 0).astype(float)
+
+# Forward & Backward for one linear+ReLU layer
+def layer_backward(d_out, x, W, z):
+    d_z = d_out * relu_grad(z)
+    d_W = d_z.T @ x
+    d_x = d_z @ W
+    return d_W, d_x`}
+</CodeTerminal>

@@ -1,0 +1,69 @@
+---
+title: "Probability, Bayes' Theorem & Information Theory"
+crispSummary: "Probabilistic ML frames learning as parameter estimation under uncertainty. Maximizing likelihood (MLE) is mathematically equivalent to minimizing KL Divergence and Cross-Entropy loss."
+pointsToRemember:
+  - "MLE finds θ maximizing P(D|θ); MAP adds a prior P(θ), which corresponds directly to L2 (Gaussian prior) or L1 (Laplace prior) regularization."
+  - "Cross-Entropy H(p, q) = H(p) + D_KL(p || q). Minimizing cross-entropy with fixed data distribution p is identical to minimizing KL divergence."
+  - "KL Divergence D_KL(p || q) is asymmetric: forward KL is mode-covering (mean-seeking), while reverse KL is mode-seeking."
+questions:
+  - id: "prob-q1"
+    type: "mcq"
+    prompt: "Putting a zero-mean Gaussian prior N(0, τ²I) on model weights in MAP estimation is mathematically equivalent to which regularization penalty?"
+    options:
+      - "L1 (Lasso) Regularization"
+      - "L2 (Ridge) Regularization"
+      - "Dropout"
+      - "Batch Normalization"
+    correctIndex: 1
+    explanation: "Taking the negative log of a Gaussian prior exp(-||w||₂² / (2τ²)) yields +||w||₂² / (2τ²), which is an L2 penalty with λ = 1/(2τ²)."
+    mathDerivation: "-\\log P(w) = \\frac{1}{2\\tau^2} \\|w\\|_2^2 + \\text{const}"
+  - id: "prob-q2"
+    type: "code-fill"
+    prompt: "Fill in the numerically stable binary cross-entropy loss using log-probabilities."
+    codeTemplate: |
+      import numpy as np
+      def binary_cross_entropy(y_true, y_prob, eps=1e-12):
+          p = np.clip(y_prob, eps, 1.0 - eps)
+          return -np.mean(y_true * np.___(p) + (1 - y_true) * np.log(1 - ___))
+    answers: ["log", "p"]
+    explanation: "Binary cross-entropy is -[y log(p) + (1-y) log(1-p)]. Clipping p by eps avoids log(0) = -inf."
+    mathDerivation: "\\mathcal{L}_{\\text{BCE}} = -\\frac{1}{N} \\sum_{i=1}^N \\left[ y_i \\log \\hat{p}_i + (1 - y_i) \\log(1 - \\hat{p}_i) \\right]"
+---
+
+## MLE, MAP & Regularization
+
+<DefinitionBox title="Bayes' Theorem for Model Parameters" variant="definition">
+Given observed data $\mathcal{D}$ and parameters $\theta$:
+$$P(\theta \mid \mathcal{D}) = \frac{P(\mathcal{D} \mid \theta) P(\theta)}{P(\mathcal{D})}$$
+Maximum A Posteriori (MAP) maximizes the numerator $\log P(\mathcal{D} \mid \theta) + \log P(\theta)$.
+</DefinitionBox>
+
+<TheoryBlock title="From Likelihood to Loss Functions" layer="deep">
+Assuming i.i.d. data $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$:
+- **Gaussian noise** $y_i \sim \mathcal{N}(f_\theta(x_i), \sigma^2)$ $\implies$ minimizing $-\log P(\mathcal{D}|\theta)$ yields **Mean Squared Error (MSE)**.
+- **Bernoulli labels** $y_i \sim \operatorname{Bernoulli}(\sigma(f_\theta(x_i)))$ $\implies$ minimizing $-\log P(\mathcal{D}|\theta)$ yields **Binary Cross-Entropy**.
+- **Categorical labels** $\implies$ **Softmax Cross-Entropy**.
+</TheoryBlock>
+
+## Information Theory: Entropy & KL Divergence
+
+<TheoryBlock title="KL Divergence & Cross-Entropy" layer="crisp">
+The Kullback-Leibler divergence measures the extra bits needed when encoding samples from true distribution $p$ using an approximate distribution $q$:
+
+$$D_{\mathrm{KL}}(p \,\|\, q) = \sum_x p(x) \log \frac{p(x)}{q(x)} = H(p, q) - H(p) \ge 0$$
+
+Because $H(p)$ does not depend on model parameters $\theta$, minimizing Cross-Entropy $H(p, q_\theta)$ is identical to minimizing $D_{\mathrm{KL}}(p \,\|\, q_\theta)$.
+</TheoryBlock>
+
+<CodeTerminal language="python" title="kl_divergence.py">
+{`import numpy as np
+
+p = np.array([0.7, 0.2, 0.1])  # True distribution
+q = np.array([0.5, 0.3, 0.2])  # Model distribution
+
+kl = np.sum(p * np.log(p / q))
+cross_entropy = -np.sum(p * np.log(q))
+entropy_p = -np.sum(p * np.log(p))
+
+print(f"KL(p || q): {kl:.4f} | H(p,q) - H(p): {cross_entropy - entropy_p:.4f}")`}
+</CodeTerminal>
