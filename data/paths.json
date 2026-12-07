@@ -48,9 +48,9 @@
       "repo-lukasmasuch-best-of-ml-python",
       "repo-recommenders-team-recommenders",
       "repo-onnx-onnx",
-      "repo-hpcaitech-colossalai",
       "repo-keon-awesome-nlp",
-      "repo-cvat-ai-cvat"
+      "repo-lightgbm-org-lightgbm",
+      "repo-hpcaitech-colossalai"
     ]
   },
   {
@@ -97,14 +97,14 @@
       "repo-stefan-jansen-machine-learning-for-trading",
       "repo-wanshuiyin-auto-claude-code-research-in-sleep",
       "repo-arc53-docsgpt",
+      "repo-camel-ai-camel",
       "repo-affaan-m-ecc",
       "repo-nousresearch-hermes-agent",
       "repo-dietrichgebert-ponytail",
       "repo-graphify-labs-graphify",
       "repo-langchain-ai-langchain",
       "repo-tauricresearch-tradingagents",
-      "repo-juliusbrussee-caveman",
-      "repo-browser-use-browser-use"
+      "repo-juliusbrussee-caveman"
     ]
   },
   {
@@ -126,12 +126,12 @@
       "repo-thealgorithms-c-plus-plus",
       "repo-mlflow-mlflow",
       "repo-ethicalml-awesome-production-machine-learning",
+      "repo-argoproj-argo-workflows",
       "repo-humansignal-label-studio",
       "repo-vllm-project-vllm",
       "repo-modelscope-funasr",
       "repo-the-vibe-company-quivr",
-      "repo-sgl-project-sglang",
-      "repo-argoproj-argo-workflows"
+      "repo-sgl-project-sglang"
     ]
   }
 ]
