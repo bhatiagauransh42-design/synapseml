@@ -11,7 +11,7 @@ import {
   type InWorldMark,
   type TempleStation,
 } from "@/data/templeStations";
-import { getTopicBySlug } from "@/data/curriculum";
+import { getAllTopics, getTopicBySlug } from "@/data/curriculum";
 import {
   getScrollsByStation,
   type KnowledgeScrollItem,
@@ -20,6 +20,7 @@ import { useReadingMode } from "@/components/providers/ReadingModeProvider";
 import type { StationHubBundle } from "@/lib/kb-data";
 import { AmbientLifeCanvas } from "./AmbientLifeCanvas";
 import { TempleDirectoryMap } from "./TempleDirectoryMap";
+import { PrecinctMiniMap } from "./PrecinctMiniMap";
 import { cn } from "@/lib/utils";
 
 interface TempleTourViewerProps {
@@ -54,7 +55,7 @@ export function TempleTourViewer({
   overviewBundles,
 }: TempleTourViewerProps) {
   const router = useRouter();
-  const { isCompleted, completedSlugs } = useReadingMode();
+  const { isCompleted, toggleComplete, completedSlugs } = useReadingMode();
 
   const station: TempleStation = useMemo(
     () => getStationById(stationId) ?? TEMPLE_STATIONS[0],
@@ -90,6 +91,34 @@ export function TempleTourViewer({
   const [previewStationId, setPreviewStationId] = useState<string | null>(null);
   const [hubTypeFilter, setHubTypeFilter] = useState<string>("all");
   const [hubQuery, setHubQuery] = useState<string>("");
+  const [miniMapOpen, setMiniMapOpen] = useState<boolean>(true);
+
+  const allTopics = useMemo(() => getAllTopics(), []);
+  const nextRecommendedTopic = useMemo(
+    () => allTopics.find((t) => !completedSlugs.includes(t.slug)) ?? null,
+    [allTopics, completedSlugs]
+  );
+
+  const getBestAfterTitle = useCallback(
+    (slug?: string): string | null => {
+      if (!slug) return null;
+      const idx = allTopics.findIndex((t) => t.slug === slug);
+      if (idx <= 0) return null;
+      const prev = allTopics[idx - 1];
+      return completedSlugs.includes(prev.slug) ? null : prev.shortTitle;
+    },
+    [allTopics, completedSlugs]
+  );
+
+  const stationIdx = useMemo(
+    () => TEMPLE_STATIONS.findIndex((s) => s.id === station.id),
+    [station.id]
+  );
+  const prevStation = stationIdx > 0 ? TEMPLE_STATIONS[stationIdx - 1] : null;
+  const nextStation =
+    stationIdx >= 0 && stationIdx < TEMPLE_STATIONS.length - 1
+      ? TEMPLE_STATIONS[stationIdx + 1]
+      : null;
 
   // Projected in-world marks + guiding wind screen position
   const [marks, setMarks] = useState<ProjectedMark[]>([]);
@@ -217,6 +246,12 @@ export function TempleTourViewer({
       } else if (e.key.toLowerCase() === "m") {
         e.preventDefault();
         setDirectoryOpen((prev) => !prev);
+      } else if (e.key === "ArrowLeft" && prevStation && !directoryOpen) {
+        e.preventDefault();
+        navigateToStation(prevStation.id);
+      } else if (e.key === "ArrowRight" && nextStation && !directoryOpen) {
+        e.preventDefault();
+        navigateToStation(nextStation.id);
       } else if (e.code === "Space" && station.nextLink && !directoryOpen) {
         e.preventDefault();
         if (!windVisible) {
@@ -228,7 +263,7 @@ export function TempleTourViewer({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [directoryOpen, navigateToStation, station.nextLink, windVisible]);
+  }, [directoryOpen, navigateToStation, nextStation, prevStation, station.nextLink, windVisible]);
 
   // Project spherical coordinates (yaw, pitch) to 2D screen space
   const projectSpherical = useCallback(
@@ -534,16 +569,107 @@ export function TempleTourViewer({
       {/* Subtle Key-Hint Whisper (auto-fades with HUD) */}
       <div
         className={cn(
-          "pointer-events-none fixed bottom-6 right-8 z-20 hidden sm:flex items-center gap-4 text-[10px] uppercase tracking-[0.22em] text-[#f2eadc]/65 transition-opacity duration-700 temple-ease",
-          hudVisible && !scrollOpen && !directoryOpen ? "opacity-100" : "opacity-0"
+          "pointer-events-none fixed bottom-20 right-8 z-20 hidden sm:flex items-center gap-3 text-[10px] uppercase tracking-[0.2em] text-[#f2eadc]/60 transition-opacity duration-700 temple-ease",
+          hudVisible && !scrollOpen && !directoryOpen && !miniMapOpen ? "opacity-100" : "opacity-0"
         )}
       >
         <span>Drag to Look</span>
+        <span>·</span>
+        <span>← / → Walk</span>
         <span>·</span>
         <span>M Directory</span>
         <span>·</span>
         <span>/ Search</span>
       </div>
+
+      {/* Guided Walk Bottom Dock & Live Precinct Mini-Map */}
+      {!scrollOpen && !directoryOpen && (
+        <>
+          {station.id !== "overview" && (
+            <div
+              className={cn(
+                "fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 sm:gap-3 px-3 py-2 bg-[#100d0a]/90 border border-[#c9a24d]/30 shadow-xl transition-opacity duration-500",
+                hudVisible ? "opacity-100" : "opacity-45 hover:opacity-100"
+              )}
+              aria-label="Guided Walk Navigation"
+            >
+              <button
+                type="button"
+                data-interactive="true"
+                disabled={!prevStation}
+                onClick={() => prevStation && navigateToStation(prevStation.id)}
+                className="temple-plaque-btn text-[11px] disabled:opacity-35 disabled:pointer-events-none"
+                title={prevStation ? `Previous: ${prevStation.name} (←)` : undefined}
+              >
+                <span>←</span>
+                <span className="hidden sm:inline">Prev</span>
+              </button>
+
+              <div className="flex items-center gap-1.5 px-1">
+                {TEMPLE_STATIONS.filter((s) => s.order > 0).map((st) => {
+                  const isCurr = st.id === station.id;
+                  const allLit =
+                    st.topicSlugs.length > 0 &&
+                    st.topicSlugs.every((slug) => completedSlugs.includes(slug));
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      data-interactive="true"
+                      onClick={() => navigateToStation(st.id)}
+                      title={`${st.order}. ${st.name}`}
+                      className={cn(
+                        "h-6 w-6 text-[10px] font-temple-serif border transition-colors",
+                        isCurr
+                          ? "border-[#f2eadc] bg-[#a62c2b] text-[#f2eadc]"
+                          : allLit
+                          ? "border-[#c9a24d] bg-[#c9a24d]/20 text-[#c9a24d]"
+                          : "border-[#c9a24d]/25 text-[#c8bca8] hover:border-[#c9a24d] hover:text-[#f2eadc]"
+                      )}
+                    >
+                      {st.order}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                data-interactive="true"
+                disabled={!nextStation}
+                onClick={() => nextStation && navigateToStation(nextStation.id)}
+                className="temple-plaque-btn text-[11px] disabled:opacity-35 disabled:pointer-events-none"
+                title={nextStation ? `Next: ${nextStation.name} (→)` : undefined}
+              >
+                <span className="hidden sm:inline">Next</span>
+                <span>→</span>
+              </button>
+
+              <button
+                type="button"
+                data-interactive="true"
+                onClick={() => setMiniMapOpen((p) => !p)}
+                className="hidden sm:inline-flex text-[10px] uppercase tracking-wider text-[#c9a24d] hover:text-[#f2eadc] px-1.5"
+                title="Toggle Precinct Mini-Map"
+              >
+                {miniMapOpen ? "Hide Map" : "Map"}
+              </button>
+            </div>
+          )}
+
+          {miniMapOpen && (
+            <div className="hidden md:block fixed bottom-5 right-6 z-30">
+              <PrecinctMiniMap
+                currentStationId={station.id}
+                completedSlugs={completedSlugs}
+                onSelectStation={(st) => {
+                  if (st.id !== station.id) navigateToStation(st.id);
+                }}
+              />
+            </div>
+          )}
+        </>
+      )}
 
       {/* Station Arrival Title Card: Brush-Stroke Reveal (~3s then fades, hidden while scroll open) */}
       {station.id !== "overview" && showArrivalTitle && !scrollOpen && !directoryOpen && (
@@ -562,12 +688,27 @@ export function TempleTourViewer({
       {marks.map((m) => {
         if (!m.visible) return null;
         const lit = m.topicSlug ? isCompleted(m.topicSlug) : false;
+        const isNextRecommended =
+          !!m.topicSlug && nextRecommendedTopic?.slug === m.topicSlug;
+        const bestAfter = getBestAfterTitle(m.topicSlug);
+
         return (
           <button
             key={m.id}
             type="button"
             data-interactive="true"
             onClick={() => {
+              if (viewerRef.current && !prefersReducedMotion) {
+                try {
+                  viewerRef.current.animate({
+                    yaw: m.yaw,
+                    pitch: m.pitch,
+                    speed: "650ms",
+                  });
+                } catch {
+                  // Ignore camera animate errors
+                }
+              }
               if (m.targetStationId) {
                 setPreviewStationId(m.targetStationId);
                 setSelectedTopicSlug(null);
@@ -591,14 +732,16 @@ export function TempleTourViewer({
               className={cn(
                 "relative flex h-9 w-9 items-center justify-center rounded-full transition-all duration-500 temple-ease",
                 lit
-                  ? "bg-[#c9a24d]/20 shadow-[0_0_22px_rgba(201,162,77,0.7)]"
-                  : "bg-[#0e0c0a]/35 shadow-[0_0_18px_rgba(242,234,220,0.22)] group-hover:scale-110 group-hover:bg-[#0e0c0a]/55"
+                  ? "bg-[#c9a24d]/25 border border-[#c9a24d]/75 shadow-[0_0_24px_rgba(201,162,77,0.8)]"
+                  : isNextRecommended
+                  ? "bg-[#a62c2b]/25 border border-[#c9a24d]/80 shadow-[0_0_22px_rgba(201,162,77,0.55)]"
+                  : "bg-[#0e0c0a]/55 border border-[#f2eadc]/25 shadow-[0_0_16px_rgba(242,234,220,0.22)] group-hover:scale-110 group-hover:border-[#c9a24d]"
               )}
             >
               {m.kind === "lantern" && (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={lit ? "#c9a24d" : "#f2eadc"} strokeWidth="1.4">
                   <path d="M12 2v3M8 6h8l1.5 4v6L16 19H8l-1.5-3v-6L8 6Z" />
-                  <circle cx="12" cy="12.5" r="2" fill={lit ? "#c9a24d" : "rgba(242,234,220,0.6)"} stroke="none" />
+                  <circle cx="12" cy="12.5" r="2.2" fill={lit ? "#c9a24d" : "rgba(242,234,220,0.6)"} stroke="none" />
                 </svg>
               )}
               {m.kind === "ema" && (
@@ -615,15 +758,20 @@ export function TempleTourViewer({
               )}
             </span>
 
-            {/* Ink-brush label drawn on hover (no boxed rectangle) */}
-            <span className="mt-1.5 pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 temple-ease whitespace-nowrap bg-gradient-to-r from-[#0e0c0a]/90 via-[#0e0c0a]/75 to-transparent px-3.5 py-1.5 text-left">
-              <span className="block font-temple-serif text-xs tracking-wide text-[#f2eadc] drop-shadow">
-                {m.title}
+            {/* Always-visible step number & name; extra details appear on hover */}
+            <span className="mt-1.5 pointer-events-none whitespace-nowrap bg-[#0e0c0a]/85 border border-[#c9a24d]/25 px-2.5 py-1 text-center shadow-lg">
+              <span className="flex items-center justify-center gap-1.5 font-temple-serif text-[11px] tracking-wide text-[#f2eadc]">
+                <span>{m.title}</span>
+                {isNextRecommended && (
+                  <span className="text-[9px] uppercase tracking-wider text-[#c9a24d] border border-[#c9a24d]/40 px-1">
+                    Next
+                  </span>
+                )}
               </span>
-              <span className="block text-[10px] text-[#c9a24d]">
+              <span className="hidden group-hover:block text-[10px] text-[#c9a24d] mt-0.5">
                 {m.subtitle}
+                {bestAfter && !lit ? ` · best after: ${bestAfter}` : ""}
               </span>
-              <span className="mt-1 block h-[1px] w-full bg-gradient-to-r from-[#a62c2b] via-[#c9a24d]/70 to-transparent" />
             </span>
           </button>
         );
@@ -835,15 +983,42 @@ export function TempleTourViewer({
                   <p className="text-xs leading-relaxed text-[#f2eadc]/90">
                     {selectedTopic.topic.description}
                   </p>
-                  <div className="flex items-center justify-between text-[11px] text-[#c8bca8]">
-                    <span>{selectedTopic.topic.readingTime}</span>
-                    <Link
-                      href={`/topics/${selectedTopic.topic.category}/${selectedTopic.topic.slug}`}
-                      className="temple-plaque-btn text-xs"
-                    >
-                      Open Lesson <span className="text-[#c9a24d]">→</span>
-                    </Link>
-                  </div>
+                  {(() => {
+                    const bestAfter = getBestAfterTitle(selectedTopic.topic.slug);
+                    const lit = isCompleted(selectedTopic.topic.slug);
+                    return (
+                      <>
+                        {bestAfter && !lit && (
+                          <div className="text-[10px] text-[#c8bca8]/80 italic">
+                            Suggested path · best after: <span className="text-[#c9a24d] not-italic">{bestAfter}</span>
+                          </div>
+                        )}
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#c8bca8]">
+                          <span>{selectedTopic.topic.readingTime}</span>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => toggleComplete(selectedTopic.topic.slug)}
+                              className={cn(
+                                "px-2.5 py-1 text-[11px] border transition-colors",
+                                lit
+                                  ? "border-[#c9a24d] bg-[#c9a24d]/20 text-[#c9a24d]"
+                                  : "border-[#c9a24d]/25 text-[#c8bca8] hover:border-[#c9a24d] hover:text-[#f2eadc]"
+                              )}
+                            >
+                              {lit ? "Lantern Lit ✓" : "Light Lantern"}
+                            </button>
+                            <Link
+                              href={`/topics/${selectedTopic.topic.category}/${selectedTopic.topic.slug}`}
+                              className="temple-plaque-btn text-xs"
+                            >
+                              Open Lesson <span className="text-[#c9a24d]">→</span>
+                            </Link>
+                          </div>
+                        </div>
+                      </>
+                    );
+                  })()}
                 </div>
               )}
 
@@ -858,6 +1033,8 @@ export function TempleTourViewer({
                     const { topic } = entry;
                     const lit = isCompleted(topic.slug);
                     const active = selectedTopic?.topic.slug === topic.slug;
+                    const isNext = nextRecommendedTopic?.slug === topic.slug;
+                    const bestAfter = getBestAfterTitle(topic.slug);
                     return (
                       <button
                         key={topic.slug}
@@ -871,9 +1048,21 @@ export function TempleTourViewer({
                         )}
                       >
                         <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                          <span className="truncate">{topic.title}</span>
-                          {lit && <span className="text-[#c9a24d] text-[10px]">Lit</span>}
+                          <span className="truncate">{topic.shortTitle} · {topic.title}</span>
+                          <span className="shrink-0 flex items-center gap-1.5">
+                            {isNext && !lit && (
+                              <span className="text-[9px] uppercase tracking-wider text-[#c9a24d] border border-[#c9a24d]/35 px-1">
+                                Next
+                              </span>
+                            )}
+                            {lit && <span className="text-[#c9a24d] text-[10px]">Lit</span>}
+                          </span>
                         </div>
+                        {bestAfter && !lit && (
+                          <div className="text-[10px] text-[#c8bca8]/65 mt-0.5 italic">
+                            best after: {bestAfter}
+                          </div>
+                        )}
                       </button>
                     );
                   })}
