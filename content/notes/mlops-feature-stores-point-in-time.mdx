@@ -1,10 +1,13 @@
 ---
-title: "Feature Stores: Online Redis vs Offline Parquet & Point-in-Time Joins"
+title: "Production Craft: Feature Stores: Online Redis vs Offline Parquet & Point-in-Time Joins"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "Train-serve skew occurs when offline training computes features differently from live serving. Feature stores unify single feature definitions into low-latency online KV lookups alongside time-travel point-in-time ASOF joins offline."
 why_it_matters: "High-impact Feature Engineering practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["Feature Engineering"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring Redis online TTL staleness defaults on rarely active users."
 ---
+## TL;DR
+
+- **Core Idea:** Train-serve skew occurs when offline training computes features differently from live serving. Feature stores unify single feature definitions into low-latency online KV lookups alongside time-travel point-in-time ASOF joins offline.
+- **Why It Helps You:** High-impact Feature Engineering practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Feature Stores: Online Redis vs Offline Parquet & Point-in-Time Joins" layer="deep">
-Train-serve skew occurs when offline training computes features differently from live serving. Feature stores unify single feature definitions into low-latency online KV lookups alongside time-travel point-in-time ASOF joins offline. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: Feature Stores: Online Redis vs Offline Parquet & Point-in-Time Joins" layer="deep">
+**Everyday Analogy:** Shipping a model is like launching a boat: building it in the harbor is only half the job—you also need instruments on deck to spot changing winds and currents once it sails.
 
-High-impact Feature Engineering practice tested in production engineering and technical interviews.
+Train-serve skew occurs when offline training computes features differently from live serving. Feature stores unify single feature definitions into low-latency online KV lookups alongside time-travel point-in-time ASOF joins offline. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Train-serve skew occurs when offline training computes features differently from live serving. Feature stores unify single feature definitions into low-latency online KV lookups alongside time-travel point-in-time ASOF joins offline. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Strict &lt;= t_event timestamps guarantee training labels never peek at future feature updates.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="mlops-feature-stores-point-in-time.py">
 {`# ASOF join picks latest feature timestamp strictly <= event timestamp
@@ -92,11 +108,11 @@ valid = max(f for f in feats if f[0] <= event_t)
 print('point_in_time:', valid)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Implementing Pandas feature logic for offline training and re-implementing slightly differently in Java/Go online triggers silent skew.
-- Joining latest daily snapshot tables onto historical training events leaks future values into old rows.
-- Ignoring Redis online TTL staleness defaults on rarely active users.
+- **Watch out:** Implementing Pandas feature logic for offline training and re-implementing slightly differently in Java/Go online triggers silent skew.
+- **Keep in mind:** Joining latest daily snapshot tables onto historical training events leaks future values into old rows.
+- **Best practice:** Ignoring Redis online TTL staleness defaults on rarely active users.
 
 ## Further Reading
 

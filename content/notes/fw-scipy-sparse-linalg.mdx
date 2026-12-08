@@ -1,10 +1,13 @@
 ---
-title: "Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse"
+title: "Building Blocks: Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Building graphs with COO/DOK triplets then converting to CSR enables fast row slicing, sparse matrix-vector products, PageRank, and truncated SVD over millions of edges."
 why_it_matters: "Core production skill for building, optimizing, and evaluating SciPy systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["SciPy"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Converting large CSR matrices to Pandas DataFrame unnecessarily."
 ---
+## TL;DR
+
+- **Core Idea:** Building graphs with COO/DOK triplets then converting to CSR enables fast row slicing, sparse matrix-vector products, PageRank, and truncated SVD over millions of edges.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating SciPy systems.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse" layer="deep">
-Building graphs with COO/DOK triplets then converting to CSR enables fast row slicing, sparse matrix-vector products, PageRank, and truncated SVD over millions of edges. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Building Blocks: Large-Scale Linear Solvers & Graph Matrices in SciPy Sparse" layer="deep">
+**Everyday Analogy:** Think of SciPy as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating SciPy systems.
+Building graphs with COO/DOK triplets then converting to CSR enables fast row slicing, sparse matrix-vector products, PageRank, and truncated SVD over millions of edges. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Building graphs with COO/DOK triplets then converting to CSR enables fast row slicing, sparse matrix-vector products, PageRank, and truncated SVD over millions of edges. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 CSR supports O(nnz) row operations and SpMV, whereas CSC excels at fast column slicing.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="fw-scipy-sparse-linalg.py">
 {`from scipy.sparse import csr_matrix
@@ -91,11 +107,11 @@ A = csr_matrix([[0, 2, 0], [0, 0, 3]])
 print('nnz:', A.nnz, 'dot:', (A @ [1, 2, 3]).tolist())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Inserting individual elements incrementally into an already-built CSR matrix is O(nnz) slow (build in COO first).
-- Calling mean-centering X - X.mean(axis=0) turns a sparse matrix dense immediately.
-- Converting large CSR matrices to Pandas DataFrame unnecessarily.
+- **Watch out:** Inserting individual elements incrementally into an already-built CSR matrix is O(nnz) slow (build in COO first).
+- **Keep in mind:** Calling mean-centering X - X.mean(axis=0) turns a sparse matrix dense immediately.
+- **Best practice:** Converting large CSR matrices to Pandas DataFrame unnecessarily.
 
 ## Further Reading
 

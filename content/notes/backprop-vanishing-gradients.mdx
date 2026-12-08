@@ -1,10 +1,13 @@
 ---
-title: "Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping"
+title: "Modern AI: Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "15 mins"
 crispSummary: "Backpropagation applies chain rule products across L layers; repeated Jacobian singular values <1 vanish gradients toward zero while >1 explode numerically."
 why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Deep Learning"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Retaining computation graphs across mini-batches via non-detached loss logging leaks GPU memory."
 ---
+## TL;DR
+
+- **Core Idea:** Backpropagation applies chain rule products across L layers; repeated Jacobian singular values &lt;1 vanish gradients toward zero while &gt;1 explode numerically.
+- **Why It Helps You:** Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+- **Time & Stage:** 15 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping" layer="deep">
-Backpropagation applies chain rule products across L layers; repeated Jacobian singular values &lt;1 vanish gradients toward zero while &gt;1 explode numerically. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Backpropagation Mechanics, Vanishing/Exploding Gradients & Clipping" layer="deep">
+**Everyday Analogy:** Think of backpropagation like adjusting your aim after missing an archery target: you look at how far off the arrow landed, then trace back through your stance, draw, and release so the next shot lands closer.
 
-Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+Backpropagation applies chain rule products across L layers; repeated Jacobian singular values &lt;1 vanish gradients toward zero while &gt;1 explode numerically. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Backpropagation applies chain rule products across L layers; repeated Jacobian singular values &lt;1 vanish gradients toward zero while &gt;1 explode numerically. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Gradient norm clipping caps total update vector norm while preserving update direction.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="backprop-vanishing-gradients.py">
 {`import math
@@ -91,11 +107,11 @@ $$
 print('0.25^20:', f'{0.25**20:.2e}')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Stacking deep sigmoid networks causes gradient norms to shrink by &lt;= 0.25 per layer.
-- Clipping per-element tensor values instead of total L2 norm alters the gradient direction.
-- Retaining computation graphs across mini-batches via non-detached loss logging leaks GPU memory.
+- **Watch out:** Stacking deep sigmoid networks causes gradient norms to shrink by &lt;= 0.25 per layer.
+- **Keep in mind:** Clipping per-element tensor values instead of total L2 norm alters the gradient direction.
+- **Best practice:** Retaining computation graphs across mini-batches via non-detached loss logging leaks GPU memory.
 
 ## Further Reading
 

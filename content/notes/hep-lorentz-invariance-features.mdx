@@ -1,10 +1,13 @@
 ---
-title: "Physics-Informed Features: Four-Momentum Conservation & Invariant Mass"
+title: "Building Blocks: Physics-Informed Features: Four-Momentum Conservation & Invariant Mass"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Incorporating exact special-relativity symmetries—invariant mass M^2 = E^2 - ||p||^2 and boost invariance—gives classifiers high signal/background discrimination while avoiding spurious detector coordinate correlations."
 why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Physics-ML"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Mixing units (MeV vs GeV) between Monte Carlo samples and collision datasets."
 ---
+## TL;DR
+
+- **Core Idea:** Incorporating exact special-relativity symmetries—invariant mass M^2 = E^2 - ||p||^2 and boost invariance—gives classifiers high signal/background discrimination while avoiding spurious detector coordinate correlations.
+- **Why It Helps You:** High-impact Physics-ML practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Physics-Informed Features: Four-Momentum Conservation & Invariant Mass" layer="deep">
-Incorporating exact special-relativity symmetries—invariant mass M^2 = E^2 - ||p||^2 and boost invariance—gives classifiers high signal/background discrimination while avoiding spurious detector coordinate correlations. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Building Blocks: Physics-Informed Features: Four-Momentum Conservation & Invariant Mass" layer="deep">
+**Everyday Analogy:** Think of Physics-ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Physics-ML practice tested in production engineering and technical interviews.
+Incorporating exact special-relativity symmetries—invariant mass M^2 = E^2 - ||p||^2 and boost invariance—gives classifiers high signal/background discrimination while avoiding spurious detector coordinate correlations. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Incorporating exact special-relativity symmetries—invariant mass M^2 = E^2 - ||p||^2 and boost invariance—gives classifiers high signal/background discrimination while avoiding spurious detector coordinate correlations. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Using rotationally invariant pairwise Delta-R and relative pT fractions stabilizes neural taggers across collider runs.
@@ -83,7 +99,7 @@ m_{\text{inv}}^2 = (E_1 + E_2)^2 - \|\vec{p}_1 + \vec{p}_2\|_2^2
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="hep-lorentz-invariance-features.py">
 {`import math
@@ -93,11 +109,11 @@ m2 = 2 * pt1 * pt2 * (math.cosh(deta) - math.cos(dphi))
 print('diphoton_mass_gev:', round(math.sqrt(m2), 2))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Allowing classifiers to see absolute calorimeter phi coordinates leaks detector sector dead-zones instead of true physics.
-- Computing sculpted invariant mass correlations (mass-sculpting) destroys flat sideband background estimation (use adversary/decorrelated loss).
-- Mixing units (MeV vs GeV) between Monte Carlo samples and collision datasets.
+- **Watch out:** Allowing classifiers to see absolute calorimeter phi coordinates leaks detector sector dead-zones instead of true physics.
+- **Keep in mind:** Computing sculpted invariant mass correlations (mass-sculpting) destroys flat sideband background estimation (use adversary/decorrelated loss).
+- **Best practice:** Mixing units (MeV vs GeV) between Monte Carlo samples and collision datasets.
 
 ## Further Reading
 

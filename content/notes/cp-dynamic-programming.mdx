@@ -1,0 +1,126 @@
+---
+title: "Production Craft: Remembering Past Choices: Grid, Knapsack & Bitmask Dynamic Programming"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "Dynamic Programming turns exponential brute-force recursion into polynomial time by caching overlapping subproblem states."
+why_it_matters: "Core quantitative and algorithmic tool for Competitive Programming production systems."
+difficulty: "intermediate"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Competitive Programming","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","competitive-programming"]
+pointsToRemember:
+  - "Avoid: Iterating capacity forward in 0/1 Knapsack (accidentally turns it into Unbounded Knapsack)"
+  - "Avoid: Hitting Python recursion limits without sys.setrecursionlimit or iterative bottom-up DP"
+  - "Avoid: Choosing a DP state that omits a dependency needed for the Markov property"
+questions:
+  - id: "cp-dynamic-programming-q1"
+    type: "mcq"
+    prompt: "In 1D space-optimized 0/1 Knapsack, why do we iterate capacity c downward from W to w_i?"
+    options:
+      - "So each item is considered at most once using strictly previous-row dp values"
+      - "To allow taking infinite copies of each item"
+      - "Because Python range() cannot count upward"
+      - "To sort weights alphabetically"
+    correctIndex: 0
+    explanation: "Iterating backward ensures dp[c - w] has not yet been updated with the current item."
+  - id: "cp-dynamic-programming-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Competitive Programming (Remembering Past Choices)?"
+    options:
+      - "Iterating capacity forward in 0/1 Knapsack (accidentally turns it into Unbounded Knapsack)"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Iterating capacity forward in 0/1 Knapsack (accidentally turns it into Unbounded Knapsack)"
+  - id: "cp-dynamic-programming-q3"
+    type: "mcq"
+    prompt: "Why does Remembering Past Choices matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Competitive Programming production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Competitive Programming production systems."
+  - id: "cp-dynamic-programming-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Competitive Programming?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Hitting Python recursion limits without sys.setrecursionlimit or iterative bottom-up DP"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Hitting Python recursion limits without sys.setrecursionlimit or iterative bottom-up DP"
+  - id: "cp-dynamic-programming-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Remembering Past Choices?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Choosing a DP state that omits a dependency needed for the Markov property"
+    correctIndex: 3
+    explanation: "Key safeguard: Choosing a DP state that omits a dependency needed for the Markov property"
+---
+## TL;DR
+
+- **Core Idea:** Dynamic Programming turns exponential brute-force recursion into polynomial time by caching overlapping subproblem states.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Competitive Programming production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: Remembering Past Choices: Grid, Knapsack & Bitmask Dynamic Programming" layer="deep">
+**Everyday Analogy:** Think of Competitive Programming as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
+
+If someone asks you 'what is 1+1+1+1+1?', you count to 5; if they tack '+1' onto the end, you don't recount from scratch—you remember 5 and add 1. Dynamic Programming turns exponential brute-force recursion into polynomial time by caching overlapping subproblem states.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Dynamic Programming turns exponential brute-force recursion into polynomial time by caching overlapping subproblem states. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+dp[w] holds the best value achievable with weight capacity w; looping w backward prevents reusing item i twice in 0/1 Knapsack.
+
+$$
+dp[w] = \max\big(dp[w],\; dp[w - w_i] + v_i\big) \quad (w \text{ from } W \text{ down to } w_i)
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="cp-dynamic-programming.py">
+{`# 1D Space-Optimized 0/1 Knapsack DP in Python
+weights = [2, 3, 4, 5]
+values = [3, 4, 5, 8]
+cap = 8
+dp = [0] * (cap + 1)
+
+for w, v in zip(weights, values):
+    for c in range(cap, w - 1, -1): # reverse loop ensures 0/1 (at most once)
+        dp[c] = max(dp[c], dp[c - w] + v)
+
+print("Max Knapsack value:", dp[cap])`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Iterating capacity forward in 0/1 Knapsack (accidentally turns it into Unbounded Knapsack)
+- **Keep in mind:** Hitting Python recursion limits without sys.setrecursionlimit or iterative bottom-up DP
+- **Best practice:** Choosing a DP state that omits a dependency needed for the Markov property
+
+## Further Reading
+
+- [Competitive Programming Reference](https://cp-algorithms.com/dynamic_programming/intro-to-dp.html)

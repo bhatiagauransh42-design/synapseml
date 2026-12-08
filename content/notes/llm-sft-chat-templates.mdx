@@ -1,10 +1,13 @@
 ---
-title: "Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking"
+title: "Modern AI: Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "15 mins"
 crispSummary: "SFT transforms raw next-token completers into instruction followers by wrapping dialogues in strict chat templates and masking loss labels (-100) on user prompt tokens."
 why_it_matters: "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Fine-Tuning"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Forgetting identical chat template rendering between SFT training and runtime inference."
 ---
+## TL;DR
+
+- **Core Idea:** SFT transforms raw next-token completers into instruction followers by wrapping dialogues in strict chat templates and masking loss labels (-100) on user prompt tokens.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating Fine-Tuning systems.
+- **Time & Stage:** 15 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking" layer="deep">
-SFT transforms raw next-token completers into instruction followers by wrapping dialogues in strict chat templates and masking loss labels (-100) on user prompt tokens. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: Supervised Fine-Tuning (SFT), Chat Templates & Loss Masking" layer="deep">
+**Everyday Analogy:** Think of Fine-Tuning as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating Fine-Tuning systems.
+SFT transforms raw next-token completers into instruction followers by wrapping dialogues in strict chat templates and masking loss labels (-100) on user prompt tokens. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: SFT transforms raw next-token completers into instruction followers by wrapping dialogues in strict chat templates and masking loss labels (-100) on user prompt tokens. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Quality, diversity, and deduplication of ~1k–50k curated examples consistently beat millions of noisy synthetic instructions.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="llm-sft-chat-templates.py">
 {`labels = [-100, -100, 421, 908, 2]
@@ -91,11 +107,11 @@ active = [x for x in labels if x != -100]
 print('loss_computed_tokens:', len(active))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Computing cross-entropy over user prompt tokens wastes gradient budget on memorizing static questions.
-- Mismatching EOS stop tokens (e.g., &lt;|eot_id|&gt; vs &lt;/s&gt;) causes endless generation loops.
-- Forgetting identical chat template rendering between SFT training and runtime inference.
+- **Watch out:** Computing cross-entropy over user prompt tokens wastes gradient budget on memorizing static questions.
+- **Keep in mind:** Mismatching EOS stop tokens (e.g., &lt;|eot_id|&gt; vs &lt;/s&gt;) causes endless generation loops.
+- **Best practice:** Forgetting identical chat template rendering between SFT training and runtime inference.
 
 ## Further Reading
 

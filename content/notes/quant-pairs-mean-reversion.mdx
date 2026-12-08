@@ -1,0 +1,123 @@
+---
+title: "Production Craft: Waiting for the Rubber Band to Snap Back: Statistical Arbitrage & Z-Scores"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "Pairs trading tracks two co-moving assets and bets that unusually wide temporary price gaps will mean-revert."
+why_it_matters: "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Algorithmic Trading","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","algorithmic-trading"]
+pointsToRemember:
+  - "Avoid: Confusing short-term correlation with true long-term cointegration"
+  - "Avoid: Keeping a position open during a structural regime break (e.g., M&A or token hack)"
+  - "Avoid: Forgetting to scale leg sizes dynamically by the hedge ratio beta"
+questions:
+  - id: "quant-pairs-mean-reversion-q1"
+    type: "mcq"
+    prompt: "In pairs trading, what action corresponds to an extreme positive spread z-score (z > +2.0)?"
+    options:
+      - "Short the spread (short Y, buy beta * X) expecting reversion toward zero"
+      - "Buy both Y and X equally"
+      - "Increase leverage 10x unconditionally"
+      - "Delete historical prices"
+    correctIndex: 0
+    explanation: "When Y is unusually expensive relative to X, shorting Y and longing X profits if the spread narrows."
+  - id: "quant-pairs-mean-reversion-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Algorithmic Trading (Waiting for the Rubber Band to Snap Back)?"
+    options:
+      - "Confusing short-term correlation with true long-term cointegration"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Confusing short-term correlation with true long-term cointegration"
+  - id: "quant-pairs-mean-reversion-q3"
+    type: "mcq"
+    prompt: "Why does Waiting for the Rubber Band to Snap Back matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+  - id: "quant-pairs-mean-reversion-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Algorithmic Trading?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Keeping a position open during a structural regime break (e.g., M&A or token hack)"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Keeping a position open during a structural regime break (e.g., M&A or token hack)"
+  - id: "quant-pairs-mean-reversion-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Waiting for the Rubber Band to Snap Back?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Forgetting to scale leg sizes dynamically by the hedge ratio beta"
+    correctIndex: 3
+    explanation: "Key safeguard: Forgetting to scale leg sizes dynamically by the hedge ratio beta"
+---
+## TL;DR
+
+- **Core Idea:** Pairs trading tracks two co-moving assets and bets that unusually wide temporary price gaps will mean-revert.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Algorithmic Trading production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: Waiting for the Rubber Band to Snap Back: Statistical Arbitrage & Z-Scores" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
+
+Think of two friends walking two dogs on a leash: the dogs wander slightly apart, but whenever the leash stretches tight, they tend to pull back together. Pairs trading tracks two co-moving assets and bets that unusually wide temporary price gaps will mean-revert.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Pairs trading tracks two co-moving assets and bets that unusually wide temporary price gaps will mean-revert. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+S_t is the hedged spread between asset Y and hedge-ratio beta times asset X; mu_S and sigma_S are the rolling mean and standard deviation of that spread.
+
+$$
+z_t = \frac{S_t - \mu_S}{\sigma_S}, \quad S_t = Y_t - \beta X_t
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="quant-pairs-mean-reversion.py">
+{`# Rolling Z-score entry/exit signal for a cointegrated spread
+spread = [0.1, 0.3, -0.2, 1.8, 2.4, 0.4, -0.1]
+mean_s = sum(spread) / len(spread)
+std_s = (sum((x - mean_s) ** 2 for x in spread) / len(spread)) ** 0.5
+for t, val in enumerate(spread):
+    z = (val - mean_s) / std_s
+    action = "SHORT SPREAD" if z > 1.5 else ("LONG SPREAD" if z < -1.5 else "FLAT")
+    print(f"t={t} z={z:+.2f} -> {action}")`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Confusing short-term correlation with true long-term cointegration
+- **Keep in mind:** Keeping a position open during a structural regime break (e.g., M&A or token hack)
+- **Best practice:** Forgetting to scale leg sizes dynamically by the hedge ratio beta
+
+## Further Reading
+
+- [Algorithmic Trading Reference](https://en.wikipedia.org/wiki/Pairs_trade)

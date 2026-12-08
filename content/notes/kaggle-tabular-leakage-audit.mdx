@@ -1,10 +1,13 @@
 ---
-title: "Competition Debugging: Leak Audits, Seed Stability & Metric Alignment"
+title: "Learning from Data: Competition Debugging: Leak Audits, Seed Stability & Metric Alignment"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "15 mins"
 crispSummary: "Whenever local CV scores jump suspiciously high (>0.99 AUC immediately), halt and audit for group duplicates, target leakage, unaligned ID ordering, and exact competition evaluation metric parity."
 why_it_matters: "High-impact Kaggle practice tested in production engineering and technical interviews."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Kaggle"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Blending unstable fold predictions without saving exact fold indices cleanly."
 ---
+## TL;DR
+
+- **Core Idea:** Whenever local CV scores jump suspiciously high (&gt;0.99 AUC immediately), halt and audit for group duplicates, target leakage, unaligned ID ordering, and exact competition evaluation metric parity.
+- **Why It Helps You:** High-impact Kaggle practice tested in production engineering and technical interviews.
+- **Time & Stage:** 15 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Competition Debugging: Leak Audits, Seed Stability & Metric Alignment" layer="deep">
-Whenever local CV scores jump suspiciously high (&gt;0.99 AUC immediately), halt and audit for group duplicates, target leakage, unaligned ID ordering, and exact competition evaluation metric parity. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Learning from Data: Competition Debugging: Leak Audits, Seed Stability & Metric Alignment" layer="deep">
+**Everyday Analogy:** Think of Kaggle as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Kaggle practice tested in production engineering and technical interviews.
+Whenever local CV scores jump suspiciously high (&gt;0.99 AUC immediately), halt and audit for group duplicates, target leakage, unaligned ID ordering, and exact competition evaluation metric parity. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Whenever local CV scores jump suspiciously high (&gt;0.99 AUC immediately), halt and audit for group duplicates, target leakage, unaligned ID ordering, and exact competition evaluation metric parity. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Training directly on transformed log1p(y) under MSE aligns gradient descent exactly with Kaggle RMSLE evaluations.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="kaggle-tabular-leakage-audit.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ y_log = np.log1p(y)
 print('expm1_roundtrip:', np.expm1(y_log).tolist())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Training MSE directly on skewed targets when the competition scores RMSLE or MAPE.
-- Ignoring repeated entity IDs shared between random CV folds (use StratifiedGroupKFold).
-- Blending unstable fold predictions without saving exact fold indices cleanly.
+- **Watch out:** Training MSE directly on skewed targets when the competition scores RMSLE or MAPE.
+- **Keep in mind:** Ignoring repeated entity IDs shared between random CV folds (use StratifiedGroupKFold).
+- **Best practice:** Blending unstable fold predictions without saving exact fold indices cleanly.
 
 ## Further Reading
 

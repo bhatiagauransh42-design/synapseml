@@ -1,10 +1,13 @@
 ---
-title: "Activations: ReLU, Dead Neurons, GELU & SwiGLU Gated Units"
+title: "Modern AI: Activations: ReLU, Dead Neurons, GELU & SwiGLU Gated Units"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "ReLU solves positive saturation with zero gradient decay; smooth probabilistic GELU and multiplicative SwiGLU units consistently improve Transformer pretraining perplexity."
 why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Deep Learning"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Replacing softmax final classification logits unnecessarily with ReLU."
 ---
+## TL;DR
+
+- **Core Idea:** ReLU solves positive saturation with zero gradient decay; smooth probabilistic GELU and multiplicative SwiGLU units consistently improve Transformer pretraining perplexity.
+- **Why It Helps You:** Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Activations: ReLU, Dead Neurons, GELU & SwiGLU Gated Units" layer="deep">
-ReLU solves positive saturation with zero gradient decay; smooth probabilistic GELU and multiplicative SwiGLU units consistently improve Transformer pretraining perplexity. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Activations: ReLU, Dead Neurons, GELU & SwiGLU Gated Units" layer="deep">
+**Everyday Analogy:** Think of Deep Learning as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+ReLU solves positive saturation with zero gradient decay; smooth probabilistic GELU and multiplicative SwiGLU units consistently improve Transformer pretraining perplexity. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: ReLU solves positive saturation with zero gradient decay; smooth probabilistic GELU and multiplicative SwiGLU units consistently improve Transformer pretraining perplexity. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Gated linear units require reducing hidden width from 4d to (8/3)d to match FLOP/parameter budgets across 3 projections.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="activations-relu-gelu-swiglu.py">
 {`import math
@@ -91,11 +107,11 @@ def silu(x): return x / (1.0 + math.exp(-x))
 print('silu(1.0):', round(silu(1.0), 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Forgetting SwiGLU uses three weight matrices instead of two when matching 4*d_model MLP budgets.
-- Large learning rates pushing all ReLU pre-activations negative permanently kill ReLU units.
-- Replacing softmax final classification logits unnecessarily with ReLU.
+- **Watch out:** Forgetting SwiGLU uses three weight matrices instead of two when matching 4*d_model MLP budgets.
+- **Keep in mind:** Large learning rates pushing all ReLU pre-activations negative permanently kill ReLU units.
+- **Best practice:** Replacing softmax final classification logits unnecessarily with ReLU.
 
 ## Further Reading
 

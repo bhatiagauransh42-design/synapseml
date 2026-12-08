@@ -1,10 +1,13 @@
 ---
-title: "Reinforcement Learning: MDPs, Bellman Optimality, PPO & GRPO / DPO"
+title: "Modern AI: Reinforcement Learning: MDPs, Bellman Optimality, PPO & GRPO / DPO"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "Markov Decision Processes model sequential credit assignment via value functions; clipped PPO stabilizes policy updates, while DPO and GRPO align LLMs with preference pairs or group rewards cleanly."
 why_it_matters: "Core algorithmic foundation within Reinforcement Learning spanning theory and production implementation."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Reinforcement Learning"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Neglecting entropy collapse when policies lock prematurely onto one deterministic response."
 ---
+## TL;DR
+
+- **Core Idea:** Markov Decision Processes model sequential credit assignment via value functions; clipped PPO stabilizes policy updates, while DPO and GRPO align LLMs with preference pairs or group rewards cleanly.
+- **Why It Helps You:** Core algorithmic foundation within Reinforcement Learning spanning theory and production implementation.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Reinforcement Learning: MDPs, Bellman Optimality, PPO & GRPO / DPO" layer="deep">
-Markov Decision Processes model sequential credit assignment via value functions; clipped PPO stabilizes policy updates, while DPO and GRPO align LLMs with preference pairs or group rewards cleanly. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Reinforcement Learning: MDPs, Bellman Optimality, PPO & GRPO / DPO" layer="deep">
+**Everyday Analogy:** Think of Reinforcement Learning as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Reinforcement Learning spanning theory and production implementation.
+Markov Decision Processes model sequential credit assignment via value functions; clipped PPO stabilizes policy updates, while DPO and GRPO align LLMs with preference pairs or group rewards cleanly. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Markov Decision Processes model sequential credit assignment via value functions; clipped PPO stabilizes policy updates, while DPO and GRPO align LLMs with preference pairs or group rewards cleanly. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 KL penalties against the reference policy prevent reward hacking and degenerate text output collapse.
@@ -83,7 +99,7 @@ L_{\text{CLIP}}(\theta) = \mathbb{E}\big[\min(r_t(\theta)\hat{A}_t, \operatornam
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="rl-mdp-ppo-dpo.py">
 {`# Clipped PPO ratio
@@ -91,11 +107,11 @@ r, adv, eps = 1.3, 1.0, 0.2
 print('ppo_surrogate:', min(r * adv, max(1-eps, min(1+eps, r)) * adv))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Optimizing RLHF reward models without a beta * KL(pi || pi_ref) anchor causes reward hacking.
-- Shuffling trajectory states before GAE advantage estimation breaks temporal bootstrapping.
-- Neglecting entropy collapse when policies lock prematurely onto one deterministic response.
+- **Watch out:** Optimizing RLHF reward models without a beta * KL(pi || pi_ref) anchor causes reward hacking.
+- **Keep in mind:** Shuffling trajectory states before GAE advantage estimation breaks temporal bootstrapping.
+- **Best practice:** Neglecting entropy collapse when policies lock prematurely onto one deterministic response.
 
 ## Further Reading
 

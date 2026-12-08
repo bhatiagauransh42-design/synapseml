@@ -1,10 +1,13 @@
 ---
-title: "Normalization Layers: BatchNorm vs LayerNorm vs RMSNorm"
+title: "Modern AI: Normalization Layers: BatchNorm vs LayerNorm vs RMSNorm"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "BatchNorm normalizes across the mini-batch (creating train/eval mismatch and small-batch noise), whereas LayerNorm and faster RMSNorm normalize per token independently of batch size."
 why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Deep Learning"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Synchronizing BatchNorm across GPUs without SyncBatchNorm degrades distributed object detection."
 ---
+## TL;DR
+
+- **Core Idea:** BatchNorm normalizes across the mini-batch (creating train/eval mismatch and small-batch noise), whereas LayerNorm and faster RMSNorm normalize per token independently of batch size.
+- **Why It Helps You:** Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Normalization Layers: BatchNorm vs LayerNorm vs RMSNorm" layer="deep">
-BatchNorm normalizes across the mini-batch (creating train/eval mismatch and small-batch noise), whereas LayerNorm and faster RMSNorm normalize per token independently of batch size. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Normalization Layers: BatchNorm vs LayerNorm vs RMSNorm" layer="deep">
+**Everyday Analogy:** Think of Deep Learning as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+BatchNorm normalizes across the mini-batch (creating train/eval mismatch and small-batch noise), whereas LayerNorm and faster RMSNorm normalize per token independently of batch size. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: BatchNorm normalizes across the mini-batch (creating train/eval mismatch and small-batch noise), whereas LayerNorm and faster RMSNorm normalize per token independently of batch size. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 RMSNorm removes mean-recentering bias subtraction, cutting normalization overhead while matching LLM perplexity.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="normalization-batchnorm-layernorm-rmsnorm.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ rms = np.sqrt(np.mean(x**2) + 1e-6)
 print('rmsnorm:', (x / rms).round(4).tolist())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Forgetting model.eval() leaves BatchNorm using noisy mini-batch stats instead of running averages.
-- Putting LayerNorm after residual addition (Post-LN) without LR warmup causes gradient instability vs Pre-LN.
-- Synchronizing BatchNorm across GPUs without SyncBatchNorm degrades distributed object detection.
+- **Watch out:** Forgetting model.eval() leaves BatchNorm using noisy mini-batch stats instead of running averages.
+- **Keep in mind:** Putting LayerNorm after residual addition (Post-LN) without LR warmup causes gradient instability vs Pre-LN.
+- **Best practice:** Synchronizing BatchNorm across GPUs without SyncBatchNorm degrades distributed object detection.
 
 ## Further Reading
 

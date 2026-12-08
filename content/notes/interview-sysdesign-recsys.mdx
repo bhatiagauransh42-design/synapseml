@@ -1,10 +1,13 @@
 ---
-title: "ML System Design Case: Billion-Scale Two-Stage Video Recommendation"
+title: "Production Craft: ML System Design Case: Billion-Scale Two-Stage Video Recommendation"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "Serving billions of users against tens of millions of videos decomposes into multi-source Candidate Retrieval (CF, Two-Tower HNSW, trending), Light/Heavy MMoE Ranking optimizing completion + satisfaction, and Diversity/Freshness Re-ranking."
 why_it_matters: "High-impact ML System Design practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["ML System Design"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Forgetting Maximal Marginal Relevance (MMR) diversity fills the entire top-10 feed with 10 clones of one topic."
 ---
+## TL;DR
+
+- **Core Idea:** Serving billions of users against tens of millions of videos decomposes into multi-source Candidate Retrieval (CF, Two-Tower HNSW, trending), Light/Heavy MMoE Ranking optimizing completion + satisfaction, and Diversity/Freshness Re-ranking.
+- **Why It Helps You:** High-impact ML System Design practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="ML System Design Case: Billion-Scale Two-Stage Video Recommendation" layer="deep">
-Serving billions of users against tens of millions of videos decomposes into multi-source Candidate Retrieval (CF, Two-Tower HNSW, trending), Light/Heavy MMoE Ranking optimizing completion + satisfaction, and Diversity/Freshness Re-ranking. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: ML System Design Case: Billion-Scale Two-Stage Video Recommendation" layer="deep">
+**Everyday Analogy:** Think of ML System Design as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact ML System Design practice tested in production engineering and technical interviews.
+Serving billions of users against tens of millions of videos decomposes into multi-source Candidate Retrieval (CF, Two-Tower HNSW, trending), Light/Heavy MMoE Ranking optimizing completion + satisfaction, and Diversity/Freshness Re-ranking. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Serving billions of users against tens of millions of videos decomposes into multi-source Candidate Retrieval (CF, Two-Tower HNSW, trending), Light/Heavy MMoE Ranking optimizing completion + satisfaction, and Diversity/Freshness Re-ranking. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Maximizing long-term retention + explicit user feedback prevents short-term clickbait from cannibalizing ecosystem trust.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-sysdesign-recsys.py">
 {`print('Multi-stage funnel decouples recall speed from rich cross-feature precision')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Optimizing bare click-rate (CTR) instead of watch-ratio / completion + negative survey feedback triggers clickbait spirals.
-- Evaluating cold-start uploaded videos purely on historical view counts starves new creators.
-- Forgetting Maximal Marginal Relevance (MMR) diversity fills the entire top-10 feed with 10 clones of one topic.
+- **Watch out:** Optimizing bare click-rate (CTR) instead of watch-ratio / completion + negative survey feedback triggers clickbait spirals.
+- **Keep in mind:** Evaluating cold-start uploaded videos purely on historical view counts starves new creators.
+- **Best practice:** Forgetting Maximal Marginal Relevance (MMR) diversity fills the entire top-10 feed with 10 clones of one topic.
 
 ## Further Reading
 

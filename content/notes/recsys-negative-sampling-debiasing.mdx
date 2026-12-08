@@ -1,10 +1,13 @@
 ---
-title: "Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS)"
+title: "Production Craft: Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS)"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "In-batch negative sampling introduces selection bias proportional to item frequency q(v); subtracting log q(v) logQ correction from logits prevents popular items from being overly penalized or artificially skewed."
 why_it_matters: "Key production engineering primitive for reliable RecSys pipelines."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["RecSys"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Optimizing pure clickbait CTR drives toxic clickbait retention collapse unless multi-task watch-time/satisfaction enters."
 ---
+## TL;DR
+
+- **Core Idea:** In-batch negative sampling introduces selection bias proportional to item frequency q(v); subtracting log q(v) logQ correction from logits prevents popular items from being overly penalized or artificially skewed.
+- **Why It Helps You:** Key production engineering primitive for reliable RecSys pipelines.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS)" layer="deep">
-In-batch negative sampling introduces selection bias proportional to item frequency q(v); subtracting log q(v) logQ correction from logits prevents popular items from being overly penalized or artificially skewed. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Production Craft: Negative Sampling, Popularity Bias & Inverse Propensity Scoring (IPS)" layer="deep">
+**Everyday Analogy:** Think of RecSys as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Key production engineering primitive for reliable RecSys pipelines.
+In-batch negative sampling introduces selection bias proportional to item frequency q(v); subtracting log q(v) logQ correction from logits prevents popular items from being overly penalized or artificially skewed. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: In-batch negative sampling introduces selection bias proportional to item frequency q(v); subtracting log q(v) logQ correction from logits prevents popular items from being overly penalized or artificially skewed. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Adding position indicators during training and pinning position=0 at serving neutralizes top-slot UI click bias.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="recsys-negative-sampling-debiasing.py">
 {`import math
@@ -91,11 +107,11 @@ logit = 2.0; pop_prob = 0.05
 print('logQ_adjusted:', round(logit - math.log(pop_prob), 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Ignoring UI slot position bias trains rankers that think rank #1 items are intrinsically good just for being top-left.
-- In-batch negatives without logQ sampling-probability correction warp popular vs tail calibration.
-- Optimizing pure clickbait CTR drives toxic clickbait retention collapse unless multi-task watch-time/satisfaction enters.
+- **Watch out:** Ignoring UI slot position bias trains rankers that think rank #1 items are intrinsically good just for being top-left.
+- **Keep in mind:** In-batch negatives without logQ sampling-probability correction warp popular vs tail calibration.
+- **Best practice:** Optimizing pure clickbait CTR drives toxic clickbait retention collapse unless multi-task watch-time/satisfaction enters.
 
 ## Further Reading
 

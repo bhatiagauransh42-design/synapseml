@@ -1,10 +1,13 @@
 ---
-title: "Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction"
+title: "Learning from Data: Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "15 mins"
 crispSummary: "Random Forests average bootstrap-resampled deep trees restricted to random subsets m ~ sqrt(p) of candidate features per split, decorrelating tree errors."
 why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Classical ML"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Tuning max_features=1.0 turns Random Forest back into plain correlated Bagging."
 ---
+## TL;DR
+
+- **Core Idea:** Random Forests average bootstrap-resampled deep trees restricted to random subsets m ~ sqrt(p) of candidate features per split, decorrelating tree errors.
+- **Why It Helps You:** Core algorithmic foundation within Classical ML spanning theory and production implementation.
+- **Time & Stage:** 15 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction" layer="deep">
-Random Forests average bootstrap-resampled deep trees restricted to random subsets m ~ sqrt(p) of candidate features per split, decorrelating tree errors. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: Bagging, Random Forests & Out-of-Bag (OOB) Variance Reduction" layer="deep">
+**Everyday Analogy:** Decision trees play twenty questions with your data, while boosting is a team of specialists where each new tree focuses specifically on fixing the mistakes the previous ones missed.
 
-Core algorithmic foundation within Classical ML spanning theory and production implementation.
+Random Forests average bootstrap-resampled deep trees restricted to random subsets m ~ sqrt(p) of candidate features per split, decorrelating tree errors. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Random Forests average bootstrap-resampled deep trees restricted to random subsets m ~ sqrt(p) of candidate features per split, decorrelating tree errors. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Reducing pairwise tree correlation rho matters far more once B exceeds ~100 trees.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="random-forests-bagging.py">
 {`from sklearn.ensemble import RandomForestClassifier
@@ -92,11 +108,11 @@ rf = RandomForestClassifier(n_estimators=20, oob_score=True, random_state=0).fit
 print('oob:', round(rf.oob_score_, 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Evaluating impurity-based feature_importances_ over high-cardinality IDs instead of permutation importance.
-- Expecting Random Forests to extrapolate linear trends outside training target bounds.
-- Tuning max_features=1.0 turns Random Forest back into plain correlated Bagging.
+- **Watch out:** Evaluating impurity-based feature_importances_ over high-cardinality IDs instead of permutation importance.
+- **Keep in mind:** Expecting Random Forests to extrapolate linear trends outside training target bounds.
+- **Best practice:** Tuning max_features=1.0 turns Random Forest back into plain correlated Bagging.
 
 ## Further Reading
 

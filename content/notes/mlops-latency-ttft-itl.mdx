@@ -1,10 +1,13 @@
 ---
-title: "Production SLAs: TTFT, Inter-Token Latency (ITL) & Concurrency Modeling"
+title: "Production Craft: Production SLAs: TTFT, Inter-Token Latency (ITL) & Concurrency Modeling"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "20 mins"
 crispSummary: "Interactive streaming UX splits latency cleanly into Time-To-First-Token (TTFT, prefill compute-bound) and Inter-Token Latency (ITL, decode memory-bandwidth-bound); measure P95/P99 rather than deceptive averages."
 why_it_matters: "High-impact Serving practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["Serving"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Caching only exact strings instead of normalized/prefix caches misses repeated system prompts."
 ---
+## TL;DR
+
+- **Core Idea:** Interactive streaming UX splits latency cleanly into Time-To-First-Token (TTFT, prefill compute-bound) and Inter-Token Latency (ITL, decode memory-bandwidth-bound); measure P95/P99 rather than deceptive averages.
+- **Why It Helps You:** High-impact Serving practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Production SLAs: TTFT, Inter-Token Latency (ITL) & Concurrency Modeling" layer="deep">
-Interactive streaming UX splits latency cleanly into Time-To-First-Token (TTFT, prefill compute-bound) and Inter-Token Latency (ITL, decode memory-bandwidth-bound); measure P95/P99 rather than deceptive averages. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: Production SLAs: TTFT, Inter-Token Latency (ITL) & Concurrency Modeling" layer="deep">
+**Everyday Analogy:** Shipping a model is like launching a boat: building it in the harbor is only half the job—you also need instruments on deck to spot changing winds and currents once it sails.
 
-High-impact Serving practice tested in production engineering and technical interviews.
+Interactive streaming UX splits latency cleanly into Time-To-First-Token (TTFT, prefill compute-bound) and Inter-Token Latency (ITL, decode memory-bandwidth-bound); measure P95/P99 rather than deceptive averages. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Interactive streaming UX splits latency cleanly into Time-To-First-Token (TTFT, prefill compute-bound) and Inter-Token Latency (ITL, decode memory-bandwidth-bound); measure P95/P99 rather than deceptive averages. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Tail amplification in fan-out parallel calls scales P(all K &lt; S) = 0.99^K, eroding system P99 rapidly.
@@ -83,18 +99,18 @@ T_{\text{total}} = \text{Queue} + \text{TTFT} + (N_{\text{out}} - 1)\cdot \text{
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="mlops-latency-ttft-itl.py">
 {`ttft_ms, itl_ms, n_out = 180, 18, 200
 print('total_stream_s:', round((ttft_ms + (n_out-1)*itl_ms) / 1000, 2))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Reporting mean latency while P99 exceeds SLA timeouts 10x.
-- Returning non-streaming synchronous HTTP responses on 10-second agent workflows risks gateway timeouts.
-- Caching only exact strings instead of normalized/prefix caches misses repeated system prompts.
+- **Watch out:** Reporting mean latency while P99 exceeds SLA timeouts 10x.
+- **Keep in mind:** Returning non-streaming synchronous HTTP responses on 10-second agent workflows risks gateway timeouts.
+- **Best practice:** Caching only exact strings instead of normalized/prefix caches misses repeated system prompts.
 
 ## Further Reading
 

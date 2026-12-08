@@ -1,10 +1,13 @@
 ---
-title: "Heavy Ranking Models: DeepFM, DCN-v2 & Multi-Task MMoE"
+title: "Production Craft: Heavy Ranking Models: DeepFM, DCN-v2 & Multi-Task MMoE"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "Once candidates narrow to ~500 items, deep ranking networks compute explicit bounded-degree feature crosses (DCN-v2) alongside implicit MLP nonlinearities and multi-gate Mixture-of-Experts (MMoE) predicting clicks, watch time, and shares jointly."
 why_it_matters: "Key production engineering primitive for reliable RecSys pipelines."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["RecSys"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Serving uncalibrated ranking scores when downstream auction bidding requires true calibrated P(click)."
 ---
+## TL;DR
+
+- **Core Idea:** Once candidates narrow to ~500 items, deep ranking networks compute explicit bounded-degree feature crosses (DCN-v2) alongside implicit MLP nonlinearities and multi-gate Mixture-of-Experts (MMoE) predicting clicks, watch time, and shares jointly.
+- **Why It Helps You:** Key production engineering primitive for reliable RecSys pipelines.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Heavy Ranking Models: DeepFM, DCN-v2 & Multi-Task MMoE" layer="deep">
-Once candidates narrow to ~500 items, deep ranking networks compute explicit bounded-degree feature crosses (DCN-v2) alongside implicit MLP nonlinearities and multi-gate Mixture-of-Experts (MMoE) predicting clicks, watch time, and shares jointly. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Production Craft: Heavy Ranking Models: DeepFM, DCN-v2 & Multi-Task MMoE" layer="deep">
+**Everyday Analogy:** Think of RecSys as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Key production engineering primitive for reliable RecSys pipelines.
+Once candidates narrow to ~500 items, deep ranking networks compute explicit bounded-degree feature crosses (DCN-v2) alongside implicit MLP nonlinearities and multi-gate Mixture-of-Experts (MMoE) predicting clicks, watch time, and shares jointly. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Once candidates narrow to ~500 items, deep ranking networks compute explicit bounded-degree feature crosses (DCN-v2) alongside implicit MLP nonlinearities and multi-gate Mixture-of-Experts (MMoE) predicting clicks, watch time, and shares jointly. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Balancing conflicting multi-objective heads uses weighted scalar utility scores tuned against live A/B retention.
@@ -83,18 +99,18 @@ x_{l+1} = x_0 \odot (W_l x_l + b_l) + x_l
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="recsys-deepfm-dcnv2-ranking.py">
 {`# Cross-network captures explicit degree-(l+1) polynomial interactions efficiently
 print('DCN-v2 balances O(d^2) cross matrices cleanly with low-rank DCN-Mix')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Assuming standard ReLU MLPs learn multiplicative second/third-order ID crosses efficiently without explicit cross/FM layers.
-- Scalarizing click probability + completion rate weights arbitrarily without offline Pareto trade-off validation.
-- Serving uncalibrated ranking scores when downstream auction bidding requires true calibrated P(click).
+- **Watch out:** Assuming standard ReLU MLPs learn multiplicative second/third-order ID crosses efficiently without explicit cross/FM layers.
+- **Keep in mind:** Scalarizing click probability + completion rate weights arbitrarily without offline Pareto trade-off validation.
+- **Best practice:** Serving uncalibrated ranking scores when downstream auction bidding requires true calibrated P(click).
 
 ## Further Reading
 

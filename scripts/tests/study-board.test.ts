@@ -161,24 +161,26 @@ test("computeBayes normalizes posterior probabilities to 1 and matches Bayes rul
   assertClose(res.posteriorH, (0.25 * 0.85) / res.evidence);
 });
 
-test("STUDY_BOARD_REGISTRY contains all 5 animations with 4 steps each", () => {
-  assert.equal(STUDY_BOARD_REGISTRY.length, 5);
+test("STUDY_BOARD_REGISTRY contains all 6 animations (5 math + katana-forging)", () => {
+  assert.equal(STUDY_BOARD_REGISTRY.length, 6);
   const expectedIds = [
     "matrix-linear-transform",
     "eigenvectors",
     "svd",
     "gradient-descent",
     "bayes-theorem",
+    "katana-forging",
   ];
   assert.deepEqual(
     STUDY_BOARD_REGISTRY.map((a) => a.id),
     expectedIds
   );
   for (const mod of STUDY_BOARD_REGISTRY) {
-    assert.equal(mod.steps.length, 4);
+    assert.equal(mod.steps.length, mod.id === "katana-forging" ? 5 : 4);
     assert.ok(getStudyBoardById(mod.id));
   }
   assert.ok(getStudyBoardByTopicSlug("linear-algebra"));
   assert.ok(getStudyBoardByTopicSlug("gradient-descent"));
   assert.ok(getStudyBoardByTopicSlug("probability-stats"));
+  assert.ok(getStudyBoardByTopicSlug("katana-forging"));
 });

@@ -1,10 +1,13 @@
 ---
-title: "Alignment: RLHF vs Direct Preference Optimization (DPO)"
+title: "Modern AI: Alignment: RLHF vs Direct Preference Optimization (DPO)"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "DPO eliminates training a separate reward model and unstable RL sampling loop by reparameterizing the Bradley-Terry RLHF objective directly as a closed-form binary classification loss on chosen/rejected pairs."
 why_it_matters: "Core production skill for building, optimizing, and evaluating Alignment systems."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Alignment"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Training DPO without freezing or sharing exact reference logprobs pi_ref."
 ---
+## TL;DR
+
+- **Core Idea:** DPO eliminates training a separate reward model and unstable RL sampling loop by reparameterizing the Bradley-Terry RLHF objective directly as a closed-form binary classification loss on chosen/rejected pairs.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating Alignment systems.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Alignment: RLHF vs Direct Preference Optimization (DPO)" layer="deep">
-DPO eliminates training a separate reward model and unstable RL sampling loop by reparameterizing the Bradley-Terry RLHF objective directly as a closed-form binary classification loss on chosen/rejected pairs. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: Alignment: RLHF vs Direct Preference Optimization (DPO)" layer="deep">
+**Everyday Analogy:** Think of Alignment as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating Alignment systems.
+DPO eliminates training a separate reward model and unstable RL sampling loop by reparameterizing the Bradley-Terry RLHF objective directly as a closed-form binary classification loss on chosen/rejected pairs. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: DPO eliminates training a separate reward model and unstable RL sampling loop by reparameterizing the Bradley-Terry RLHF objective directly as a closed-form binary classification loss on chosen/rejected pairs. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Lower beta relaxes adherence to reference policy pi_ref; on-policy iterative/GRPO updates help overcome offline DPO distribution shift.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="llm-rlhf-dpo-alignment.py">
 {`import math
@@ -92,11 +108,11 @@ margin = 1.5; beta = 0.1
 print('dpo_loss:', round(-math.log(1 / (1 + math.exp(-beta * margin))), 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running DPO directly from base pretraining without an initial SFT warmup phase.
-- Watching both chosen and rejected log-probabilities drop simultaneously while margin widens cleanly -&gt; subtle degradation.
-- Training DPO without freezing or sharing exact reference logprobs pi_ref.
+- **Watch out:** Running DPO directly from base pretraining without an initial SFT warmup phase.
+- **Keep in mind:** Watching both chosen and rejected log-probabilities drop simultaneously while margin widens cleanly -&gt; subtle degradation.
+- **Best practice:** Training DPO without freezing or sharing exact reference logprobs pi_ref.
 
 ## Further Reading
 

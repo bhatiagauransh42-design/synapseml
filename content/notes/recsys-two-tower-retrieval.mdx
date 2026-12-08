@@ -1,10 +1,13 @@
 ---
-title: "Recommender Systems: Two-Tower Retrieval & ANN Candidate Generation"
+title: "Production Craft: Recommender Systems: Two-Tower Retrieval & ANN Candidate Generation"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "20 mins"
 crispSummary: "Large-scale recommendation separates Stage-1 O(10M -> 500) Candidate Generation via Two-Tower user/item dot products indexed in HNSW/IVF-PQ from heavier cross-feature Stage-2 ranking."
 why_it_matters: "Key production engineering primitive for reliable RecSys pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["RecSys"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Storing raw stale user embeddings without incorporating real-time session click history."
 ---
+## TL;DR
+
+- **Core Idea:** Large-scale recommendation separates Stage-1 O(10M -&gt; 500) Candidate Generation via Two-Tower user/item dot products indexed in HNSW/IVF-PQ from heavier cross-feature Stage-2 ranking.
+- **Why It Helps You:** Key production engineering primitive for reliable RecSys pipelines.
+- **Time & Stage:** 20 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Recommender Systems: Two-Tower Retrieval & ANN Candidate Generation" layer="deep">
-Large-scale recommendation separates Stage-1 O(10M -&gt; 500) Candidate Generation via Two-Tower user/item dot products indexed in HNSW/IVF-PQ from heavier cross-feature Stage-2 ranking. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Production Craft: Recommender Systems: Two-Tower Retrieval & ANN Candidate Generation" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
 
-Key production engineering primitive for reliable RecSys pipelines.
+Large-scale recommendation separates Stage-1 O(10M -&gt; 500) Candidate Generation via Two-Tower user/item dot products indexed in HNSW/IVF-PQ from heavier cross-feature Stage-2 ranking. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Large-scale recommendation separates Stage-1 O(10M -&gt; 500) Candidate Generation via Two-Tower user/item dot products indexed in HNSW/IVF-PQ from heavier cross-feature Stage-2 ranking. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Decomposing user and item encoders allows item embeddings to be computed once offline and queried in milliseconds via ANN search.
@@ -83,7 +99,7 @@ s(u, v) = \langle f_{\text{user}}(u),\; g_{\text{item}}(v) \rangle
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="recsys-two-tower-retrieval.py">
 {`import numpy as np
@@ -91,11 +107,11 @@ u = np.array([0.8, 0.2]); items = np.array([[0.9, 0.1], [0.1, 0.9]])
 print('top_item:', int(np.argmax(items @ u)))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Adding user-item cross features inside a Two-Tower network destroys offline item embedding precomputation.
-- Treating missing unclicked items solely as true negatives ignores position & exposure bias.
-- Storing raw stale user embeddings without incorporating real-time session click history.
+- **Watch out:** Adding user-item cross features inside a Two-Tower network destroys offline item embedding precomputation.
+- **Keep in mind:** Treating missing unclicked items solely as true negatives ignores position & exposure bias.
+- **Best practice:** Storing raw stale user embeddings without incorporating real-time session click history.
 
 ## Further Reading
 

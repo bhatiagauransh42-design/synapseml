@@ -1,10 +1,13 @@
 ---
-title: "DSA for ML Coding: Numerical Log-Sum-Exp & Priority-Queue Cosine Top-k"
+title: "Building Blocks: DSA for ML Coding: Numerical Log-Sum-Exp & Priority-Queue Cosine Top-k"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "15 mins"
 crispSummary: "Coding interviews test numerically stable log-softmax using max subtraction (preventing exp(1000) = inf overflow) and exact Top-k similarity search using O(N log k) min-heaps cleanly."
 why_it_matters: "High-impact DSA for ML practice tested in production engineering and technical interviews."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["DSA for ML"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Forgetting zero-vector division guards (eps=1e-12) in cosine similarity."
 ---
+## TL;DR
+
+- **Core Idea:** Coding interviews test numerically stable log-softmax using max subtraction (preventing exp(1000) = inf overflow) and exact Top-k similarity search using O(N log k) min-heaps cleanly.
+- **Why It Helps You:** High-impact DSA for ML practice tested in production engineering and technical interviews.
+- **Time & Stage:** 15 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="DSA for ML Coding: Numerical Log-Sum-Exp & Priority-Queue Cosine Top-k" layer="deep">
-Coding interviews test numerically stable log-softmax using max subtraction (preventing exp(1000) = inf overflow) and exact Top-k similarity search using O(N log k) min-heaps cleanly. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Building Blocks: DSA for ML Coding: Numerical Log-Sum-Exp & Priority-Queue Cosine Top-k" layer="deep">
+**Everyday Analogy:** Think of DSA for ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact DSA for ML practice tested in production engineering and technical interviews.
+Coding interviews test numerically stable log-softmax using max subtraction (preventing exp(1000) = inf overflow) and exact Top-k similarity search using O(N log k) min-heaps cleanly. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Coding interviews test numerically stable log-softmax using max subtraction (preventing exp(1000) = inf overflow) and exact Top-k similarity search using O(N log k) min-heaps cleanly. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Subtracting m guarantees largest exponent is e^0 = 1.0, preventing float overflow while remaining exact for gradient backprop.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-dsa-knn-trie-softmax.py">
 {`import numpy as np
@@ -93,11 +109,11 @@ lse = m + np.log(np.sum(np.exp(x - m)))
 print('stable_lse:', round(float(lse), 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Calling np.exp(x) directly on logits [1000, 1001] overflows immediately to inf -&gt; nan.
-- Returning full O(N log N) sorted array when only top k items are needed.
-- Forgetting zero-vector division guards (eps=1e-12) in cosine similarity.
+- **Watch out:** Calling np.exp(x) directly on logits [1000, 1001] overflows immediately to inf -&gt; nan.
+- **Keep in mind:** Returning full O(N log N) sorted array when only top k items are needed.
+- **Best practice:** Forgetting zero-vector division guards (eps=1e-12) in cosine similarity.
 
 ## Further Reading
 

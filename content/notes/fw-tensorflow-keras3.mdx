@@ -1,10 +1,13 @@
 ---
-title: "TensorFlow 2, @tf.function & Multi-Backend Keras 3"
+title: "Building Blocks: TensorFlow 2, @tf.function & Multi-Backend Keras 3"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Keras 3 decouples high-level neural architecture definitions from execution engines, letting identical models run on JAX, PyTorch, or TensorFlow/TFLite runtimes."
 why_it_matters: "Core production skill for building, optimizing, and evaluating TensorFlow / Keras systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["TensorFlow / Keras"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Deploying unquantized SavedModels onto mobile instead of TFLite / LiteRT INT8."
 ---
+## TL;DR
+
+- **Core Idea:** Keras 3 decouples high-level neural architecture definitions from execution engines, letting identical models run on JAX, PyTorch, or TensorFlow/TFLite runtimes.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating TensorFlow / Keras systems.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="TensorFlow 2, @tf.function & Multi-Backend Keras 3" layer="deep">
-Keras 3 decouples high-level neural architecture definitions from execution engines, letting identical models run on JAX, PyTorch, or TensorFlow/TFLite runtimes. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Building Blocks: TensorFlow 2, @tf.function & Multi-Backend Keras 3" layer="deep">
+**Everyday Analogy:** Think of TensorFlow / Keras as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating TensorFlow / Keras systems.
+Keras 3 decouples high-level neural architecture definitions from execution engines, letting identical models run on JAX, PyTorch, or TensorFlow/TFLite runtimes. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Keras 3 decouples high-level neural architecture definitions from execution engines, letting identical models run on JAX, PyTorch, or TensorFlow/TFLite runtimes. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 @tf.function traces Python ops into AutoGraph static XLA computation graphs for fast SavedModel deployment.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="fw-tensorflow-keras3.py">
 {`print('Keras 3 backend-agnostic ops unify JAX/PyTorch/TF workflows')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Calling Python side effects (e.g., list.append) inside @tf.function runs only during trace time, not per step.
-- Passing Python ints instead of tf.Tensor triggers expensive graph retracing on every call.
-- Deploying unquantized SavedModels onto mobile instead of TFLite / LiteRT INT8.
+- **Watch out:** Calling Python side effects (e.g., list.append) inside @tf.function runs only during trace time, not per step.
+- **Keep in mind:** Passing Python ints instead of tf.Tensor triggers expensive graph retracing on every call.
+- **Best practice:** Deploying unquantized SavedModels onto mobile instead of TFLite / LiteRT INT8.
 
 ## Further Reading
 

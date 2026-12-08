@@ -1,10 +1,13 @@
 ---
-title: "Production Monitoring: Data/Concept Drift, PSI, KS Tests & Shadow Deploys"
+title: "Production Craft: Production Monitoring: Data/Concept Drift, PSI, KS Tests & Shadow Deploys"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "20 mins"
 crispSummary: "Models decay silently as upstream schemas shift (data drift) or real-world user behavior changes (concept drift); Population Stability Index (PSI) and shadow/canary rollouts catch regressions before full traffic exposure."
 why_it_matters: "High-impact Monitoring practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["Monitoring"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Switching 100% live traffic onto new models immediately without shadow mirroring or canary percentage ramp."
 ---
+## TL;DR
+
+- **Core Idea:** Models decay silently as upstream schemas shift (data drift) or real-world user behavior changes (concept drift); Population Stability Index (PSI) and shadow/canary rollouts catch regressions before full traffic exposure.
+- **Why It Helps You:** High-impact Monitoring practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Production Monitoring: Data/Concept Drift, PSI, KS Tests & Shadow Deploys" layer="deep">
-Models decay silently as upstream schemas shift (data drift) or real-world user behavior changes (concept drift); Population Stability Index (PSI) and shadow/canary rollouts catch regressions before full traffic exposure. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: Production Monitoring: Data/Concept Drift, PSI, KS Tests & Shadow Deploys" layer="deep">
+**Everyday Analogy:** Shipping a model is like launching a boat: building it in the harbor is only half the job—you also need instruments on deck to spot changing winds and currents once it sails.
 
-High-impact Monitoring practice tested in production engineering and technical interviews.
+Models decay silently as upstream schemas shift (data drift) or real-world user behavior changes (concept drift); Population Stability Index (PSI) and shadow/canary rollouts catch regressions before full traffic exposure. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Models decay silently as upstream schemas shift (data drift) or real-world user behavior changes (concept drift); Population Stability Index (PSI) and shadow/canary rollouts catch regressions before full traffic exposure. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 PSI &lt; 0.1 indicates stable feature distribution; PSI &gt; 0.25 signals strong drift requiring investigation.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="mlops-drift-monitoring-shadow.py">
 {`import math
@@ -92,11 +108,11 @@ psi = sum((p[i]-q[i])*math.log(p[i]/q[i]) for i in range(2))
 print('psi:', round(psi, 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Alerting purely on model error rate when ground-truth labels arrive days or weeks late (track feature PSI & prediction drift immediately).
-- Letting silent NaN/default-zero imputation bugs pass unnoticed at feature join time.
-- Switching 100% live traffic onto new models immediately without shadow mirroring or canary percentage ramp.
+- **Watch out:** Alerting purely on model error rate when ground-truth labels arrive days or weeks late (track feature PSI & prediction drift immediately).
+- **Keep in mind:** Letting silent NaN/default-zero imputation bugs pass unnoticed at feature join time.
+- **Best practice:** Switching 100% live traffic onto new models immediately without shadow mirroring or canary percentage ramp.
 
 ## Further Reading
 

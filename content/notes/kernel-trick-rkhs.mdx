@@ -1,10 +1,13 @@
 ---
-title: "The Kernel Trick, RBF Kernels & Reproducing Kernel Hilbert Spaces"
+title: "Learning from Data: The Kernel Trick, RBF Kernels & Reproducing Kernel Hilbert Spaces"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "20 mins"
 crispSummary: "Mercer kernels k(x, z) = phi(x)^T phi(z) evaluate inner products in infinite-dimensional feature spaces without ever materializing explicit coordinates."
 why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Classical ML"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Expecting O(N^2) kernel Gram matrices to fit into RAM for millions of samples."
 ---
+## TL;DR
+
+- **Core Idea:** Mercer kernels k(x, z) = phi(x)^T phi(z) evaluate inner products in infinite-dimensional feature spaces without ever materializing explicit coordinates.
+- **Why It Helps You:** Core algorithmic foundation within Classical ML spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="The Kernel Trick, RBF Kernels & Reproducing Kernel Hilbert Spaces" layer="deep">
-Mercer kernels k(x, z) = phi(x)^T phi(z) evaluate inner products in infinite-dimensional feature spaces without ever materializing explicit coordinates. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: The Kernel Trick, RBF Kernels & Reproducing Kernel Hilbert Spaces" layer="deep">
+**Everyday Analogy:** Think of Classical ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Classical ML spanning theory and production implementation.
+Mercer kernels k(x, z) = phi(x)^T phi(z) evaluate inner products in infinite-dimensional feature spaces without ever materializing explicit coordinates. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Mercer kernels k(x, z) = phi(x)^T phi(z) evaluate inner products in infinite-dimensional feature spaces without ever materializing explicit coordinates. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Representer Theorem guarantees optimal RKHS predictors reduce to finite linear combinations over training samples.
@@ -83,7 +99,7 @@ K(x, z) = \exp(-\gamma \|x - z\|_2^2), \quad f(x) = \sum_i \alpha_i K(x_i, x)
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="kernel-trick-rkhs.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ gamma = 0.5
 print('rbf_kernel:', round(float(np.exp(-gamma * np.sum((x-z)**2))), 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Using huge gamma causes extreme overfitting where each training point forms an isolated spike.
-- Passing non-PSD custom similarity functions breaks dual quadratic convergence.
-- Expecting O(N^2) kernel Gram matrices to fit into RAM for millions of samples.
+- **Watch out:** Using huge gamma causes extreme overfitting where each training point forms an isolated spike.
+- **Keep in mind:** Passing non-PSD custom similarity functions breaks dual quadratic convergence.
+- **Best practice:** Expecting O(N^2) kernel Gram matrices to fit into RAM for millions of samples.
 
 ## Further Reading
 

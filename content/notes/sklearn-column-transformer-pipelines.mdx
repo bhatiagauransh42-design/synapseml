@@ -1,10 +1,13 @@
 ---
-title: "Leak-Free Feature Pipelines with scikit-learn ColumnTransformer"
+title: "Building Blocks: Leak-Free Feature Pipelines with scikit-learn ColumnTransformer"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "15 mins"
 crispSummary: "Pipeline and ColumnTransformer bundle heterogeneous numeric/categorical preprocessing with estimators so fit() statistics strictly stay inside training folds."
 why_it_matters: "Essential numerical and algorithmic building block in scikit-learn workflows."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["scikit-learn"]
 prerequisites: []
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Saving only the model without the preprocessing ColumnTransformer in production artifacts."
 ---
+## TL;DR
+
+- **Core Idea:** Pipeline and ColumnTransformer bundle heterogeneous numeric/categorical preprocessing with estimators so fit() statistics strictly stay inside training folds.
+- **Why It Helps You:** Essential numerical and algorithmic building block in scikit-learn workflows.
+- **Time & Stage:** 15 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Leak-Free Feature Pipelines with scikit-learn ColumnTransformer" layer="deep">
-Pipeline and ColumnTransformer bundle heterogeneous numeric/categorical preprocessing with estimators so fit() statistics strictly stay inside training folds. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Leak-Free Feature Pipelines with scikit-learn ColumnTransformer" layer="deep">
+**Everyday Analogy:** Think of attention like reading a sentence with a highlighter: instead of weighing every word equally, your eyes jump straight to the words that give the current word its meaning.
 
-Essential numerical and algorithmic building block in scikit-learn workflows.
+Pipeline and ColumnTransformer bundle heterogeneous numeric/categorical preprocessing with estimators so fit() statistics strictly stay inside training folds. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Pipeline and ColumnTransformer bundle heterogeneous numeric/categorical preprocessing with estimators so fit() statistics strictly stay inside training folds. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Computing scalers or imputers outside cross_val_score leaks validation distributions into training.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="sklearn-column-transformer-pipelines.py">
 {`from sklearn.pipeline import make_pipeline
@@ -93,11 +109,11 @@ pipe = make_pipeline(StandardScaler(), Ridge())
 print([type(s).__name__ for s in pipe.steps])`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Calling StandardScaler().fit_transform(X_all) before train_test_split leaks test mean/variance.
-- Using OneHotEncoder without handle_unknown='ignore' crashes on unseen categories at serving time.
-- Saving only the model without the preprocessing ColumnTransformer in production artifacts.
+- **Watch out:** Calling StandardScaler().fit_transform(X_all) before train_test_split leaks test mean/variance.
+- **Keep in mind:** Using OneHotEncoder without handle_unknown='ignore' crashes on unseen categories at serving time.
+- **Best practice:** Saving only the model without the preprocessing ColumnTransformer in production artifacts.
 
 ## Further Reading
 

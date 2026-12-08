@@ -1,10 +1,13 @@
 ---
-title: "NumPy Strided Memory, Contiguous Views & Broadcasting Rules"
+title: "Building Blocks: NumPy Strided Memory, Contiguous Views & Broadcasting Rules"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "15 mins"
 crispSummary: "NumPy arrays pair raw memory with shape and byte-stride metadata, enabling O(1) transposes and shape-compatible broadcasting without loops."
 why_it_matters: "Essential numerical and algorithmic building block in NumPy workflows."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["NumPy"]
 prerequisites: []
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Mixing Fortran-order arrays with C-order tight kernels without ascontiguousarray()."
 ---
+## TL;DR
+
+- **Core Idea:** NumPy arrays pair raw memory with shape and byte-stride metadata, enabling O(1) transposes and shape-compatible broadcasting without loops.
+- **Why It Helps You:** Essential numerical and algorithmic building block in NumPy workflows.
+- **Time & Stage:** 15 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="NumPy Strided Memory, Contiguous Views & Broadcasting Rules" layer="deep">
-NumPy arrays pair raw memory with shape and byte-stride metadata, enabling O(1) transposes and shape-compatible broadcasting without loops. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: NumPy Strided Memory, Contiguous Views & Broadcasting Rules" layer="deep">
+**Everyday Analogy:** Think of NumPy as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Essential numerical and algorithmic building block in NumPy workflows.
+NumPy arrays pair raw memory with shape and byte-stride metadata, enabling O(1) transposes and shape-compatible broadcasting without loops. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: NumPy arrays pair raw memory with shape and byte-stride metadata, enabling O(1) transposes and shape-compatible broadcasting without loops. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Two dimensions broadcast when equal or one of them equals 1, trailing right-to-left.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="numpy-broadcasting-strides.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ mean = X.mean(axis=0, keepdims=True)
 print((X - mean).round(2))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Forgetting keepdims=True in axis reductions causes subtle broadcasting bugs on square matrices.
-- Assuming fancy indexing X[[0, 2]] returns a view when it actually allocates a copy.
-- Mixing Fortran-order arrays with C-order tight kernels without ascontiguousarray().
+- **Watch out:** Forgetting keepdims=True in axis reductions causes subtle broadcasting bugs on square matrices.
+- **Keep in mind:** Assuming fancy indexing X[[0, 2]] returns a view when it actually allocates a copy.
+- **Best practice:** Mixing Fortran-order arrays with C-order tight kernels without ascontiguousarray().
 
 ## Further Reading
 

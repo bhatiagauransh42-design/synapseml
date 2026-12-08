@@ -1,10 +1,13 @@
 ---
-title: "Dataset Versioning & Reproducible DAGs with DVC & Object Storage"
+title: "Production Craft: Dataset Versioning & Reproducible DAGs with DVC & Object Storage"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "20 mins"
 crispSummary: "Git handles kilobytes of code cleanly while struggling with gigabytes of parquet/images; DVC tracks tiny content-addressed hash pointers (.dvc) in git while storing deduplicated blobs in S3/R2."
 why_it_matters: "High-impact MLOps practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["MLOps"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Forgetting dvc.lock dependencies causes silent stale downstream feature caches."
 ---
+## TL;DR
+
+- **Core Idea:** Git handles kilobytes of code cleanly while struggling with gigabytes of parquet/images; DVC tracks tiny content-addressed hash pointers (.dvc) in git while storing deduplicated blobs in S3/R2.
+- **Why It Helps You:** High-impact MLOps practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Dataset Versioning & Reproducible DAGs with DVC & Object Storage" layer="deep">
-Git handles kilobytes of code cleanly while struggling with gigabytes of parquet/images; DVC tracks tiny content-addressed hash pointers (.dvc) in git while storing deduplicated blobs in S3/R2. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: Dataset Versioning & Reproducible DAGs with DVC & Object Storage" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
 
-High-impact MLOps practice tested in production engineering and technical interviews.
+Git handles kilobytes of code cleanly while struggling with gigabytes of parquet/images; DVC tracks tiny content-addressed hash pointers (.dvc) in git while storing deduplicated blobs in S3/R2. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Git handles kilobytes of code cleanly while struggling with gigabytes of parquet/images; DVC tracks tiny content-addressed hash pointers (.dvc) in git while storing deduplicated blobs in S3/R2. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Rolling back a git commit cleanly restores exact code AND matching historical training dataset snapshot.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="mlops-dvc-data-versioning.py">
 {`import hashlib
@@ -91,11 +107,11 @@ raw = b'col1,col2\n1,2\n'
 print('dvc_style_hash:', hashlib.sha256(raw).hexdigest()[:12])`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Committing hundreds of megabytes of CSVs or checkpoints directly to Git bloats repo clone history permanently.
-- Modifying mutable 'latest/train.parquet' blobs in place without content hashing breaks historical runs.
-- Forgetting dvc.lock dependencies causes silent stale downstream feature caches.
+- **Watch out:** Committing hundreds of megabytes of CSVs or checkpoints directly to Git bloats repo clone history permanently.
+- **Keep in mind:** Modifying mutable 'latest/train.parquet' blobs in place without content hashing breaks historical runs.
+- **Best practice:** Forgetting dvc.lock dependencies causes silent stale downstream feature caches.
 
 ## Further Reading
 

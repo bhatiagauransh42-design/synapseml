@@ -1,10 +1,13 @@
 ---
-title: "Inference Quantization: PTQ, AWQ Activation-Aware Weight Quant & GGUF"
+title: "Production Craft: Inference Quantization: PTQ, AWQ Activation-Aware Weight Quant & GGUF"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "Quantizing LLM weights from FP16 to INT4/FP8 cuts VRAM footprint ~3–4x and accelerates bandwidth-bound token generation; AWQ protects the ~1% salient weight channels scaled by activation magnitudes without retraining."
 why_it_matters: "High-impact Serving practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["Serving"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Benchmarking quantized throughput without verifying downstream task evaluation regressions."
 ---
+## TL;DR
+
+- **Core Idea:** Quantizing LLM weights from FP16 to INT4/FP8 cuts VRAM footprint ~3–4x and accelerates bandwidth-bound token generation; AWQ protects the ~1% salient weight channels scaled by activation magnitudes without retraining.
+- **Why It Helps You:** High-impact Serving practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Inference Quantization: PTQ, AWQ Activation-Aware Weight Quant & GGUF" layer="deep">
-Quantizing LLM weights from FP16 to INT4/FP8 cuts VRAM footprint ~3–4x and accelerates bandwidth-bound token generation; AWQ protects the ~1% salient weight channels scaled by activation magnitudes without retraining. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: Inference Quantization: PTQ, AWQ Activation-Aware Weight Quant & GGUF" layer="deep">
+**Everyday Analogy:** Shipping a model is like launching a boat: building it in the harbor is only half the job—you also need instruments on deck to spot changing winds and currents once it sails.
 
-High-impact Serving practice tested in production engineering and technical interviews.
+Quantizing LLM weights from FP16 to INT4/FP8 cuts VRAM footprint ~3–4x and accelerates bandwidth-bound token generation; AWQ protects the ~1% salient weight channels scaled by activation magnitudes without retraining. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Quantizing LLM weights from FP16 to INT4/FP8 cuts VRAM footprint ~3–4x and accelerates bandwidth-bound token generation; AWQ protects the ~1% salient weight channels scaled by activation magnitudes without retraining. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Keep activation outliers / KV cache safely at FP8 or INT8 while compressing weight matrices cleanly to INT4.
@@ -83,7 +99,7 @@ W_{\text{quant}} = \Delta \cdot \operatorname{round}\!\left(\frac{W}{\Delta}\rig
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="mlops-quantization-awq-gptq-gguf.py">
 {`# Weight footprint savings for 8B model
@@ -91,11 +107,11 @@ params_b = 8
 print('fp16_gb:', params_b * 2, 'int4_awq_gb:', params_b * 0.5)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Using naive uniform absmax per-tensor INT4 quantization destroys accuracy cleanly (use per-group 128 + AWQ/GPTQ).
-- Quantizing a tiny 0.5B model too aggressively often hurts reasoning accuracy sharply compared to 70B models.
-- Benchmarking quantized throughput without verifying downstream task evaluation regressions.
+- **Watch out:** Using naive uniform absmax per-tensor INT4 quantization destroys accuracy cleanly (use per-group 128 + AWQ/GPTQ).
+- **Keep in mind:** Quantizing a tiny 0.5B model too aggressively often hurts reasoning accuracy sharply compared to 70B models.
+- **Best practice:** Benchmarking quantized throughput without verifying downstream task evaluation regressions.
 
 ## Further Reading
 

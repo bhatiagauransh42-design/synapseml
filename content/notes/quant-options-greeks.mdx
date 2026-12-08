@@ -1,0 +1,129 @@
+---
+title: "Production Craft: Your Option's Dashboard Dials: Understanding Delta, Gamma, Theta & Vega"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "The Greeks measure how much an option's price moves when the underlying price, time remaining, or volatility ticks."
+why_it_matters: "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+difficulty: "intermediate"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Derivatives & Options","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","derivatives-options"]
+pointsToRemember:
+  - "Avoid: Forgetting that Gamma spikes sharply right before expiration near the strike price"
+  - "Avoid: Confusing quoted annual Theta with 1-day calendar decay (divide by 365)"
+  - "Avoid: Assuming Delta stays constant during large market gaps"
+questions:
+  - id: "quant-options-greeks-q1"
+    type: "mcq"
+    prompt: "Which Greek measures how quickly an option's Delta changes as the underlying asset moves?"
+    options:
+      - "Gamma"
+      - "Theta"
+      - "Rho"
+      - "Vega"
+    correctIndex: 0
+    explanation: "Gamma is the second derivative of option price with respect to spot price, measuring Delta curvature."
+  - id: "quant-options-greeks-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Derivatives & Options (Your Option's Dashboard Dials)?"
+    options:
+      - "Forgetting that Gamma spikes sharply right before expiration near the strike price"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Forgetting that Gamma spikes sharply right before expiration near the strike price"
+  - id: "quant-options-greeks-q3"
+    type: "mcq"
+    prompt: "Why does Your Option's Dashboard Dials matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+  - id: "quant-options-greeks-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Derivatives & Options?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Confusing quoted annual Theta with 1-day calendar decay (divide by 365)"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Confusing quoted annual Theta with 1-day calendar decay (divide by 365)"
+  - id: "quant-options-greeks-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Your Option's Dashboard Dials?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Assuming Delta stays constant during large market gaps"
+    correctIndex: 3
+    explanation: "Key safeguard: Assuming Delta stays constant during large market gaps"
+---
+## TL;DR
+
+- **Core Idea:** The Greeks measure how much an option's price moves when the underlying price, time remaining, or volatility ticks.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Derivatives & Options production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: Your Option's Dashboard Dials: Understanding Delta, Gamma, Theta & Vega" layer="deep">
+**Everyday Analogy:** Think of Derivatives & Options as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
+
+If an option were a car, Delta is your speedometer (price per $1 move), Gamma is acceleration (how fast Delta shifts), Theta is daily fuel burn, and Vega is sensitivity to bumpy roads (volatility). The Greeks measure how much an option's price moves when the underlying price, time remaining, or volatility ticks.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: The Greeks measure how much an option's price moves when the underlying price, time remaining, or volatility ticks. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Delta tracks first-order sensitivity to spot price S, Gamma tracks Delta's curvature, Theta measures time decay per day, and Vega measures gain per 1% volatility rise.
+
+$$
+\Delta = \frac{\partial C}{\partial S}, \quad \Gamma = \frac{\partial^2 C}{\partial S^2}, \quad \Theta = \frac{\partial C}{\partial t}, \quad \mathcal{V} = \frac{\partial C}{\partial \sigma}
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="quant-options-greeks.py">
+{`# Numerical finite-difference Greeks for any pricing function
+import math
+
+def norm_cdf(x): return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+def bs_call(S, K, T, r, sig):
+    d1 = (math.log(S / K) + (r + 0.5 * sig ** 2) * T) / (sig * math.sqrt(T))
+    d2 = d1 - sig * math.sqrt(T)
+    return S * norm_cdf(d1) - K * math.exp(-r * T) * norm_cdf(d2)
+
+S, K, T, r, sig, eps = 100.0, 100.0, 0.5, 0.04, 0.25, 0.01
+delta = (bs_call(S + eps, K, T, r, sig) - bs_call(S - eps, K, T, r, sig)) / (2 * eps)
+gamma = (bs_call(S + eps, K, T, r, sig) - 2 * bs_call(S, K, T, r, sig) + bs_call(S - eps, K, T, r, sig)) / (eps ** 2)
+vega = (bs_call(S, K, T, r, sig + 0.01) - bs_call(S, K, T, r, sig - 0.01)) / 2
+print(f"Delta={delta:.3f}, Gamma={gamma:.4f}, Vega(1%)={vega:.3f}")`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Forgetting that Gamma spikes sharply right before expiration near the strike price
+- **Keep in mind:** Confusing quoted annual Theta with 1-day calendar decay (divide by 365)
+- **Best practice:** Assuming Delta stays constant during large market gaps
+
+## Further Reading
+
+- [Derivatives & Options Reference](https://en.wikipedia.org/wiki/Greeks_(finance))

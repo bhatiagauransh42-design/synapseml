@@ -1,0 +1,123 @@
+---
+title: "Production Craft: The Vending Machine of Finance: Understanding AMM Math & Bonding Curves"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "Constant-product Automated Market Makers (like Uniswap v2) price token swaps automatically along the invariant x * y = k."
+why_it_matters: "Core quantitative and algorithmic tool for Crypto & DeFi Math production systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Crypto & DeFi Math","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","crypto-defi-math"]
+pointsToRemember:
+  - "Avoid: Assuming large swaps execute at the marginal spot ratio y/x without price slippage"
+  - "Avoid: Applying integer overflow or rounding errors before subtracting the LP fee"
+  - "Avoid: Ignoring front-running / sandwich attacks when max-slippage tolerance is set too loose"
+questions:
+  - id: "crypto-amm-constant-product-q1"
+    type: "mcq"
+    prompt: "In an x * y = k pool, what happens to the spot price of token X as traders buy more X from the pool?"
+    options:
+      - "Reserve x drops and y rises, so token X automatically becomes more expensive"
+      - "The price of X drops toward zero"
+      - "Both reserves decrease equally"
+      - "k doubles on every swap"
+    correctIndex: 0
+    explanation: "Withdrawing X lowers x while depositing Y raises y, pushing the marginal ratio y/x upward."
+  - id: "crypto-amm-constant-product-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Crypto & DeFi Math (The Vending Machine of Finance)?"
+    options:
+      - "Assuming large swaps execute at the marginal spot ratio y/x without price slippage"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Assuming large swaps execute at the marginal spot ratio y/x without price slippage"
+  - id: "crypto-amm-constant-product-q3"
+    type: "mcq"
+    prompt: "Why does The Vending Machine of Finance matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Crypto & DeFi Math production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Crypto & DeFi Math production systems."
+  - id: "crypto-amm-constant-product-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Crypto & DeFi Math?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Applying integer overflow or rounding errors before subtracting the LP fee"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Applying integer overflow or rounding errors before subtracting the LP fee"
+  - id: "crypto-amm-constant-product-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for The Vending Machine of Finance?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring front-running / sandwich attacks when max-slippage tolerance is set too loose"
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring front-running / sandwich attacks when max-slippage tolerance is set too loose"
+---
+## TL;DR
+
+- **Core Idea:** Constant-product Automated Market Makers (like Uniswap v2) price token swaps automatically along the invariant x * y = k.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Crypto & DeFi Math production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: The Vending Machine of Finance: Understanding AMM Math & Bonding Curves" layer="deep">
+**Everyday Analogy:** Think of Crypto & DeFi Math as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
+
+Think of an AMM like a smart vending machine holding apples and oranges: the more apples you take out, the steeper the orange price becomes so the pool never completely runs empty. Constant-product Automated Market Makers (like Uniswap v2) price token swaps automatically along the invariant x * y = k.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Constant-product Automated Market Makers (like Uniswap v2) price token swaps automatically along the invariant x * y = k. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+x and y are pool reserves of Token A and Token B, k is their constant product, phi is the swap fee (e.g. 0.003 = 0.3%), delta_x is tokens paid in, and delta_y is tokens received.
+
+$$
+x \cdot y = k \implies \Delta y = \frac{y \cdot (1 - \phi)\Delta x}{x + (1 - \phi)\Delta x}
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="crypto-amm-constant-product.py">
+{`# Exact constant-product AMM swap calculator with 0.3% fee
+def swap_out(reserve_in: float, reserve_out: float, amount_in: float, fee: float = 0.003) -> float:
+    effective_in = amount_in * (1.0 - fee)
+    return (reserve_out * effective_in) / (reserve_in + effective_in)
+
+usdc_pool, eth_pool = 3_000_000.0, 1_000.0 # Spot = $3,000 / ETH
+eth_received = swap_out(usdc_pool, eth_pool, amount_in=30_000.0)
+print(f"Received {eth_received:.4f} ETH (effective price ${30_000/eth_received:.2f})")`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Assuming large swaps execute at the marginal spot ratio y/x without price slippage
+- **Keep in mind:** Applying integer overflow or rounding errors before subtracting the LP fee
+- **Best practice:** Ignoring front-running / sandwich attacks when max-slippage tolerance is set too loose
+
+## Further Reading
+
+- [Crypto & DeFi Math Reference](https://uniswap.org/whitepaper-v3.pdf)

@@ -1,10 +1,13 @@
 ---
-title: "Experiment Tracking & Model Registry: MLflow & Weights & Biases"
+title: "Production Craft: Experiment Tracking & Model Registry: MLflow & Weights & Biases"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "15 mins"
 crispSummary: "Logging git commit hashes, dataset hashes, exact seed/hyperparameters, validation metrics, and signed artifact binaries turns chaotic notebook experiments into reproducible model lineage."
 why_it_matters: "High-impact MLOps practice tested in production engineering and technical interviews."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["MLOps"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Promoting challenger models blindly to production without checking slice regressions."
 ---
+## TL;DR
+
+- **Core Idea:** Logging git commit hashes, dataset hashes, exact seed/hyperparameters, validation metrics, and signed artifact binaries turns chaotic notebook experiments into reproducible model lineage.
+- **Why It Helps You:** High-impact MLOps practice tested in production engineering and technical interviews.
+- **Time & Stage:** 15 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Experiment Tracking & Model Registry: MLflow & Weights & Biases" layer="deep">
-Logging git commit hashes, dataset hashes, exact seed/hyperparameters, validation metrics, and signed artifact binaries turns chaotic notebook experiments into reproducible model lineage. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: Experiment Tracking & Model Registry: MLflow & Weights & Biases" layer="deep">
+**Everyday Analogy:** Shipping a model is like launching a boat: building it in the harbor is only half the job—you also need instruments on deck to spot changing winds and currents once it sails.
 
-High-impact MLOps practice tested in production engineering and technical interviews.
+Logging git commit hashes, dataset hashes, exact seed/hyperparameters, validation metrics, and signed artifact binaries turns chaotic notebook experiments into reproducible model lineage. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Logging git commit hashes, dataset hashes, exact seed/hyperparameters, validation metrics, and signed artifact binaries turns chaotic notebook experiments into reproducible model lineage. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Model registries promote staged aliases (challenger -&gt; champion) atomically once eval gates clear.
@@ -83,18 +99,18 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="mlops-experiment-tracking-mlflow-wandb.py">
 {`run_meta = {'git_sha': 'abc123', 'data_hash': 'sha256:9f', 'val_auc': 0.942}
 print(run_meta)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Overwriting model weights in place ('model_final_v2_real.pt') destroys experiment traceability.
-- Logging only training loss instead of seeded CV metrics and confusion slices.
-- Promoting challenger models blindly to production without checking slice regressions.
+- **Watch out:** Overwriting model weights in place ('model_final_v2_real.pt') destroys experiment traceability.
+- **Keep in mind:** Logging only training loss instead of seeded CV metrics and confusion slices.
+- **Best practice:** Promoting challenger models blindly to production without checking slice regressions.
 
 ## Further Reading
 

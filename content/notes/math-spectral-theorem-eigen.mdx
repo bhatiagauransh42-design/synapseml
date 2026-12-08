@@ -1,10 +1,13 @@
 ---
-title: "Eigendecomposition & Spectral Theorem for Symmetric Operators"
+title: "Building Blocks: Eigendecomposition & Spectral Theorem for Symmetric Operators"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Real symmetric positive semi-definite matrices (covariance X^T X, Hessians, graph Laplacians) always admit real non-negative eigenvalues and orthonormal eigenvectors."
 why_it_matters: "Essential numerical and algorithmic building block in Linear Algebra workflows."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Linear Algebra"]
 prerequisites: ["Linear Algebra Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Assuming repeated eigenvalues still have unique eigenvectors (eigenspaces can rotate arbitrarily)."
 ---
+## TL;DR
+
+- **Core Idea:** Real symmetric positive semi-definite matrices (covariance X^T X, Hessians, graph Laplacians) always admit real non-negative eigenvalues and orthonormal eigenvectors.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Linear Algebra workflows.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Eigendecomposition & Spectral Theorem for Symmetric Operators" layer="deep">
-Real symmetric positive semi-definite matrices (covariance X^T X, Hessians, graph Laplacians) always admit real non-negative eigenvalues and orthonormal eigenvectors. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Eigendecomposition & Spectral Theorem for Symmetric Operators" layer="deep">
+**Everyday Analogy:** Think of matrix decomposition like summarizing a detailed landscape painting in a few bold brushstrokes: the first few directions capture the shape of the mountains, and the rest is fine detail.
 
-Essential numerical and algorithmic building block in Linear Algebra workflows.
+Real symmetric positive semi-definite matrices (covariance X^T X, Hessians, graph Laplacians) always admit real non-negative eigenvalues and orthonormal eigenvectors. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Real symmetric positive semi-definite matrices (covariance X^T X, Hessians, graph Laplacians) always admit real non-negative eigenvalues and orthonormal eigenvectors. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 In the eigenbasis Q, quadratic forms x^T A x decouple cleanly into weighted sums sum_i lambda_i y_i^2.
@@ -83,7 +99,7 @@ A = Q \Lambda Q^\top, \quad Q^\top Q = I, \quad \lambda_i \in \mathbb{R}
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="math-spectral-theorem-eigen.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ w, Q = np.linalg.eigh(A)
 print('eigenvalues:', w.round(3).tolist())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Calling general np.linalg.eig on symmetric matrices instead of np.linalg.eigh returns unordered/complex-rounded noise.
-- Applying eigendecomposition to rectangular matrices instead of SVD.
-- Assuming repeated eigenvalues still have unique eigenvectors (eigenspaces can rotate arbitrarily).
+- **Watch out:** Calling general np.linalg.eig on symmetric matrices instead of np.linalg.eigh returns unordered/complex-rounded noise.
+- **Keep in mind:** Applying eigendecomposition to rectangular matrices instead of SVD.
+- **Best practice:** Assuming repeated eigenvalues still have unique eigenvectors (eigenspaces can rotate arbitrarily).
 
 ## Further Reading
 

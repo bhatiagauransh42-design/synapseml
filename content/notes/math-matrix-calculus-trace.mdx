@@ -1,10 +1,13 @@
 ---
-title: "Matrix Calculus, Trace Identities & Frobenius Gradients"
+title: "Building Blocks: Matrix Calculus, Trace Identities & Frobenius Gradients"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Using the cyclic trace property tr(ABC) = tr(CAB) and differentials df makes differentiating matrix losses, quadratic forms, and bilinear layers mechanical."
 why_it_matters: "Essential numerical and algorithmic building block in Calculus workflows."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Calculus"]
 prerequisites: ["Linear Algebra Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring numerical finite-difference checks gradcheck when writing custom matrix layers."
 ---
+## TL;DR
+
+- **Core Idea:** Using the cyclic trace property tr(ABC) = tr(CAB) and differentials df makes differentiating matrix losses, quadratic forms, and bilinear layers mechanical.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Calculus workflows.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Matrix Calculus, Trace Identities & Frobenius Gradients" layer="deep">
-Using the cyclic trace property tr(ABC) = tr(CAB) and differentials df makes differentiating matrix losses, quadratic forms, and bilinear layers mechanical. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Matrix Calculus, Trace Identities & Frobenius Gradients" layer="deep">
+**Everyday Analogy:** Imagine walking down a foggy hillside at dusk: you cannot see the whole valley, so you feel the slope under your boots and take measured steps downhill toward the lowest point.
 
-Essential numerical and algorithmic building block in Calculus workflows.
+Using the cyclic trace property tr(ABC) = tr(CAB) and differentials df makes differentiating matrix losses, quadratic forms, and bilinear layers mechanical. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Using the cyclic trace property tr(ABC) = tr(CAB) and differentials df makes differentiating matrix losses, quadratic forms, and bilinear layers mechanical. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Checking tensor dimensions on both sides of every gradient expression immediately catches transpose errors.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="math-matrix-calculus-trace.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ grad = 2 * (W @ X - Y) @ X.T
 print('grad_shape:', grad.shape)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Mixing denominator-layout vs numerator-layout sign/transpose conventions mid-derivation.
-- Forgetting to check that shape(grad_W) must always equal shape(W).
-- Ignoring numerical finite-difference checks gradcheck when writing custom matrix layers.
+- **Watch out:** Mixing denominator-layout vs numerator-layout sign/transpose conventions mid-derivation.
+- **Keep in mind:** Forgetting to check that shape(grad_W) must always equal shape(W).
+- **Best practice:** Ignoring numerical finite-difference checks gradcheck when writing custom matrix layers.
 
 ## Further Reading
 

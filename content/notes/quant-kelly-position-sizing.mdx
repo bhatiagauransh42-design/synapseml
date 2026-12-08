@@ -1,0 +1,122 @@
+---
+title: "Production Craft: Betting Just Enough: Sizing Trades with the Kelly Criterion"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "The Kelly fraction chooses position size to maximize long-term compounding growth without risking ruin from over-betting."
+why_it_matters: "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+difficulty: "intermediate"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Algorithmic Trading","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","algorithmic-trading"]
+pointsToRemember:
+  - "Avoid: Betting Full Kelly with noisy estimated win probabilities instead of safer Half-Kelly"
+  - "Avoid: Applying positive Kelly sizing when expected value (p*b - q) is negative"
+  - "Avoid: Ignoring portfolio correlation across simultaneous positions"
+questions:
+  - id: "quant-kelly-position-sizing-q1"
+    type: "mcq"
+    prompt: "Why do quantitative funds commonly trade Half-Kelly (0.5 * f*) instead of Full Kelly?"
+    options:
+      - "It dramatically cuts drawdown variance while sacrificing only ~25% of peak growth rate"
+      - "It eliminates all losses"
+      - "Full Kelly always yields zero return"
+      - "Half-Kelly ignores win probability"
+    correctIndex: 0
+    explanation: "Because win probabilities are estimated with error, Half-Kelly protects against severe over-betting drawdowns."
+  - id: "quant-kelly-position-sizing-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Algorithmic Trading (Betting Just Enough)?"
+    options:
+      - "Betting Full Kelly with noisy estimated win probabilities instead of safer Half-Kelly"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Betting Full Kelly with noisy estimated win probabilities instead of safer Half-Kelly"
+  - id: "quant-kelly-position-sizing-q3"
+    type: "mcq"
+    prompt: "Why does Betting Just Enough matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+  - id: "quant-kelly-position-sizing-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Algorithmic Trading?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Applying positive Kelly sizing when expected value (p*b - q) is negative"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Applying positive Kelly sizing when expected value (p*b - q) is negative"
+  - id: "quant-kelly-position-sizing-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Betting Just Enough?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring portfolio correlation across simultaneous positions"
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring portfolio correlation across simultaneous positions"
+---
+## TL;DR
+
+- **Core Idea:** The Kelly fraction chooses position size to maximize long-term compounding growth without risking ruin from over-betting.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Algorithmic Trading production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: Betting Just Enough: Sizing Trades with the Kelly Criterion" layer="deep">
+**Everyday Analogy:** Think of Algorithmic Trading as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
+
+Even with a biased coin that wins 60% of the time, betting 100% of your bankroll on every flip guarantees you eventually go broke on the first tails—Kelly finds the sweet spot. The Kelly fraction chooses position size to maximize long-term compounding growth without risking ruin from over-betting.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: The Kelly fraction chooses position size to maximize long-term compounding growth without risking ruin from over-betting. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+f* is the fraction of capital to risk, p is win probability, q = 1 - p is loss probability, and b is net odds (win payoff divided by loss size).
+
+$$
+f^* = \frac{p b - q}{b}, \quad q = 1 - p
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="quant-kelly-position-sizing.py">
+{`# Full and Half-Kelly position sizing in Python
+def kelly_fraction(win_prob: float, win_loss_ratio: float) -> float:
+    q = 1.0 - win_prob
+    return max(0.0, (win_prob * win_loss_ratio - q) / win_loss_ratio)
+
+f_full = kelly_fraction(win_prob=0.55, win_loss_ratio=1.2)
+print(f"Full Kelly={f_full:.2%}, Half Kelly={0.5 * f_full:.2%}")`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Betting Full Kelly with noisy estimated win probabilities instead of safer Half-Kelly
+- **Keep in mind:** Applying positive Kelly sizing when expected value (p*b - q) is negative
+- **Best practice:** Ignoring portfolio correlation across simultaneous positions
+
+## Further Reading
+
+- [Algorithmic Trading Reference](https://en.wikipedia.org/wiki/Kelly_criterion)

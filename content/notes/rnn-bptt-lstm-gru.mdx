@@ -1,10 +1,13 @@
 ---
-title: "Sequence Modeling: RNNs, BPTT & LSTM / GRU Gating"
+title: "Modern AI: Sequence Modeling: RNNs, BPTT & LSTM / GRU Gating"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "LSTMs and GRUs introduce additive cell-state carry highways regulated by forget/input gates, mitigating recurrent exponential vanishing during backpropagation through time."
 why_it_matters: "Core algorithmic foundation within Architectures spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Architectures"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using recurrent hidden sizes unparallelizably when Transformer attention scales cleanly on GPUs."
 ---
+## TL;DR
+
+- **Core Idea:** LSTMs and GRUs introduce additive cell-state carry highways regulated by forget/input gates, mitigating recurrent exponential vanishing during backpropagation through time.
+- **Why It Helps You:** Core algorithmic foundation within Architectures spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Sequence Modeling: RNNs, BPTT & LSTM / GRU Gating" layer="deep">
-LSTMs and GRUs introduce additive cell-state carry highways regulated by forget/input gates, mitigating recurrent exponential vanishing during backpropagation through time. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Sequence Modeling: RNNs, BPTT & LSTM / GRU Gating" layer="deep">
+**Everyday Analogy:** Think of Architectures as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Architectures spanning theory and production implementation.
+LSTMs and GRUs introduce additive cell-state carry highways regulated by forget/input gates, mitigating recurrent exponential vanishing during backpropagation through time. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: LSTMs and GRUs introduce additive cell-state carry highways regulated by forget/input gates, mitigating recurrent exponential vanishing during backpropagation through time. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Linear additive accumulation across steps acts like a temporal residual connection, though sequential O(L) dependence limits parallel pretraining vs Transformers.
@@ -83,7 +99,7 @@ c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="rnn-bptt-lstm-gru.py">
 {`# Gate values in (0,1) dynamically blend persistent memory vs candidate update
@@ -91,11 +107,11 @@ f, i, c_prev, c_cand = 0.9, 0.2, 1.5, 0.5
 print('c_next:', round(f * c_prev + i * c_cand, 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running unclipped BPTT over 1,000+ steps explodes gradients without gradient clipping or truncated BPTT.
-- Forgetting packed/padded sequence masks corrupts batch hidden states on trailing pad tokens.
-- Using recurrent hidden sizes unparallelizably when Transformer attention scales cleanly on GPUs.
+- **Watch out:** Running unclipped BPTT over 1,000+ steps explodes gradients without gradient clipping or truncated BPTT.
+- **Keep in mind:** Forgetting packed/padded sequence masks corrupts batch hidden states on trailing pad tokens.
+- **Best practice:** Using recurrent hidden sizes unparallelizably when Transformer attention scales cleanly on GPUs.
 
 ## Further Reading
 

@@ -160,6 +160,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Learning Paths
             </Link>
             <Link
+              href="/forge"
+              className="text-xs tracking-wider uppercase text-[#c9a24d] hover:text-[#f2eadc]"
+            >
+              Katana Forge
+            </Link>
+            <Link
               href="/resources"
               className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
             >

@@ -1,10 +1,13 @@
 ---
-title: "Automatic Speech Recognition: Spectrograms, CTC & Whisper AED"
+title: "Modern AI: Automatic Speech Recognition: Spectrograms, CTC & Whisper AED"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Speech models convert 16kHz waveforms into log-Mel spectrograms; Connectionist Temporal Classification (CTC) aligns variable audio frames with <blank> tokens while Whisper uses encoder-decoder Transformers trained on weakly supervised multilingual audio."
 why_it_matters: "Key production engineering primitive for reliable Speech & Audio pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Speech & Audio"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring Whisper hallucination repeats on prolonged silence without Silero VAD pre-filtering."
 ---
+## TL;DR
+
+- **Core Idea:** Speech models convert 16kHz waveforms into log-Mel spectrograms; Connectionist Temporal Classification (CTC) aligns variable audio frames with &lt;blank&gt; tokens while Whisper uses encoder-decoder Transformers trained on weakly supervised multilingual audio.
+- **Why It Helps You:** Key production engineering primitive for reliable Speech & Audio pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Automatic Speech Recognition: Spectrograms, CTC & Whisper AED" layer="deep">
-Speech models convert 16kHz waveforms into log-Mel spectrograms; Connectionist Temporal Classification (CTC) aligns variable audio frames with &lt;blank&gt; tokens while Whisper uses encoder-decoder Transformers trained on weakly supervised multilingual audio. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Automatic Speech Recognition: Spectrograms, CTC & Whisper AED" layer="deep">
+**Everyday Analogy:** Think of Speech & Audio as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Key production engineering primitive for reliable Speech & Audio pipelines.
+Speech models convert 16kHz waveforms into log-Mel spectrograms; Connectionist Temporal Classification (CTC) aligns variable audio frames with &lt;blank&gt; tokens while Whisper uses encoder-decoder Transformers trained on weakly supervised multilingual audio. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Speech models convert 16kHz waveforms into log-Mel spectrograms; Connectionist Temporal Classification (CTC) aligns variable audio frames with &lt;blank&gt; tokens while Whisper uses encoder-decoder Transformers trained on weakly supervised multilingual audio. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Mel spacing mimics logarithmic human pitch perception, reserving fine resolution for low-frequency vocal formants.
@@ -83,7 +99,7 @@ f_{\text{mel}} = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right)
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="speech-whisper-asr.py">
 {`import math
@@ -91,11 +107,11 @@ f = 1000
 print('mel_1khz:', round(2595 * math.log10(1 + f / 700), 1))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Passing 44.1kHz or stereo audio directly into models expecting 16kHz mono PCM breaks pitch and timing completely.
-- Chunking long audio at arbitrary fixed seconds mid-word instead of Voice Activity Detection (VAD) pauses.
-- Ignoring Whisper hallucination repeats on prolonged silence without Silero VAD pre-filtering.
+- **Watch out:** Passing 44.1kHz or stereo audio directly into models expecting 16kHz mono PCM breaks pitch and timing completely.
+- **Keep in mind:** Chunking long audio at arbitrary fixed seconds mid-word instead of Voice Activity Detection (VAD) pauses.
+- **Best practice:** Ignoring Whisper hallucination repeats on prolonged silence without Silero VAD pre-filtering.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Structured Outputs, JSON Schema Validation & FSM Constrained Decoding"
+title: "Modern AI: Structured Outputs, JSON Schema Validation & FSM Constrained Decoding"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Constrained finite-state-machine token masking zeroes out logits violating JSON Schema grammars at decode time, guaranteeing 100% syntactically valid API payloads alongside schema checks."
 why_it_matters: "Core production skill for building, optimizing, and evaluating NLP & LLMs systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["NLP & LLMs"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Trusting prompt 'Output JSON only' without parser validation or fallback retries."
 ---
+## TL;DR
+
+- **Core Idea:** Constrained finite-state-machine token masking zeroes out logits violating JSON Schema grammars at decode time, guaranteeing 100% syntactically valid API payloads alongside schema checks.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating NLP & LLMs systems.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Structured Outputs, JSON Schema Validation & FSM Constrained Decoding" layer="deep">
-Constrained finite-state-machine token masking zeroes out logits violating JSON Schema grammars at decode time, guaranteeing 100% syntactically valid API payloads alongside schema checks. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: Structured Outputs, JSON Schema Validation & FSM Constrained Decoding" layer="deep">
+**Everyday Analogy:** Think of NLP & LLMs as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating NLP & LLMs systems.
+Constrained finite-state-machine token masking zeroes out logits violating JSON Schema grammars at decode time, guaranteeing 100% syntactically valid API payloads alongside schema checks. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Constrained finite-state-machine token masking zeroes out logits violating JSON Schema grammars at decode time, guaranteeing 100% syntactically valid API payloads alongside schema checks. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Combine grammar constraints with Pydantic/Zod semantic validation and chain-of-thought reasoning fields before final enums.
@@ -83,7 +99,7 @@ m_t[v] = 0 \iff \text{token } v \text{ continues valid FSM state};\quad -\infty 
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="llm-structured-constrained-decoding.py">
 {`# Placing reasoning/explanation key BEFORE classification verdict avoids premature commitment
@@ -91,11 +107,11 @@ schema_order = ['evidence', 'reasoning', 'verdict']
 print('field_order:', schema_order)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Forcing bare &#123;'verdict': 'pass'&#125; as the first output token without an explicit reasoning scratchpad lowers accuracy.
-- Writing deeply recursive or complex regex patterns inside constrained grammars explodes FSM compilation.
-- Trusting prompt 'Output JSON only' without parser validation or fallback retries.
+- **Watch out:** Forcing bare &#123;'verdict': 'pass'&#125; as the first output token without an explicit reasoning scratchpad lowers accuracy.
+- **Keep in mind:** Writing deeply recursive or complex regex patterns inside constrained grammars explodes FSM compilation.
+- **Best practice:** Trusting prompt 'Output JSON only' without parser validation or fallback retries.
 
 ## Further Reading
 

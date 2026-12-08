@@ -1,0 +1,127 @@
+---
+title: "Production Craft: Pricing Tomorrow's Bets Today: Black-Scholes Made Intuitive"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "Black-Scholes prices a European call or put option by replicating its payoff continuously with stock and risk-free cash."
+why_it_matters: "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Derivatives & Options","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","derivatives-options"]
+pointsToRemember:
+  - "Avoid: Passing time to expiry T in days instead of years (days / 365)"
+  - "Avoid: Dividing by zero when T approaches 0 at expiration"
+  - "Avoid: Ignoring dividends or borrow costs on equity/crypto options"
+questions:
+  - id: "quant-black-scholes-pricing-q1"
+    type: "mcq"
+    prompt: "In Black-Scholes, what does holding volatility sigma higher always do to both European call and put values?"
+    options:
+      - "Increases both call and put prices due to greater upside optionality"
+      - "Lowers call price and raises put price"
+      - "Leaves option price unchanged"
+      - "Makes time value negative"
+    correctIndex: 0
+    explanation: "Options have capped downside and uncapped upside, so higher volatility raises option value (positive Vega)."
+  - id: "quant-black-scholes-pricing-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Derivatives & Options (Pricing Tomorrow's Bets Today)?"
+    options:
+      - "Passing time to expiry T in days instead of years (days / 365)"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Passing time to expiry T in days instead of years (days / 365)"
+  - id: "quant-black-scholes-pricing-q3"
+    type: "mcq"
+    prompt: "Why does Pricing Tomorrow's Bets Today matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+  - id: "quant-black-scholes-pricing-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Derivatives & Options?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Dividing by zero when T approaches 0 at expiration"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Dividing by zero when T approaches 0 at expiration"
+  - id: "quant-black-scholes-pricing-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Pricing Tomorrow's Bets Today?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Ignoring dividends or borrow costs on equity/crypto options"
+    correctIndex: 3
+    explanation: "Key safeguard: Ignoring dividends or borrow costs on equity/crypto options"
+---
+## TL;DR
+
+- **Core Idea:** Black-Scholes prices a European call or put option by replicating its payoff continuously with stock and risk-free cash.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Derivatives & Options production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: Pricing Tomorrow's Bets Today: Black-Scholes Made Intuitive" layer="deep">
+**Everyday Analogy:** Think of Derivatives & Options as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
+
+Imagine reserving a concert ticket at a locked price: the reservation is worth more when the band gets hotter (spot &gt; strike), when there is more time until the show, or when ticket prices swing wildly. Black-Scholes prices a European call or put option by replicating its payoff continuously with stock and risk-free cash.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Black-Scholes prices a European call or put option by replicating its payoff continuously with stock and risk-free cash. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+S_0 is current asset price, K is strike price, r is risk-free rate, T is years to expiry, sigma is volatility, Phi is the standard normal CDF, and d_2 = d_1 - sigma*sqrt(T).
+
+$$
+C = S_0 \Phi(d_1) - K e^{-rT} \Phi(d_2), \quad d_1 = \frac{\ln(S_0/K) + (r + \tfrac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="quant-black-scholes-pricing.py">
+{`# Clean Black-Scholes European Call price in pure Python
+import math
+
+def norm_cdf(x: float) -> float:
+    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+
+def bs_call(S: float, K: float, T: float, r: float, sigma: float) -> float:
+    d1 = (math.log(S / K) + (r + 0.5 * sigma ** 2) * T) / (sigma * math.sqrt(T))
+    d2 = d1 - sigma * math.sqrt(T)
+    return S * norm_cdf(d1) - K * math.exp(-r * T) * norm_cdf(d2)
+
+print(f"Call price: {bs_call(100, 100, 1.0, 0.05, 0.2):.4f}")`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Passing time to expiry T in days instead of years (days / 365)
+- **Keep in mind:** Dividing by zero when T approaches 0 at expiration
+- **Best practice:** Ignoring dividends or borrow costs on equity/crypto options
+
+## Further Reading
+
+- [Derivatives & Options Reference](https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model)

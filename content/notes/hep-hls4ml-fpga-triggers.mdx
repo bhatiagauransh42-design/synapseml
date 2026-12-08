@@ -1,10 +1,13 @@
 ---
-title: "Ultra-Low-Latency ML: Sub-Microsecond L1 Collider Triggers & hls4ml"
+title: "Production Craft: Ultra-Low-Latency ML: Sub-Microsecond L1 Collider Triggers & hls4ml"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "At 40 MHz LHC bunch crossings, Level-1 hardware triggers must inspect events in <1 microsecond cleanly inside FPGAs; hls4ml compiles quantized/pruned tiny MLPs directly into pipelined fixed-point VHDL/Verilog HLS circuits."
 why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["Physics-ML"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring pipelining Initiation Interval (II=1) needed for 40 MHz streaming throughput."
 ---
+## TL;DR
+
+- **Core Idea:** At 40 MHz LHC bunch crossings, Level-1 hardware triggers must inspect events in &lt;1 microsecond cleanly inside FPGAs; hls4ml compiles quantized/pruned tiny MLPs directly into pipelined fixed-point VHDL/Verilog HLS circuits.
+- **Why It Helps You:** High-impact Physics-ML practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Ultra-Low-Latency ML: Sub-Microsecond L1 Collider Triggers & hls4ml" layer="deep">
-At 40 MHz LHC bunch crossings, Level-1 hardware triggers must inspect events in &lt;1 microsecond cleanly inside FPGAs; hls4ml compiles quantized/pruned tiny MLPs directly into pipelined fixed-point VHDL/Verilog HLS circuits. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: Ultra-Low-Latency ML: Sub-Microsecond L1 Collider Triggers & hls4ml" layer="deep">
+**Everyday Analogy:** Think of Physics-ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Physics-ML practice tested in production engineering and technical interviews.
+At 40 MHz LHC bunch crossings, Level-1 hardware triggers must inspect events in &lt;1 microsecond cleanly inside FPGAs; hls4ml compiles quantized/pruned tiny MLPs directly into pipelined fixed-point VHDL/Verilog HLS circuits. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: At 40 MHz LHC bunch crossings, Level-1 hardware triggers must inspect events in &lt;1 microsecond cleanly inside FPGAs; hls4ml compiles quantized/pruned tiny MLPs directly into pipelined fixed-point VHDL/Verilog HLS circuits. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Quantization-Aware Training (QAT) with &lt;8-bit fixed-point precision + structured pruning shrinks DSP multiplier pressure drastically.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="hep-hls4ml-fpga-triggers.py">
 {`print('L1 trigger budget < 1 microsecond demands fixed-point quantized pipelined HLS ML')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Deploying floating-point FP32 divisions or large dense matrices onto LUT-constrained FPGAs.
-- Training full FP32 first then converting post-hoc to ap_fixed&lt;6,2&gt; destroys accuracy (use QAT like QKeras/Brevitas).
-- Ignoring pipelining Initiation Interval (II=1) needed for 40 MHz streaming throughput.
+- **Watch out:** Deploying floating-point FP32 divisions or large dense matrices onto LUT-constrained FPGAs.
+- **Keep in mind:** Training full FP32 first then converting post-hoc to ap_fixed&lt;6,2&gt; destroys accuracy (use QAT like QKeras/Brevitas).
+- **Best practice:** Ignoring pipelining Initiation Interval (II=1) needed for 40 MHz streaming throughput.
 
 ## Further Reading
 

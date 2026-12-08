@@ -1,10 +1,13 @@
 ---
-title: "Writing Custom GPU Kernels with OpenAI Triton"
+title: "Modern AI: Writing Custom GPU Kernels with OpenAI Triton"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "Triton lets Python developers write block-level tiled GPU kernels (such as FlashAttention and fused RMSNorm) with automatic shared-memory coalescing and SRAM optimization—at near-CUDA speed."
 why_it_matters: "Core production skill for building, optimizing, and evaluating GPU Computing systems."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["GPU Computing"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Neglecting tl.program_id grid edge masking (mask = offsets < n_elements) corrupts adjacent memory."
 ---
+## TL;DR
+
+- **Core Idea:** Triton lets Python developers write block-level tiled GPU kernels (such as FlashAttention and fused RMSNorm) with automatic shared-memory coalescing and SRAM optimization—at near-CUDA speed.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating GPU Computing systems.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Writing Custom GPU Kernels with OpenAI Triton" layer="deep">
-Triton lets Python developers write block-level tiled GPU kernels (such as FlashAttention and fused RMSNorm) with automatic shared-memory coalescing and SRAM optimization—at near-CUDA speed. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: Writing Custom GPU Kernels with OpenAI Triton" layer="deep">
+**Everyday Analogy:** Think of GPU Computing as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating GPU Computing systems.
+Triton lets Python developers write block-level tiled GPU kernels (such as FlashAttention and fused RMSNorm) with automatic shared-memory coalescing and SRAM optimization—at near-CUDA speed. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Triton lets Python developers write block-level tiled GPU kernels (such as FlashAttention and fused RMSNorm) with automatic shared-memory coalescing and SRAM optimization—at near-CUDA speed. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Thinking at the tile/program-ID block granularity abstracts raw CUDA warp-level thread synchronization cleanly.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="fw-triton-gpu-kernels.py">
 {`print('Triton tiles tensor blocks directly into GPU SRAM per thread block')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Non-coalesced strided loads along non-inner dimensions destroy GPU memory throughput.
-- Using block sizes too small leaves tensor cores idle, while oversized blocks spill SRAM registers.
-- Neglecting tl.program_id grid edge masking (mask = offsets &lt; n_elements) corrupts adjacent memory.
+- **Watch out:** Non-coalesced strided loads along non-inner dimensions destroy GPU memory throughput.
+- **Keep in mind:** Using block sizes too small leaves tensor cores idle, while oversized blocks spill SRAM registers.
+- **Best practice:** Neglecting tl.program_id grid edge masking (mask = offsets &lt; n_elements) corrupts adjacent memory.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "LoRA: Low-Rank Adaptation Math, Rank Selection & Alpha Scaling"
+title: "Modern AI: LoRA: Low-Rank Adaptation Math, Rank Selection & Alpha Scaling"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "LoRA freezes pretrained weights W_0 and injects trainable low-rank bypass updates delta W = (alpha / r) B A (r << d), shrinking trainable weights ~100x with zero added inference latency once merged."
 why_it_matters: "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Fine-Tuning"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Merging LoRA adapters naively into 4-bit quantized weights degrades precision (merge into BF16 base)."
 ---
+## TL;DR
+
+- **Core Idea:** LoRA freezes pretrained weights W_0 and injects trainable low-rank bypass updates delta W = (alpha / r) B A (r &lt;&lt; d), shrinking trainable weights ~100x with zero added inference latency once merged.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating Fine-Tuning systems.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="LoRA: Low-Rank Adaptation Math, Rank Selection & Alpha Scaling" layer="deep">
-LoRA freezes pretrained weights W_0 and injects trainable low-rank bypass updates delta W = (alpha / r) B A (r &lt;&lt; d), shrinking trainable weights ~100x with zero added inference latency once merged. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: LoRA: Low-Rank Adaptation Math, Rank Selection & Alpha Scaling" layer="deep">
+**Everyday Analogy:** Think of Fine-Tuning as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating Fine-Tuning systems.
+LoRA freezes pretrained weights W_0 and injects trainable low-rank bypass updates delta W = (alpha / r) B A (r &lt;&lt; d), shrinking trainable weights ~100x with zero added inference latency once merged. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: LoRA freezes pretrained weights W_0 and injects trainable low-rank bypass updates delta W = (alpha / r) B A (r &lt;&lt; d), shrinking trainable weights ~100x with zero added inference latency once merged. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Initializing A Gaussian and B=0 ensures delta W = 0 at step 0, preserving base behavior before gradient flow.
@@ -83,7 +99,7 @@ h = W_0 x + \frac{\alpha}{r} B A x, \quad B \in \mathbb{R}^{d \times r},\; A \in
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="llm-lora-low-rank.py">
 {`d, k, r = 4096, 4096, 16
@@ -91,11 +107,11 @@ full = d * k; lora = r * (d + k)
 print('reduction_ratio:', round(full / lora, 1))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Adapting only attention Q/V projections instead of all linear projections (Q,K,V,O + MLP gate/up/down).
-- Initializing both A and B to zero prevents gradients from ever leaving zero.
-- Merging LoRA adapters naively into 4-bit quantized weights degrades precision (merge into BF16 base).
+- **Watch out:** Adapting only attention Q/V projections instead of all linear projections (Q,K,V,O + MLP gate/up/down).
+- **Keep in mind:** Initializing both A and B to zero prevents gradients from ever leaving zero.
+- **Best practice:** Merging LoRA adapters naively into 4-bit quantized weights degrades precision (merge into BF16 base).
 
 ## Further Reading
 

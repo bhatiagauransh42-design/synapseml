@@ -1,10 +1,13 @@
 ---
-title: "Profiling ML Pipelines: cProfile, Scalene & PyTorch Profiler"
+title: "Building Blocks: Profiling ML Pipelines: cProfile, Scalene & PyTorch Profiler"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Optimize only measured bottlenecks: distinguish CPU tokenization/I/O starvation from GPU kernel saturation before rewriting training code."
 why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["Python Core"]
 prerequisites: ["Python Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Running line profilers in production tight loops with heavy instrumentation overhead."
 ---
+## TL;DR
+
+- **Core Idea:** Optimize only measured bottlenecks: distinguish CPU tokenization/I/O starvation from GPU kernel saturation before rewriting training code.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Python Core workflows.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Profiling ML Pipelines: cProfile, Scalene & PyTorch Profiler" layer="deep">
-Optimize only measured bottlenecks: distinguish CPU tokenization/I/O starvation from GPU kernel saturation before rewriting training code. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Profiling ML Pipelines: cProfile, Scalene & PyTorch Profiler" layer="deep">
+**Everyday Analogy:** Think of Python Core as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Essential numerical and algorithmic building block in Python Core workflows.
+Optimize only measured bottlenecks: distinguish CPU tokenization/I/O starvation from GPU kernel saturation before rewriting training code. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Optimize only measured bottlenecks: distinguish CPU tokenization/I/O starvation from GPU kernel saturation before rewriting training code. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 DataLoader worker starvation appears as long idle gaps between CUDA kernels in trace timelines.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="python-profiling-bottlenecks.py">
 {`import time
@@ -92,11 +108,11 @@ s = sum(range(10000))
 print('elapsed_us', round((time.perf_counter() - t0) * 1e6, 1))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Benchmarking CUDA operations without torch.cuda.synchronize() measures async launch overhead, not kernel runtime.
-- Micro-optimizing CPU math while 80% of epoch wall time waits on synchronous disk PNG decoding.
-- Running line profilers in production tight loops with heavy instrumentation overhead.
+- **Watch out:** Benchmarking CUDA operations without torch.cuda.synchronize() measures async launch overhead, not kernel runtime.
+- **Keep in mind:** Micro-optimizing CPU math while 80% of epoch wall time waits on synchronous disk PNG decoding.
+- **Best practice:** Running line profilers in production tight loops with heavy instrumentation overhead.
 
 ## Further Reading
 

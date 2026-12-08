@@ -1,10 +1,13 @@
 ---
-title: "Interview Question: Production Playbook for Severe Class Imbalance (0.1% Positive)"
+title: "Learning from Data: Interview Question: Production Playbook for Severe Class Imbalance (0.1% Positive)"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "20 mins"
 crispSummary: "Never blind-fix imbalance with vanilla accuracy or naive pre-split SMOTE! Keep true base-rate priors during validation, evaluate PR-AUC/F-beta/expected-profit curves, tune class weights/Focal Loss cleanly, and recalibrate outputs."
 why_it_matters: "High-impact Interview Prep practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Interview Prep"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Choosing SMOTE on 500-dim sparse/categorical data where Euclidean linear interpolation makes nonsense samples."
 ---
+## TL;DR
+
+- **Core Idea:** Never blind-fix imbalance with vanilla accuracy or naive pre-split SMOTE! Keep true base-rate priors during validation, evaluate PR-AUC/F-beta/expected-profit curves, tune class weights/Focal Loss cleanly, and recalibrate outputs.
+- **Why It Helps You:** High-impact Interview Prep practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Interview Question: Production Playbook for Severe Class Imbalance (0.1% Positive)" layer="deep">
-Never blind-fix imbalance with vanilla accuracy or naive pre-split SMOTE! Keep true base-rate priors during validation, evaluate PR-AUC/F-beta/expected-profit curves, tune class weights/Focal Loss cleanly, and recalibrate outputs. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Learning from Data: Interview Question: Production Playbook for Severe Class Imbalance (0.1% Positive)" layer="deep">
+**Everyday Analogy:** Think of Interview Prep as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Interview Prep practice tested in production engineering and technical interviews.
+Never blind-fix imbalance with vanilla accuracy or naive pre-split SMOTE! Keep true base-rate priors during validation, evaluate PR-AUC/F-beta/expected-profit curves, tune class weights/Focal Loss cleanly, and recalibrate outputs. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Never blind-fix imbalance with vanilla accuracy or naive pre-split SMOTE! Keep true base-rate priors during validation, evaluate PR-AUC/F-beta/expected-profit curves, tune class weights/Focal Loss cleanly, and recalibrate outputs. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Downsampling abundant negatives speeds training while analytical log-odds intercept offset log(p_orig/p_samp) restores calibrated priors.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-class-imbalance-strategy.py">
 {`import math
@@ -93,11 +109,11 @@ logit_adj = math.log(p_samp / (1 - p_samp)) + math.log(r)
 print('recalibrated_prob:', round(1 / (1 + math.exp(-logit_adj)), 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running SMOTE before train/test split creates near-duplicate synthetic points shared across validation and training.
-- Assuming downsampling majority class preserves true predicted probabilities without Bayes prior correction.
-- Choosing SMOTE on 500-dim sparse/categorical data where Euclidean linear interpolation makes nonsense samples.
+- **Watch out:** Running SMOTE before train/test split creates near-duplicate synthetic points shared across validation and training.
+- **Keep in mind:** Assuming downsampling majority class preserves true predicted probabilities without Bayes prior correction.
+- **Best practice:** Choosing SMOTE on 500-dim sparse/categorical data where Euclidean linear interpolation makes nonsense samples.
 
 ## Further Reading
 

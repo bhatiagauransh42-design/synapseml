@@ -1,10 +1,13 @@
 ---
-title: "QLoRA: 4-Bit NormalFloat Quantization, Double Quantization & Paged Optimizers"
+title: "Modern AI: QLoRA: 4-Bit NormalFloat Quantization, Double Quantization & Paged Optimizers"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "QLoRA compresses frozen base weights into information-theoretically optimal 4-bit NormalFloat (NF4) blocks while backpropagating BF16 gradients through small LoRA adapters—fitting 65B models on one 48GB GPU."
 why_it_matters: "Core production skill for building, optimizing, and evaluating Fine-Tuning systems."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Fine-Tuning"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Confusing training QLoRA NF4 with inference deployment formats like AWQ/GGUF."
 ---
+## TL;DR
+
+- **Core Idea:** QLoRA compresses frozen base weights into information-theoretically optimal 4-bit NormalFloat (NF4) blocks while backpropagating BF16 gradients through small LoRA adapters—fitting 65B models on one 48GB GPU.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating Fine-Tuning systems.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="QLoRA: 4-Bit NormalFloat Quantization, Double Quantization & Paged Optimizers" layer="deep">
-QLoRA compresses frozen base weights into information-theoretically optimal 4-bit NormalFloat (NF4) blocks while backpropagating BF16 gradients through small LoRA adapters—fitting 65B models on one 48GB GPU. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: QLoRA: 4-Bit NormalFloat Quantization, Double Quantization & Paged Optimizers" layer="deep">
+**Everyday Analogy:** Imagine walking down a foggy hillside at dusk: you cannot see the whole valley, so you feel the slope under your boots and take measured steps downhill toward the lowest point.
 
-Core production skill for building, optimizing, and evaluating Fine-Tuning systems.
+QLoRA compresses frozen base weights into information-theoretically optimal 4-bit NormalFloat (NF4) blocks while backpropagating BF16 gradients through small LoRA adapters—fitting 65B models on one 48GB GPU. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: QLoRA compresses frozen base weights into information-theoretically optimal 4-bit NormalFloat (NF4) blocks while backpropagating BF16 gradients through small LoRA adapters—fitting 65B models on one 48GB GPU. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Double quantization even quantizes blockwise scaling factors, saving another ~0.37 bits per parameter.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="llm-qlora-nf4.py">
 {`# NF4 uses ~0.5 bytes/param vs 2 bytes/param FP16 (4x weight footprint reduction)
@@ -91,11 +107,11 @@ params_b = 70
 print('fp16_gb:', params_b * 2, 'nf4_gb:', params_b * 0.5)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Expecting faster inference speed from QLoRA adapters directly (dequantization adds overhead; merge LoRA for serving).
-- Running unquantized high-rank LoRA adapters with small batch sizes without gradient checkpointing still spikes activation memory.
-- Confusing training QLoRA NF4 with inference deployment formats like AWQ/GGUF.
+- **Watch out:** Expecting faster inference speed from QLoRA adapters directly (dequantization adds overhead; merge LoRA for serving).
+- **Keep in mind:** Running unquantized high-rank LoRA adapters with small batch sizes without gradient checkpointing still spikes activation memory.
+- **Best practice:** Confusing training QLoRA NF4 with inference deployment formats like AWQ/GGUF.
 
 ## Further Reading
 

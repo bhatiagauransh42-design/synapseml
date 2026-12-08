@@ -1,10 +1,13 @@
 ---
-title: "Feature Engineering, Out-of-Fold Target Encoding & Leakage Prevention"
+title: "Learning from Data: Feature Engineering, Out-of-Fold Target Encoding & Leakage Prevention"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "20 mins"
 crispSummary: "Strong tabular models depend more on domain-aware ratios, lag aggregations, and smoothed out-of-fold target encodings than swapping classifiers."
 why_it_matters: "Core algorithmic foundation within Feature Engineering spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Feature Engineering"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using post-event outcomes (e.g., refund_issued_at) available only after prediction time."
 ---
+## TL;DR
+
+- **Core Idea:** Strong tabular models depend more on domain-aware ratios, lag aggregations, and smoothed out-of-fold target encodings than swapping classifiers.
+- **Why It Helps You:** Core algorithmic foundation within Feature Engineering spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Feature Engineering, Out-of-Fold Target Encoding & Leakage Prevention" layer="deep">
-Strong tabular models depend more on domain-aware ratios, lag aggregations, and smoothed out-of-fold target encodings than swapping classifiers. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: Feature Engineering, Out-of-Fold Target Encoding & Leakage Prevention" layer="deep">
+**Everyday Analogy:** Think of Feature Engineering as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Feature Engineering spanning theory and production implementation.
+Strong tabular models depend more on domain-aware ratios, lag aggregations, and smoothed out-of-fold target encodings than swapping classifiers. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Strong tabular models depend more on domain-aware ratios, lag aggregations, and smoothed out-of-fold target encodings than swapping classifiers. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Every target-dependent transform must execute strictly inside CV training folds; temporal data must also obey strict time cutoffs.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="feature-engineering-leakage.py">
 {`# Out-of-fold smoothed target encoding avoids overfitting rare categories
@@ -91,11 +107,11 @@ count, mean_c, prior, smooth = 2, 1.0, 0.2, 10
 print('smoothed:', round((count * mean_c + smooth * prior) / (count + smooth), 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Random K-fold splitting on grouped user sessions or time-series leaks future/duplicate entity targets.
-- Encoding rare categories (n=1) without Bayesian smoothing m memorizes training labels.
-- Using post-event outcomes (e.g., refund_issued_at) available only after prediction time.
+- **Watch out:** Random K-fold splitting on grouped user sessions or time-series leaks future/duplicate entity targets.
+- **Keep in mind:** Encoding rare categories (n=1) without Bayesian smoothing m memorizes training labels.
+- **Best practice:** Using post-event outcomes (e.g., refund_issued_at) available only after prediction time.
 
 ## Further Reading
 

@@ -1,7 +1,7 @@
 # SynapseML Knowledge Base Coverage Report
 
-- **Last Updated**: 2026-12-08T17:24:31.915Z
-- **Total Validated Items**: 2144
+- **Last Updated**: 2026-12-08T18:36:47.648Z
+- **Total Validated Items**: 2164
 - **Duplicates Merged**: 182
 - **Stale (>2yr Non-Classic) Repos Dropped**: 140
 - **Dead Links Dropped**: 0
@@ -18,21 +18,21 @@
 - `paper`: **251**
 - `kaggle`: **125**
 - `dataset`: **43**
-- `note`: **177**
+- `note`: **197**
 - `model`: **44**
 
 ## Counts by Module
 - `python-libraries`: **367**
-- `mathematics`: **61**
+- `mathematics`: **81**
 - `core-ml`: **287**
 - `deep-learning`: **1027**
 - `agentic-ai`: **628**
-- `ml-system-design`: **375**
+- `ml-system-design`: **395**
 
 ## Counts by Difficulty
 - `beginner`: **116**
-- `intermediate`: **1571**
-- `advanced`: **457**
+- `intermediate`: **1581**
+- `advanced`: **467**
 
 ## Top Topics Covered
 - First Principles: 537

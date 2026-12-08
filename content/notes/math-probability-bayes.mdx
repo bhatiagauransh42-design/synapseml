@@ -1,10 +1,13 @@
 ---
-title: "Probability Axioms, Conditional Independence & Bayes' Rule"
+title: "Building Blocks: Probability Axioms, Conditional Independence & Bayes' Rule"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "15 mins"
 crispSummary: "Bayes' theorem updates prior beliefs using observed data likelihood; conditional independence assumptions make high-dimensional probabilistic graphs tractable."
 why_it_matters: "Essential numerical and algorithmic building block in Probability workflows."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Probability"]
 prerequisites: []
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Assuming uncorrelated zero-covariance Gaussian/non-Gaussian variables are statistically independent."
 ---
+## TL;DR
+
+- **Core Idea:** Bayes' theorem updates prior beliefs using observed data likelihood; conditional independence assumptions make high-dimensional probabilistic graphs tractable.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Probability workflows.
+- **Time & Stage:** 15 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Probability Axioms, Conditional Independence & Bayes' Rule" layer="deep">
-Bayes' theorem updates prior beliefs using observed data likelihood; conditional independence assumptions make high-dimensional probabilistic graphs tractable. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Probability Axioms, Conditional Independence & Bayes' Rule" layer="deep">
+**Everyday Analogy:** Bayesian thinking works just like a detective updating a hunch as new clues arrive—never throwing away your prior context, just sharpening it with fresh evidence.
 
-Essential numerical and algorithmic building block in Probability workflows.
+Bayes' theorem updates prior beliefs using observed data likelihood; conditional independence assumptions make high-dimensional probabilistic graphs tractable. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Bayes' theorem updates prior beliefs using observed data likelihood; conditional independence assumptions make high-dimensional probabilistic graphs tractable. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Ignoring base rates P(theta) in imbalanced problems like fraud detection causes severe false-alarm inflation.
@@ -83,7 +99,7 @@ P(\theta \mid D) = \frac{P(D \mid \theta)\, P(\theta)}{P(D)}
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="math-probability-bayes.py">
 {`p_fraud = 0.005; tpr = 0.98; fpr = 0.02
@@ -91,11 +107,11 @@ post = (tpr * p_fraud) / (tpr * p_fraud + fpr * (1 - p_fraud))
 print('posterior_fraud:', round(post, 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Confusing P(data | H0) (p-value) with P(H0 | data) — the prosecutor's fallacy.
-- Dropping normalizing constants casually when marginal likelihoods depend on model hyperparameters.
-- Assuming uncorrelated zero-covariance Gaussian/non-Gaussian variables are statistically independent.
+- **Watch out:** Confusing P(data | H0) (p-value) with P(H0 | data) — the prosecutor's fallacy.
+- **Keep in mind:** Dropping normalizing constants casually when marginal likelihoods depend on model hyperparameters.
+- **Best practice:** Assuming uncorrelated zero-covariance Gaussian/non-Gaussian variables are statistically independent.
 
 ## Further Reading
 

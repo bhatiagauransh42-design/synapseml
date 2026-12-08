@@ -1,10 +1,13 @@
 ---
-title: "XGBoost: Second-Order Taylor Splits & Exact Sparsity Handling"
+title: "Learning from Data: XGBoost: Second-Order Taylor Splits & Exact Sparsity Handling"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "20 mins"
 crispSummary: "XGBoost fits regression trees to second-order loss curvature (gradient g_i and Hessian h_i), scoring candidate splits in closed form with explicit L2 leaf regularization lambda."
 why_it_matters: "Core algorithmic foundation within Ensembles spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Ensembles"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Leaving tree_method='exact' on multi-million-row tables instead of 'hist'."
 ---
+## TL;DR
+
+- **Core Idea:** XGBoost fits regression trees to second-order loss curvature (gradient g_i and Hessian h_i), scoring candidate splits in closed form with explicit L2 leaf regularization lambda.
+- **Why It Helps You:** Core algorithmic foundation within Ensembles spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="XGBoost: Second-Order Taylor Splits & Exact Sparsity Handling" layer="deep">
-XGBoost fits regression trees to second-order loss curvature (gradient g_i and Hessian h_i), scoring candidate splits in closed form with explicit L2 leaf regularization lambda. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: XGBoost: Second-Order Taylor Splits & Exact Sparsity Handling" layer="deep">
+**Everyday Analogy:** Decision trees play twenty questions with your data, while boosting is a team of specialists where each new tree focuses specifically on fixing the mistakes the previous ones missed.
 
-Core algorithmic foundation within Ensembles spanning theory and production implementation.
+XGBoost fits regression trees to second-order loss curvature (gradient g_i and Hessian h_i), scoring candidate splits in closed form with explicit L2 leaf regularization lambda. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: XGBoost fits regression trees to second-order loss curvature (gradient g_i and Hessian h_i), scoring candidate splits in closed form with explicit L2 leaf regularization lambda. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Default branch directions for NaN values are learned per split directly from gain maximization.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="xgboost-second-order-splits.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ w_leaf = -g / (h + lam)
 print('optimal_leaf_weight:', round(w_leaf, 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Imputing missing NaNs manually before XGBoost destroys its learned missing-direction split signal.
-- Skipping early_stopping_rounds overfits iteration count quickly.
-- Leaving tree_method='exact' on multi-million-row tables instead of 'hist'.
+- **Watch out:** Imputing missing NaNs manually before XGBoost destroys its learned missing-direction split signal.
+- **Keep in mind:** Skipping early_stopping_rounds overfits iteration count quickly.
+- **Best practice:** Leaving tree_method='exact' on multi-million-row tables instead of 'hist'.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "High-Throughput Serving: Continuous Batching, Triton & TensorRT-LLM"
+title: "Production Craft: High-Throughput Serving: Continuous Batching, Triton & TensorRT-LLM"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "Static request batching forces fast short generations to wait idle behind the slowest longest sequence in the batch; Continuous Iteration-Level Batching injects new requests seamlessly at every decoding token step."
 why_it_matters: "High-impact Serving practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["Serving"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Serving unquantized BF16 models on bandwidth-bound inference when FP8/AWQ cuts latency ~2x cleanly."
 ---
+## TL;DR
+
+- **Core Idea:** Static request batching forces fast short generations to wait idle behind the slowest longest sequence in the batch; Continuous Iteration-Level Batching injects new requests seamlessly at every decoding token step.
+- **Why It Helps You:** High-impact Serving practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="High-Throughput Serving: Continuous Batching, Triton & TensorRT-LLM" layer="deep">
-Static request batching forces fast short generations to wait idle behind the slowest longest sequence in the batch; Continuous Iteration-Level Batching injects new requests seamlessly at every decoding token step. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: High-Throughput Serving: Continuous Batching, Triton & TensorRT-LLM" layer="deep">
+**Everyday Analogy:** Shipping a model is like launching a boat: building it in the harbor is only half the job—you also need instruments on deck to spot changing winds and currents once it sails.
 
-High-impact Serving practice tested in production engineering and technical interviews.
+Static request batching forces fast short generations to wait idle behind the slowest longest sequence in the batch; Continuous Iteration-Level Batching injects new requests seamlessly at every decoding token step. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Static request batching forces fast short generations to wait idle behind the slowest longest sequence in the batch; Continuous Iteration-Level Batching injects new requests seamlessly at every decoding token step. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Chunked prefill prevents massive 16k-token prompt arrivals from stalling ongoing low-latency token decode streams.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="mlops-serving-vllm-triton.py">
 {`print('Continuous iteration-level batching eliminates head-of-line padding stalls')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Wrapping bare single-request HuggingFace model.generate() inside Flask/FastAPI instead of continuous batching engines (vLLM/TGI).
-- Ignoring OOM risks when concurrent requests spike KV-cache utilization simultaneously.
-- Serving unquantized BF16 models on bandwidth-bound inference when FP8/AWQ cuts latency ~2x cleanly.
+- **Watch out:** Wrapping bare single-request HuggingFace model.generate() inside Flask/FastAPI instead of continuous batching engines (vLLM/TGI).
+- **Keep in mind:** Ignoring OOM risks when concurrent requests spike KV-cache utilization simultaneously.
+- **Best practice:** Serving unquantized BF16 models on bandwidth-bound inference when FP8/AWQ cuts latency ~2x cleanly.
 
 ## Further Reading
 

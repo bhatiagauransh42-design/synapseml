@@ -1,10 +1,13 @@
 ---
-title: "Interview Deep Dive: Temperature Scaling, Isotonic Calibration & Expected Calibration Error"
+title: "Building Blocks: Interview Deep Dive: Temperature Scaling, Isotonic Calibration & Expected Calibration Error"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Deep neural nets often achieve strong top-1 accuracy yet output severely overconfident softmax scores; post-hoc 1-parameter Temperature Scaling T > 1 smooths logits preserving argmax accuracy identically while slashing ECE."
 why_it_matters: "High-impact Evaluation practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Evaluation"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Thinking Temperature Scaling changes classification argmax predictions (multiplying all logits by 1/T preserves exact ordering!)."
 ---
+## TL;DR
+
+- **Core Idea:** Deep neural nets often achieve strong top-1 accuracy yet output severely overconfident softmax scores; post-hoc 1-parameter Temperature Scaling T &gt; 1 smooths logits preserving argmax accuracy identically while slashing ECE.
+- **Why It Helps You:** High-impact Evaluation practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Interview Deep Dive: Temperature Scaling, Isotonic Calibration & Expected Calibration Error" layer="deep">
-Deep neural nets often achieve strong top-1 accuracy yet output severely overconfident softmax scores; post-hoc 1-parameter Temperature Scaling T &gt; 1 smooths logits preserving argmax accuracy identically while slashing ECE. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Building Blocks: Interview Deep Dive: Temperature Scaling, Isotonic Calibration & Expected Calibration Error" layer="deep">
+**Everyday Analogy:** Think of Evaluation as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Evaluation practice tested in production engineering and technical interviews.
+Deep neural nets often achieve strong top-1 accuracy yet output severely overconfident softmax scores; post-hoc 1-parameter Temperature Scaling T &gt; 1 smooths logits preserving argmax accuracy identically while slashing ECE. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Deep neural nets often achieve strong top-1 accuracy yet output severely overconfident softmax scores; post-hoc 1-parameter Temperature Scaling T &gt; 1 smooths logits preserving argmax accuracy identically while slashing ECE. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Isotonic regression fits arbitrary non-decreasing piecewise-constant curves when miscalibration is non-monotonic (needs &gt;= ~1k val rows).
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-calibration-postprocessing.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ p_uncal = np.exp(z)/np.exp(z).sum(); p_cal = np.exp(z/T)/np.exp(z/T).sum()
 print('top_prob_before_after:', round(float(p_uncal[0]), 3), round(float(p_cal[0]), 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Fitting Temperature T on the training set (which has near-zero loss) instead of held-out validation logits!
-- Fitting unregularized Isotonic Regression on tiny 100-row validation sets causes overfit step jumps.
-- Thinking Temperature Scaling changes classification argmax predictions (multiplying all logits by 1/T preserves exact ordering!).
+- **Watch out:** Fitting Temperature T on the training set (which has near-zero loss) instead of held-out validation logits!
+- **Keep in mind:** Fitting unregularized Isotonic Regression on tiny 100-row validation sets causes overfit step jumps.
+- **Best practice:** Thinking Temperature Scaling changes classification argmax predictions (multiplying all logits by 1/T preserves exact ordering!).
 
 ## Further Reading
 

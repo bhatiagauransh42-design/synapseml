@@ -1,10 +1,13 @@
 ---
-title: "ReAct Agent Control Loops: Thought, Action, Observation & Termination"
+title: "Modern AI: ReAct Agent Control Loops: Thought, Action, Observation & Termination"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "15 mins"
 crispSummary: "ReAct interleaves internal reasoning traces with explicit environment tool actions and observations inside a bounded loop until reaching a stop condition or max-step circuit breaker."
 why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Agentic AI"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using an open-ended agent where a deterministic 3-step workflow graph is simpler and cheaper."
 ---
+## TL;DR
+
+- **Core Idea:** ReAct interleaves internal reasoning traces with explicit environment tool actions and observations inside a bounded loop until reaching a stop condition or max-step circuit breaker.
+- **Why It Helps You:** Key production engineering primitive for reliable Agentic AI pipelines.
+- **Time & Stage:** 15 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="ReAct Agent Control Loops: Thought, Action, Observation & Termination" layer="deep">
-ReAct interleaves internal reasoning traces with explicit environment tool actions and observations inside a bounded loop until reaching a stop condition or max-step circuit breaker. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: ReAct Agent Control Loops: Thought, Action, Observation & Termination" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Agentic AI pipelines.
+ReAct interleaves internal reasoning traces with explicit environment tool actions and observations inside a bounded loop until reaching a stop condition or max-step circuit breaker. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: ReAct interleaves internal reasoning traces with explicit environment tool actions and observations inside a bounded loop until reaching a stop condition or max-step circuit breaker. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Compounding per-step success p_step across T steps gives reliability p_step^T, making step minimization and recovery crucial.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-react-control-loops.py">
 {`p_step = 0.95
@@ -91,11 +107,11 @@ for steps in [1, 5, 10]:
     print(f'steps={steps}:', round(p_step ** steps, 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running unbounded while(True) agent loops without max_steps and token-cost circuit breakers.
-- Feeding raw 50KB stack traces or HTML dumps into observation messages blows up context immediately.
-- Using an open-ended agent where a deterministic 3-step workflow graph is simpler and cheaper.
+- **Watch out:** Running unbounded while(True) agent loops without max_steps and token-cost circuit breakers.
+- **Keep in mind:** Feeding raw 50KB stack traces or HTML dumps into observation messages blows up context immediately.
+- **Best practice:** Using an open-ended agent where a deterministic 3-step workflow graph is simpler and cheaper.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Speaker Diarization, Voice Embeddings & Neural Audio Codecs"
+title: "Modern AI: Speaker Diarization, Voice Embeddings & Neural Audio Codecs"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "Speaker diarization partitions 'who spoke when' by clustering window x-vector/ECAPA-TDNN speaker embeddings via agglomerative/spectral clustering; modern neural TTS tokenizes waveforms with Residual Vector Quantization (RVQ)."
 why_it_matters: "Key production engineering primitive for reliable Speech & Audio pipelines."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Speech & Audio"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Training neural TTS on noisy unnormalized room acoustics yields metallic artifacts."
 ---
+## TL;DR
+
+- **Core Idea:** Speaker diarization partitions 'who spoke when' by clustering window x-vector/ECAPA-TDNN speaker embeddings via agglomerative/spectral clustering; modern neural TTS tokenizes waveforms with Residual Vector Quantization (RVQ).
+- **Why It Helps You:** Key production engineering primitive for reliable Speech & Audio pipelines.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Speaker Diarization, Voice Embeddings & Neural Audio Codecs" layer="deep">
-Speaker diarization partitions 'who spoke when' by clustering window x-vector/ECAPA-TDNN speaker embeddings via agglomerative/spectral clustering; modern neural TTS tokenizes waveforms with Residual Vector Quantization (RVQ). Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Speaker Diarization, Voice Embeddings & Neural Audio Codecs" layer="deep">
+**Everyday Analogy:** Think of Speech & Audio as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Key production engineering primitive for reliable Speech & Audio pipelines.
+Speaker diarization partitions 'who spoke when' by clustering window x-vector/ECAPA-TDNN speaker embeddings via agglomerative/spectral clustering; modern neural TTS tokenizes waveforms with Residual Vector Quantization (RVQ). Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Speaker diarization partitions 'who spoke when' by clustering window x-vector/ECAPA-TDNN speaker embeddings via agglomerative/spectral clustering; modern neural TTS tokenizes waveforms with Residual Vector Quantization (RVQ). You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Residual VQ codecs discretize continuous audio into layered coarse-to-fine codebooks compatible with Transformer language models.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="audio-diarization-tts.py">
 {`print('Speaker diarization combines VAD + fixed-dim embeddings + spectral clustering')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running diarization on overlapping multi-speaker speech without overlap-aware permutation handling.
-- Evaluating WER without Speaker-Attributed DER misses speaker confusion errors cleanly.
-- Training neural TTS on noisy unnormalized room acoustics yields metallic artifacts.
+- **Watch out:** Running diarization on overlapping multi-speaker speech without overlap-aware permutation handling.
+- **Keep in mind:** Evaluating WER without Speaker-Attributed DER misses speaker confusion errors cleanly.
+- **Best practice:** Training neural TTS on noisy unnormalized room acoustics yields metallic artifacts.
 
 ## Further Reading
 

@@ -1,0 +1,123 @@
+---
+title: "Production Craft: Reading the Public Ledger: On-Chain Metrics, MVRV & Liquidity Flows"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "Public blockchains expose real-time supply velocity, realized capitalization, and exchange netflows for quantitative signals."
+why_it_matters: "Core quantitative and algorithmic tool for Crypto & DeFi Math production systems."
+difficulty: "intermediate"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Crypto & DeFi Math","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","crypto-defi-math"]
+pointsToRemember:
+  - "Avoid: Treating internal exchange hot-to-cold wallet shuffles as genuine market sell pressure"
+  - "Avoid: Ignoring wrapped/bridged tokens or layer-2 migrations when counting exchange outflows"
+  - "Avoid: Overfitting single-cycle MVRV thresholds without accounting for ETF/institutional custody"
+questions:
+  - id: "crypto-onchain-analytics-flows-q1"
+    type: "mcq"
+    prompt: "What does an MVRV ratio significantly above 1.0 indicate?"
+    options:
+      - "The average on-chain holder sits on substantial unrealized profit relative to last transfer price"
+      - "All coins were lost"
+      - "Exchange fees equal zero"
+      - "Circulating supply halved"
+    correctIndex: 0
+    explanation: "When Market Cap >> Realized Cap, current spot price exceeds the cost basis of most moved coins."
+  - id: "crypto-onchain-analytics-flows-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Crypto & DeFi Math (Reading the Public Ledger)?"
+    options:
+      - "Treating internal exchange hot-to-cold wallet shuffles as genuine market sell pressure"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Treating internal exchange hot-to-cold wallet shuffles as genuine market sell pressure"
+  - id: "crypto-onchain-analytics-flows-q3"
+    type: "mcq"
+    prompt: "Why does Reading the Public Ledger matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Crypto & DeFi Math production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Crypto & DeFi Math production systems."
+  - id: "crypto-onchain-analytics-flows-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Crypto & DeFi Math?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Ignoring wrapped/bridged tokens or layer-2 migrations when counting exchange outflows"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Ignoring wrapped/bridged tokens or layer-2 migrations when counting exchange outflows"
+  - id: "crypto-onchain-analytics-flows-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Reading the Public Ledger?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Overfitting single-cycle MVRV thresholds without accounting for ETF/institutional custody"
+    correctIndex: 3
+    explanation: "Key safeguard: Overfitting single-cycle MVRV thresholds without accounting for ETF/institutional custody"
+---
+## TL;DR
+
+- **Core Idea:** Public blockchains expose real-time supply velocity, realized capitalization, and exchange netflows for quantitative signals.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Crypto & DeFi Math production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: Reading the Public Ledger: On-Chain Metrics, MVRV & Liquidity Flows" layer="deep">
+**Everyday Analogy:** Think of Crypto & DeFi Math as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
+
+Unlike traditional stocks where vault holdings are secret until quarterly filings, a public blockchain lets analysts see coins moving between cold wallets and exchanges in real time. Public blockchains expose real-time supply velocity, realized capitalization, and exchange netflows for quantitative signals.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Public blockchains expose real-time supply velocity, realized capitalization, and exchange netflows for quantitative signals. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+Market Cap values every coin at today's spot price, while Realized Cap values each unspent UTXO/balance U_i at the price when it last moved on-chain.
+
+$$
+\text{MVRV} = \frac{\text{Market Cap}}{\text{Realized Cap}}, \quad \text{Realized Cap} = \sum_i U_i \cdot P_{\text{moved}}(U_i)
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="crypto-onchain-analytics-flows.py">
+{`# Compute Realized Cap and MVRV ratio from UTXO cohorts
+utxos = [(10, 20000), (5, 45000), (2, 62000)] # (coins, last_moved_price)
+spot_price = 60000
+total_coins = sum(c for c, _ in utxos)
+market_cap = total_coins * spot_price
+realized_cap = sum(c * p for c, p in utxos)
+mvrv = market_cap / realized_cap
+print(f"MVRV={mvrv:.2f} (Market={market_cap:,}, Realized={realized_cap:,})")`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Treating internal exchange hot-to-cold wallet shuffles as genuine market sell pressure
+- **Keep in mind:** Ignoring wrapped/bridged tokens or layer-2 migrations when counting exchange outflows
+- **Best practice:** Overfitting single-cycle MVRV thresholds without accounting for ETF/institutional custody
+
+## Further Reading
+
+- [Crypto & DeFi Math Reference](https://en.wikipedia.org/wiki/Blockchain_analysis)

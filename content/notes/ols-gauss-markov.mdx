@@ -1,10 +1,13 @@
 ---
-title: "Ordinary Least Squares, QR Solver & Gauss-Markov Theorem"
+title: "Learning from Data: Ordinary Least Squares, QR Solver & Gauss-Markov Theorem"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "15 mins"
 crispSummary: "OLS minimizes squared L2 residuals; under homoscedastic uncorrelated zero-mean errors, OLS is the Best Linear Unbiased Estimator (BLUE)."
 why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Classical ML"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring high-leverage outliers that distort squared L2 residuals disproportionately."
 ---
+## TL;DR
+
+- **Core Idea:** OLS minimizes squared L2 residuals; under homoscedastic uncorrelated zero-mean errors, OLS is the Best Linear Unbiased Estimator (BLUE).
+- **Why It Helps You:** Core algorithmic foundation within Classical ML spanning theory and production implementation.
+- **Time & Stage:** 15 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Ordinary Least Squares, QR Solver & Gauss-Markov Theorem" layer="deep">
-OLS minimizes squared L2 residuals; under homoscedastic uncorrelated zero-mean errors, OLS is the Best Linear Unbiased Estimator (BLUE). Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: Ordinary Least Squares, QR Solver & Gauss-Markov Theorem" layer="deep">
+**Everyday Analogy:** Think of Classical ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Classical ML spanning theory and production implementation.
+OLS minimizes squared L2 residuals; under homoscedastic uncorrelated zero-mean errors, OLS is the Best Linear Unbiased Estimator (BLUE). Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: OLS minimizes squared L2 residuals; under homoscedastic uncorrelated zero-mean errors, OLS is the Best Linear Unbiased Estimator (BLUE). You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Geometric residual vector e = y - X beta_hat is strictly orthogonal to every feature column.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="ols-gauss-markov.py">
 {`import numpy as np
@@ -93,11 +109,11 @@ beta, *_ = np.linalg.lstsq(X, y, rcond=None)
 print(beta.round(3).tolist())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Dropping the intercept column on uncentered targets biases slope coefficients.
-- Solving (X.T @ X)^-1 explicitly via inv() rather than QR/SVD lstsq().
-- Ignoring high-leverage outliers that distort squared L2 residuals disproportionately.
+- **Watch out:** Dropping the intercept column on uncentered targets biases slope coefficients.
+- **Keep in mind:** Solving (X.T @ X)^-1 explicitly via inv() rather than QR/SVD lstsq().
+- **Best practice:** Ignoring high-leverage outliers that distort squared L2 residuals disproportionately.
 
 ## Further Reading
 

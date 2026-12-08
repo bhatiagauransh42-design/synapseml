@@ -1,10 +1,13 @@
 ---
-title: "Seq2Seq Bottlenecks & Additive Bahdanau Alignment"
+title: "Modern AI: Seq2Seq Bottlenecks & Additive Bahdanau Alignment"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Compressing an entire variable-length sentence into one fixed vector starved early Seq2Seq decoders; additive attention dynamically computes soft alignment weights over all encoder hidden states."
 why_it_matters: "Core algorithmic foundation within Architectures spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Architectures"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using tiny beam widths or greedy decoding without length penalty biases outputs short."
 ---
+## TL;DR
+
+- **Core Idea:** Compressing an entire variable-length sentence into one fixed vector starved early Seq2Seq decoders; additive attention dynamically computes soft alignment weights over all encoder hidden states.
+- **Why It Helps You:** Core algorithmic foundation within Architectures spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Seq2Seq Bottlenecks & Additive Bahdanau Alignment" layer="deep">
-Compressing an entire variable-length sentence into one fixed vector starved early Seq2Seq decoders; additive attention dynamically computes soft alignment weights over all encoder hidden states. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Seq2Seq Bottlenecks & Additive Bahdanau Alignment" layer="deep">
+**Everyday Analogy:** Think of attention like reading a sentence with a highlighter: instead of weighing every word equally, your eyes jump straight to the words that give the current word its meaning.
 
-Core algorithmic foundation within Architectures spanning theory and production implementation.
+Compressing an entire variable-length sentence into one fixed vector starved early Seq2Seq decoders; additive attention dynamically computes soft alignment weights over all encoder hidden states. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Compressing an entire variable-length sentence into one fixed vector starved early Seq2Seq decoders; additive attention dynamically computes soft alignment weights over all encoder hidden states. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Dynamic context vectors directly inspired pure self-attention by replacing recurrent state alignment with dot-product similarity.
@@ -83,7 +99,7 @@ e_{ij} = v_a^\top \tanh(W_a s_{i-1} + U_a h_j), \quad \alpha_{ij} = \operatornam
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="seq2seq-bahdanau-attention.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ w = np.exp(scores - scores.max()); w /= w.sum()
 print('attn_weights:', w.round(3).tolist())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Evaluating Seq2Seq with teacher forcing during training without exposure-bias mitigation at inference.
-- Omitting key-padding masks in attention softmax lets decoders attend to &lt;pad&gt; positions.
-- Using tiny beam widths or greedy decoding without length penalty biases outputs short.
+- **Watch out:** Evaluating Seq2Seq with teacher forcing during training without exposure-bias mitigation at inference.
+- **Keep in mind:** Omitting key-padding masks in attention softmax lets decoders attend to &lt;pad&gt; positions.
+- **Best practice:** Using tiny beam widths or greedy decoding without length penalty biases outputs short.
 
 ## Further Reading
 

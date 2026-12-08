@@ -1,10 +1,13 @@
 ---
-title: "Graph Neural Networks: Message Passing, GCN & Graph Attention (GAT)"
+title: "Modern AI: Graph Neural Networks: Message Passing, GCN & Graph Attention (GAT)"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "GNNs compute permutation-equivariant node embeddings via iterative local neighborhood aggregation, weighting neighbors either by normalized degree (GCN) or learned attention (GAT)."
 why_it_matters: "Core algorithmic foundation within Architectures spanning theory and production implementation."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Architectures"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using sum/mean aggregators inconsistently when graph structural isomorphism matters (GIN needs sum)."
 ---
+## TL;DR
+
+- **Core Idea:** GNNs compute permutation-equivariant node embeddings via iterative local neighborhood aggregation, weighting neighbors either by normalized degree (GCN) or learned attention (GAT).
+- **Why It Helps You:** Core algorithmic foundation within Architectures spanning theory and production implementation.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Graph Neural Networks: Message Passing, GCN & Graph Attention (GAT)" layer="deep">
-GNNs compute permutation-equivariant node embeddings via iterative local neighborhood aggregation, weighting neighbors either by normalized degree (GCN) or learned attention (GAT). Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Graph Neural Networks: Message Passing, GCN & Graph Attention (GAT)" layer="deep">
+**Everyday Analogy:** Think of attention like reading a sentence with a highlighter: instead of weighing every word equally, your eyes jump straight to the words that give the current word its meaning.
 
-Core algorithmic foundation within Architectures spanning theory and production implementation.
+GNNs compute permutation-equivariant node embeddings via iterative local neighborhood aggregation, weighting neighbors either by normalized degree (GCN) or learned attention (GAT). Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: GNNs compute permutation-equivariant node embeddings via iterative local neighborhood aggregation, weighting neighbors either by normalized degree (GCN) or learned attention (GAT). You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Stacking too many GNN layers causes over-smoothing where distant node features converge toward indistinguishable averages.
@@ -83,7 +99,7 @@ h_v^{(k+1)} = \phi\!\left(h_v^{(k)}, \bigoplus_{u \in \mathcal{N}(v)} \psi(h_v^{
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="gnn-mpnn-gcn-gat.py">
 {`import numpy as np
@@ -93,11 +109,11 @@ d_inv_sqrt = np.diag(1.0 / np.sqrt(A_hat.sum(axis=1)))
 print('norm_adj_row0:', (d_inv_sqrt @ A_hat @ d_inv_sqrt)[0].round(3).tolist())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Randomly splitting graph edges or nodes carelessly across transductive tasks leaks neighbors into test metrics.
-- Stacking 10+ pure GCN layers without residual connections collapses node representations (over-smoothing).
-- Using sum/mean aggregators inconsistently when graph structural isomorphism matters (GIN needs sum).
+- **Watch out:** Randomly splitting graph edges or nodes carelessly across transductive tasks leaks neighbors into test metrics.
+- **Keep in mind:** Stacking 10+ pure GCN layers without residual connections collapses node representations (over-smoothing).
+- **Best practice:** Using sum/mean aggregators inconsistently when graph structural isomorphism matters (GIN needs sum).
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Shannon Entropy, KL Divergence & Cross-Entropy Loss"
+title: "Building Blocks: Shannon Entropy, KL Divergence & Cross-Entropy Loss"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "15 mins"
 crispSummary: "Entropy H(P) measures irreducible surprise, while Cross-Entropy H(P, Q) = H(P) + D_KL(P || Q) makes minimizing cross-entropy equivalent to minimizing KL divergence."
 why_it_matters: "Essential numerical and algorithmic building block in Information Theory workflows."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Information Theory"]
 prerequisites: []
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Passing raw unnormalized logits into KL/cross-entropy expecting probabilities without log_softmax."
 ---
+## TL;DR
+
+- **Core Idea:** Entropy H(P) measures irreducible surprise, while Cross-Entropy H(P, Q) = H(P) + D_KL(P || Q) makes minimizing cross-entropy equivalent to minimizing KL divergence.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Information Theory workflows.
+- **Time & Stage:** 15 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Shannon Entropy, KL Divergence & Cross-Entropy Loss" layer="deep">
-Entropy H(P) measures irreducible surprise, while Cross-Entropy H(P, Q) = H(P) + D_KL(P || Q) makes minimizing cross-entropy equivalent to minimizing KL divergence. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Shannon Entropy, KL Divergence & Cross-Entropy Loss" layer="deep">
+**Everyday Analogy:** Bayesian thinking works just like a detective updating a hunch as new clues arrive—never throwing away your prior context, just sharpening it with fresh evidence.
 
-Essential numerical and algorithmic building block in Information Theory workflows.
+Entropy H(P) measures irreducible surprise, while Cross-Entropy H(P, Q) = H(P) + D_KL(P || Q) makes minimizing cross-entropy equivalent to minimizing KL divergence. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Entropy H(P) measures irreducible surprise, while Cross-Entropy H(P, Q) = H(P) + D_KL(P || Q) makes minimizing cross-entropy equivalent to minimizing KL divergence. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 KL divergence is asymmetric: forward KL (P||Q) is mode-covering while reverse KL (Q||P) is mode-seeking.
@@ -83,7 +99,7 @@ D_{\text{KL}}(P \parallel Q) = \sum_x P(x) \log \frac{P(x)}{Q(x)} \ge 0
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="math-entropy-kl-cross-entropy.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ kl = float(np.sum(p * np.log(p / q)))
 print('kl_nats:', round(kl, 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Treating D_KL(P || Q) as symmetric like Euclidean distance (mode-seeking vs mean-seeking behavior differs).
-- Forgetting epsilon clamping before log(0) -&gt; NaN gradients.
-- Passing raw unnormalized logits into KL/cross-entropy expecting probabilities without log_softmax.
+- **Watch out:** Treating D_KL(P || Q) as symmetric like Euclidean distance (mode-seeking vs mean-seeking behavior differs).
+- **Keep in mind:** Forgetting epsilon clamping before log(0) -&gt; NaN gradients.
+- **Best practice:** Passing raw unnormalized logits into KL/cross-entropy expecting probabilities without log_softmax.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Positional Encodings: Sinusoidal, RoPE & ALiBi Extrapolation"
+title: "Modern AI: Positional Encodings: Sinusoidal, RoPE & ALiBi Extrapolation"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "Attention itself is permutation-equivariant; Rotary Position Embeddings (RoPE) inject relative offset (m - n) purely by rotating Q and K pairs in 2D complex planes."
 why_it_matters: "Core algorithmic foundation within Transformers spanning theory and production implementation."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Transformers"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Forgetting RoPE theta base increase (e.g., 10,000 -> 500,000) when extending context length."
 ---
+## TL;DR
+
+- **Core Idea:** Attention itself is permutation-equivariant; Rotary Position Embeddings (RoPE) inject relative offset (m - n) purely by rotating Q and K pairs in 2D complex planes.
+- **Why It Helps You:** Core algorithmic foundation within Transformers spanning theory and production implementation.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Positional Encodings: Sinusoidal, RoPE & ALiBi Extrapolation" layer="deep">
-Attention itself is permutation-equivariant; Rotary Position Embeddings (RoPE) inject relative offset (m - n) purely by rotating Q and K pairs in 2D complex planes. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Positional Encodings: Sinusoidal, RoPE & ALiBi Extrapolation" layer="deep">
+**Everyday Analogy:** Think of attention like reading a sentence with a highlighter: instead of weighing every word equally, your eyes jump straight to the words that give the current word its meaning.
 
-Core algorithmic foundation within Transformers spanning theory and production implementation.
+Attention itself is permutation-equivariant; Rotary Position Embeddings (RoPE) inject relative offset (m - n) purely by rotating Q and K pairs in 2D complex planes. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Attention itself is permutation-equivariant; Rotary Position Embeddings (RoPE) inject relative offset (m - n) purely by rotating Q and K pairs in 2D complex planes. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Unlike fixed learned tables, RoPE preserves relative shift invariance cleanly and scales to long context windows via YaRN / base-theta scaling.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="positional-encodings-rope-alibi.py">
 {`import math
@@ -93,11 +109,11 @@ c, s = math.cos(m*theta), math.sin(m*theta)
 print('rotated:', round(qx*c - qy*s, 4), round(qx*s + qy*c, 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Adding RoPE to V instead of only Q and K (relative angle vanishes inside QK^T only).
-- Extrapolating 4k-context learned absolute positional embeddings directly to 32k contexts fails completely.
-- Forgetting RoPE theta base increase (e.g., 10,000 -&gt; 500,000) when extending context length.
+- **Watch out:** Adding RoPE to V instead of only Q and K (relative angle vanishes inside QK^T only).
+- **Keep in mind:** Extrapolating 4k-context learned absolute positional embeddings directly to 32k contexts fails completely.
+- **Best practice:** Forgetting RoPE theta base increase (e.g., 10,000 -&gt; 500,000) when extending context length.
 
 ## Further Reading
 

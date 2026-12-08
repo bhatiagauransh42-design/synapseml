@@ -1,10 +1,13 @@
 ---
-title: "Scaled Dot-Product Attention & Multi-Head Projection Mechanics"
+title: "Spotlighting What Matters: How Transformer Attention Connects Words"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Self-attention projects tokens into Q, K, V subspaces and scales dot products by 1/sqrt(d_k) to prevent softmax saturation across multiple specialized representation heads."
 why_it_matters: "Core algorithmic foundation within Transformers spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Transformers"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Casting attention logits in fp16 before softmax instead of upcasting to fp32."
 ---
+## TL;DR
+
+- **Core Idea:** Self-attention projects tokens into Q, K, V subspaces and scales dot products by 1/sqrt(d_k) to prevent softmax saturation across multiple specialized representation heads.
+- **Why It Helps You:** Core algorithmic foundation within Transformers spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Scaled Dot-Product Attention & Multi-Head Projection Mechanics" layer="deep">
-Self-attention projects tokens into Q, K, V subspaces and scales dot products by 1/sqrt(d_k) to prevent softmax saturation across multiple specialized representation heads. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Spotlighting What Matters: How Transformer Attention Connects Words" layer="deep">
+**Everyday Analogy:** Think of attention like reading a sentence with a highlighter: instead of weighing every word equally, your eyes jump straight to the words that give the current word its meaning.
 
-Core algorithmic foundation within Transformers spanning theory and production implementation.
+Self-attention projects tokens into Q, K, V subspaces and scales dot products by 1/sqrt(d_k) to prevent softmax saturation across multiple specialized representation heads. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Self-attention projects tokens into Q, K, V subspaces and scales dot products by 1/sqrt(d_k) to prevent softmax saturation across multiple specialized representation heads. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Concatenating H low-rank heads of dimension d_k = d_model / H lets tokens attend jointly to syntactic, coreference, and semantic subspaces.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="scaled-dot-product-mha.py">
 {`import numpy as np
@@ -93,11 +109,11 @@ logits = (Q @ K.T) / np.sqrt(d_k)
 print('scaled_dot:', round(float(logits[0,0]), 2))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Omitting 1/sqrt(d_k) causes dot-product variance ~d_k, pushing softmax into near-zero gradient plateaus.
-- Forgetting causal upper-triangular -inf masks in autoregressive decoders leaks future tokens.
-- Casting attention logits in fp16 before softmax instead of upcasting to fp32.
+- **Watch out:** Omitting 1/sqrt(d_k) causes dot-product variance ~d_k, pushing softmax into near-zero gradient plateaus.
+- **Keep in mind:** Forgetting causal upper-triangular -inf masks in autoregressive decoders leaks future tokens.
+- **Best practice:** Casting attention logits in fp16 before softmax instead of upcasting to fp32.
 
 ## Further Reading
 

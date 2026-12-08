@@ -1,10 +1,13 @@
 ---
-title: "Sandboxed Code Execution for Coding & Data-Analysis Agents"
+title: "Modern AI: Sandboxed Code Execution for Coding & Data-Analysis Agents"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Coding agents must execute generated scripts inside ephemeral OS/microVM/container sandboxes with read-only base images, strict CPU/RAM/timeout caps, and disabled outbound network access."
 why_it_matters: "Key production engineering primitive for reliable Agent Safety pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Agent Safety"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Passing host environment variables untouched into child subprocesses."
 ---
+## TL;DR
+
+- **Core Idea:** Coding agents must execute generated scripts inside ephemeral OS/microVM/container sandboxes with read-only base images, strict CPU/RAM/timeout caps, and disabled outbound network access.
+- **Why It Helps You:** Key production engineering primitive for reliable Agent Safety pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Sandboxed Code Execution for Coding & Data-Analysis Agents" layer="deep">
-Coding agents must execute generated scripts inside ephemeral OS/microVM/container sandboxes with read-only base images, strict CPU/RAM/timeout caps, and disabled outbound network access. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Sandboxed Code Execution for Coding & Data-Analysis Agents" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Agent Safety pipelines.
+Coding agents must execute generated scripts inside ephemeral OS/microVM/container sandboxes with read-only base images, strict CPU/RAM/timeout caps, and disabled outbound network access. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Coding agents must execute generated scripts inside ephemeral OS/microVM/container sandboxes with read-only base images, strict CPU/RAM/timeout caps, and disabled outbound network access. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Never execute LLM-generated Python directly via raw exec() on an application host carrying secrets or production DB credentials.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-sandboxed-code-exec.py">
 {`import subprocess, sys
@@ -91,11 +107,11 @@ p = subprocess.run([sys.executable, '-I', '-c', 'print(2+2)'], capture_output=Tr
 print('sandbox_out:', p.stdout.strip())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running exec(llm_code) directly inside the Next.js/FastAPI server process leaks .env API keys trivially.
-- Forgetting ulimit / timeout enforcement lets infinite while-loops DoS worker hosts.
-- Passing host environment variables untouched into child subprocesses.
+- **Watch out:** Running exec(llm_code) directly inside the Next.js/FastAPI server process leaks .env API keys trivially.
+- **Keep in mind:** Forgetting ulimit / timeout enforcement lets infinite while-loops DoS worker hosts.
+- **Best practice:** Passing host environment variables untouched into child subprocesses.
 
 ## Further Reading
 

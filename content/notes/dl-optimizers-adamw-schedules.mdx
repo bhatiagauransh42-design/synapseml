@@ -1,10 +1,13 @@
 ---
-title: "Adaptive Optimizers: AdamW Decoupled Weight Decay & Cosine LR Schedules"
+title: "Modern AI: Adaptive Optimizers: AdamW Decoupled Weight Decay & Cosine LR Schedules"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Standard L2 weight penalty inside Adam scales awkwardly with adaptive second moments; AdamW decouples weight decay cleanly, paired with linear warmup and cosine decay."
 why_it_matters: "Core algorithmic foundation within Optimization spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Optimization"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Forgetting gradient accumulation divides loss by accum_steps before backward()."
 ---
+## TL;DR
+
+- **Core Idea:** Standard L2 weight penalty inside Adam scales awkwardly with adaptive second moments; AdamW decouples weight decay cleanly, paired with linear warmup and cosine decay.
+- **Why It Helps You:** Core algorithmic foundation within Optimization spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Adaptive Optimizers: AdamW Decoupled Weight Decay & Cosine LR Schedules" layer="deep">
-Standard L2 weight penalty inside Adam scales awkwardly with adaptive second moments; AdamW decouples weight decay cleanly, paired with linear warmup and cosine decay. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Adaptive Optimizers: AdamW Decoupled Weight Decay & Cosine LR Schedules" layer="deep">
+**Everyday Analogy:** Imagine walking down a foggy hillside at dusk: you cannot see the whole valley, so you feel the slope under your boots and take measured steps downhill toward the lowest point.
 
-Core algorithmic foundation within Optimization spanning theory and production implementation.
+Standard L2 weight penalty inside Adam scales awkwardly with adaptive second moments; AdamW decouples weight decay cleanly, paired with linear warmup and cosine decay. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Standard L2 weight penalty inside Adam scales awkwardly with adaptive second moments; AdamW decouples weight decay cleanly, paired with linear warmup and cosine decay. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Linear LR warmup prevents huge early adaptive steps when Adam second moments are still near zero.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="dl-optimizers-adamw-schedules.py">
 {`import math
@@ -93,11 +109,11 @@ lr_mult = 0.5 * (1 + math.cos(math.pi * step / total))
 print('lr_mult:', lr_mult)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Decaying 1D LayerNorm weights and biases with AdamW weight decay (always put 1D params in decay=0).
-- Skipping warmup when scaling large batch sizes causes early gradient divergence.
-- Forgetting gradient accumulation divides loss by accum_steps before backward().
+- **Watch out:** Decaying 1D LayerNorm weights and biases with AdamW weight decay (always put 1D params in decay=0).
+- **Keep in mind:** Skipping warmup when scaling large batch sizes causes early gradient divergence.
+- **Best practice:** Forgetting gradient accumulation divides loss by accum_steps before backward().
 
 ## Further Reading
 

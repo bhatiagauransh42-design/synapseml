@@ -1,0 +1,132 @@
+---
+title: "Production Craft: Rolling Dice a Million Times: Pricing Path-Dependent Options with Monte Carlo"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "Monte Carlo simulation prices exotic or path-dependent options by averaging discounted payoffs across thousands of simulated price paths."
+why_it_matters: "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+difficulty: "advanced"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Derivatives & Options","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","derivatives-options"]
+pointsToRemember:
+  - "Avoid: Using real-world drift mu instead of the risk-free rate r under risk-neutral pricing"
+  - "Avoid: Forgetting standard error scales as 1 / sqrt(M) without variance reduction"
+  - "Avoid: Using correlated PRNG seeds across parallel worker threads"
+questions:
+  - id: "quant-monte-carlo-options-q1"
+    type: "mcq"
+    prompt: "Why does pairing every random shock +Z with -Z (antithetic variates) improve Monte Carlo pricing?"
+    options:
+      - "It reduces estimator variance for the same number of random draws"
+      - "It replaces risk-free discounting"
+      - "It converts European options into American options"
+      - "It removes the need for volatility"
+    correctIndex: 0
+    explanation: "Antithetic pairs enforce exact symmetry around zero, shrinking Monte Carlo sampling error."
+  - id: "quant-monte-carlo-options-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Derivatives & Options (Rolling Dice a Million Times)?"
+    options:
+      - "Using real-world drift mu instead of the risk-free rate r under risk-neutral pricing"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Using real-world drift mu instead of the risk-free rate r under risk-neutral pricing"
+  - id: "quant-monte-carlo-options-q3"
+    type: "mcq"
+    prompt: "Why does Rolling Dice a Million Times matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Derivatives & Options production systems."
+  - id: "quant-monte-carlo-options-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Derivatives & Options?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Forgetting standard error scales as 1 / sqrt(M) without variance reduction"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Forgetting standard error scales as 1 / sqrt(M) without variance reduction"
+  - id: "quant-monte-carlo-options-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Rolling Dice a Million Times?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Using correlated PRNG seeds across parallel worker threads"
+    correctIndex: 3
+    explanation: "Key safeguard: Using correlated PRNG seeds across parallel worker threads"
+---
+## TL;DR
+
+- **Core Idea:** Monte Carlo simulation prices exotic or path-dependent options by averaging discounted payoffs across thousands of simulated price paths.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Derivatives & Options production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: Rolling Dice a Million Times: Pricing Path-Dependent Options with Monte Carlo" layer="deep">
+**Everyday Analogy:** Think of Derivatives & Options as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
+
+When a formula is too tangled to solve with pen and paper, Monte Carlo is like playing out 50,000 possible futures on fast-forward and averaging today's fair payout. Monte Carlo simulation prices exotic or path-dependent options by averaging discounted payoffs across thousands of simulated price paths.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Monte Carlo simulation prices exotic or path-dependent options by averaging discounted payoffs across thousands of simulated price paths. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+M is the number of simulated trajectories, S_T^(i) is terminal (or path-averaged) price on path i, and e^(-rT) discounts future payoff back to present value.
+
+$$
+C_0 \approx e^{-rT} \frac{1}{M} \sum_{i=1}^{M} \max\!\left(S_T^{(i)} - K, 0\right)
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="quant-monte-carlo-options.py">
+{`# Monte Carlo European Call with Antithetic Variates for lower variance
+import math, random
+
+random.seed(7)
+S0, K, T, r, sigma, M = 100.0, 105.0, 1.0, 0.05, 0.2, 10000
+drift = (r - 0.5 * sigma ** 2) * T
+vol_sqrt_t = sigma * math.sqrt(T)
+
+payoffs = []
+for _ in range(M // 2):
+    z = random.gauss(0.0, 1.0)
+    for sign in (1.0, -1.0): # Antithetic pair (+Z, -Z) cancels odd bias
+        st = S0 * math.exp(drift + vol_sqrt_t * sign * z)
+        payoffs.append(max(st - K, 0.0))
+
+price = math.exp(-r * T) * (sum(payoffs) / len(payoffs))
+print(f"MC Call Estimate: {price:.4f}")`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Using real-world drift mu instead of the risk-free rate r under risk-neutral pricing
+- **Keep in mind:** Forgetting standard error scales as 1 / sqrt(M) without variance reduction
+- **Best practice:** Using correlated PRNG seeds across parallel worker threads
+
+## Further Reading
+
+- [Derivatives & Options Reference](https://en.wikipedia.org/wiki/Monte_Carlo_methods_for_option_pricing)

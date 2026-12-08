@@ -1,10 +1,13 @@
 ---
-title: "Python Object Memory Layout, __slots__ & Buffer Protocol Views"
+title: "Building Blocks: Python Object Memory Layout, __slots__ & Buffer Protocol Views"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Every standard Python object carries a per-instance __dict__ hash table; __slots__ and memoryview eliminate per-object dict bloat and buffer copies."
 why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["Python Core"]
 prerequisites: ["Python Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using __slots__ on subclasses without repeating __slots__ = () re-introduces __dict__."
 ---
+## TL;DR
+
+- **Core Idea:** Every standard Python object carries a per-instance __dict__ hash table; __slots__ and memoryview eliminate per-object dict bloat and buffer copies.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Python Core workflows.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Python Object Memory Layout, __slots__ & Buffer Protocol Views" layer="deep">
-Every standard Python object carries a per-instance __dict__ hash table; __slots__ and memoryview eliminate per-object dict bloat and buffer copies. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Python Object Memory Layout, __slots__ & Buffer Protocol Views" layer="deep">
+**Everyday Analogy:** Think of Python Core as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Essential numerical and algorithmic building block in Python Core workflows.
+Every standard Python object carries a per-instance __dict__ hash table; __slots__ and memoryview eliminate per-object dict bloat and buffer copies. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Every standard Python object carries a per-instance __dict__ hash table; __slots__ and memoryview eliminate per-object dict bloat and buffer copies. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Replacing dynamic hash tables with fixed offset pointer slots halves per-instance memory across millions of tokens.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="python-memory-slots-views.py">
 {`class TokenSpan:
@@ -92,11 +108,11 @@ $$
 print(TokenSpan(0, 5).end)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Mixing list-of-dicts records for 10M rows instead of columnar NumPy/Arrow arrays multiplies RAM 10x.
-- Slicing raw bytes copies buffers unless wrapped in memoryview.
-- Using __slots__ on subclasses without repeating __slots__ = () re-introduces __dict__.
+- **Watch out:** Mixing list-of-dicts records for 10M rows instead of columnar NumPy/Arrow arrays multiplies RAM 10x.
+- **Keep in mind:** Slicing raw bytes copies buffers unless wrapped in memoryview.
+- **Best practice:** Using __slots__ on subclasses without repeating __slots__ = () re-introduces __dict__.
 
 ## Further Reading
 

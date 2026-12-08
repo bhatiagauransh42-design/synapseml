@@ -1,10 +1,13 @@
 ---
-title: "Fast Detector Simulation Surrogates: CaloGAN, Diffusers & Flows"
+title: "Modern AI: Fast Detector Simulation Surrogates: CaloGAN, Diffusers & Flows"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "Full Geant4 electromagnetic/hadronic shower simulation consumes ~50%+ of LHC computing budgets; conditional Normalizing Flows and Diffusion surrogates (CaloFlow/CaloDiffusion) generate faithful calorimeter showers ~1000x faster."
 why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Physics-ML"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Generating negative energy voxels in unclipped outputs."
 ---
+## TL;DR
+
+- **Core Idea:** Full Geant4 electromagnetic/hadronic shower simulation consumes ~50%+ of LHC computing budgets; conditional Normalizing Flows and Diffusion surrogates (CaloFlow/CaloDiffusion) generate faithful calorimeter showers ~1000x faster.
+- **Why It Helps You:** High-impact Physics-ML practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Fast Detector Simulation Surrogates: CaloGAN, Diffusers & Flows" layer="deep">
-Full Geant4 electromagnetic/hadronic shower simulation consumes ~50%+ of LHC computing budgets; conditional Normalizing Flows and Diffusion surrogates (CaloFlow/CaloDiffusion) generate faithful calorimeter showers ~1000x faster. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Modern AI: Fast Detector Simulation Surrogates: CaloGAN, Diffusers & Flows" layer="deep">
+**Everyday Analogy:** Think of Physics-ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Physics-ML practice tested in production engineering and technical interviews.
+Full Geant4 electromagnetic/hadronic shower simulation consumes ~50%+ of LHC computing budgets; conditional Normalizing Flows and Diffusion surrogates (CaloFlow/CaloDiffusion) generate faithful calorimeter showers ~1000x faster. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Full Geant4 electromagnetic/hadronic shower simulation consumes ~50%+ of LHC computing budgets; conditional Normalizing Flows and Diffusion surrogates (CaloFlow/CaloDiffusion) generate faithful calorimeter showers ~1000x faster. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Crucial validation tracks energy conservation sum_i E_i ≈ E_incident and high-moment shower shape distributions, not just FID.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="hep-calogan-fast-simulation.py">
 {`print('Fast calorimetric surrogates conserve total shower energy while accelerating Geant4 ~1000x')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Evaluating generative physics models only visually without checking tails of physical energy conservation & Classifier Two-Sample Tests (C2ST).
-- Ignoring dynamic range spanning 5 orders of magnitude (MeV to TeV voxels — train in log/sqrt energy space!).
-- Generating negative energy voxels in unclipped outputs.
+- **Watch out:** Evaluating generative physics models only visually without checking tails of physical energy conservation & Classifier Two-Sample Tests (C2ST).
+- **Keep in mind:** Ignoring dynamic range spanning 5 orders of magnitude (MeV to TeV voxels — train in log/sqrt energy space!).
+- **Best practice:** Generating negative energy voxels in unclipped outputs.
 
 ## Further Reading
 

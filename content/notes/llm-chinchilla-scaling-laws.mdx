@@ -1,10 +1,13 @@
 ---
-title: "Neural Scaling Laws: Kaplan vs Chinchilla Compute-Optimal Pretraining"
+title: "Modern AI: Neural Scaling Laws: Kaplan vs Chinchilla Compute-Optimal Pretraining"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Chinchilla showed compute C ~ 6 N D is optimized when parameters N and training tokens D scale roughly equally (~20 tokens per parameter), though inference-heavy models over-train smaller N far past Chinchilla optimum."
 why_it_matters: "Core production skill for building, optimizing, and evaluating NLP & LLMs systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["NLP & LLMs"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Evaluating perplexity without held-out contamination decontamination."
 ---
+## TL;DR
+
+- **Core Idea:** Chinchilla showed compute C ~ 6 N D is optimized when parameters N and training tokens D scale roughly equally (~20 tokens per parameter), though inference-heavy models over-train smaller N far past Chinchilla optimum.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating NLP & LLMs systems.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Neural Scaling Laws: Kaplan vs Chinchilla Compute-Optimal Pretraining" layer="deep">
-Chinchilla showed compute C ~ 6 N D is optimized when parameters N and training tokens D scale roughly equally (~20 tokens per parameter), though inference-heavy models over-train smaller N far past Chinchilla optimum. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: Neural Scaling Laws: Kaplan vs Chinchilla Compute-Optimal Pretraining" layer="deep">
+**Everyday Analogy:** Think of NLP & LLMs as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating NLP & LLMs systems.
+Chinchilla showed compute C ~ 6 N D is optimized when parameters N and training tokens D scale roughly equally (~20 tokens per parameter), though inference-heavy models over-train smaller N far past Chinchilla optimum. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Chinchilla showed compute C ~ 6 N D is optimized when parameters N and training tokens D scale roughly equally (~20 tokens per parameter), though inference-heavy models over-train smaller N far past Chinchilla optimum. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Over-training 7B–8B dense models on 15T tokens shifts compute expenditure from runtime serving onto one-time pretraining.
@@ -83,7 +99,7 @@ L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}, \quad C \approx 6 N D
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="llm-chinchilla-scaling-laws.py">
 {`N_params = 8e9; D_tokens = 15e12
@@ -91,11 +107,11 @@ flops = 6 * N_params * D_tokens
 print('llama3_8b_train_flops:', f'{flops:.2e}')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Assuming Chinchilla 20x tokens/param applies when inference serving volume dominates total lifetime cost.
-- Scaling model parameters on stale low-diversity duplicated tokens causes diminishing returns.
-- Evaluating perplexity without held-out contamination decontamination.
+- **Watch out:** Assuming Chinchilla 20x tokens/param applies when inference serving volume dominates total lifetime cost.
+- **Keep in mind:** Scaling model parameters on stale low-diversity duplicated tokens causes diminishing returns.
+- **Best practice:** Evaluating perplexity without held-out contamination decontamination.
 
 ## Further Reading
 

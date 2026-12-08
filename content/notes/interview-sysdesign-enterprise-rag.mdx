@@ -1,10 +1,13 @@
 ---
-title: "ML System Design Case: Multi-Tenant Enterprise RAG & Semantic Caching"
+title: "Production Craft: ML System Design Case: Multi-Tenant Enterprise RAG & Semantic Caching"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "20 mins"
 crispSummary: "Production Enterprise Search enforces strict document-level RBAC ACL filtering directly inside vector/BM25 retrieval predicates, pairs semantic caching for frequent queries, and enforces strict inline grounded citations."
 why_it_matters: "High-impact ML System Design practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["ML System Design"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Indexing unchunked 100-page PDFs without incremental tombstones leaves stale deleted files searchable."
 ---
+## TL;DR
+
+- **Core Idea:** Production Enterprise Search enforces strict document-level RBAC ACL filtering directly inside vector/BM25 retrieval predicates, pairs semantic caching for frequent queries, and enforces strict inline grounded citations.
+- **Why It Helps You:** High-impact ML System Design practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="ML System Design Case: Multi-Tenant Enterprise RAG & Semantic Caching" layer="deep">
-Production Enterprise Search enforces strict document-level RBAC ACL filtering directly inside vector/BM25 retrieval predicates, pairs semantic caching for frequent queries, and enforces strict inline grounded citations. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: ML System Design Case: Multi-Tenant Enterprise RAG & Semantic Caching" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
 
-High-impact ML System Design practice tested in production engineering and technical interviews.
+Production Enterprise Search enforces strict document-level RBAC ACL filtering directly inside vector/BM25 retrieval predicates, pairs semantic caching for frequent queries, and enforces strict inline grounded citations. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Production Enterprise Search enforces strict document-level RBAC ACL filtering directly inside vector/BM25 retrieval predicates, pairs semantic caching for frequent queries, and enforces strict inline grounded citations. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Applying permissions AFTER LLM generation leaks secrets in synthesized summaries cleanly prevented by pre-filtering.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-sysdesign-enterprise-rag.py">
 {`doc_acls = {'doc1': {'eng', 'ml'}, 'doc2': {'exec'}}
@@ -91,11 +107,11 @@ user_groups = {'eng'}
 print('allowed:', [d for d, g in doc_acls.items() if g & user_groups])`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Filtering ACL permissions AFTER top-10 retrieval or after generation can return 0 authorized docs or leak restricted facts.
-- Sharing global semantic cache across tenants without tenant_id isolation leaks answers between users!
-- Indexing unchunked 100-page PDFs without incremental tombstones leaves stale deleted files searchable.
+- **Watch out:** Filtering ACL permissions AFTER top-10 retrieval or after generation can return 0 authorized docs or leak restricted facts.
+- **Keep in mind:** Sharing global semantic cache across tenants without tenant_id isolation leaks answers between users!
+- **Best practice:** Indexing unchunked 100-page PDFs without incremental tombstones leaves stale deleted files searchable.
 
 ## Further Reading
 

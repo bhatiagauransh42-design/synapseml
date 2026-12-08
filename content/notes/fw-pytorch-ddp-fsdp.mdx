@@ -1,10 +1,13 @@
 ---
-title: "Distributed PyTorch: DDP Ring-AllReduce vs FSDP ZeRO Sharding"
+title: "Building Blocks: Distributed PyTorch: DDP Ring-AllReduce vs FSDP ZeRO Sharding"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "25 mins"
 crispSummary: "DDP replicates model weights and optimizer states across every GPU, whereas FSDP (ZeRO-3) shards parameters, gradients, and optimizer states across ranks and AllGathers layers on demand."
 why_it_matters: "Core production skill for building, optimizing, and evaluating Distributed Training systems."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["Distributed Training"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Logging rank-0 checkpoints asynchronously without dist.barrier() races on shared storage."
 ---
+## TL;DR
+
+- **Core Idea:** DDP replicates model weights and optimizer states across every GPU, whereas FSDP (ZeRO-3) shards parameters, gradients, and optimizer states across ranks and AllGathers layers on demand.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating Distributed Training systems.
+- **Time & Stage:** 25 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Distributed PyTorch: DDP Ring-AllReduce vs FSDP ZeRO Sharding" layer="deep">
-DDP replicates model weights and optimizer states across every GPU, whereas FSDP (ZeRO-3) shards parameters, gradients, and optimizer states across ranks and AllGathers layers on demand. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Building Blocks: Distributed PyTorch: DDP Ring-AllReduce vs FSDP ZeRO Sharding" layer="deep">
+**Everyday Analogy:** Think of Distributed Training as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating Distributed Training systems.
+DDP replicates model weights and optimizer states across every GPU, whereas FSDP (ZeRO-3) shards parameters, gradients, and optimizer states across ranks and AllGathers layers on demand. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: DDP replicates model weights and optimizer states across every GPU, whereas FSDP (ZeRO-3) shards parameters, gradients, and optimizer states across ranks and AllGathers layers on demand. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 DDP overlaps bucketed gradient AllReduce with backward execution once parameters are replicated per device.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="fw-pytorch-ddp-fsdp.py">
 {`# Memory comparison for 7B AdamW in mixed precision (~16 bytes/param total)
@@ -91,11 +107,11 @@ params_b = 7
 print('total_gb_replicated:', params_b * 16, 'per_8gpu_fsdp_gb:', round(params_b * 16 / 8, 1))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Setting different random seeds across DDP ranks without DistributedSampler duplicates identical batches across GPUs.
-- Wrapping tiny modules in FSDP introduces excessive AllGather communication latency vs coarse TransformerBlock wrapping.
-- Logging rank-0 checkpoints asynchronously without dist.barrier() races on shared storage.
+- **Watch out:** Setting different random seeds across DDP ranks without DistributedSampler duplicates identical batches across GPUs.
+- **Keep in mind:** Wrapping tiny modules in FSDP introduces excessive AllGather communication latency vs coarse TransformerBlock wrapping.
+- **Best practice:** Logging rank-0 checkpoints asynchronously without dist.barrier() races on shared storage.
 
 ## Further Reading
 

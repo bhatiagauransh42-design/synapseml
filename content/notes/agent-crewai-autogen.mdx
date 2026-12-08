@@ -1,10 +1,13 @@
 ---
-title: "CrewAI Role Crews vs AutoGen Conversational Multi-Agent Runtimes"
+title: "Modern AI: CrewAI Role Crews vs AutoGen Conversational Multi-Agent Runtimes"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "CrewAI structures sequential/hierarchical role teams paired with deterministic Flows; AutoGen models event-driven asynchronous actor conversations across customizable Assistant and UserProxy agents."
 why_it_matters: "Key production engineering primitive for reliable Agent Frameworks pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Agent Frameworks"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Skipping deterministic Flow/code transitions around high-risk payment or database steps."
 ---
+## TL;DR
+
+- **Core Idea:** CrewAI structures sequential/hierarchical role teams paired with deterministic Flows; AutoGen models event-driven asynchronous actor conversations across customizable Assistant and UserProxy agents.
+- **Why It Helps You:** Key production engineering primitive for reliable Agent Frameworks pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="CrewAI Role Crews vs AutoGen Conversational Multi-Agent Runtimes" layer="deep">
-CrewAI structures sequential/hierarchical role teams paired with deterministic Flows; AutoGen models event-driven asynchronous actor conversations across customizable Assistant and UserProxy agents. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: CrewAI Role Crews vs AutoGen Conversational Multi-Agent Runtimes" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Agent Frameworks pipelines.
+CrewAI structures sequential/hierarchical role teams paired with deterministic Flows; AutoGen models event-driven asynchronous actor conversations across customizable Assistant and UserProxy agents. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: CrewAI structures sequential/hierarchical role teams paired with deterministic Flows; AutoGen models event-driven asynchronous actor conversations across customizable Assistant and UserProxy agents. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Choosing between graph-explicit state (LangGraph), role pipelines (CrewAI), or actor messaging (AutoGen) depends on determinism needs.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-crewai-autogen.py">
 {`print('Match framework abstraction level to predictability vs emergent conversation needs')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Letting unconstrained AutoGen group-chats bounce forever without speaker selection rules or termination tokens.
-- Writing vague persona fluff ('You are a rockstar ninja') instead of concrete acceptance criteria and output schemas.
-- Skipping deterministic Flow/code transitions around high-risk payment or database steps.
+- **Watch out:** Letting unconstrained AutoGen group-chats bounce forever without speaker selection rules or termination tokens.
+- **Keep in mind:** Writing vague persona fluff ('You are a rockstar ninja') instead of concrete acceptance criteria and output schemas.
+- **Best practice:** Skipping deterministic Flow/code transitions around high-risk payment or database steps.
 
 ## Further Reading
 

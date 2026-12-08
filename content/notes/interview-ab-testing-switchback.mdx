@@ -1,10 +1,13 @@
 ---
-title: "Experimentation Design: A/B Power Analysis, Network Interference & Switchbacks"
+title: "Building Blocks: Experimentation Design: A/B Power Analysis, Network Interference & Switchbacks"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Standard user-level A/B splitting violates SUTVA interference in shared two-sided marketplaces (drivers/riders compete for the same cars!); time-region Switchback experiments alternate global policy by time window + cluster to measure true equilibrium effects."
 why_it_matters: "High-impact Statistics practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Statistics"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Stopping experiments on Day 1 novelty spikes without running full weekly cycles."
 ---
+## TL;DR
+
+- **Core Idea:** Standard user-level A/B splitting violates SUTVA interference in shared two-sided marketplaces (drivers/riders compete for the same cars!); time-region Switchback experiments alternate global policy by time window + cluster to measure true equilibrium effects.
+- **Why It Helps You:** High-impact Statistics practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Experimentation Design: A/B Power Analysis, Network Interference & Switchbacks" layer="deep">
-Standard user-level A/B splitting violates SUTVA interference in shared two-sided marketplaces (drivers/riders compete for the same cars!); time-region Switchback experiments alternate global policy by time window + cluster to measure true equilibrium effects. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Building Blocks: Experimentation Design: A/B Power Analysis, Network Interference & Switchbacks" layer="deep">
+**Everyday Analogy:** Think of Statistics as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Statistics practice tested in production engineering and technical interviews.
+Standard user-level A/B splitting violates SUTVA interference in shared two-sided marketplaces (drivers/riders compete for the same cars!); time-region Switchback experiments alternate global policy by time window + cluster to measure true equilibrium effects. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Standard user-level A/B splitting violates SUTVA interference in shared two-sided marketplaces (drivers/riders compete for the same cars!); time-region Switchback experiments alternate global policy by time window + cluster to measure true equilibrium effects. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Account for variance inflation from autocorrelation across adjacent switchback windows using cluster-robust standard errors.
@@ -83,7 +99,7 @@ n \approx \frac{16\,\sigma^2}{\delta^2}, \quad \text{Switchback}: (\text{Region}
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-ab-testing-switchback.py">
 {`sigma, delta = 1.0, 0.05
@@ -91,11 +107,11 @@ n_per_arm = round(16 * (sigma**2) / (delta**2))
 print('rule_of_thumb_n_per_arm:', n_per_arm)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Peeking at p-values daily without sequential alpha-spending (O'Brien-Fleming / Always-Valid Inference) inflates false positives &gt;25%!
-- Using naive user-randomization on surge pricing or shared inventory markets contaminates control via cannibalization.
-- Stopping experiments on Day 1 novelty spikes without running full weekly cycles.
+- **Watch out:** Peeking at p-values daily without sequential alpha-spending (O'Brien-Fleming / Always-Valid Inference) inflates false positives &gt;25%!
+- **Keep in mind:** Using naive user-randomization on surge pricing or shared inventory markets contaminates control via cannibalization.
+- **Best practice:** Stopping experiments on Day 1 novelty spikes without running full weekly cycles.
 
 ## Further Reading
 

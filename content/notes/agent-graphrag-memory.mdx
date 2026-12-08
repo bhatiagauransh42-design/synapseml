@@ -1,10 +1,13 @@
 ---
-title: "Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis"
+title: "Modern AI: Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "25 mins"
 crispSummary: "Flat vector chunks struggle with global thematic queries ('What common risks span all 50 reports?'); extracting entity-relation graphs and hierarchical community summaries resolves multi-hop synthesis."
 why_it_matters: "Key production engineering primitive for reliable RAG pipelines."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["RAG"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Skipping incremental graph updates forces expensive whole-corpus re-indexing on minor additions."
 ---
+## TL;DR
+
+- **Core Idea:** Flat vector chunks struggle with global thematic queries ('What common risks span all 50 reports?'); extracting entity-relation graphs and hierarchical community summaries resolves multi-hop synthesis.
+- **Why It Helps You:** Key production engineering primitive for reliable RAG pipelines.
+- **Time & Stage:** 25 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis" layer="deep">
-Flat vector chunks struggle with global thematic queries ('What common risks span all 50 reports?'); extracting entity-relation graphs and hierarchical community summaries resolves multi-hop synthesis. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Knowledge Graphs & GraphRAG for Multi-Hop Relational Synthesis" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
 
-Key production engineering primitive for reliable RAG pipelines.
+Flat vector chunks struggle with global thematic queries ('What common risks span all 50 reports?'); extracting entity-relation graphs and hierarchical community summaries resolves multi-hop synthesis. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Flat vector chunks struggle with global thematic queries ('What common risks span all 50 reports?'); extracting entity-relation graphs and hierarchical community summaries resolves multi-hop synthesis. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Combine lightweight vector retrieval for pointed lookups with graph traversal only where multi-hop entity joins justify extraction cost.
@@ -83,18 +99,18 @@ G = (V, E) \xrightarrow{\text{Leiden Communities}} \text{Map-Reduce Summaries}
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-graphrag-memory.py">
 {`edges = [('ModelA', 'trained_on', 'DatasetX'), ('DatasetX', 'license', 'MIT')]
 print('2hop:', [e for e in edges if e[0]=='DatasetX'])`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Spending massive LLM extraction budgets building full GraphRAG on simple FAQ knowledge bases where hybrid BM25+vector works.
-- Unresolved entity duplicates ('PyTorch' vs 'torch') fragmenting graph edges silently.
-- Skipping incremental graph updates forces expensive whole-corpus re-indexing on minor additions.
+- **Watch out:** Spending massive LLM extraction budgets building full GraphRAG on simple FAQ knowledge bases where hybrid BM25+vector works.
+- **Keep in mind:** Unresolved entity duplicates ('PyTorch' vs 'torch') fragmenting graph edges silently.
+- **Best practice:** Skipping incremental graph updates forces expensive whole-corpus re-indexing on minor additions.
 
 ## Further Reading
 

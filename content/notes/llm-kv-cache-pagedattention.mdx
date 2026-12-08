@@ -1,10 +1,13 @@
 ---
-title: "KV-Cache Memory Economics & PagedAttention"
+title: "Modern AI: KV-Cache Memory Economics & PagedAttention"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Autoregressive decoding caches past Key and Value tensors per layer and token so new steps cost O(L) not O(L^2); PagedAttention virtualizes non-contiguous KV pages to eliminate memory fragmentation."
 why_it_matters: "Core production skill for building, optimizing, and evaluating LLMs & Serving systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["LLMs & Serving"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring shared prefix caching for system prompts & RAG documents."
 ---
+## TL;DR
+
+- **Core Idea:** Autoregressive decoding caches past Key and Value tensors per layer and token so new steps cost O(L) not O(L^2); PagedAttention virtualizes non-contiguous KV pages to eliminate memory fragmentation.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating LLMs & Serving systems.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="KV-Cache Memory Economics & PagedAttention" layer="deep">
-Autoregressive decoding caches past Key and Value tensors per layer and token so new steps cost O(L) not O(L^2); PagedAttention virtualizes non-contiguous KV pages to eliminate memory fragmentation. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: KV-Cache Memory Economics & PagedAttention" layer="deep">
+**Everyday Analogy:** Think of attention like reading a sentence with a highlighter: instead of weighing every word equally, your eyes jump straight to the words that give the current word its meaning.
 
-Core production skill for building, optimizing, and evaluating LLMs & Serving systems.
+Autoregressive decoding caches past Key and Value tensors per layer and token so new steps cost O(L) not O(L^2); PagedAttention virtualizes non-contiguous KV pages to eliminate memory fragmentation. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Autoregressive decoding caches past Key and Value tensors per layer and token so new steps cost O(L) not O(L^2); PagedAttention virtualizes non-contiguous KV pages to eliminate memory fragmentation. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Contiguous static pre-allocation wastes 60%+ GPU VRAM on unused max_seq_len slack; vLLM paging boosts batch concurrency ~3x.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="llm-kv-cache-pagedattention.py">
 {`# Example KV cache for 32 layers, 8 GQA kv_heads, head_dim=128, fp16 (2B)
@@ -91,11 +107,11 @@ kv_per_tok = 2 * 32 * 8 * 128 * 2
 print('kv_kb_per_token:', kv_per_tok / 1024)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Forgetting KV cache scales linearly with batch size * sequence length -&gt; triggers sudden serving OOM at long prompts.
-- Confusing prefill (compute-bound matrix-matrix) with decode (memory-bandwidth-bound vector-matrix).
-- Ignoring shared prefix caching for system prompts & RAG documents.
+- **Watch out:** Forgetting KV cache scales linearly with batch size * sequence length -&gt; triggers sudden serving OOM at long prompts.
+- **Keep in mind:** Confusing prefill (compute-bound matrix-matrix) with decode (memory-bandwidth-bound vector-matrix).
+- **Best practice:** Ignoring shared prefix caching for system prompts & RAG documents.
 
 ## Further Reading
 

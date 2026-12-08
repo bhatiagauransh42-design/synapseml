@@ -1,10 +1,13 @@
 ---
-title: "ML System Design Case: Real-Time <50ms Payment Fraud Scoring"
+title: "Production Craft: ML System Design Case: Real-Time <50ms Payment Fraud Scoring"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "Real-time transaction authorization balances tight <50ms tail latency, heavy 99.9:0.1 imbalance, adversarial fraudsters adapting daily, and delayed 30-day chargeback labels via Kafka+Flink streaming features + GBDT/GNN ensembles."
 why_it_matters: "High-impact ML System Design practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["ML System Design"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Serving slow multi-second transformer forward passes inside synchronous payment checkout SLAs."
 ---
+## TL;DR
+
+- **Core Idea:** Real-time transaction authorization balances tight &lt;50ms tail latency, heavy 99.9:0.1 imbalance, adversarial fraudsters adapting daily, and delayed 30-day chargeback labels via Kafka+Flink streaming features + GBDT/GNN ensembles.
+- **Why It Helps You:** High-impact ML System Design practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="ML System Design Case: Real-Time <50ms Payment Fraud Scoring" layer="deep">
-Real-time transaction authorization balances tight &lt;50ms tail latency, heavy 99.9:0.1 imbalance, adversarial fraudsters adapting daily, and delayed 30-day chargeback labels via Kafka+Flink streaming features + GBDT/GNN ensembles. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: ML System Design Case: Real-Time <50ms Payment Fraud Scoring" layer="deep">
+**Everyday Analogy:** Think of ML System Design as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact ML System Design practice tested in production engineering and technical interviews.
+Real-time transaction authorization balances tight &lt;50ms tail latency, heavy 99.9:0.1 imbalance, adversarial fraudsters adapting daily, and delayed 30-day chargeback labels via Kafka+Flink streaming features + GBDT/GNN ensembles. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Real-time transaction authorization balances tight &lt;50ms tail latency, heavy 99.9:0.1 imbalance, adversarial fraudsters adapting daily, and delayed 30-day chargeback labels via Kafka+Flink streaming features + GBDT/GNN ensembles. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Two-tier decisioning combines fast deterministic/LightGBM rules &lt;30ms with async deeper graph ring investigation.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-sysdesign-fraud.py">
 {`print('Kafka + Flink sliding velocity counts (tx_last_1h) -> Redis -> LightGBM/GNN')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Relying on daily offline batch features misses 10 rapid stolen-card charges in 60 seconds (need Flink streaming counts!).
-- Ignoring delayed label feedback bias where blocked transactions never materialize chargeback ground truth.
-- Serving slow multi-second transformer forward passes inside synchronous payment checkout SLAs.
+- **Watch out:** Relying on daily offline batch features misses 10 rapid stolen-card charges in 60 seconds (need Flink streaming counts!).
+- **Keep in mind:** Ignoring delayed label feedback bias where blocked transactions never materialize chargeback ground truth.
+- **Best practice:** Serving slow multi-second transformer forward passes inside synchronous payment checkout SLAs.
 
 ## Further Reading
 

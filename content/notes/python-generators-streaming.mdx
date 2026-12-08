@@ -1,10 +1,13 @@
 ---
-title: "Python Generators, Lazy Evaluation & Streaming Data Pipelines"
+title: "Building Blocks: Python Generators, Lazy Evaluation & Streaming Data Pipelines"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "15 mins"
 crispSummary: "Yield-based generators process multi-gigabyte ML datasets in O(1) auxiliary memory by evaluating one record or mini-batch at a time."
 why_it_matters: "Essential numerical and algorithmic building block in Python Core workflows."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["Python Core"]
 prerequisites: []
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Swallowing StopIteration manually inside generator coroutines silently truncates pipelines."
 ---
+## TL;DR
+
+- **Core Idea:** Yield-based generators process multi-gigabyte ML datasets in O(1) auxiliary memory by evaluating one record or mini-batch at a time.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Python Core workflows.
+- **Time & Stage:** 15 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Python Generators, Lazy Evaluation & Streaming Data Pipelines" layer="deep">
-Yield-based generators process multi-gigabyte ML datasets in O(1) auxiliary memory by evaluating one record or mini-batch at a time. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Python Generators, Lazy Evaluation & Streaming Data Pipelines" layer="deep">
+**Everyday Analogy:** Think of Python Core as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Essential numerical and algorithmic building block in Python Core workflows.
+Yield-based generators process multi-gigabyte ML datasets in O(1) auxiliary memory by evaluating one record or mini-batch at a time. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Yield-based generators process multi-gigabyte ML datasets in O(1) auxiliary memory by evaluating one record or mini-batch at a time. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Generators suspend stack frame execution on yield and resume lazily upon next().
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="python-generators-streaming.py">
 {`def batch_stream(records, size=2):
@@ -96,11 +112,11 @@ $$
 print(list(batch_stream(range(5), 2)))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Exhausting a generator once and passing it to a second epoch without recreating it yields empty epochs.
-- Materializing list(gen) defeats lazy streaming and spikes host RAM.
-- Swallowing StopIteration manually inside generator coroutines silently truncates pipelines.
+- **Watch out:** Exhausting a generator once and passing it to a second epoch without recreating it yields empty epochs.
+- **Keep in mind:** Materializing list(gen) defeats lazy streaming and spikes host RAM.
+- **Best practice:** Swallowing StopIteration manually inside generator coroutines silently truncates pipelines.
 
 ## Further Reading
 

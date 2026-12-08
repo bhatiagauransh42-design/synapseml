@@ -1,10 +1,13 @@
 ---
-title: "Context Engineering: Dynamic Few-Shot, Progressive Disclosure & Cache Hits"
+title: "Modern AI: Context Engineering: Dynamic Few-Shot, Progressive Disclosure & Cache Hits"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Just-in-time context loading pulls heavy schemas, skills, and file slices dynamically on demand—keeping static prefixes stable so provider prompt KV-caching cuts cost and latency up to 80%."
 why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Agentic AI"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Mutating tool lists dynamically mid-conversation breaks prefix cache reuse."
 ---
+## TL;DR
+
+- **Core Idea:** Just-in-time context loading pulls heavy schemas, skills, and file slices dynamically on demand—keeping static prefixes stable so provider prompt KV-caching cuts cost and latency up to 80%.
+- **Why It Helps You:** Key production engineering primitive for reliable Agentic AI pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Context Engineering: Dynamic Few-Shot, Progressive Disclosure & Cache Hits" layer="deep">
-Just-in-time context loading pulls heavy schemas, skills, and file slices dynamically on demand—keeping static prefixes stable so provider prompt KV-caching cuts cost and latency up to 80%. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Context Engineering: Dynamic Few-Shot, Progressive Disclosure & Cache Hits" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Agentic AI pipelines.
+Just-in-time context loading pulls heavy schemas, skills, and file slices dynamically on demand—keeping static prefixes stable so provider prompt KV-caching cuts cost and latency up to 80%. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Just-in-time context loading pulls heavy schemas, skills, and file slices dynamically on demand—keeping static prefixes stable so provider prompt KV-caching cuts cost and latency up to 80%. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Putting changing timestamps or user variables at token position 0 invalidates prompt caching on every request!
@@ -83,18 +99,18 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-context-engineering.py">
 {`prefix = 'System rules + static tool docs' # keep invariant for KV cache hits
 print('cacheable_prefix_len:', len(prefix))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Putting current timestamp or random request IDs at the very top of the system prompt busts KV-prefix caches 100% of the time.
-- Eagerly stuffing all 50 tool schemas and 200-line skill docs upfront bloats every turn unnecessarily.
-- Mutating tool lists dynamically mid-conversation breaks prefix cache reuse.
+- **Watch out:** Putting current timestamp or random request IDs at the very top of the system prompt busts KV-prefix caches 100% of the time.
+- **Keep in mind:** Eagerly stuffing all 50 tool schemas and 200-line skill docs upfront bloats every turn unnecessarily.
+- **Best practice:** Mutating tool lists dynamically mid-conversation breaks prefix cache reuse.
 
 ## Further Reading
 

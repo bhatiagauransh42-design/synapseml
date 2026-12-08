@@ -1,10 +1,13 @@
 ---
-title: "OpenAI Agents SDK & Google Agent Development Kit (ADK)"
+title: "Modern AI: OpenAI Agents SDK & Google Agent Development Kit (ADK)"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Modern vendor SDKs (OpenAI Agents SDK and Google ADK) converge on minimalist primitives: typed Agents, structured Tools/MCP, explicit Handoff transfers, Input/Output Guardrails, and OpenTelemetry tracing."
 why_it_matters: "Key production engineering primitive for reliable Agent Frameworks pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Agent Frameworks"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Omitting trace/span IDs across handoffs makes debugging multi-agent failures nearly impossible."
 ---
+## TL;DR
+
+- **Core Idea:** Modern vendor SDKs (OpenAI Agents SDK and Google ADK) converge on minimalist primitives: typed Agents, structured Tools/MCP, explicit Handoff transfers, Input/Output Guardrails, and OpenTelemetry tracing.
+- **Why It Helps You:** Key production engineering primitive for reliable Agent Frameworks pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="OpenAI Agents SDK & Google Agent Development Kit (ADK)" layer="deep">
-Modern vendor SDKs (OpenAI Agents SDK and Google ADK) converge on minimalist primitives: typed Agents, structured Tools/MCP, explicit Handoff transfers, Input/Output Guardrails, and OpenTelemetry tracing. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: OpenAI Agents SDK & Google Agent Development Kit (ADK)" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Agent Frameworks pipelines.
+Modern vendor SDKs (OpenAI Agents SDK and Google ADK) converge on minimalist primitives: typed Agents, structured Tools/MCP, explicit Handoff transfers, Input/Output Guardrails, and OpenTelemetry tracing. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Modern vendor SDKs (OpenAI Agents SDK and Google ADK) converge on minimalist primitives: typed Agents, structured Tools/MCP, explicit Handoff transfers, Input/Output Guardrails, and OpenTelemetry tracing. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Lightweight explicit handoffs and parallel guardrails make production latency and compliance far easier to audit.
@@ -83,18 +99,18 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-openai-sdk-google-adk.py">
 {`primitives = ['Agent', 'Tool', 'Handoff', 'Guardrail', 'Trace']
 print(len(primitives))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running sequential LLM guardrails serially on every chunk adds painful latency (run lightweight checks in parallel!).
-- Locking prompts blindly to vendor-specific undocumented quirks instead of standard schemas + OpenTelemetry traces.
-- Omitting trace/span IDs across handoffs makes debugging multi-agent failures nearly impossible.
+- **Watch out:** Running sequential LLM guardrails serially on every chunk adds painful latency (run lightweight checks in parallel!).
+- **Keep in mind:** Locking prompts blindly to vendor-specific undocumented quirks instead of standard schemas + OpenTelemetry traces.
+- **Best practice:** Omitting trace/span IDs across handoffs makes debugging multi-agent failures nearly impossible.
 
 ## Further Reading
 

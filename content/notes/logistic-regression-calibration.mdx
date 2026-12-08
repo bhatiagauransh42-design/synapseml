@@ -1,10 +1,13 @@
 ---
-title: "Logistic Regression, Log-Loss & Well-Calibrated Probabilities"
+title: "Learning from Data: Logistic Regression, Log-Loss & Well-Calibrated Probabilities"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "15 mins"
 crispSummary: "Logistic regression models log-odds linearly and minimizes convex binary cross-entropy, producing naturally well-calibrated probabilities."
 why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Classical ML"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Computing exp(z) directly on large positive/negative logits without log-sum-exp stabilization."
 ---
+## TL;DR
+
+- **Core Idea:** Logistic regression models log-odds linearly and minimizes convex binary cross-entropy, producing naturally well-calibrated probabilities.
+- **Why It Helps You:** Core algorithmic foundation within Classical ML spanning theory and production implementation.
+- **Time & Stage:** 15 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Logistic Regression, Log-Loss & Well-Calibrated Probabilities" layer="deep">
-Logistic regression models log-odds linearly and minimizes convex binary cross-entropy, producing naturally well-calibrated probabilities. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: Logistic Regression, Log-Loss & Well-Calibrated Probabilities" layer="deep">
+**Everyday Analogy:** Bayesian thinking works just like a detective updating a hunch as new clues arrive—never throwing away your prior context, just sharpening it with fresh evidence.
 
-Core algorithmic foundation within Classical ML spanning theory and production implementation.
+Logistic regression models log-odds linearly and minimizes convex binary cross-entropy, producing naturally well-calibrated probabilities. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Logistic regression models log-odds linearly and minimizes convex binary cross-entropy, producing naturally well-calibrated probabilities. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Even though decision boundaries are linear, feature crosses and spline expansions capture smooth nonlinearity.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="logistic-regression-calibration.py">
 {`import math
@@ -92,11 +108,11 @@ p = 1.0 / (1.0 + math.exp(-z))
 print('prob:', round(p, 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Leaving features completely unregularized on linearly separable data sends weights toward infinity.
-- Treating raw tree margin scores as calibrated probabilities without Platt or Isotonic scaling.
-- Computing exp(z) directly on large positive/negative logits without log-sum-exp stabilization.
+- **Watch out:** Leaving features completely unregularized on linearly separable data sends weights toward infinity.
+- **Keep in mind:** Treating raw tree margin scores as calibrated probabilities without Platt or Isotonic scaling.
+- **Best practice:** Computing exp(z) directly on large positive/negative logits without log-sum-exp stabilization.
 
 ## Further Reading
 

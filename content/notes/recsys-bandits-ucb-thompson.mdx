@@ -1,10 +1,13 @@
 ---
-title: "Contextual Bandits: Exploration-Exploitation, LinUCB & Thompson Sampling"
+title: "Production Craft: Contextual Bandits: Exploration-Exploitation, LinUCB & Thompson Sampling"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "20 mins"
 crispSummary: "Pure greedy exploitation freezes out new cold-start creators/items forever; Upper Confidence Bounds (UCB) add explicit uncertainty bonuses while Thompson Sampling draws actions proportional to posterior probability of being optimal."
 why_it_matters: "Key production engineering primitive for reliable RecSys pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["RecSys"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Allocating 20% completely uniform random exploration hurts user satisfaction cleanly avoided by UCB/Thompson."
 ---
+## TL;DR
+
+- **Core Idea:** Pure greedy exploitation freezes out new cold-start creators/items forever; Upper Confidence Bounds (UCB) add explicit uncertainty bonuses while Thompson Sampling draws actions proportional to posterior probability of being optimal.
+- **Why It Helps You:** Key production engineering primitive for reliable RecSys pipelines.
+- **Time & Stage:** 20 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Contextual Bandits: Exploration-Exploitation, LinUCB & Thompson Sampling" layer="deep">
-Pure greedy exploitation freezes out new cold-start creators/items forever; Upper Confidence Bounds (UCB) add explicit uncertainty bonuses while Thompson Sampling draws actions proportional to posterior probability of being optimal. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Production Craft: Contextual Bandits: Exploration-Exploitation, LinUCB & Thompson Sampling" layer="deep">
+**Everyday Analogy:** Think of RecSys as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Key production engineering primitive for reliable RecSys pipelines.
+Pure greedy exploitation freezes out new cold-start creators/items forever; Upper Confidence Bounds (UCB) add explicit uncertainty bonuses while Thompson Sampling draws actions proportional to posterior probability of being optimal. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Pure greedy exploitation freezes out new cold-start creators/items forever; Upper Confidence Bounds (UCB) add explicit uncertainty bonuses while Thompson Sampling draws actions proportional to posterior probability of being optimal. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Logging actual propensity probabilities p_t(a|x_t) during serving enables unbiased offline counterfactual IPS/Doubly-Robust policy evaluation later!
@@ -83,7 +99,7 @@ a_t = \arg\max_a \big(\hat{\mu}_a(x_t) + \alpha \sigma_a(x_t)\big)
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="recsys-bandits-ucb-thompson.py">
 {`import math
@@ -92,11 +108,11 @@ ucb = mean_r + math.sqrt(2 * math.log(total_t) / n_pulls)
 print('ucb_score:', round(ucb, 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running greedy exploit-only rankers starves cold-start items of clicks permanently (feedback loop bias).
-- Forgetting to log serving propensity scores makes future offline policy evaluation biased.
-- Allocating 20% completely uniform random exploration hurts user satisfaction cleanly avoided by UCB/Thompson.
+- **Watch out:** Running greedy exploit-only rankers starves cold-start items of clicks permanently (feedback loop bias).
+- **Keep in mind:** Forgetting to log serving propensity scores makes future offline policy evaluation biased.
+- **Best practice:** Allocating 20% completely uniform random exploration hurts user satisfaction cleanly avoided by UCB/Thompson.
 
 ## Further Reading
 

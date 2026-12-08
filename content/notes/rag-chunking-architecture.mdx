@@ -1,10 +1,13 @@
 ---
-title: "Retrieval-Augmented Generation (RAG): Chunking, Metadata & Context Budget"
+title: "Modern AI: Retrieval-Augmented Generation (RAG): Chunking, Metadata & Context Budget"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "15 mins"
 crispSummary: "RAG grounds generation on verified private/recent documents; effective chunking respects semantic headings and parent-child hierarchies rather than naive fixed character splits."
 why_it_matters: "Core production skill for building, optimizing, and evaluating RAG systems."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["RAG"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring document ACL permissions filters at retrieval time leaks private data across tenants."
 ---
+## TL;DR
+
+- **Core Idea:** RAG grounds generation on verified private/recent documents; effective chunking respects semantic headings and parent-child hierarchies rather than naive fixed character splits.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating RAG systems.
+- **Time & Stage:** 15 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Retrieval-Augmented Generation (RAG): Chunking, Metadata & Context Budget" layer="deep">
-RAG grounds generation on verified private/recent documents; effective chunking respects semantic headings and parent-child hierarchies rather than naive fixed character splits. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: Retrieval-Augmented Generation (RAG): Chunking, Metadata & Context Budget" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
 
-Core production skill for building, optimizing, and evaluating RAG systems.
+RAG grounds generation on verified private/recent documents; effective chunking respects semantic headings and parent-child hierarchies rather than naive fixed character splits. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: RAG grounds generation on verified private/recent documents; effective chunking respects semantic headings and parent-child hierarchies rather than naive fixed character splits. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Small child chunks give crisp embedding similarity while returning the enclosing parent section preserves surrounding context.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="rag-chunking-architecture.py">
 {`text = 'Paragraph one. ' * 20
@@ -91,11 +107,11 @@ chunks = [text[i:i+80] for i in range(0, len(text), 64)]
 print('overlapping_chunks:', len(chunks))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Splitting mid-table or mid-code-block destroys structural semantics.
-- Stuffing 25 raw chunks blindly triggers 'lost in the middle' attention degradation and hallucinated citations.
-- Ignoring document ACL permissions filters at retrieval time leaks private data across tenants.
+- **Watch out:** Splitting mid-table or mid-code-block destroys structural semantics.
+- **Keep in mind:** Stuffing 25 raw chunks blindly triggers 'lost in the middle' attention degradation and hallucinated citations.
+- **Best practice:** Ignoring document ACL permissions filters at retrieval time leaks private data across tenants.
 
 ## Further Reading
 

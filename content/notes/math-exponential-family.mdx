@@ -1,10 +1,13 @@
 ---
-title: "Gaussian Geometry & Exponential Family Distributions"
+title: "Building Blocks: Gaussian Geometry & Exponential Family Distributions"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Bernoulli, Gaussian, Poisson, and Categorical distributions belong to the exponential family, explaining why GLMs share canonical link functions and sufficient statistics."
 why_it_matters: "Essential numerical and algorithmic building block in Probability workflows."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Probability"]
 prerequisites: ["Linear Algebra Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Miscalculating precision matrix Lambda = Sigma^-1 parameters vs covariance Sigma."
 ---
+## TL;DR
+
+- **Core Idea:** Bernoulli, Gaussian, Poisson, and Categorical distributions belong to the exponential family, explaining why GLMs share canonical link functions and sufficient statistics.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Probability workflows.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Gaussian Geometry & Exponential Family Distributions" layer="deep">
-Bernoulli, Gaussian, Poisson, and Categorical distributions belong to the exponential family, explaining why GLMs share canonical link functions and sufficient statistics. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Gaussian Geometry & Exponential Family Distributions" layer="deep">
+**Everyday Analogy:** Bayesian thinking works just like a detective updating a hunch as new clues arrive—never throwing away your prior context, just sharpening it with fresh evidence.
 
-Essential numerical and algorithmic building block in Probability workflows.
+Bernoulli, Gaussian, Poisson, and Categorical distributions belong to the exponential family, explaining why GLMs share canonical link functions and sufficient statistics. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Bernoulli, Gaussian, Poisson, and Categorical distributions belong to the exponential family, explaining why GLMs share canonical link functions and sufficient statistics. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 The derivative of log-partition A(eta) yields the mean E[T(x)], and A''(eta) yields variance.
@@ -83,7 +99,7 @@ p(x \mid \eta) = h(x) \exp(\eta^\top T(x) - A(\eta))
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="math-exponential-family.py">
 {`import math
@@ -93,11 +109,11 @@ prob = 1.0 / (1.0 + math.exp(-eta))
 print('mean:', round(prob, 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Applying diagonal covariance Gaussians carelessly when features exhibit strong diagonal correlations.
-- Forgetting high-dimensional Gaussians concentrate probability mass on a thin spherical shell of radius sqrt(d), not near the origin.
-- Miscalculating precision matrix Lambda = Sigma^-1 parameters vs covariance Sigma.
+- **Watch out:** Applying diagonal covariance Gaussians carelessly when features exhibit strong diagonal correlations.
+- **Keep in mind:** Forgetting high-dimensional Gaussians concentrate probability mass on a thin spherical shell of radius sqrt(d), not near the origin.
+- **Best practice:** Miscalculating precision matrix Lambda = Sigma^-1 parameters vs covariance Sigma.
 
 ## Further Reading
 

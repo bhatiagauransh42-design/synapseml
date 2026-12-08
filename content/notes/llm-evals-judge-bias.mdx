@@ -1,10 +1,13 @@
 ---
-title: "LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases"
+title: "Production Craft: LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "20 mins"
 crispSummary: "Production AI relies on automated evaluation harnesses combining deterministic assertions (regex/SQL/code tests), golden regression datasets, and calibrated LLM judges."
 why_it_matters: "Core production skill for building, optimizing, and evaluating Evals systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["Evals"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using the exact same model family as both generator and unchecked sole judge (self-preference bias)."
 ---
+## TL;DR
+
+- **Core Idea:** Production AI relies on automated evaluation harnesses combining deterministic assertions (regex/SQL/code tests), golden regression datasets, and calibrated LLM judges.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating Evals systems.
+- **Time & Stage:** 20 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases" layer="deep">
-Production AI relies on automated evaluation harnesses combining deterministic assertions (regex/SQL/code tests), golden regression datasets, and calibrated LLM judges. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Production Craft: LLM Evaluation Harnesses & Mitigating LLM-as-a-Judge Biases" layer="deep">
+**Everyday Analogy:** Think of Evals as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating Evals systems.
+Production AI relies on automated evaluation harnesses combining deterministic assertions (regex/SQL/code tests), golden regression datasets, and calibrated LLM judges. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Production AI relies on automated evaluation harnesses combining deterministic assertions (regex/SQL/code tests), golden regression datasets, and calibrated LLM judges. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Swapping A/B order and pinning integer rubrics eliminates position bias and verbosity bias in pairwise judge comparisons.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="llm-evals-judge-bias.py">
 {`# Position bias check: only count win if consistent under (A, B) and swapped (B, A)
@@ -91,11 +107,11 @@ win_ab, win_ba_flip = True, True
 print('consistent_win:', win_ab and win_ba_flip)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Deploying LLM judges without auditing against human expert agreement (Cohen's kappa).
-- Letting judges see verbose fluff and reward longer answers unfairly over concise correct answers.
-- Using the exact same model family as both generator and unchecked sole judge (self-preference bias).
+- **Watch out:** Deploying LLM judges without auditing against human expert agreement (Cohen's kappa).
+- **Keep in mind:** Letting judges see verbose fluff and reward longer answers unfairly over concise correct answers.
+- **Best practice:** Using the exact same model family as both generator and unchecked sole judge (self-preference bias).
 
 ## Further Reading
 

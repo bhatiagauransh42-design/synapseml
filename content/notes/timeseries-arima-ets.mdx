@@ -1,10 +1,13 @@
 ---
-title: "Classical Time Series: Stationarity, ETS, ARIMA & Seasonal Decomposition"
+title: "Learning from Data: Classical Time Series: Stationarity, ETS, ARIMA & Seasonal Decomposition"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "15 mins"
 crispSummary: "Classical forecasting separates level, trend, and seasonality (STL/ETS) and uses differencing + AR/MA lags in ARIMA once unit-root non-stationarity is removed."
 why_it_matters: "Key production engineering primitive for reliable Time Series pipelines."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Time Series"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring holiday calendar effects (Easter/Diwali) shifting year-over-year dates cleanly."
 ---
+## TL;DR
+
+- **Core Idea:** Classical forecasting separates level, trend, and seasonality (STL/ETS) and uses differencing + AR/MA lags in ARIMA once unit-root non-stationarity is removed.
+- **Why It Helps You:** Key production engineering primitive for reliable Time Series pipelines.
+- **Time & Stage:** 15 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Classical Time Series: Stationarity, ETS, ARIMA & Seasonal Decomposition" layer="deep">
-Classical forecasting separates level, trend, and seasonality (STL/ETS) and uses differencing + AR/MA lags in ARIMA once unit-root non-stationarity is removed. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Learning from Data: Classical Time Series: Stationarity, ETS, ARIMA & Seasonal Decomposition" layer="deep">
+**Everyday Analogy:** Think of Time Series as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Key production engineering primitive for reliable Time Series pipelines.
+Classical forecasting separates level, trend, and seasonality (STL/ETS) and uses differencing + AR/MA lags in ARIMA once unit-root non-stationarity is removed. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Classical forecasting separates level, trend, and seasonality (STL/ETS) and uses differencing + AR/MA lags in ARIMA once unit-root non-stationarity is removed. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Differencing y_t - y_&#123;t-1&#125; stabilizes trending means, while log transforms stabilize variance proportional to level.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="timeseries-arima-ets.py">
 {`y = [10, 12, 15, 19]
@@ -91,11 +107,11 @@ diff1 = [y[i] - y[i-1] for i in range(1, len(y))]
 print('diff1:', diff1)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Fitting plain ARIMA to untransformed series with strong multiplicative seasonality/trends fails badly.
-- Confusing autocorrelation (ACF, shows MA truncation) with partial autocorrelation (PACF, shows AR order).
-- Ignoring holiday calendar effects (Easter/Diwali) shifting year-over-year dates cleanly.
+- **Watch out:** Fitting plain ARIMA to untransformed series with strong multiplicative seasonality/trends fails badly.
+- **Keep in mind:** Confusing autocorrelation (ACF, shows MA truncation) with partial autocorrelation (PACF, shows AR order).
+- **Best practice:** Ignoring holiday calendar effects (Easter/Diwali) shifting year-over-year dates cleanly.
 
 ## Further Reading
 

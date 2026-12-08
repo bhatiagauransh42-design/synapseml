@@ -1,0 +1,127 @@
+---
+title: "Production Craft: Time-Travel Proofing: Building Honest Backtests Without Lookahead Bias"
+module: "mastery-quant"
+katanaPart: "engraving"
+estimatedTime: "25 mins"
+crispSummary: "Reliable backtests strictly align decision timestamps with strictly prior data and evaluate risk-adjusted return via the Sharpe ratio."
+why_it_matters: "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+difficulty: "intermediate"
+estimated_time: "25 min"
+last_updated: "2026-12-08"
+modules: ["ml-system-design","mathematics"]
+topics: ["Algorithmic Trading","Quant & Competitive Mastery"]
+prerequisites: ["Probability & Stats","Python Foundations"]
+tags: ["note","mastery-quant","engraving","algorithmic-trading"]
+pointsToRemember:
+  - "Avoid: Computing normalization mean/std over the entire dataset instead of a rolling causal window"
+  - "Avoid: Ignoring survivorship bias (testing only on coins or stocks that survived until today)"
+  - "Avoid: Omitting transaction fees and slippage on high-turnover signals"
+questions:
+  - id: "quant-backtesting-sharpe-q1"
+    type: "mcq"
+    prompt: "Why must a trading signal computed at the close of day t only earn the return from day t to t+1?"
+    options:
+      - "Because acting on day t's close before day t ends is lookahead bias"
+      - "Because Sharpe ratio requires negative returns"
+      - "To double transaction costs artificially"
+      - "Because Python lists are 1-indexed"
+    correctIndex: 0
+    explanation: "Using future prices at the time of decision invalidates live performance expectations."
+  - id: "quant-backtesting-sharpe-q2"
+    type: "mcq"
+    prompt: "Which common engineering pitfall should you guard against when applying Algorithmic Trading (Time-Travel Proofing)?"
+    options:
+      - "Computing normalization mean/std over the entire dataset instead of a rolling causal window"
+      - "Adding unit tests for shapes and boundary conditions"
+      - "Using deterministic random seeds in validation"
+      - "Logging validation metrics alongside runtime latency"
+    correctIndex: 0
+    explanation: "Pitfall warning: Computing normalization mean/std over the entire dataset instead of a rolling causal window"
+  - id: "quant-backtesting-sharpe-q3"
+    type: "mcq"
+    prompt: "Why does Time-Travel Proofing matter across ml-system-design workflows?"
+    options:
+      - "It replaces the need for held-out validation splits"
+      - "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+      - "It guarantees zero generalization gap on all distributions"
+      - "It removes all hyperparameter choices"
+    correctIndex: 1
+    explanation: "Core quantitative and algorithmic tool for Algorithmic Trading production systems."
+  - id: "quant-backtesting-sharpe-q4"
+    type: "mcq"
+    prompt: "Which failure mode represents a subtle implementation mistake in Algorithmic Trading?"
+    options:
+      - "Inspecting edge cases on small synthetic fixtures"
+      - "Validating schema and tensor shapes upfront"
+      - "Ignoring survivorship bias (testing only on coins or stocks that survived until today)"
+      - "Checking upstream prerequisites like Probability & Stats"
+    correctIndex: 2
+    explanation: "Always avoid: Ignoring survivorship bias (testing only on coins or stocks that survived until today)"
+  - id: "quant-backtesting-sharpe-q5"
+    type: "mcq"
+    prompt: "What summarizes the third key caution highlighted for Time-Travel Proofing?"
+    options:
+      - "Always run unsupervised clustering before tokenization"
+      - "Disable gradient clipping on unstable losses"
+      - "Never standardize features of differing units"
+      - "Omitting transaction fees and slippage on high-turnover signals"
+    correctIndex: 3
+    explanation: "Key safeguard: Omitting transaction fees and slippage on high-turnover signals"
+---
+## TL;DR
+
+- **Core Idea:** Reliable backtests strictly align decision timestamps with strictly prior data and evaluate risk-adjusted return via the Sharpe ratio.
+- **Why It Helps You:** Core quantitative and algorithmic tool for Algorithmic Trading production systems.
+- **Time & Stage:** 25 mins · Module: **mastery-quant** (Katana: **engraving**)
+
+## Concept & Intuition
+
+<TheoryBlock title="Production Craft: Time-Travel Proofing: Building Honest Backtests Without Lookahead Bias" layer="deep">
+**Everyday Analogy:** Think of Algorithmic Trading as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
+
+Backtesting with future close prices is like grading yourself on tomorrow's exam with tonight's answer key—shift signals by at least one bar so you only act on what was actually known. Reliable backtests strictly align decision timestamps with strictly prior data and evaluate risk-adjusted return via the Sharpe ratio.
+</TheoryBlock>
+
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Reliable backtests strictly align decision timestamps with strictly prior data and evaluate risk-adjusted return via the Sharpe ratio. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
+
+<DefinitionBox title="Key Relationship & Invariants" variant="theorem">
+R_p is strategy return per bar, R_f is the risk-free rate, sigma_p is return volatility (standard deviation), and N is trading periods per year (e.g. 252 for daily stocks).
+
+$$
+\text{Sharpe} = \frac{\mathbb{E}[R_p - R_f]}{\sigma_p} \sqrt{N}
+$$
+</DefinitionBox>
+
+## Try It in Python
+
+<CodeTerminal language="python" title="quant-backtesting-sharpe.py">
+{`# Leak-free signal shift & annualized Sharpe ratio
+import math
+
+closes = [100.0, 101.0, 100.5, 102.0, 103.5, 103.0]
+returns = [(closes[i] - closes[i - 1]) / closes[i - 1] for i in range(1, len(closes))]
+# Decision at bar t-1 applies to return from t-1 -> t (never peek at returns[t]!)
+positions = [1, 1, -1, 1, 1]
+strat_rets = [p * r for p, r in zip(positions, returns)]
+mean_r = sum(strat_rets) / len(strat_rets)
+std_r = math.sqrt(sum((r - mean_r) ** 2 for r in strat_rets) / (len(strat_rets) - 1))
+sharpe = (mean_r / std_r) * math.sqrt(252)
+print(f"Annualized Sharpe: {sharpe:.2f}")`}
+</CodeTerminal>
+
+## Common Mistakes to Watch For
+
+- **Watch out:** Computing normalization mean/std over the entire dataset instead of a rolling causal window
+- **Keep in mind:** Ignoring survivorship bias (testing only on coins or stocks that survived until today)
+- **Best practice:** Omitting transaction fees and slippage on high-turnover signals
+
+## Further Reading
+
+- [Algorithmic Trading Reference](https://en.wikipedia.org/wiki/Sharpe_ratio)

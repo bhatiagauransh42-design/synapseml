@@ -1,10 +1,13 @@
 ---
-title: "Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods"
+title: "Building Blocks: Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "25 mins"
 crispSummary: "Real detector physics models must propagate systematic calibration uncertainties cleanly using parameterized nuisance parameters (nu) and uncertainty-aware / pivoted classifiers."
 why_it_matters: "High-impact Physics-ML practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Physics-ML"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring asymmetric +/- 1-sigma systematic interpolation templates in fits."
 ---
+## TL;DR
+
+- **Core Idea:** Real detector physics models must propagate systematic calibration uncertainties cleanly using parameterized nuisance parameters (nu) and uncertainty-aware / pivoted classifiers.
+- **Why It Helps You:** High-impact Physics-ML practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods" layer="deep">
-Real detector physics models must propagate systematic calibration uncertainties cleanly using parameterized nuisance parameters (nu) and uncertainty-aware / pivoted classifiers. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Building Blocks: Systematic Uncertainties, Nuisance Parameters & Profile Likelihoods" layer="deep">
+**Everyday Analogy:** Think of Physics-ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Physics-ML practice tested in production engineering and technical interviews.
+Real detector physics models must propagate systematic calibration uncertainties cleanly using parameterized nuisance parameters (nu) and uncertainty-aware / pivoted classifiers. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Real detector physics models must propagate systematic calibration uncertainties cleanly using parameterized nuisance parameters (nu) and uncertainty-aware / pivoted classifiers. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Training pivoted adversaries or parameter-conditioned networks prevents models from cheating via poorly calibrated systematic features.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="hep-unfolding-systematics.py">
 {`print('Profile likelihood ratios profile over nuisance uncertainties nu conservatively')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Treating statistical Monte Carlo error alone as total uncertainty while omitting large systematic shifts.
-- Tuning decision cuts strictly on central nominal MC samples where jet energy scale shifts spike false signals.
-- Ignoring asymmetric +/- 1-sigma systematic interpolation templates in fits.
+- **Watch out:** Treating statistical Monte Carlo error alone as total uncertainty while omitting large systematic shifts.
+- **Keep in mind:** Tuning decision cuts strictly on central nominal MC samples where jet energy scale shifts spike false signals.
+- **Best practice:** Ignoring asymmetric +/- 1-sigma systematic interpolation templates in fits.
 
 ## Further Reading
 

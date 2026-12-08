@@ -1,10 +1,13 @@
 ---
-title: "Fisher Information, Natural Gradients & Cramér-Rao Bound"
+title: "Building Blocks: Fisher Information, Natural Gradients & Cramér-Rao Bound"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "25 mins"
 crispSummary: "The Fisher Information Matrix measures expected curvature of log-likelihood under distribution perturbations, bounding minimum unbiased estimator variance."
 why_it_matters: "Essential numerical and algorithmic building block in Statistics workflows."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Statistics"]
 prerequisites: ["Linear Algebra Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Applying standard Euclidean learning rates across wildly varying parameter scales."
 ---
+## TL;DR
+
+- **Core Idea:** The Fisher Information Matrix measures expected curvature of log-likelihood under distribution perturbations, bounding minimum unbiased estimator variance.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Statistics workflows.
+- **Time & Stage:** 25 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Fisher Information, Natural Gradients & Cramér-Rao Bound" layer="deep">
-The Fisher Information Matrix measures expected curvature of log-likelihood under distribution perturbations, bounding minimum unbiased estimator variance. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Fisher Information, Natural Gradients & Cramér-Rao Bound" layer="deep">
+**Everyday Analogy:** Imagine walking down a foggy hillside at dusk: you cannot see the whole valley, so you feel the slope under your boots and take measured steps downhill toward the lowest point.
 
-Essential numerical and algorithmic building block in Statistics workflows.
+The Fisher Information Matrix measures expected curvature of log-likelihood under distribution perturbations, bounding minimum unbiased estimator variance. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: The Fisher Information Matrix measures expected curvature of log-likelihood under distribution perturbations, bounding minimum unbiased estimator variance. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Natural gradient descent preconditioners (K-FAC, TRPO) step in KL-divergence geometry via F^&#123;-1&#125; g.
@@ -83,7 +99,7 @@ F(\theta) = \mathbb{E}_{p_\theta}[\nabla \log p_\theta(x)\, \nabla \log p_\theta
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="math-fisher-information.py">
 {`# Bernoulli Fisher information F(p) = 1 / (p * (1 - p))
@@ -91,11 +107,11 @@ p = 0.5
 print('fisher_p_0.5:', 1.0 / (p * (1.0 - p)))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Confusing Empirical Fisher (using empirical sample labels) with true Fisher expectation over model output y ~ p_theta.
-- Inverting exact dense Fisher matrices for large networks instead of diagonal or Kronecker K-FAC approximations.
-- Applying standard Euclidean learning rates across wildly varying parameter scales.
+- **Watch out:** Confusing Empirical Fisher (using empirical sample labels) with true Fisher expectation over model output y ~ p_theta.
+- **Keep in mind:** Inverting exact dense Fisher matrices for large networks instead of diagonal or Kronecker K-FAC approximations.
+- **Best practice:** Applying standard Euclidean learning rates across wildly varying parameter scales.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "PyTorch Tensor Storage, Strides, Contiguity & Zero-Copy Views"
+title: "Building Blocks: PyTorch Tensor Storage, Strides, Contiguity & Zero-Copy Views"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "A PyTorch Tensor separates its contiguous 1D Storage buffer from metadata (shape, stride, storage_offset), enabling zero-cost view(), permute(), and expand()."
 why_it_matters: "Core production skill for building, optimizing, and evaluating PyTorch systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["PyTorch"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Allocating fresh tensors on GPU in inner training loops instead of reusing in-place buffers."
 ---
+## TL;DR
+
+- **Core Idea:** A PyTorch Tensor separates its contiguous 1D Storage buffer from metadata (shape, stride, storage_offset), enabling zero-cost view(), permute(), and expand().
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating PyTorch systems.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="PyTorch Tensor Storage, Strides, Contiguity & Zero-Copy Views" layer="deep">
-A PyTorch Tensor separates its contiguous 1D Storage buffer from metadata (shape, stride, storage_offset), enabling zero-cost view(), permute(), and expand(). Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Building Blocks: PyTorch Tensor Storage, Strides, Contiguity & Zero-Copy Views" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
 
-Core production skill for building, optimizing, and evaluating PyTorch systems.
+A PyTorch Tensor separates its contiguous 1D Storage buffer from metadata (shape, stride, storage_offset), enabling zero-cost view(), permute(), and expand(). Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: A PyTorch Tensor separates its contiguous 1D Storage buffer from metadata (shape, stride, storage_offset), enabling zero-cost view(), permute(), and expand(). You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Calling .view() requires matching striding contiguity, while .reshape() automatically copies only if strides are non-contiguous.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="fw-pytorch-strides-views.py">
 {`import torch
@@ -91,11 +107,11 @@ x = torch.arange(6).view(2, 3)
 print('t_contiguous:', x.t().is_contiguous())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Calling .view() directly after .transpose() raises RuntimeError unless preceded by .contiguous() or replaced with .reshape().
-- Mutating an .expand()-ed tensor broadcasts writes across zero-stride alias dimensions silently.
-- Allocating fresh tensors on GPU in inner training loops instead of reusing in-place buffers.
+- **Watch out:** Calling .view() directly after .transpose() raises RuntimeError unless preceded by .contiguous() or replaced with .reshape().
+- **Keep in mind:** Mutating an .expand()-ed tensor broadcasts writes across zero-stride alias dimensions silently.
+- **Best practice:** Allocating fresh tensors on GPU in inner training loops instead of reusing in-place buffers.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Multi-Agent Patterns: Supervisor, Handoff, Swarm & Consensus Topologies"
+title: "Modern AI: Multi-Agent Patterns: Supervisor, Handoff, Swarm & Consensus Topologies"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Splitting bloated 30-tool monolith agents into focused specialists (e.g., Researcher, Coder, Verifier) isolates context windows and lets cheaper models run sub-tasks—using Supervisor routing or Peer handoffs."
 why_it_matters: "Key production engineering primitive for reliable Multi-Agent Systems pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Multi-Agent Systems"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Chaining 5 redundant agent hops where a single model call takes 1/5th the latency."
 ---
+## TL;DR
+
+- **Core Idea:** Splitting bloated 30-tool monolith agents into focused specialists (e.g., Researcher, Coder, Verifier) isolates context windows and lets cheaper models run sub-tasks—using Supervisor routing or Peer handoffs.
+- **Why It Helps You:** Key production engineering primitive for reliable Multi-Agent Systems pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Multi-Agent Patterns: Supervisor, Handoff, Swarm & Consensus Topologies" layer="deep">
-Splitting bloated 30-tool monolith agents into focused specialists (e.g., Researcher, Coder, Verifier) isolates context windows and lets cheaper models run sub-tasks—using Supervisor routing or Peer handoffs. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Multi-Agent Patterns: Supervisor, Handoff, Swarm & Consensus Topologies" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Multi-Agent Systems pipelines.
+Splitting bloated 30-tool monolith agents into focused specialists (e.g., Researcher, Coder, Verifier) isolates context windows and lets cheaper models run sub-tasks—using Supervisor routing or Peer handoffs. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Splitting bloated 30-tool monolith agents into focused specialists (e.g., Researcher, Coder, Verifier) isolates context windows and lets cheaper models run sub-tasks—using Supervisor routing or Peer handoffs. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Use subagents primarily when context isolation or specialized tool boundaries truly help—not merely for org-chart roleplay.
@@ -83,18 +99,18 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-multi-agent-topologies.py">
 {`workers = {'researcher': 'read-only', 'coder': 'write', 'verifier': 'tests'}
 print('roles:', list(workers.keys()))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Spawn-explosion: nesting recursive subagents without clear termination contracts or shared state schema.
-- Passing lossy paraphrased summaries instead of raw file paths/IDs across handoffs drops critical facts.
-- Chaining 5 redundant agent hops where a single model call takes 1/5th the latency.
+- **Watch out:** Spawn-explosion: nesting recursive subagents without clear termination contracts or shared state schema.
+- **Keep in mind:** Passing lossy paraphrased summaries instead of raw file paths/IDs across handoffs drops critical facts.
+- **Best practice:** Chaining 5 redundant agent hops where a single model call takes 1/5th the latency.
 
 ## Further Reading
 

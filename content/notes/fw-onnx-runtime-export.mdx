@@ -1,10 +1,13 @@
 ---
-title: "ONNX Graph Export, Graph Optimizations & Cross-Platform Serving"
+title: "Production Craft: ONNX Graph Export, Graph Optimizations & Cross-Platform Serving"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "20 mins"
 crispSummary: "ONNX decouples training frameworks from inference deployment, exporting static/symbolic computation graphs into optimized C++ runtimes (ONNX Runtime / TensorRT / DirectML)."
 why_it_matters: "Core production skill for building, optimizing, and evaluating ONNX systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["ONNX"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using unsupported Python control flow or data-dependent indexing during torch.onnx.export."
 ---
+## TL;DR
+
+- **Core Idea:** ONNX decouples training frameworks from inference deployment, exporting static/symbolic computation graphs into optimized C++ runtimes (ONNX Runtime / TensorRT / DirectML).
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating ONNX systems.
+- **Time & Stage:** 20 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="ONNX Graph Export, Graph Optimizations & Cross-Platform Serving" layer="deep">
-ONNX decouples training frameworks from inference deployment, exporting static/symbolic computation graphs into optimized C++ runtimes (ONNX Runtime / TensorRT / DirectML). Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Production Craft: ONNX Graph Export, Graph Optimizations & Cross-Platform Serving" layer="deep">
+**Everyday Analogy:** Think of ONNX as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core production skill for building, optimizing, and evaluating ONNX systems.
+ONNX decouples training frameworks from inference deployment, exporting static/symbolic computation graphs into optimized C++ runtimes (ONNX Runtime / TensorRT / DirectML). Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: ONNX decouples training frameworks from inference deployment, exporting static/symbolic computation graphs into optimized C++ runtimes (ONNX Runtime / TensorRT / DirectML). You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Constant folding, Conv-BN fusion, and dynamic/static INT8 quantization run ahead-of-time cleanly on ONNX graphs.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="fw-onnx-runtime-export.py">
 {`print('Specify dynamic_axes for batch_size & seq_len when exporting ONNX graphs')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Forgetting dynamic_axes locks exported ONNX batch size and sequence length permanently to trace shapes.
-- Skipping numerical parity assertions np.allclose(torch_out, ort_out, atol=1e-4) after export.
-- Using unsupported Python control flow or data-dependent indexing during torch.onnx.export.
+- **Watch out:** Forgetting dynamic_axes locks exported ONNX batch size and sequence length permanently to trace shapes.
+- **Keep in mind:** Skipping numerical parity assertions np.allclose(torch_out, ort_out, atol=1e-4) after export.
+- **Best practice:** Using unsupported Python control flow or data-dependent indexing during torch.onnx.export.
 
 ## Further Reading
 

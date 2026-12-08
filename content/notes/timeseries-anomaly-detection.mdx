@@ -1,10 +1,13 @@
 ---
-title: "Time-Series & Industrial Anomaly Detection: Residuals, STL & Isolation Forest"
+title: "Learning from Data: Time-Series & Industrial Anomaly Detection: Residuals, STL & Isolation Forest"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "20 mins"
 crispSummary: "Anomaly detection separates true distributional shifts from normal daily/weekly seasonality using deseasonalized forecasting residuals, robust MAD z-scores, and multivariate Isolation Forests."
 why_it_matters: "Key production engineering primitive for reliable Time Series pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Time Series"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Neglecting daily cyclical baselines (traffic 3 AM vs 3 PM produces false midnight alerts)."
 ---
+## TL;DR
+
+- **Core Idea:** Anomaly detection separates true distributional shifts from normal daily/weekly seasonality using deseasonalized forecasting residuals, robust MAD z-scores, and multivariate Isolation Forests.
+- **Why It Helps You:** Key production engineering primitive for reliable Time Series pipelines.
+- **Time & Stage:** 20 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Time-Series & Industrial Anomaly Detection: Residuals, STL & Isolation Forest" layer="deep">
-Anomaly detection separates true distributional shifts from normal daily/weekly seasonality using deseasonalized forecasting residuals, robust MAD z-scores, and multivariate Isolation Forests. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Learning from Data: Time-Series & Industrial Anomaly Detection: Residuals, STL & Isolation Forest" layer="deep">
+**Everyday Analogy:** Decision trees play twenty questions with your data, while boosting is a team of specialists where each new tree focuses specifically on fixing the mistakes the previous ones missed.
 
-Key production engineering primitive for reliable Time Series pipelines.
+Anomaly detection separates true distributional shifts from normal daily/weekly seasonality using deseasonalized forecasting residuals, robust MAD z-scores, and multivariate Isolation Forests. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Anomaly detection separates true distributional shifts from normal daily/weekly seasonality using deseasonalized forecasting residuals, robust MAD z-scores, and multivariate Isolation Forests. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Using median and Median Absolute Deviation prevents past spikes from inflating variance thresholds and blinding future alerts.
@@ -83,7 +99,7 @@ z_{\text{robust}} = \frac{0.6745\,(x - \operatorname{median}(x))}{\operatorname{
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="timeseries-anomaly-detection.py">
 {`import numpy as np
@@ -92,11 +108,11 @@ med = np.median(x); mad = np.median(np.abs(x - med))
 print('med:', med, 'mad:', mad)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Triggering raw mean ± 3*std thresholds where one massive outlier spikes std and masks moderate outages afterwards.
-- Evaluating point-wise F1 carelessly without considering event-window alert delays (point-adjust bias).
-- Neglecting daily cyclical baselines (traffic 3 AM vs 3 PM produces false midnight alerts).
+- **Watch out:** Triggering raw mean ± 3*std thresholds where one massive outlier spikes std and masks moderate outages afterwards.
+- **Keep in mind:** Evaluating point-wise F1 carelessly without considering event-window alert delays (point-adjust bias).
+- **Best practice:** Neglecting daily cyclical baselines (traffic 3 AM vs 3 PM produces false midnight alerts).
 
 ## Further Reading
 

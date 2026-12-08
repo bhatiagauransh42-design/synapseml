@@ -1,10 +1,13 @@
 ---
-title: "Hessians, Second-Order Curvature & Condition Number Bounds"
+title: "Building Blocks: Hessians, Second-Order Curvature & Condition Number Bounds"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "The Hessian H = grad^2 L(theta) measures local loss curvature; its condition number kappa = lambda_max / lambda_min dictates why vanilla SGD zig-zags in narrow ravines."
 why_it_matters: "Essential numerical and algorithmic building block in Optimization workflows."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Optimization"]
 prerequisites: ["Linear Algebra Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Assuming saddle points in high-dimensional deep nets are rare (saddles vastly outnumber true local minima)."
 ---
+## TL;DR
+
+- **Core Idea:** The Hessian H = grad^2 L(theta) measures local loss curvature; its condition number kappa = lambda_max / lambda_min dictates why vanilla SGD zig-zags in narrow ravines.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Optimization workflows.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Hessians, Second-Order Curvature & Condition Number Bounds" layer="deep">
-The Hessian H = grad^2 L(theta) measures local loss curvature; its condition number kappa = lambda_max / lambda_min dictates why vanilla SGD zig-zags in narrow ravines. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Hessians, Second-Order Curvature & Condition Number Bounds" layer="deep">
+**Everyday Analogy:** Imagine walking down a foggy hillside at dusk: you cannot see the whole valley, so you feel the slope under your boots and take measured steps downhill toward the lowest point.
 
-Essential numerical and algorithmic building block in Optimization workflows.
+The Hessian H = grad^2 L(theta) measures local loss curvature; its condition number kappa = lambda_max / lambda_min dictates why vanilla SGD zig-zags in narrow ravines. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: The Hessian H = grad^2 L(theta) measures local loss curvature; its condition number kappa = lambda_max / lambda_min dictates why vanilla SGD zig-zags in narrow ravines. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 High condition numbers force tiny step sizes for stability along stiff directions while progressing glacially along flat valleys.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="math-hessians-condition-number.py">
 {`import numpy as np
@@ -91,11 +107,11 @@ H = np.diag([100.0, 1.0])
 print('condition_number:', H.max() / H.min())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Setting learning rate eta &gt;= 2/lambda_max causes immediate exponential divergence along the sharpest axis.
-- Computing full O(n^2) Hessians explicitly instead of Hessian-vector products via double backprop.
-- Assuming saddle points in high-dimensional deep nets are rare (saddles vastly outnumber true local minima).
+- **Watch out:** Setting learning rate eta &gt;= 2/lambda_max causes immediate exponential divergence along the sharpest axis.
+- **Keep in mind:** Computing full O(n^2) Hessians explicitly instead of Hessian-vector products via double backprop.
+- **Best practice:** Assuming saddle points in high-dimensional deep nets are rare (saddles vastly outnumber true local minima).
 
 ## Further Reading
 

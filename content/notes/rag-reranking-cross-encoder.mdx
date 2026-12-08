@@ -1,10 +1,13 @@
 ---
-title: "Two-Stage Reranking: Bi-Encoder Recall + Cross-Encoder / ColBERT Precision"
+title: "Modern AI: Two-Stage Reranking: Bi-Encoder Recall + Cross-Encoder / ColBERT Precision"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Bi-encoders retrieve top-100 candidates quickly in isolation, whereas a cross-encoder jointly attends across query + document tokens over the top-20 to maximize precision before LLM generation."
 why_it_matters: "Core production skill for building, optimizing, and evaluating RAG systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["RAG"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring P99 latency budget when cascading multi-stage rerankers."
 ---
+## TL;DR
+
+- **Core Idea:** Bi-encoders retrieve top-100 candidates quickly in isolation, whereas a cross-encoder jointly attends across query + document tokens over the top-20 to maximize precision before LLM generation.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating RAG systems.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Two-Stage Reranking: Bi-Encoder Recall + Cross-Encoder / ColBERT Precision" layer="deep">
-Bi-encoders retrieve top-100 candidates quickly in isolation, whereas a cross-encoder jointly attends across query + document tokens over the top-20 to maximize precision before LLM generation. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: Two-Stage Reranking: Bi-Encoder Recall + Cross-Encoder / ColBERT Precision" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
 
-Core production skill for building, optimizing, and evaluating RAG systems.
+Bi-encoders retrieve top-100 candidates quickly in isolation, whereas a cross-encoder jointly attends across query + document tokens over the top-20 to maximize precision before LLM generation. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Bi-encoders retrieve top-100 candidates quickly in isolation, whereas a cross-encoder jointly attends across query + document tokens over the top-20 to maximize precision before LLM generation. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 ColBERT late interaction hits a sweet spot by precomputing token-level vectors offline and scoring MaxSim quickly online.
@@ -83,18 +99,18 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="rag-reranking-cross-encoder.py">
 {`# MaxSim intuition: sum over query tokens of max similarity with any doc token
 print('late interaction balances bi-encoder speed with token-level precision')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running cross-encoders over all 100k documents instead of filtering via top-50/100 retrieval first.
-- Skipping deduplication before reranking wastes scarce prompt window on repeated chunk variants.
-- Ignoring P99 latency budget when cascading multi-stage rerankers.
+- **Watch out:** Running cross-encoders over all 100k documents instead of filtering via top-50/100 retrieval first.
+- **Keep in mind:** Skipping deduplication before reranking wastes scarce prompt window on repeated chunk variants.
+- **Best practice:** Ignoring P99 latency budget when cascading multi-stage rerankers.
 
 ## Further Reading
 

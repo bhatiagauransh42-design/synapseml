@@ -1,10 +1,13 @@
 ---
-title: "Evaluating Agents: Final-State Assertions vs Trajectory & Tool Evals"
+title: "Modern AI: Evaluating Agents: Final-State Assertions vs Trajectory & Tool Evals"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Agents have non-deterministic paths; strong eval suites check both verifiable final state (DB row / passing pytest suite) AND trajectory efficiency (tool selection, unnecessary hops, token cost)."
 why_it_matters: "Key production engineering primitive for reliable Evals pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Evals"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring Pass^k variance when stochastic temperatures cause flaky failures."
 ---
+## TL;DR
+
+- **Core Idea:** Agents have non-deterministic paths; strong eval suites check both verifiable final state (DB row / passing pytest suite) AND trajectory efficiency (tool selection, unnecessary hops, token cost).
+- **Why It Helps You:** Key production engineering primitive for reliable Evals pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Evaluating Agents: Final-State Assertions vs Trajectory & Tool Evals" layer="deep">
-Agents have non-deterministic paths; strong eval suites check both verifiable final state (DB row / passing pytest suite) AND trajectory efficiency (tool selection, unnecessary hops, token cost). Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Evaluating Agents: Final-State Assertions vs Trajectory & Tool Evals" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Evals pipelines.
+Agents have non-deterministic paths; strong eval suites check both verifiable final state (DB row / passing pytest suite) AND trajectory efficiency (tool selection, unnecessary hops, token cost). Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Agents have non-deterministic paths; strong eval suites check both verifiable final state (DB row / passing pytest suite) AND trajectory efficiency (tool selection, unnecessary hops, token cost). You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 While research papers celebrate Pass@5 (at least 1 success in 5 tries), enterprise workflows require Pass^k consistency.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-evals-trajectory.py">
 {`# Pass^k = p^k drops rapidly when single-run consistency p < 0.9
@@ -91,11 +107,11 @@ p = 0.8
 print('pass@1:', p, 'pass^3:', round(p**3, 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Mocking all tools optimistically in unit tests without running realistic sandboxed environment regressions.
-- Matching exact brittle text strings on intermediate thoughts instead of end-state postconditions.
-- Ignoring Pass^k variance when stochastic temperatures cause flaky failures.
+- **Watch out:** Mocking all tools optimistically in unit tests without running realistic sandboxed environment regressions.
+- **Keep in mind:** Matching exact brittle text strings on intermediate thoughts instead of end-state postconditions.
+- **Best practice:** Ignoring Pass^k variance when stochastic temperatures cause flaky failures.
 
 ## Further Reading
 

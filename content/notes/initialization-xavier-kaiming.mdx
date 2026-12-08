@@ -1,10 +1,13 @@
 ---
-title: "Weight Initialization: Xavier/Glorot vs Kaiming/He Scaling"
+title: "Modern AI: Weight Initialization: Xavier/Glorot vs Kaiming/He Scaling"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Variance-preserving initialization balances forward activation variance and backward gradient variance so signals neither collapse nor blow up at epoch 0."
 why_it_matters: "Core algorithmic foundation within Deep Learning spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Deep Learning"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Leaving standard N(0, 1) weights breaks convergence instantly on wide layers."
 ---
+## TL;DR
+
+- **Core Idea:** Variance-preserving initialization balances forward activation variance and backward gradient variance so signals neither collapse nor blow up at epoch 0.
+- **Why It Helps You:** Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Weight Initialization: Xavier/Glorot vs Kaiming/He Scaling" layer="deep">
-Variance-preserving initialization balances forward activation variance and backward gradient variance so signals neither collapse nor blow up at epoch 0. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Weight Initialization: Xavier/Glorot vs Kaiming/He Scaling" layer="deep">
+**Everyday Analogy:** Think of Deep Learning as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Deep Learning spanning theory and production implementation.
+Variance-preserving initialization balances forward activation variance and backward gradient variance so signals neither collapse nor blow up at epoch 0. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Variance-preserving initialization balances forward activation variance and backward gradient variance so signals neither collapse nor blow up at epoch 0. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 ReLU halves forward variance by zeroing negative half-spaces, motivating Kaiming's factor of 2/n_in.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="initialization-xavier-kaiming.py">
 {`import math
@@ -92,11 +108,11 @@ std_kaiming = math.sqrt(2.0 / fan_in)
 print('kaiming_std:', round(std_kaiming, 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Using Xavier variance with ReLU chains shrinks deep signal norms by ~0.5 per layer.
-- Forgetting 1/sqrt(2N) scaling on residual output projections causes cumulative variance growth across Transformer depth.
-- Leaving standard N(0, 1) weights breaks convergence instantly on wide layers.
+- **Watch out:** Using Xavier variance with ReLU chains shrinks deep signal norms by ~0.5 per layer.
+- **Keep in mind:** Forgetting 1/sqrt(2N) scaling on residual output projections causes cumulative variance growth across Transformer depth.
+- **Best practice:** Leaving standard N(0, 1) weights breaks convergence instantly on wide layers.
 
 ## Further Reading
 

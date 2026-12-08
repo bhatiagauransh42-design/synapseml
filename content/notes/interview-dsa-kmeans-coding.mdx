@@ -1,10 +1,13 @@
 ---
-title: "DSA for ML Coding: Implementing K-Means & Reservoir Sampling from Scratch"
+title: "Building Blocks: DSA for ML Coding: Implementing K-Means & Reservoir Sampling from Scratch"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Frequent ML coding interviews ask for vectorized NumPy K-Means without sklearn (watch broadcasting, convergence tolerance, and empty clusters!) or single-pass O(k) Reservoir Sampling over unbounded streams."
 why_it_matters: "High-impact DSA for ML practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["DSA for ML"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Off-by-one rng.randint(0, i) boundaries breaking exact uniform sampling proof in Reservoir Sampling."
 ---
+## TL;DR
+
+- **Core Idea:** Frequent ML coding interviews ask for vectorized NumPy K-Means without sklearn (watch broadcasting, convergence tolerance, and empty clusters!) or single-pass O(k) Reservoir Sampling over unbounded streams.
+- **Why It Helps You:** High-impact DSA for ML practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="DSA for ML Coding: Implementing K-Means & Reservoir Sampling from Scratch" layer="deep">
-Frequent ML coding interviews ask for vectorized NumPy K-Means without sklearn (watch broadcasting, convergence tolerance, and empty clusters!) or single-pass O(k) Reservoir Sampling over unbounded streams. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Building Blocks: DSA for ML Coding: Implementing K-Means & Reservoir Sampling from Scratch" layer="deep">
+**Everyday Analogy:** Think of DSA for ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact DSA for ML practice tested in production engineering and technical interviews.
+Frequent ML coding interviews ask for vectorized NumPy K-Means without sklearn (watch broadcasting, convergence tolerance, and empty clusters!) or single-pass O(k) Reservoir Sampling over unbounded streams. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Frequent ML coding interviews ask for vectorized NumPy K-Means without sklearn (watch broadcasting, convergence tolerance, and empty clusters!) or single-pass O(k) Reservoir Sampling over unbounded streams. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Algorithm R ensures every stream item seen up to step n lands in the sample reservoir with exact uniform probability k/n.
@@ -83,7 +99,7 @@ P(\text{keep stream item } i \ge k) = \frac{k}{i}
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-dsa-kmeans-coding.py">
 {`import random
@@ -98,11 +114,11 @@ def reservoir_sample(stream, k, seed=0):
 print(reservoir_sample(range(100), 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Dividing centroid updates by 0 when an empty cluster receives zero assigned points in K-Means.
-- Computing pairwise distances using naive nested Python loops instead of NumPy broadcasting or X^2 + C^2 - 2XC^T.
-- Off-by-one rng.randint(0, i) boundaries breaking exact uniform sampling proof in Reservoir Sampling.
+- **Watch out:** Dividing centroid updates by 0 when an empty cluster receives zero assigned points in K-Means.
+- **Keep in mind:** Computing pairwise distances using naive nested Python loops instead of NumPy broadcasting or X^2 + C^2 - 2XC^T.
+- **Best practice:** Off-by-one rng.randint(0, i) boundaries breaking exact uniform sampling proof in Reservoir Sampling.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges"
+title: "Building Blocks: Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "25 mins"
 crispSummary: "MCMC constructs ergodic Markov chains satisfying detailed balance to sample unnormalized posteriors—and provides the discrete-time intuition behind score-based diffusion samplers."
 why_it_matters: "Essential numerical and algorithmic building block in Probability workflows."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["mathematics"]
 topics: ["Probability"]
 prerequisites: ["Linear Algebra Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring autocorrelation when estimating effective sample size (ESS)."
 ---
+## TL;DR
+
+- **Core Idea:** MCMC constructs ergodic Markov chains satisfying detailed balance to sample unnormalized posteriors—and provides the discrete-time intuition behind score-based diffusion samplers.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Probability workflows.
+- **Time & Stage:** 25 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges" layer="deep">
-MCMC constructs ergodic Markov chains satisfying detailed balance to sample unnormalized posteriors—and provides the discrete-time intuition behind score-based diffusion samplers. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Markov Chains, Detailed Balance, Metropolis-Hastings & Diffusion Bridges" layer="deep">
+**Everyday Analogy:** Bayesian thinking works just like a detective updating a hunch as new clues arrive—never throwing away your prior context, just sharpening it with fresh evidence.
 
-Essential numerical and algorithmic building block in Probability workflows.
+MCMC constructs ergodic Markov chains satisfying detailed balance to sample unnormalized posteriors—and provides the discrete-time intuition behind score-based diffusion samplers. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: MCMC constructs ergodic Markov chains satisfying detailed balance to sample unnormalized posteriors—and provides the discrete-time intuition behind score-based diffusion samplers. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Detailed balance ensures target distribution pi is stationary without knowing normalizing partition Z.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="math-mcmc-sampling.py">
 {`import random
@@ -93,11 +109,11 @@ accept_prob = min(1.0, p_new / p_old)
 print('accept_prob:', accept_prob)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Discarding zero burn-in samples before chain mixing biases posterior means.
-- Choosing proposal step variance too small (random walk never mixes) or too huge (zero acceptance rate).
-- Ignoring autocorrelation when estimating effective sample size (ESS).
+- **Watch out:** Discarding zero burn-in samples before chain mixing biases posterior means.
+- **Keep in mind:** Choosing proposal step variance too small (random walk never mixes) or too huge (zero acceptance rate).
+- **Best practice:** Ignoring autocorrelation when estimating effective sample size (ESS).
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Production Agent Reliability: Retries, Circuit Breakers & Cost Budgets"
+title: "Modern AI: Production Agent Reliability: Retries, Circuit Breakers & Cost Budgets"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Every agent execution thread needs strict step/token/dollar budgets, jittered exponential backoff on transient 429/5xx tool faults, and automatic escalation paths when confidence stalls."
 why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Agentic AI"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Hiding latency waterfalls instead of instrumenting OpenTelemetry spans per tool & LLM call."
 ---
+## TL;DR
+
+- **Core Idea:** Every agent execution thread needs strict step/token/dollar budgets, jittered exponential backoff on transient 429/5xx tool faults, and automatic escalation paths when confidence stalls.
+- **Why It Helps You:** Key production engineering primitive for reliable Agentic AI pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Production Agent Reliability: Retries, Circuit Breakers & Cost Budgets" layer="deep">
-Every agent execution thread needs strict step/token/dollar budgets, jittered exponential backoff on transient 429/5xx tool faults, and automatic escalation paths when confidence stalls. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Production Agent Reliability: Retries, Circuit Breakers & Cost Budgets" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Agentic AI pipelines.
+Every agent execution thread needs strict step/token/dollar budgets, jittered exponential backoff on transient 429/5xx tool faults, and automatic escalation paths when confidence stalls. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Every agent execution thread needs strict step/token/dollar budgets, jittered exponential backoff on transient 429/5xx tool faults, and automatic escalation paths when confidence stalls. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Deduplicating identical repeated failing tool calls catches spin-loops in 2 iterations instead of exhausting all 25.
@@ -83,18 +99,18 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-reliability-budgets.py">
 {`seen_calls = set(); call = ('sql', 'SELECT 1')
 print('loop_detected:', call in seen_calls)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Retrying identical malformed non-transient arguments blindly without exponential backoff or spin detection.
-- Allowing parallel fan-out subagents without sharing a unified parent dollar/token budget.
-- Hiding latency waterfalls instead of instrumenting OpenTelemetry spans per tool & LLM call.
+- **Watch out:** Retrying identical malformed non-transient arguments blindly without exponential backoff or spin detection.
+- **Keep in mind:** Allowing parallel fan-out subagents without sharing a unified parent dollar/token budget.
+- **Best practice:** Hiding latency waterfalls instead of instrumenting OpenTelemetry spans per tool & LLM call.
 
 ## Further Reading
 

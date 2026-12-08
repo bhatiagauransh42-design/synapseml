@@ -1,10 +1,13 @@
 ---
-title: "Data Structures for ML: Top-k Heaps, Tries & Sparse CSR Matrices"
+title: "Building Blocks: Data Structures for ML: Top-k Heaps, Tries & Sparse CSR Matrices"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "20 mins"
 crispSummary: "Exact Top-k ranking runs in O(N log k) with min-heaps, prefix tokenizers use Tries, and high-dimensional one-hot data relies on CSR sparse storage."
 why_it_matters: "Essential numerical and algorithmic building block in DSA for ML workflows."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["DSA for ML"]
 prerequisites: ["Python Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using Python sets instead of Trie/DAFSAs when matching multi-token phrases."
 ---
+## TL;DR
+
+- **Core Idea:** Exact Top-k ranking runs in O(N log k) with min-heaps, prefix tokenizers use Tries, and high-dimensional one-hot data relies on CSR sparse storage.
+- **Why It Helps You:** Essential numerical and algorithmic building block in DSA for ML workflows.
+- **Time & Stage:** 20 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Data Structures for ML: Top-k Heaps, Tries & Sparse CSR Matrices" layer="deep">
-Exact Top-k ranking runs in O(N log k) with min-heaps, prefix tokenizers use Tries, and high-dimensional one-hot data relies on CSR sparse storage. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Data Structures for ML: Top-k Heaps, Tries & Sparse CSR Matrices" layer="deep">
+**Everyday Analogy:** Think of DSA for ML as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Essential numerical and algorithmic building block in DSA for ML workflows.
+Exact Top-k ranking runs in O(N log k) with min-heaps, prefix tokenizers use Tries, and high-dimensional one-hot data relies on CSR sparse storage. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Exact Top-k ranking runs in O(N log k) with min-heaps, prefix tokenizers use Tries, and high-dimensional one-hot data relies on CSR sparse storage. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Compressed Sparse Row stores only non-zero values, column indices, and row pointers.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="dsa-for-ml-heaps-sparse.py">
 {`import heapq
@@ -91,11 +107,11 @@ scores = [(0.2, 'a'), (0.91, 'b'), (0.75, 'c'), (0.88, 'd')]
 print(heapq.nlargest(2, scores))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Calling full sorted() on 1M candidate embeddings instead of heapq/argpartition wastes O(N log N) work.
-- Densifying a 100k-vocab TF-IDF matrix blows up RAM from megabytes to tens of gigabytes.
-- Using Python sets instead of Trie/DAFSAs when matching multi-token phrases.
+- **Watch out:** Calling full sorted() on 1M candidate embeddings instead of heapq/argpartition wastes O(N log N) work.
+- **Keep in mind:** Densifying a 100k-vocab TF-IDF matrix blows up RAM from megabytes to tens of gigabytes.
+- **Best practice:** Using Python sets instead of Trie/DAFSAs when matching multi-token phrases.
 
 ## Further Reading
 

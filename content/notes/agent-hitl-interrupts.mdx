@@ -1,10 +1,13 @@
 ---
-title: "Human-in-the-Loop (HITL): Approval Interrupts & Escalation UX"
+title: "Modern AI: Human-in-the-Loop (HITL): Approval Interrupts & Escalation UX"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "15 mins"
 crispSummary: "High-stakes side effects (production DB migrations, refunds, outgoing messages) pause graph execution cleanly with inspectable diff previews, letting humans approve, edit arguments, or reject safely."
 why_it_matters: "Key production engineering primitive for reliable Agent Safety pipelines."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Agent Safety"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Interrupting read-only trivial steps causes approval fatigue so users rubber-stamp dangerous actions."
 ---
+## TL;DR
+
+- **Core Idea:** High-stakes side effects (production DB migrations, refunds, outgoing messages) pause graph execution cleanly with inspectable diff previews, letting humans approve, edit arguments, or reject safely.
+- **Why It Helps You:** Key production engineering primitive for reliable Agent Safety pipelines.
+- **Time & Stage:** 15 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Human-in-the-Loop (HITL): Approval Interrupts & Escalation UX" layer="deep">
-High-stakes side effects (production DB migrations, refunds, outgoing messages) pause graph execution cleanly with inspectable diff previews, letting humans approve, edit arguments, or reject safely. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Human-in-the-Loop (HITL): Approval Interrupts & Escalation UX" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Agent Safety pipelines.
+High-stakes side effects (production DB migrations, refunds, outgoing messages) pause graph execution cleanly with inspectable diff previews, letting humans approve, edit arguments, or reject safely. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: High-stakes side effects (production DB migrations, refunds, outgoing messages) pause graph execution cleanly with inspectable diff previews, letting humans approve, edit arguments, or reject safely. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Combining autonomous read/research steps with gated write confirmation yields high leverage without losing safety.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-hitl-interrupts.py">
 {`print('interrupt before destructive tool execution; show exact payload preview')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Asking vague 'Continue? yes/no' prompts without showing exact tool arguments, affected IDs, or financial diff.
-- Holding HTTP connections open for 10 minutes waiting for human clicks instead of durable async checkpoints.
-- Interrupting read-only trivial steps causes approval fatigue so users rubber-stamp dangerous actions.
+- **Watch out:** Asking vague 'Continue? yes/no' prompts without showing exact tool arguments, affected IDs, or financial diff.
+- **Keep in mind:** Holding HTTP connections open for 10 minutes waiting for human clicks instead of durable async checkpoints.
+- **Best practice:** Interrupting read-only trivial steps causes approval fatigue so users rubber-stamp dangerous actions.
 
 ## Further Reading
 

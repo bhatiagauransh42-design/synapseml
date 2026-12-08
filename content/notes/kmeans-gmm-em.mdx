@@ -1,10 +1,13 @@
 ---
-title: "K-Means++, Soft EM & Gaussian Mixture Models (GMMs)"
+title: "Learning from Data: K-Means++, Soft EM & Gaussian Mixture Models (GMMs)"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "15 mins"
 crispSummary: "K-Means performs hard spherical coordinate descent; GMMs generalize clustering to elliptical soft responsibilities trained via Expectation-Maximization."
 why_it_matters: "Core algorithmic foundation within Unsupervised spanning theory and production implementation."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Unsupervised"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using K-Means on non-convex crescent clusters where DBSCAN or spectral clustering applies."
 ---
+## TL;DR
+
+- **Core Idea:** K-Means performs hard spherical coordinate descent; GMMs generalize clustering to elliptical soft responsibilities trained via Expectation-Maximization.
+- **Why It Helps You:** Core algorithmic foundation within Unsupervised spanning theory and production implementation.
+- **Time & Stage:** 15 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="K-Means++, Soft EM & Gaussian Mixture Models (GMMs)" layer="deep">
-K-Means performs hard spherical coordinate descent; GMMs generalize clustering to elliptical soft responsibilities trained via Expectation-Maximization. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: K-Means++, Soft EM & Gaussian Mixture Models (GMMs)" layer="deep">
+**Everyday Analogy:** Think of Unsupervised as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Unsupervised spanning theory and production implementation.
+K-Means performs hard spherical coordinate descent; GMMs generalize clustering to elliptical soft responsibilities trained via Expectation-Maximization. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: K-Means performs hard spherical coordinate descent; GMMs generalize clustering to elliptical soft responsibilities trained via Expectation-Maximization. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 K-Means++ initializes centroids proportionally to D(x)^2 to guarantee O(log k) expected approximation quality.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="kmeans-gmm-em.py">
 {`from sklearn.cluster import KMeans
@@ -93,11 +109,11 @@ km = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)
 print(km.labels_.tolist())`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Running K-Means on unscaled features with unequal variance distorts Euclidean distances.
-- Fitting GMM with full covariance on few high-dimensional samples without reg_covar causes singular matrices.
-- Using K-Means on non-convex crescent clusters where DBSCAN or spectral clustering applies.
+- **Watch out:** Running K-Means on unscaled features with unequal variance distorts Euclidean distances.
+- **Keep in mind:** Fitting GMM with full covariance on few high-dimensional samples without reg_covar causes singular matrices.
+- **Best practice:** Using K-Means on non-convex crescent clusters where DBSCAN or spectral clustering applies.
 
 ## Further Reading
 

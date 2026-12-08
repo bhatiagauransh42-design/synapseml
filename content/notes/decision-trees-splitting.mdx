@@ -1,10 +1,13 @@
 ---
-title: "Decision Trees: Gini Impurity, Entropy & Variance Reduction Splits"
+title: "Learning from Data: Decision Trees: Gini Impurity, Entropy & Variance Reduction Splits"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "15 mins"
 crispSummary: "CART trees recursively partition feature space along axis-aligned thresholds maximizing impurity drop, invariants under monotonic transforms of individual numeric features."
 why_it_matters: "Core algorithmic foundation within Classical ML spanning theory and production implementation."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Classical ML"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Ignoring instability: tiny training perturbations can swap top splits dramatically."
 ---
+## TL;DR
+
+- **Core Idea:** CART trees recursively partition feature space along axis-aligned thresholds maximizing impurity drop, invariants under monotonic transforms of individual numeric features.
+- **Why It Helps You:** Core algorithmic foundation within Classical ML spanning theory and production implementation.
+- **Time & Stage:** 15 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Decision Trees: Gini Impurity, Entropy & Variance Reduction Splits" layer="deep">
-CART trees recursively partition feature space along axis-aligned thresholds maximizing impurity drop, invariants under monotonic transforms of individual numeric features. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: Decision Trees: Gini Impurity, Entropy & Variance Reduction Splits" layer="deep">
+**Everyday Analogy:** Decision trees play twenty questions with your data, while boosting is a team of specialists where each new tree focuses specifically on fixing the mistakes the previous ones missed.
 
-Core algorithmic foundation within Classical ML spanning theory and production implementation.
+CART trees recursively partition feature space along axis-aligned thresholds maximizing impurity drop, invariants under monotonic transforms of individual numeric features. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: CART trees recursively partition feature space along axis-aligned thresholds maximizing impurity drop, invariants under monotonic transforms of individual numeric features. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Unconstrained trees memorize training sets to zero loss unless pruned by max_depth, min_samples_leaf, or ccp_alpha.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="decision-trees-splitting.py">
 {`from sklearn.tree import DecisionTreeClassifier
@@ -92,11 +108,11 @@ dt = DecisionTreeClassifier(max_depth=1).fit(X, y)
 print('thresh:', round(float(dt.tree_.threshold[0]), 2))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Allowing unbounded depth memorizes noisy labels with high variance.
-- Standardizing numeric features unnecessarily (trees are invariant to monotonic feature scaling).
-- Ignoring instability: tiny training perturbations can swap top splits dramatically.
+- **Watch out:** Allowing unbounded depth memorizes noisy labels with high variance.
+- **Keep in mind:** Standardizing numeric features unnecessarily (trees are invariant to monotonic feature scaling).
+- **Best practice:** Ignoring instability: tiny training perturbations can swap top splits dramatically.
 
 ## Further Reading
 

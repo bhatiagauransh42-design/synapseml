@@ -1,10 +1,13 @@
 ---
-title: "Scientific Plotting: Matplotlib Axes, Calibration Curves & Loss Diagnostics"
+title: "Building Blocks: Scientific Plotting: Matplotlib Axes, Calibration Curves & Loss Diagnostics"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "15 mins"
 crispSummary: "Object-oriented Matplotlib (fig, ax) creates reproducible diagnostics—learning curves, residual plots, precision-recall curves—free of state leaks."
 why_it_matters: "Essential numerical and algorithmic building block in Matplotlib workflows."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["Matplotlib"]
 prerequisites: []
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Truncating y-axes or mixing log/linear scales without clear axis labels misleads comparison."
 ---
+## TL;DR
+
+- **Core Idea:** Object-oriented Matplotlib (fig, ax) creates reproducible diagnostics—learning curves, residual plots, precision-recall curves—free of state leaks.
+- **Why It Helps You:** Essential numerical and algorithmic building block in Matplotlib workflows.
+- **Time & Stage:** 15 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Scientific Plotting: Matplotlib Axes, Calibration Curves & Loss Diagnostics" layer="deep">
-Object-oriented Matplotlib (fig, ax) creates reproducible diagnostics—learning curves, residual plots, precision-recall curves—free of state leaks. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
+<TheoryBlock title="Building Blocks: Scientific Plotting: Matplotlib Axes, Calibration Curves & Loss Diagnostics" layer="deep">
+**Everyday Analogy:** Think of Matplotlib as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Essential numerical and algorithmic building block in Matplotlib workflows.
+Object-oriented Matplotlib (fig, ax) creates reproducible diagnostics—learning curves, residual plots, precision-recall curves—free of state leaks. Thinking clearly about memory layout, invariants, and asymptotic scaling turns brittle prototypes into reliable scientific code.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Object-oriented Matplotlib (fig, ax) creates reproducible diagnostics—learning curves, residual plots, precision-recall curves—free of state leaks. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Always plot confidence intervals or individual fold trajectories rather than hiding variance behind bare means.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="matplotlib-diagnostic-plots.py">
 {`import matplotlib; matplotlib.use('Agg')
@@ -93,11 +109,11 @@ ax.plot([1, 2, 3], [0.9, 0.5, 0.2])
 print(len(ax.lines))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Using pyplot stateful plt.plot() in multi-threaded servers leaks figures and OOMs RAM.
-- Plotting training loss without validation loss masks overfitting completely.
-- Truncating y-axes or mixing log/linear scales without clear axis labels misleads comparison.
+- **Watch out:** Using pyplot stateful plt.plot() in multi-threaded servers leaks figures and OOMs RAM.
+- **Keep in mind:** Plotting training loss without validation loss masks overfitting completely.
+- **Best practice:** Truncating y-axes or mixing log/linear scales without clear axis labels misleads comparison.
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Interview Deep Dive: Bias-Variance Tradeoff & Modern Double Descent"
+title: "Learning from Data: Interview Deep Dive: Bias-Variance Tradeoff & Modern Double Descent"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "20 mins"
 crispSummary: "Expected test MSE decomposes cleanly into Bias^2 + Variance + irreducible noise; classical U-curves break once overparameterized models cross the interpolation threshold where implicit minimum-norm inductive bias smoothly lowers test error again (double descent)."
 why_it_matters: "High-impact Interview Prep practice tested in production engineering and technical interviews."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Interview Prep"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Recommending more training data to fix high bias (more data reduces variance; richer features/capacity fixes bias!)."
 ---
+## TL;DR
+
+- **Core Idea:** Expected test MSE decomposes cleanly into Bias^2 + Variance + irreducible noise; classical U-curves break once overparameterized models cross the interpolation threshold where implicit minimum-norm inductive bias smoothly lowers test error again (double descent).
+- **Why It Helps You:** High-impact Interview Prep practice tested in production engineering and technical interviews.
+- **Time & Stage:** 20 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Interview Deep Dive: Bias-Variance Tradeoff & Modern Double Descent" layer="deep">
-Expected test MSE decomposes cleanly into Bias^2 + Variance + irreducible noise; classical U-curves break once overparameterized models cross the interpolation threshold where implicit minimum-norm inductive bias smoothly lowers test error again (double descent). Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Learning from Data: Interview Deep Dive: Bias-Variance Tradeoff & Modern Double Descent" layer="deep">
+**Everyday Analogy:** Think of Interview Prep as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact Interview Prep practice tested in production engineering and technical interviews.
+Expected test MSE decomposes cleanly into Bias^2 + Variance + irreducible noise; classical U-curves break once overparameterized models cross the interpolation threshold where implicit minimum-norm inductive bias smoothly lowers test error again (double descent). Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Expected test MSE decomposes cleanly into Bias^2 + Variance + irreducible noise; classical U-curves break once overparameterized models cross the interpolation threshold where implicit minimum-norm inductive bias smoothly lowers test error again (double descent). You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Explain both classical model-complexity intuition AND why gradient descent on minimum-L2-norm overparameterized solutions generalizes well.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-bias-variance-double-descent.py">
 {`# Variance scales inversely with ensemble diversity; Ridge lowers variance at small bias cost
@@ -91,11 +107,11 @@ bias2, var, noise = 0.04, 0.09, 0.01
 print('total_expected_mse:', round(bias2 + var + noise, 3))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Claiming adding parameters ALWAYS increases overfitting without mentioning regularization or minimum-norm double descent.
-- Confusing training error bias with irreducible Bayes noise sigma^2.
-- Recommending more training data to fix high bias (more data reduces variance; richer features/capacity fixes bias!).
+- **Watch out:** Claiming adding parameters ALWAYS increases overfitting without mentioning regularization or minimum-norm double descent.
+- **Keep in mind:** Confusing training error bias with irreducible Bayes noise sigma^2.
+- **Best practice:** Recommending more training data to fix high bias (more data reduces variance; richer features/capacity fixes bias!).
 
 ## Further Reading
 

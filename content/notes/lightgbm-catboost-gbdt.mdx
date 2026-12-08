@@ -1,10 +1,13 @@
 ---
-title: "LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats)"
+title: "Learning from Data: LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats)"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "20 mins"
 crispSummary: "LightGBM grows leaf-wise histograms with Exclusive Feature Bundling for speed; CatBoost uses symmetric oblivious trees and ordered permutation target statistics to prevent target leakage."
 why_it_matters: "Core algorithmic foundation within Ensembles spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Ensembles"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Mixing max_depth and num_leaves inconsistently (keep num_leaves < 2^max_depth)."
 ---
+## TL;DR
+
+- **Core Idea:** LightGBM grows leaf-wise histograms with Exclusive Feature Bundling for speed; CatBoost uses symmetric oblivious trees and ordered permutation target statistics to prevent target leakage.
+- **Why It Helps You:** Core algorithmic foundation within Ensembles spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats)" layer="deep">
-LightGBM grows leaf-wise histograms with Exclusive Feature Bundling for speed; CatBoost uses symmetric oblivious trees and ordered permutation target statistics to prevent target leakage. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: LightGBM (Leaf-Wise GOSS/EFB) vs CatBoost (Ordered Target Stats)" layer="deep">
+**Everyday Analogy:** Decision trees play twenty questions with your data, while boosting is a team of specialists where each new tree focuses specifically on fixing the mistakes the previous ones missed.
 
-Core algorithmic foundation within Ensembles spanning theory and production implementation.
+LightGBM grows leaf-wise histograms with Exclusive Feature Bundling for speed; CatBoost uses symmetric oblivious trees and ordered permutation target statistics to prevent target leakage. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: LightGBM grows leaf-wise histograms with Exclusive Feature Bundling for speed; CatBoost uses symmetric oblivious trees and ordered permutation target statistics to prevent target leakage. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Oblivious symmetric trees use the identical split criterion across an entire depth level, yielding cache-friendly prediction.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="lightgbm-catboost-gbdt.py">
 {`# Histogram binning cuts unique values from N floats to <= 256 discrete bins
@@ -91,11 +107,11 @@ bins = 256
 print('max_byte_per_feature:', bins.bit_length() - 1)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Using unrestricted LightGBM leaf-wise growth (large num_leaves) on tiny datasets overfits rapidly.
-- Computing naive mean target encoding outside CatBoost without out-of-fold smoothing.
-- Mixing max_depth and num_leaves inconsistently (keep num_leaves &lt; 2^max_depth).
+- **Watch out:** Using unrestricted LightGBM leaf-wise growth (large num_leaves) on tiny datasets overfits rapidly.
+- **Keep in mind:** Computing naive mean target encoding outside CatBoost without out-of-fold smoothing.
+- **Best practice:** Mixing max_depth and num_leaves inconsistently (keep num_leaves &lt; 2^max_depth).
 
 ## Further Reading
 

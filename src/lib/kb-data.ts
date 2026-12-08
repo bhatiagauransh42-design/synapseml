@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import matter from "gray-matter";
 import { CURRICULUM } from "@/data/curriculum";
 import type { KnowledgeMeta, ModuleId, ResourceItem } from "./kb-schema";
+import type { KatanaModuleId, KatanaNoteSummary, KatanaPart } from "./katana";
 
 export interface LearningPathItem {
   id: string;
@@ -638,4 +640,35 @@ export function getOverviewStationBundles(
     result[m] = getStationHubBundle(m, perTypeLimit);
   }
   return result;
+}
+
+export function getKatanaModulesData(): Record<KatanaModuleId, KatanaNoteSummary[]> {
+  const grouped: Record<KatanaModuleId, KatanaNoteSummary[]> = {
+    foundation: [],
+    core: [],
+    edge: [],
+    mastery: [],
+    "mastery-quant": [],
+  };
+  const notesDir = path.join(process.cwd(), "content", "notes");
+  if (!fs.existsSync(notesDir)) return grouped;
+
+  const files = fs.readdirSync(notesDir).filter((f) => f.endsWith(".mdx")).sort();
+  for (const file of files) {
+    const slug = file.replace(/\.mdx$/, "");
+    const raw = fs.readFileSync(path.join(notesDir, file), "utf8");
+    const { data } = matter(raw);
+    const mod = String(data.module ?? "foundation") as KatanaModuleId;
+    const bucket = grouped[mod] ? mod : "foundation";
+    grouped[bucket].push({
+      id: `note-${slug}`,
+      slug,
+      title: String(data.title ?? slug),
+      module: bucket,
+      katanaPart: String(data.katanaPart ?? "hilt") as KatanaPart,
+      difficulty: String(data.difficulty ?? "intermediate") as KatanaNoteSummary["difficulty"],
+      estimatedTime: String(data.estimatedTime ?? data.estimated_time ?? "20 mins"),
+    });
+  }
+  return grouped;
 }

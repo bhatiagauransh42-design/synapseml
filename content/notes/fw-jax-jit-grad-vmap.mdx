@@ -1,10 +1,13 @@
 ---
-title: "JAX Functional Transformations: jit, grad, vmap, pmap & PyTrees"
+title: "Building Blocks: JAX Functional Transformations: jit, grad, vmap, pmap & PyTrees"
+module: "foundation"
+katanaPart: "hilt"
+estimatedTime: "25 mins"
 crispSummary: "JAX treats models as pure stateless functions over PyTrees and composes composable XLA transformations: grad() for derivatives, vmap() for automatic vectorization, and jit() for whole-program XLA fusion."
 why_it_matters: "Core production skill for building, optimizing, and evaluating JAX systems."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["python-libraries"]
 topics: ["JAX"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using dynamic Python control flow on traced values without jax.lax.cond."
 ---
+## TL;DR
+
+- **Core Idea:** JAX treats models as pure stateless functions over PyTrees and composes composable XLA transformations: grad() for derivatives, vmap() for automatic vectorization, and jit() for whole-program XLA fusion.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating JAX systems.
+- **Time & Stage:** 25 mins · Module: **foundation** (Katana: **hilt**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="JAX Functional Transformations: jit, grad, vmap, pmap & PyTrees" layer="deep">
-JAX treats models as pure stateless functions over PyTrees and composes composable XLA transformations: grad() for derivatives, vmap() for automatic vectorization, and jit() for whole-program XLA fusion. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Building Blocks: JAX Functional Transformations: jit, grad, vmap, pmap & PyTrees" layer="deep">
+**Everyday Analogy:** Decision trees play twenty questions with your data, while boosting is a team of specialists where each new tree focuses specifically on fixing the mistakes the previous ones missed.
 
-Core production skill for building, optimizing, and evaluating JAX systems.
+JAX treats models as pure stateless functions over PyTrees and composes composable XLA transformations: grad() for derivatives, vmap() for automatic vectorization, and jit() for whole-program XLA fusion. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: JAX treats models as pure stateless functions over PyTrees and composes composable XLA transformations: grad() for derivatives, vmap() for automatic vectorization, and jit() for whole-program XLA fusion. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Pure functions require passing explicit PRNGKey states cleanly so parallel/jitted trajectories remain deterministic.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="fw-jax-jit-grad-vmap.py">
 {`print('jax transforms compose arbitrarily over stateless PyTrees')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Mutating global state or arrays in-place inside jax.jit breaks purity guarantees (use arr.at[idx].set(val)).
-- Reusing the same jax.random.PRNGKey across dropout/batches produces identical noise unless split().
-- Using dynamic Python control flow on traced values without jax.lax.cond.
+- **Watch out:** Mutating global state or arrays in-place inside jax.jit breaks purity guarantees (use arr.at[idx].set(val)).
+- **Keep in mind:** Reusing the same jax.random.PRNGKey across dropout/batches produces identical noise unless split().
+- **Best practice:** Using dynamic Python control flow on traced values without jax.lax.cond.
 
 ## Further Reading
 

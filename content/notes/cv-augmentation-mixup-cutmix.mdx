@@ -1,10 +1,13 @@
 ---
-title: "Data Augmentation Geometry: RandAugment, MixUp, CutMix & Test-Time Aug"
+title: "Modern AI: Data Augmentation Geometry: RandAugment, MixUp, CutMix & Test-Time Aug"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "15 mins"
 crispSummary: "Random resized crops, color jitter, and label-smoothing MixUp/CutMix synthesize convex interpolations and patch replacements that prevent CNN/ViT memorization and sharpen confidence calibration."
 why_it_matters: "Key production engineering primitive for reliable Computer Vision pipelines."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Computer Vision"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Applying heavy random train augmentations during validation evaluation."
 ---
+## TL;DR
+
+- **Core Idea:** Random resized crops, color jitter, and label-smoothing MixUp/CutMix synthesize convex interpolations and patch replacements that prevent CNN/ViT memorization and sharpen confidence calibration.
+- **Why It Helps You:** Key production engineering primitive for reliable Computer Vision pipelines.
+- **Time & Stage:** 15 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Data Augmentation Geometry: RandAugment, MixUp, CutMix & Test-Time Aug" layer="deep">
-Random resized crops, color jitter, and label-smoothing MixUp/CutMix synthesize convex interpolations and patch replacements that prevent CNN/ViT memorization and sharpen confidence calibration. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Data Augmentation Geometry: RandAugment, MixUp, CutMix & Test-Time Aug" layer="deep">
+**Everyday Analogy:** Think of Computer Vision as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Key production engineering primitive for reliable Computer Vision pipelines.
+Random resized crops, color jitter, and label-smoothing MixUp/CutMix synthesize convex interpolations and patch replacements that prevent CNN/ViT memorization and sharpen confidence calibration. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Random resized crops, color jitter, and label-smoothing MixUp/CutMix synthesize convex interpolations and patch replacements that prevent CNN/ViT memorization and sharpen confidence calibration. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Always verify horizontal flips preserve label validity (flipping 'left arrow' signs corrupts direction labels!).
@@ -83,18 +99,18 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="cv-augmentation-mixup-cutmix.py">
 {`lam = 0.7; y1, y2 = 1.0, 0.0
 print('mixed_target:', lam * y1 + (1 - lam) * y2)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Applying random horizontal flip on OCR digits ('6'/'9', 'b'/'d') or directional road signs.
-- Normalizing twice or mismatching RGB vs OpenCV BGR channel ordering between train and serving.
-- Applying heavy random train augmentations during validation evaluation.
+- **Watch out:** Applying random horizontal flip on OCR digits ('6'/'9', 'b'/'d') or directional road signs.
+- **Keep in mind:** Normalizing twice or mismatching RGB vs OpenCV BGR channel ordering between train and serving.
+- **Best practice:** Applying heavy random train augmentations during validation evaluation.
 
 ## Further Reading
 

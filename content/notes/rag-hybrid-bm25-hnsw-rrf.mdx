@@ -1,10 +1,13 @@
 ---
-title: "Hybrid Search: BM25 Lexical + HNSW Vector Retrieval & Reciprocal Rank Fusion"
+title: "Modern AI: Hybrid Search: BM25 Lexical + HNSW Vector Retrieval & Reciprocal Rank Fusion"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Dense vectors capture paraphrases while BM25 catches exact part numbers, symbols, and proper nouns; Reciprocal Rank Fusion combines arbitrary uncalibrated scores cleanly without score normalization."
 why_it_matters: "Core production skill for building, optimizing, and evaluating Vector Search & RAG systems."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Vector Search & RAG"]
 prerequisites: ["Python","Deep Learning Basics"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Forgetting HNSW efSearch tuning trades recall away unknowingly during traffic spikes."
 ---
+## TL;DR
+
+- **Core Idea:** Dense vectors capture paraphrases while BM25 catches exact part numbers, symbols, and proper nouns; Reciprocal Rank Fusion combines arbitrary uncalibrated scores cleanly without score normalization.
+- **Why It Helps You:** Core production skill for building, optimizing, and evaluating Vector Search & RAG systems.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Hybrid Search: BM25 Lexical + HNSW Vector Retrieval & Reciprocal Rank Fusion" layer="deep">
-Dense vectors capture paraphrases while BM25 catches exact part numbers, symbols, and proper nouns; Reciprocal Rank Fusion combines arbitrary uncalibrated scores cleanly without score normalization. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
+<TheoryBlock title="Modern AI: Hybrid Search: BM25 Lexical + HNSW Vector Retrieval & Reciprocal Rank Fusion" layer="deep">
+**Everyday Analogy:** RAG is like letting a student bring an indexed reference binder into an exam instead of forcing them to memorize every page from scratch.
 
-Core production skill for building, optimizing, and evaluating Vector Search & RAG systems.
+Dense vectors capture paraphrases while BM25 catches exact part numbers, symbols, and proper nouns; Reciprocal Rank Fusion combines arbitrary uncalibrated scores cleanly without score normalization. Knowing exact memory, graph compilation, and sampling trade-offs keeps architectures predictable.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Dense vectors capture paraphrases while BM25 catches exact part numbers, symbols, and proper nouns; Reciprocal Rank Fusion combines arbitrary uncalibrated scores cleanly without score normalization. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 HNSW builds multi-layer navigable small-world proximity graphs for sub-10ms approximate nearest-neighbor recall at &gt;98% accuracy.
@@ -83,18 +99,18 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="rag-hybrid-bm25-hnsw-rrf.py">
 {`def rrf(ranks, k=60): return sum(1.0 / (k + r) for r in ranks)
 print('rrf_rank1_both:', round(rrf([1, 1]), 5))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Adding raw BM25 logits directly onto cosine scores [0,1] without normalization or RRF skews toward lexical scores.
-- Relying solely on dense embeddings fails badly on exact error codes like 'ERR_409_SQLITE'.
-- Forgetting HNSW efSearch tuning trades recall away unknowingly during traffic spikes.
+- **Watch out:** Adding raw BM25 logits directly onto cosine scores [0,1] without normalization or RRF skews toward lexical scores.
+- **Keep in mind:** Relying solely on dense embeddings fails badly on exact error codes like 'ERR_409_SQLITE'.
+- **Best practice:** Forgetting HNSW efSearch tuning trades recall away unknowingly during traffic spikes.
 
 ## Further Reading
 

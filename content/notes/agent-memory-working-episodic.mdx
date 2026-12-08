@@ -1,10 +1,13 @@
 ---
-title: "Agent Memory Architectures: Working Context, Compaction & Episodic Stores"
+title: "Modern AI: Agent Memory Architectures: Working Context, Compaction & Episodic Stores"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "Agents separate volatile in-context working memory (active thread) from durable semantic/episodic stores (vector/KV DBs) while periodically summarizing completed sub-trajectories to prevent context rot."
 why_it_matters: "Key production engineering primitive for reliable Agentic AI pipelines."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["agentic-ai"]
 topics: ["Agentic AI"]
 prerequisites: ["LLMs & Python"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Retrieving stale memory facts without timestamps or conflict resolution."
 ---
+## TL;DR
+
+- **Core Idea:** Agents separate volatile in-context working memory (active thread) from durable semantic/episodic stores (vector/KV DBs) while periodically summarizing completed sub-trajectories to prevent context rot.
+- **Why It Helps You:** Key production engineering primitive for reliable Agentic AI pipelines.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Agent Memory Architectures: Working Context, Compaction & Episodic Stores" layer="deep">
-Agents separate volatile in-context working memory (active thread) from durable semantic/episodic stores (vector/KV DBs) while periodically summarizing completed sub-trajectories to prevent context rot. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
+<TheoryBlock title="Modern AI: Agent Memory Architectures: Working Context, Compaction & Episodic Stores" layer="deep">
+**Everyday Analogy:** An AI agent is like a chef with a recipe book and kitchen tools: instead of guessing the answer in one breath, it plans a step, checks a tool, reads the result, and adjusts.
 
-Key production engineering primitive for reliable Agentic AI pipelines.
+Agents separate volatile in-context working memory (active thread) from durable semantic/episodic stores (vector/KV DBs) while periodically summarizing completed sub-trajectories to prevent context rot. Controlling state transitions, latency budgets, and failure boundaries distinguishes demos from production systems.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Agents separate volatile in-context working memory (active thread) from durable semantic/episodic stores (vector/KV DBs) while periodically summarizing completed sub-trajectories to prevent context rot. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Semantic recall writes long-term facts out-of-band, whereas context compaction keeps working reasoning crisp.
@@ -83,7 +99,7 @@ M_{\text{active}} \xrightarrow{\text{summarize + prune}} M_{\text{compacted}} \c
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="agent-memory-working-episodic.py">
 {`history = ['turn1', 'turn2', 'turn3', 'turn4', 'turn5']
@@ -91,11 +107,11 @@ window = history[-2:]
 print('active_window:', window)`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Appending raw observation payloads forever until hitting context limit causes silent early-turn amnesia.
-- Writing unverified speculative hallucinations back into permanent long-term user memory.
-- Retrieving stale memory facts without timestamps or conflict resolution.
+- **Watch out:** Appending raw observation payloads forever until hitting context limit causes silent early-turn amnesia.
+- **Keep in mind:** Writing unverified speculative hallucinations back into permanent long-term user memory.
+- **Best practice:** Retrieving stale memory facts without timestamps or conflict resolution.
 
 ## Further Reading
 

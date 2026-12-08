@@ -1,10 +1,13 @@
 ---
-title: "Docker for ML: Multi-Stage Builds, CUDA Images & Weight Layer Caching"
+title: "Production Craft: Docker for ML: Multi-Stage Builds, CUDA Images & Weight Layer Caching"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "15 mins"
 crispSummary: "Multi-stage Docker builds separate heavy build toolchains from slim inference runtimes, keeping Python dependency layers cleanly cached and large model checkpoints mounted or streamed separately."
 why_it_matters: "High-impact MLOps practice tested in production engineering and technical interviews."
 difficulty: "beginner"
 estimated_time: "15 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["MLOps"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Using bare :latest CUDA base tags causes unpredictable runtime driver ABI breakage."
 ---
+## TL;DR
+
+- **Core Idea:** Multi-stage Docker builds separate heavy build toolchains from slim inference runtimes, keeping Python dependency layers cleanly cached and large model checkpoints mounted or streamed separately.
+- **Why It Helps You:** High-impact MLOps practice tested in production engineering and technical interviews.
+- **Time & Stage:** 15 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Docker for ML: Multi-Stage Builds, CUDA Images & Weight Layer Caching" layer="deep">
-Multi-stage Docker builds separate heavy build toolchains from slim inference runtimes, keeping Python dependency layers cleanly cached and large model checkpoints mounted or streamed separately. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: Docker for ML: Multi-Stage Builds, CUDA Images & Weight Layer Caching" layer="deep">
+**Everyday Analogy:** Shipping a model is like launching a boat: building it in the harbor is only half the job—you also need instruments on deck to spot changing winds and currents once it sails.
 
-High-impact MLOps practice tested in production engineering and technical interviews.
+Multi-stage Docker builds separate heavy build toolchains from slim inference runtimes, keeping Python dependency layers cleanly cached and large model checkpoints mounted or streamed separately. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Multi-stage Docker builds separate heavy build toolchains from slim inference runtimes, keeping Python dependency layers cleanly cached and large model checkpoints mounted or streamed separately. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Never bake multi-GB weight checkpoints inside git repos or unstable intermediate Docker RUN layers.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="mlops-docker-reproducibility.py">
 {`print('Pin base CUDA digest + uv/pip lockfile BEFORE COPY src/ for fast layer cache')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Copying entire working directories COPY . . before pip install invalidates package cache on every single code edit.
-- Baking secrets or .env API keys into Docker image build layers leaks credentials in image history.
-- Using bare :latest CUDA base tags causes unpredictable runtime driver ABI breakage.
+- **Watch out:** Copying entire working directories COPY . . before pip install invalidates package cache on every single code edit.
+- **Keep in mind:** Baking secrets or .env API keys into Docker image build layers leaks credentials in image history.
+- **Best practice:** Using bare :latest CUDA base tags causes unpredictable runtime driver ABI breakage.
 
 ## Further Reading
 

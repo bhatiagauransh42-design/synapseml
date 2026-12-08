@@ -1,10 +1,13 @@
 ---
-title: "ML System Design Case: Dynamic ETA & Spatio-Temporal Routing Engines"
+title: "Production Craft: ML System Design Case: Dynamic ETA & Spatio-Temporal Routing Engines"
+module: "mastery"
+katanaPart: "full"
+estimatedTime: "25 mins"
 crispSummary: "Ride-hailing ETA combines map shortest-path routing priors (OSRM/Valhalla residual baselines) with H3 hexagonal spatial traffic states, real-time GPS probe speeds, and quantile calibration predicting P50/P90 arrival uncertainty."
 why_it_matters: "High-impact ML System Design practice tested in production engineering and technical interviews."
 difficulty: "advanced"
 estimated_time: "25 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["ml-system-design"]
 topics: ["ML System Design"]
 prerequisites: ["Core ML","System Design"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Evaluating offline without spatial holdouts / switchback tests hides supply-demand marketplace interference!"
 ---
+## TL;DR
+
+- **Core Idea:** Ride-hailing ETA combines map shortest-path routing priors (OSRM/Valhalla residual baselines) with H3 hexagonal spatial traffic states, real-time GPS probe speeds, and quantile calibration predicting P50/P90 arrival uncertainty.
+- **Why It Helps You:** High-impact ML System Design practice tested in production engineering and technical interviews.
+- **Time & Stage:** 25 mins · Module: **mastery** (Katana: **full**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="ML System Design Case: Dynamic ETA & Spatio-Temporal Routing Engines" layer="deep">
-Ride-hailing ETA combines map shortest-path routing priors (OSRM/Valhalla residual baselines) with H3 hexagonal spatial traffic states, real-time GPS probe speeds, and quantile calibration predicting P50/P90 arrival uncertainty. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
+<TheoryBlock title="Production Craft: ML System Design Case: Dynamic ETA & Spatio-Temporal Routing Engines" layer="deep">
+**Everyday Analogy:** Think of ML System Design as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-High-impact ML System Design practice tested in production engineering and technical interviews.
+Ride-hailing ETA combines map shortest-path routing priors (OSRM/Valhalla residual baselines) with H3 hexagonal spatial traffic states, real-time GPS probe speeds, and quantile calibration predicting P50/P90 arrival uncertainty. Thinking through bottlenecks, invariants, and failure modes keeps solutions resilient under real scale.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: Ride-hailing ETA combines map shortest-path routing priors (OSRM/Valhalla residual baselines) with H3 hexagonal spatial traffic states, real-time GPS probe speeds, and quantile calibration predicting P50/P90 arrival uncertainty. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Learning residual error over strong physics/graph shortest-path baselines learns cleaner adjustments than predicting raw seconds from scratch.
@@ -83,17 +99,17 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="interview-sysdesign-dynamic-eta.py">
 {`print('Predict residual Delta over map-router prior using H3 spatial grid + live probe velocity')`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Ignoring asymmetric road-network one-ways and bridges by using raw Euclidean Haversine distances only.
-- Evaluating ETA models only on mean MAE instead of asymmetric P95 late-arrival tails.
-- Evaluating offline without spatial holdouts / switchback tests hides supply-demand marketplace interference!
+- **Watch out:** Ignoring asymmetric road-network one-ways and bridges by using raw Euclidean Haversine distances only.
+- **Keep in mind:** Evaluating ETA models only on mean MAE instead of asymmetric P95 late-arrival tails.
+- **Best practice:** Evaluating offline without spatial holdouts / switchback tests hides supply-demand marketplace interference!
 
 ## Further Reading
 

@@ -1,10 +1,13 @@
 ---
-title: "Vision Transformers (ViT) & Masked Autoencoders (MAE)"
+title: "Modern AI: Vision Transformers (ViT) & Masked Autoencoders (MAE)"
+module: "edge"
+katanaPart: "edge"
+estimatedTime: "20 mins"
 crispSummary: "ViT splits images into fixed P×P patch tokens processed identically to language tokens; Masked Autoencoders mask 75% of patches during self-supervised pretraining for rapid visual representation learning."
 why_it_matters: "Core algorithmic foundation within Computer Vision spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["deep-learning"]
 topics: ["Computer Vision"]
 prerequisites: ["Backpropagation & PyTorch"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Applying MAE masking ratio too low (e.g. 15% like BERT) lets pixel redundancy trivialize reconstruction."
 ---
+## TL;DR
+
+- **Core Idea:** ViT splits images into fixed P×P patch tokens processed identically to language tokens; Masked Autoencoders mask 75% of patches during self-supervised pretraining for rapid visual representation learning.
+- **Why It Helps You:** Core algorithmic foundation within Computer Vision spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **edge** (Katana: **edge**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Vision Transformers (ViT) & Masked Autoencoders (MAE)" layer="deep">
-ViT splits images into fixed P×P patch tokens processed identically to language tokens; Masked Autoencoders mask 75% of patches during self-supervised pretraining for rapid visual representation learning. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Modern AI: Vision Transformers (ViT) & Masked Autoencoders (MAE)" layer="deep">
+**Everyday Analogy:** Think of attention like reading a sentence with a highlighter: instead of weighing every word equally, your eyes jump straight to the words that give the current word its meaning.
 
-Core algorithmic foundation within Computer Vision spanning theory and production implementation.
+ViT splits images into fixed P×P patch tokens processed identically to language tokens; Masked Autoencoders mask 75% of patches during self-supervised pretraining for rapid visual representation learning. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: ViT splits images into fixed P×P patch tokens processed identically to language tokens; Masked Autoencoders mask 75% of patches during self-supervised pretraining for rapid visual representation learning. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 ViTs lack convolutional inductive locality biases, requiring stronger augmentations or pretraining data compared to ResNets on small sets.
@@ -83,18 +99,18 @@ N_{\text{patches}} = \frac{H \cdot W}{P^2}
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="vit-mae-vision-transformers.py">
 {`H, W, P = 224, 224, 16
 print('vit_tokens:', (H // P) * (W // P))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Evaluating ViT at new image resolution without 2D bicubic interpolation of positional embeddings.
-- Training ViT from scratch on small 10k-image datasets without MixUp, CutMix, or pretrained backbones.
-- Applying MAE masking ratio too low (e.g. 15% like BERT) lets pixel redundancy trivialize reconstruction.
+- **Watch out:** Evaluating ViT at new image resolution without 2D bicubic interpolation of positional embeddings.
+- **Keep in mind:** Training ViT from scratch on small 10k-image datasets without MixUp, CutMix, or pretrained backbones.
+- **Best practice:** Applying MAE masking ratio too low (e.g. 15% like BERT) lets pixel redundancy trivialize reconstruction.
 
 ## Further Reading
 

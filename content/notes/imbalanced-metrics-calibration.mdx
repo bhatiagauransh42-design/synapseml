@@ -1,10 +1,13 @@
 ---
-title: "Metrics & Calibration: ROC-AUC vs PR-AUC, F1, Brier Score & Platt Scaling"
+title: "Learning from Data: Metrics & Calibration: ROC-AUC vs PR-AUC, F1, Brier Score & Platt Scaling"
+module: "core"
+katanaPart: "blade"
+estimatedTime: "20 mins"
 crispSummary: "On rare-positive tasks (1% fraud), ROC-AUC stays deceptively optimistic due to huge true negatives, whereas PR-AUC and calibration curves track real precision trade-offs."
 why_it_matters: "Core algorithmic foundation within Evaluation spanning theory and production implementation."
 difficulty: "intermediate"
 estimated_time: "20 min"
-last_updated: "2026-12-07"
+last_updated: "2026-12-08"
 modules: ["core-ml"]
 topics: ["Evaluation"]
 prerequisites: ["Linear Algebra & NumPy"]
@@ -65,15 +68,28 @@ questions:
     correctIndex: 3
     explanation: "Key safeguard: Applying SMOTE breaks true prior calibration unless odds are adjusted back via Bayes offset."
 ---
+## TL;DR
+
+- **Core Idea:** On rare-positive tasks (1% fraud), ROC-AUC stays deceptively optimistic due to huge true negatives, whereas PR-AUC and calibration curves track real precision trade-offs.
+- **Why It Helps You:** Core algorithmic foundation within Evaluation spanning theory and production implementation.
+- **Time & Stage:** 20 mins · Module: **core** (Katana: **blade**)
+
 ## Concept & Intuition
 
-<TheoryBlock title="Metrics & Calibration: ROC-AUC vs PR-AUC, F1, Brier Score & Platt Scaling" layer="deep">
-On rare-positive tasks (1% fraud), ROC-AUC stays deceptively optimistic due to huge true negatives, whereas PR-AUC and calibration curves track real precision trade-offs. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
+<TheoryBlock title="Learning from Data: Metrics & Calibration: ROC-AUC vs PR-AUC, F1, Brier Score & Platt Scaling" layer="deep">
+**Everyday Analogy:** Think of Evaluation as a practical craft tool in your kit: once you see what job it solves in plain terms, the formulas become a helpful blueprint rather than a wall of symbols.
 
-Core algorithmic foundation within Evaluation spanning theory and production implementation.
+On rare-positive tasks (1% fraud), ROC-AUC stays deceptively optimistic due to huge true negatives, whereas PR-AUC and calibration curves track real precision trade-offs. Understanding its inductive bias, optimization landscape, and failure modes guides sound modeling decisions.
 </TheoryBlock>
 
-## Mathematical Formulation
+## How the Math Works
+
+<details className="my-3 border border-[#c9a24d]/30 bg-[#14110e] px-4 py-3 text-sm text-[#f2eadc]">
+<summary className="cursor-pointer font-medium text-[#c9a24d]">Simple Explanation (No Heavy Jargon)</summary>
+
+In plain words: On rare-positive tasks (1% fraud), ROC-AUC stays deceptively optimistic due to huge true negatives, whereas PR-AUC and calibration curves track real precision trade-offs. You do not need to memorize every symbol on day one—focus on what goes in, what gets measured, and what gets improved.
+
+</details>
 
 <DefinitionBox title="Key Relationship & Invariants" variant="theorem">
 Threshold selection should optimize expected business cost rather than defaulting blindly to p = 0.5.
@@ -83,7 +99,7 @@ $$
 $$
 </DefinitionBox>
 
-## Runnable Code Example
+## Try It in Python
 
 <CodeTerminal language="python" title="imbalanced-metrics-calibration.py">
 {`from sklearn.metrics import average_precision_score, brier_score_loss
@@ -91,11 +107,11 @@ y = [0, 0, 0, 1]; p = [0.1, 0.2, 0.15, 0.85]
 print('pr_auc:', average_precision_score(y, p), 'brier:', round(brier_score_loss(y, p), 4))`}
 </CodeTerminal>
 
-## Common Mistakes
+## Common Mistakes to Watch For
 
-- Reporting plain accuracy on 99:1 imbalanced data where a constant 0 predictor scores 99%.
-- Upsampling/SMOTE before cross-validation leaks synthetic neighbors across folds.
-- Applying SMOTE breaks true prior calibration unless odds are adjusted back via Bayes offset.
+- **Watch out:** Reporting plain accuracy on 99:1 imbalanced data where a constant 0 predictor scores 99%.
+- **Keep in mind:** Upsampling/SMOTE before cross-validation leaks synthetic neighbors across folds.
+- **Best practice:** Applying SMOTE breaks true prior calibration unless odds are adjusted back via Bayes offset.
 
 ## Further Reading
 
