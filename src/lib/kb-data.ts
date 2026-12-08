@@ -672,3 +672,30 @@ export function getKatanaModulesData(): Record<KatanaModuleId, KatanaNoteSummary
   }
   return grouped;
 }
+
+export interface AefsStudyMaterial {
+  id: string;
+  title: string;
+  sourcePath: string;
+  markdown: string;
+  codeExamples: Array<{ filename: string; language: string; code: string }>;
+  questions: Array<{
+    id: string;
+    type: "mcq";
+    prompt: string;
+    options: string[];
+    correctIndex: number;
+    explanation: string;
+  }>;
+}
+
+export function getAefsStudyMaterial(id: string): AefsStudyMaterial | null {
+  const safeId = id.replace(/[^a-zA-Z0-9._-]+/g, "-");
+  const p = path.join(process.cwd(), "content", "aefs", `${safeId}.json`);
+  if (!fs.existsSync(p)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(p, "utf8")) as AefsStudyMaterial;
+  } catch {
+    return null;
+  }
+}

@@ -248,3 +248,18 @@ export async function loadKbNoteMdx(slug: string) {
     compiledContent,
   };
 }
+
+export async function compileMarkdownContent(markdown: string) {
+  const { content } = await compileMDX({
+    source: markdown,
+    components: mdxComponents,
+    options: {
+      mdxOptions: {
+        format: "md",
+        remarkPlugins: [remarkGfm, remarkMath],
+        rehypePlugins: [rehypeKatex],
+      },
+    },
+  });
+  return content;
+}

@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import {
   getAllKbResources,
+  getAefsStudyMaterial,
   getKbResourceById,
   getRecommendedResourcesForModule,
 } from "@/lib/kb-data";
-import { loadKbNoteMdx } from "@/lib/mdx";
+import { compileMarkdownContent, loadKbNoteMdx } from "@/lib/mdx";
+import { CodeTerminal } from "@/components/mdx/CodeTerminal";
 import { PracticeEngine } from "@/components/practice/PracticeEngine";
 import { ResourceActions } from "@/components/kb/ResourceActions";
 
@@ -38,6 +40,16 @@ export default async function ResourceDetailPage({
       compiledNote = await loadKbNoteMdx(item.note_slug);
     } catch {
       compiledNote = null;
+    }
+  }
+
+  const aefsMaterial = getAefsStudyMaterial(item.id);
+  let compiledAefsMarkdown: React.ReactNode | null = null;
+  if (aefsMaterial?.markdown) {
+    try {
+      compiledAefsMarkdown = await compileMarkdownContent(aefsMaterial.markdown);
+    } catch {
+      compiledAefsMarkdown = null;
     }
   }
 
@@ -135,6 +147,55 @@ export default async function ResourceDetailPage({
             compiledNote.frontmatter.questions.length > 0 && (
               <PracticeEngine questions={compiledNote.frontmatter.questions} />
             )}
+        </div>
+      )}
+
+      {/* Full Imported MIT Study Material (aiengineeringfromscratch.com) */}
+      {aefsMaterial && (
+        <div className="space-y-6">
+          <div className="border-l-2 border-[#c9a24d] bg-[#14110e] px-4 py-3 text-xs text-[#c8bca8]">
+            Full Study Material imported under <strong className="text-[#f2eadc]">MIT License</strong> from{" "}
+            <a
+              href="https://aiengineeringfromscratch.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#c9a24d] underline"
+            >
+              AI Engineering from Scratch
+            </a>{" "}
+            (<code className="text-[#f2eadc]/80">{aefsMaterial.sourcePath}</code>).
+          </div>
+
+          {compiledAefsMarkdown ? (
+            <div className="prose prose-invert max-w-none border border-[#c9a24d]/20 bg-[#120f0c] p-6 sm:p-8">
+              {compiledAefsMarkdown}
+            </div>
+          ) : (
+            <pre className="whitespace-pre-wrap border border-[#c9a24d]/20 bg-[#120f0c] p-6 text-sm leading-relaxed text-[#f2eadc]/90">
+              {aefsMaterial.markdown}
+            </pre>
+          )}
+
+          {aefsMaterial.codeExamples.length > 0 && (
+            <div className="space-y-4">
+              <h2 className="font-temple-serif text-xl font-medium text-[#f2eadc]">
+                Included Code Implementations
+              </h2>
+              {aefsMaterial.codeExamples.map((ex) => (
+                <CodeTerminal
+                  key={ex.filename}
+                  language={ex.language === "python" ? "python" : "typescript"}
+                  title={ex.filename}
+                >
+                  {ex.code}
+                </CodeTerminal>
+              ))}
+            </div>
+          )}
+
+          {aefsMaterial.questions.length > 0 && (
+            <PracticeEngine questions={aefsMaterial.questions} />
+          )}
         </div>
       )}
 
