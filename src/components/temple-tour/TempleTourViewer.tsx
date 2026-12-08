@@ -427,6 +427,11 @@ export function TempleTourViewer({
     );
   }, [selectedTopicSlug, topicsForStation]);
 
+  const activeLessonGroup = useMemo(() => {
+    if (!activeHubBundle?.lessonGroups || !selectedTopic) return null;
+    return activeHubBundle.lessonGroups[selectedTopic.topic.slug] ?? null;
+  }, [activeHubBundle, selectedTopic]);
+
   return (
     <div
       className="relative h-[100dvh] w-[100vw] overflow-hidden bg-[#0e0c0a] text-[#f2eadc] select-none"
@@ -1066,6 +1071,75 @@ export function TempleTourViewer({
                       </button>
                     );
                   })}
+                </div>
+              )}
+
+              {/* Content-Scored Per-Lesson Curated Groups (5 Categories, max 5 items each) */}
+              {activeLessonGroup && activeHubBundle && (
+                <div className="pt-3 border-t border-[#c9a24d]/20 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#c9a24d] font-medium">
+                      Curated for {activeLessonGroup.shortTitle}
+                    </span>
+                    <Link
+                      href={`/explore?module=${activeHubBundle.moduleId}&q=${encodeURIComponent(activeLessonGroup.archiveQuery)}`}
+                      className="text-[10px] underline text-[#c8bca8] hover:text-[#c9a24d] shrink-0"
+                    >
+                      See all in Archive →
+                    </Link>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {activeLessonGroup.categories.map((bucket) => (
+                      <div
+                        key={bucket.category}
+                        className="border border-[#c9a24d]/20 bg-[#0e0c0a]/60 p-2.5 space-y-1.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] uppercase tracking-[0.18em] text-[#c9a24d] font-medium">
+                            {bucket.category}
+                            <span className="ml-1.5 text-[#c8bca8]/70">
+                              ({bucket.totalCount})
+                            </span>
+                          </span>
+                          <Link
+                            href={`/explore?module=${activeHubBundle.moduleId}&q=${encodeURIComponent(activeLessonGroup.archiveQuery)}`}
+                            className="text-[10px] text-[#c8bca8]/80 hover:text-[#c9a24d] underline"
+                          >
+                            See all in Archive →
+                          </Link>
+                        </div>
+
+                        {bucket.items.length > 0 ? (
+                          <div className="space-y-1">
+                            {bucket.items.slice(0, 5).map((item) => (
+                              <Link
+                                key={item.id}
+                                href={`/resources/${item.id}`}
+                                className="block px-2.5 py-1.5 border-l-2 border-[#c9a24d]/30 hover:border-[#a62c2b] hover:bg-[#1f1914]/80 transition-colors"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-xs font-medium text-[#f2eadc] line-clamp-1">
+                                    {item.title}
+                                  </span>
+                                  <span className="shrink-0 text-[9px] uppercase tracking-wider text-[#c9a24d]">
+                                    {item.type.replace("_", " ")}
+                                  </span>
+                                </div>
+                                <div className="text-[10px] text-[#c8bca8]/75 truncate mt-0.5">
+                                  {item.source} · {item.difficulty}
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="text-[10px] italic text-[#c8bca8]/60 px-1 py-0.5">
+                            No {bucket.category.toLowerCase()} items matched this lesson yet.
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 

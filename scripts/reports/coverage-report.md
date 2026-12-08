@@ -1,6 +1,6 @@
 # SynapseML Knowledge Base Coverage Report
 
-- **Last Updated**: 2026-12-08T16:45:14.812Z
+- **Last Updated**: 2026-12-08T17:24:31.915Z
 - **Total Validated Items**: 2144
 - **Duplicates Merged**: 182
 - **Stale (>2yr Non-Classic) Repos Dropped**: 140
@@ -22,12 +22,12 @@
 - `model`: **44**
 
 ## Counts by Module
-- `python-libraries`: **375**
-- `mathematics`: **95**
-- `core-ml`: **282**
-- `deep-learning`: **1018**
-- `agentic-ai`: **626**
-- `ml-system-design`: **357**
+- `python-libraries`: **367**
+- `mathematics`: **61**
+- `core-ml`: **287**
+- `deep-learning`: **1027**
+- `agentic-ai`: **628**
+- `ml-system-design`: **375**
 
 ## Counts by Difficulty
 - `beginner`: **116**

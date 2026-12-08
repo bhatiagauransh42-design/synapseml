@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-08T16:45:14.812Z",
+  "last_updated": "2026-12-08T17:24:31.915Z",
   "total_items": 2144,
   "by_type": {
     "course": 627,
@@ -16,12 +16,12 @@
     "model": 44
   },
   "by_module": {
-    "python-libraries": 375,
-    "mathematics": 95,
-    "core-ml": 282,
-    "deep-learning": 1018,
-    "agentic-ai": 626,
-    "ml-system-design": 357
+    "python-libraries": 367,
+    "mathematics": 61,
+    "core-ml": 287,
+    "deep-learning": 1027,
+    "agentic-ai": 628,
+    "ml-system-design": 375
   },
   "by_difficulty": {
     "beginner": 116,

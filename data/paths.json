@@ -40,6 +40,7 @@
       "interview-ml-fundamentals-qa",
       "interview-dsa-for-ml-qa",
       "repo-microsoft-ml-for-beginners",
+      "repo-scikit-learn-scikit-learn",
       "repo-julialang-julia",
       "repo-google-research-google-research",
       "repo-google-ai-edge-mediapipe",
@@ -49,8 +50,7 @@
       "repo-lukasmasuch-best-of-ml-python",
       "repo-recommenders-team-recommenders",
       "repo-onnx-onnx",
-      "repo-keon-awesome-nlp",
-      "repo-lightgbm-org-lightgbm"
+      "repo-keon-awesome-nlp"
     ]
   },
   {
@@ -74,10 +74,10 @@
       "repo-roboflow-supervision",
       "repo-microsoft-qlib",
       "repo-ray-project-ray",
+      "repo-deepspeedai-deepspeed",
       "repo-patchy631-ai-engineering-hub",
       "repo-itzcrazykns-vane",
-      "repo-lutzroeder-netron",
-      "repo-academic-awesome-datascience"
+      "repo-lutzroeder-netron"
     ]
   },
   {
@@ -123,6 +123,7 @@
       "interview-dsa-for-ml-qa",
       "interview-ml-system-design-qa",
       "repo-apache-airflow",
+      "repo-deepspeedai-deepspeed",
       "repo-qdrant-qdrant",
       "repo-thealgorithms-c-plus-plus",
       "repo-mlflow-mlflow",
@@ -130,8 +131,7 @@
       "repo-argoproj-argo-workflows",
       "repo-humansignal-label-studio",
       "repo-vllm-project-vllm",
-      "repo-modelscope-funasr",
-      "repo-the-vibe-company-quivr"
+      "repo-modelscope-funasr"
     ]
   },
   {
@@ -169,6 +169,7 @@
       "roadmap-ml-foundations-to-sysdesign",
       "project-titanic-leak-free-pipeline",
       "repo-microsoft-ml-for-beginners",
+      "repo-scikit-learn-scikit-learn",
       "repo-qdrant-qdrant",
       "repo-dmlc-xgboost",
       "repo-lukasmasuch-best-of-ml-python",
@@ -178,8 +179,7 @@
       "aefs-phase-02-ml-fundamentals",
       "doc-distill-momentum",
       "doc-sklearn-user-guide",
-      "course-made-with-ml",
-      "course-hsf-scikit-hep-training"
+      "repo-data-centric-ai-community-fg-data-profiling"
     ]
   },
   {
