@@ -20,12 +20,6 @@ interface StudyBoardPlayerProps {
 const SPEED_OPTIONS = [0.5, 1, 2] as const;
 type PlaybackSpeed = (typeof SPEED_OPTIONS)[number];
 
-const PLACEHOLDER_PLAQUES = [
-  { id: "eigen-svd", title: "Eigenvalues & SVD", subtitle: "Calculus & Linear Algebra" },
-  { id: "gradient-descent", title: "Gradient Descent", subtitle: "Optimization" },
-  { id: "attention-weights", title: "Attention Weights", subtitle: "Transformers" },
-];
-
 const STEP_DURATION_MS = 4200;
 const HOLD_AT_END_MS = 650;
 const ERASER_DURATION_MS = 450;
@@ -391,7 +385,7 @@ export function StudyBoardPlayer({
                   )}
                 />
                 <div className="text-[10px] uppercase tracking-[0.16em] text-[#c9a24d]">
-                  Active Plaque
+                  {isActive ? "Active Plaque" : "Chalk Plaque"}
                 </div>
                 <div className="font-temple-serif text-xs sm:text-sm font-medium text-[#f2eadc] mt-0.5 pr-4">
                   {mod.title}
@@ -402,23 +396,6 @@ export function StudyBoardPlayer({
               </button>
             );
           })}
-
-          {/* Quiet placeholders noting more plaques unlock after chalk approval */}
-          <div className="hidden lg:block pt-2 border-t border-[#c9a24d]/15 space-y-2">
-            <div className="text-[10px] uppercase tracking-[0.16em] text-[#c8bca8]/55 px-1">
-              More plaques unlock after chalk approval
-            </div>
-            {PLACEHOLDER_PLAQUES.map((p) => (
-              <div
-                key={p.id}
-                aria-disabled="true"
-                className="px-3.5 py-2 border border-[#c9a24d]/15 bg-[#17120e]/70 opacity-55"
-              >
-                <div className="font-temple-serif text-xs text-[#d6cab5]">{p.title}</div>
-                <div className="text-[10px] text-[#c8bca8]/65">{p.subtitle}</div>
-              </div>
-            ))}
-          </div>
         </aside>
 
         {/* Center: Weathered Dark Cedar Frame + Two Warm Hanging Lanterns + Dark Slate Canvas */}
@@ -436,8 +413,8 @@ export function StudyBoardPlayer({
               className="block h-full w-full"
             />
 
-            {/* Step indicator badge inside top-left of slate */}
-            <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2 bg-[#0e0c0a]/70 border border-[#c9a24d]/25 px-2.5 py-1 text-[11px]">
+            {/* Step indicator badge inside top-left of slate (offset right of left hanging lantern) */}
+            <div className="pointer-events-none absolute top-3 left-3 sm:left-16 flex items-center gap-2 bg-[#0e0c0a]/75 border border-[#c9a24d]/30 px-2.5 py-1 text-[11px]">
               <span className="text-[#c9a24d] font-temple-serif">
                 Step {stepIndex + 1} / {activeModule.steps.length}
               </span>

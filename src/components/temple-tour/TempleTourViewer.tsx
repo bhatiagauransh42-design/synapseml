@@ -53,6 +53,13 @@ const RENDERED_STATIONS = new Set([
 const KOSATSU_MARK_COORDS: Record<string, { yaw: number; pitch: number }> = {
   bridge: { yaw: -0.22, pitch: -0.02 },
   overview: { yaw: -0.78, pitch: -0.22 },
+  pavilion: { yaw: -1.35, pitch: -0.02 },
+};
+
+const KOSATSU_DEFAULT_TOPIC: Record<string, string> = {
+  bridge: "linear-algebra",
+  overview: "linear-algebra",
+  pavilion: "gradient-descent",
 };
 
 export function TempleTourViewer({
@@ -754,12 +761,19 @@ export function TempleTourViewer({
         </div>
       )}
 
-      {/* Kosatsu Study Board In-World Mark (bridge & overview) */}
+      {/* Kosatsu Study Board In-World Mark (bridge, overview & pavilion) */}
       {kosatsuPos.visible && !studyBoardOpen && (
         <KosatsuBoardMark
           x={kosatsuPos.x}
           y={kosatsuPos.y}
-          onClick={() => openStudyBoard("linear-algebra")}
+          subtitle={
+            station.id === "pavilion"
+              ? "Interactive Chalk Board · Gradient Descent"
+              : "Interactive Chalk Board · Linear Algebra"
+          }
+          onClick={() =>
+            openStudyBoard(KOSATSU_DEFAULT_TOPIC[station.id] ?? "linear-algebra")
+          }
         />
       )}
 

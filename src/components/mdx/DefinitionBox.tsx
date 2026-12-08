@@ -26,37 +26,43 @@ const VARIANT_STYLES: Record<
   {
     container: string;
     badge: string;
+    iconBox: string;
     label: string;
     Icon: React.ComponentType<{ className?: string }>;
   }
 > = {
   definition: {
-    container: "border-indigo-500/30 bg-indigo-500/10",
-    badge: "text-indigo-400",
+    container: "border-[#c9a24d]/30 border-l-2 border-l-[#c9a24d] bg-[#120f0c]",
+    badge: "text-[#c9a24d]",
+    iconBox: "border-[#c9a24d]/35 bg-[#1b1510] text-[#c9a24d]",
     label: "Definition",
     Icon: BookMarked,
   },
   theorem: {
-    container: "border-violet-500/30 bg-violet-500/10",
-    badge: "text-violet-400",
+    container: "border-[#c9a24d]/35 border-l-2 border-l-[#c9a24d] bg-[#1b1510]",
+    badge: "text-[#c9a24d]",
+    iconBox: "border-[#c9a24d]/40 bg-[#120f0c] text-[#c9a24d]",
     label: "Theorem / Law",
     Icon: Compass,
   },
   intuition: {
-    container: "border-emerald-500/30 bg-emerald-500/10",
-    badge: "text-emerald-400",
+    container: "border-[#c9a24d]/30 border-l-2 border-l-[#c9a24d]/80 bg-[#120f0c]",
+    badge: "text-[#c9a24d]",
+    iconBox: "border-[#c9a24d]/35 bg-[#1b1510] text-[#c9a24d]",
     label: "Key Intuition",
     Icon: Lightbulb,
   },
   warning: {
-    container: "border-rose-500/30 bg-rose-500/10",
-    badge: "text-rose-400",
+    container: "border-[#c9a24d]/30 border-l-2 border-l-[#a62c2b] bg-[#1b1510]",
+    badge: "text-[#c9a24d]",
+    iconBox: "border-[#a62c2b]/55 bg-[#a62c2b]/15 text-[#f2eadc]",
     label: "Common Pitfall",
     Icon: AlertTriangle,
   },
   tradeoff: {
-    container: "border-amber-500/30 bg-amber-500/10",
-    badge: "text-amber-400",
+    container: "border-[#c9a24d]/35 border-l-2 border-l-[#c9a24d] bg-[#120f0c]",
+    badge: "text-[#c9a24d]",
+    iconBox: "border-[#c9a24d]/35 bg-[#1b1510] text-[#c9a24d]",
     label: "Engineering Trade-off",
     Icon: Scale,
   },
@@ -73,15 +79,15 @@ export function DefinitionBox({
   return (
     <div
       className={cn(
-        "my-6 rounded-xl border p-4 sm:p-5 shadow-sm",
+        "my-6 border p-4 sm:p-5",
         style.container
       )}
     >
-      <div className="flex items-center gap-2.5 mb-2">
+      <div className="flex items-center gap-2.5 mb-2.5">
         <div
           className={cn(
-            "flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--background)]/70 border border-[var(--border)]",
-            style.badge
+            "flex h-7 w-7 items-center justify-center border",
+            style.iconBox
           )}
         >
           <Icon className="h-4 w-4" />
@@ -95,12 +101,12 @@ export function DefinitionBox({
           >
             {style.label}
           </span>
-          <h4 className="text-sm font-semibold text-[var(--foreground)]">
+          <h4 className="font-temple-serif text-sm font-semibold text-[#f2eadc]">
             {title}
           </h4>
         </div>
       </div>
-      <div className="text-sm leading-7 text-[var(--foreground)]/90 pl-9 space-y-2">
+      <div className="text-sm leading-7 text-[#f2eadc]/90 pl-9 space-y-2">
         {children}
       </div>
     </div>

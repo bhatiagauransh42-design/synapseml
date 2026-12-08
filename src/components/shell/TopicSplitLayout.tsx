@@ -90,58 +90,57 @@ export function TopicSplitLayout({
         {/* Left 70%: Main MDX Content */}
         <article className="xl:col-span-7 min-w-0">
           {/* Topic Header */}
-          <header className="mb-8 border-b border-[var(--border)] pb-6">
+          <header className="mb-8 border-b border-[#c9a24d]/25 pb-6">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--muted-foreground)]">
-                <span className="rounded-md bg-red-600/15 px-2.5 py-1 text-red-400 border border-red-500/25">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#c8bca8]">
+                <span className="border border-[#a62c2b]/55 bg-[#a62c2b]/15 px-2.5 py-1 text-[#f2eadc] font-temple-serif tracking-wide">
                   {categoryTitle}
                 </span>
-                <span className="rounded-md bg-amber-500/15 px-2.5 py-1 text-amber-400 border border-amber-500/25 font-mono">
+                <span className="border border-[#c9a24d]/35 bg-[#1b1510] px-2.5 py-1 text-[#c9a24d] font-mono">
                   Guided Step {stageNumber}/17
                 </span>
                 {badge && (
-                  <span className="rounded-md bg-emerald-500/15 px-2.5 py-1 text-emerald-400 border border-emerald-500/25">
+                  <span className="border border-[#c9a24d]/30 bg-[#120f0c] px-2.5 py-1 text-[#f2eadc]/90">
                     {badge}
                   </span>
                 )}
-                <span className="font-mono">· {readingTime}</span>
+                <span className="font-mono text-[#c8bca8]">· {readingTime}</span>
               </div>
 
               <button
                 type="button"
                 onClick={() => toggleComplete(slug)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
-                  completed
-                    ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                    : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  "temple-plaque-btn text-xs",
+                  completed &&
+                    "!border-[#c9a24d]/80 !text-[#c9a24d] shadow-[0_0_16px_rgba(201,162,77,0.2)]"
                 )}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>{completed ? "Mastered" : "Mark Complete"}</span>
+                <span>{completed ? "Lit Lantern" : "Mark Complete"}</span>
               </button>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[var(--foreground)]">
+            <h1 className="font-temple-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#f2eadc]">
               {title}
             </h1>
 
             {/* Dual-Layered Reading Switcher & Crisp Theory Banner */}
-            <div className="mt-5 rounded-xl border border-amber-500/25 bg-amber-500/5 p-4">
+            <div className="mt-5 border border-[#c9a24d]/30 bg-[#120f0c] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
+                <div className="flex items-center gap-2 font-temple-serif text-xs font-semibold uppercase tracking-wider text-[#c9a24d]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Crisp Theory Summary</span>
                 </div>
-                <div className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs">
+                <div className="inline-flex border border-[#c9a24d]/30 bg-[#1b1510] p-0.5 text-xs">
                   <button
                     type="button"
                     onClick={() => setReadingMode("deep")}
                     className={cn(
-                      "rounded-md px-2.5 py-1 font-medium transition-colors",
+                      "px-2.5 py-1 font-medium transition-colors",
                       readingMode === "deep"
-                        ? "bg-red-600 text-white"
-                        : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                        ? "bg-[#a62c2b] text-[#f2eadc]"
+                        : "text-[#c8bca8] hover:text-[#f2eadc]"
                     )}
                   >
                     Exhaustive Deep Dive
@@ -150,17 +149,17 @@ export function TopicSplitLayout({
                     type="button"
                     onClick={() => setReadingMode("crisp")}
                     className={cn(
-                      "rounded-md px-2.5 py-1 font-medium transition-colors",
+                      "px-2.5 py-1 font-medium transition-colors",
                       readingMode === "crisp"
-                        ? "bg-amber-500 text-black font-semibold"
-                        : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                        ? "bg-[#a62c2b] text-[#f2eadc]"
+                        : "text-[#c8bca8] hover:text-[#f2eadc]"
                     )}
                   >
                     Crisp Rapid Review
                   </button>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed text-[var(--foreground)]/90">
+              <p className="text-sm leading-relaxed text-[#f2eadc]/90">
                 {crispSummary}
               </p>
             </div>
@@ -170,18 +169,18 @@ export function TopicSplitLayout({
           <div className="space-y-6">{children}</div>
 
           {/* Guided Shugyō Path Navigation Footer */}
-          <nav className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[var(--border)] pt-6">
+          <nav className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[#c9a24d]/25 pt-6">
             {prevTopic ? (
               <Link
                 href={`/topics/${prevTopic.category}/${prevTopic.slug}`}
-                className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-amber-500/50 transition-colors"
+                className="group flex items-center gap-3 border border-[#c9a24d]/25 bg-[#120f0c] p-4 hover:border-[#c9a24d]/65 transition-colors"
               >
-                <ArrowLeft className="h-4 w-4 text-[var(--muted-foreground)] group-hover:-translate-x-0.5 transition-transform" />
+                <ArrowLeft className="h-4 w-4 text-[#c8bca8] group-hover:-translate-x-0.5 transition-transform" />
                 <div className="min-w-0">
-                  <div className="text-[10px] font-mono uppercase text-[var(--muted-foreground)]">
+                  <div className="text-[10px] font-mono uppercase text-[#c8bca8]">
                     Previous Guided Step ({prevTopic.stageNumber}/17)
                   </div>
-                  <div className="text-sm font-semibold truncate">
+                  <div className="font-temple-serif text-sm font-semibold text-[#f2eadc] truncate">
                     {prevTopic.shortTitle}
                   </div>
                 </div>
@@ -197,17 +196,17 @@ export function TopicSplitLayout({
                   markComplete(slug);
                   router.push(`/topics/${nextTopic.category}/${nextTopic.slug}`);
                 }}
-                className="group flex items-center justify-between gap-3 rounded-xl border border-amber-500/40 bg-gradient-to-r from-red-600/15 to-amber-500/15 p-4 text-left hover:border-amber-400 transition-all"
+                className="group flex items-center justify-between gap-3 border border-[#c9a24d]/40 bg-[#1b1510] p-4 text-left hover:border-[#c9a24d]/80 transition-colors"
               >
                 <div className="min-w-0">
-                  <div className="text-[10px] font-mono uppercase text-amber-400">
+                  <div className="text-[10px] font-mono uppercase text-[#c9a24d]">
                     Complete & Continue Guided Path ({nextTopic.stageNumber}/17)
                   </div>
-                  <div className="text-sm font-semibold truncate">
+                  <div className="font-temple-serif text-sm font-semibold text-[#f2eadc] truncate">
                     {nextTopic.shortTitle}
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-amber-400 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#c9a24d] group-hover:translate-x-0.5 transition-transform" />
               </button>
             )}
           </nav>
@@ -217,13 +216,13 @@ export function TopicSplitLayout({
         <aside className="xl:col-span-3">
           <div className="xl:sticky xl:top-20 space-y-6">
             {/* Dynamic Table of Contents */}
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-3">
-                <ListTree className="h-3.5 w-3.5 text-amber-400" />
+            <div className="border border-[#c9a24d]/25 bg-[#120f0c] p-4">
+              <div className="flex items-center gap-2 font-temple-serif text-xs font-semibold uppercase tracking-wider text-[#c9a24d] mb-3">
+                <ListTree className="h-3.5 w-3.5 text-[#c9a24d]" />
                 <span>On This Page</span>
               </div>
               {headings.length === 0 ? (
-                <p className="text-xs text-[var(--muted-foreground)]">
+                <p className="text-xs text-[#c8bca8]">
                   No sections indexed.
                 </p>
               ) : (
@@ -233,11 +232,11 @@ export function TopicSplitLayout({
                       key={heading.id}
                       href={`#${heading.id}`}
                       className={cn(
-                        "block rounded-md px-2 py-1 text-xs transition-colors",
+                        "block px-2.5 py-1 text-xs transition-colors",
                         heading.level === 3 ? "pl-5" : "",
                         activeId === heading.id
-                          ? "bg-red-600/15 text-amber-300 font-medium"
-                          : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)]/50"
+                          ? "border-l-2 border-[#a62c2b] bg-[#1b1510] text-[#f2eadc] font-medium"
+                          : "text-[#c8bca8] hover:text-[#f2eadc] hover:bg-[#1b1510]/60"
                       )}
                     >
                       {heading.text}
@@ -248,8 +247,8 @@ export function TopicSplitLayout({
             </div>
 
             {/* Points to Remember Summary Card */}
-            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-3">
+            <div className="border border-[#c9a24d]/30 bg-[#1b1510] p-4">
+              <div className="flex items-center gap-2 font-temple-serif text-xs font-semibold uppercase tracking-wider text-[#c9a24d] mb-3">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 <span>Points to Remember</span>
               </div>
@@ -257,9 +256,9 @@ export function TopicSplitLayout({
                 {pointsToRemember.map((point, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2 text-xs leading-relaxed text-[var(--foreground)]/90"
+                    className="flex items-start gap-2.5 text-xs leading-relaxed text-[#f2eadc]/90"
                   >
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#c9a24d]" />
                     <span>{point}</span>
                   </li>
                 ))}
