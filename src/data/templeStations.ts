@@ -17,6 +17,7 @@ export interface InWorldMark {
   title: string;
   subtitle: string;
   topicSlug?: string;
+  targetStationId?: string;
 }
 
 export interface TempleStation {
@@ -67,6 +68,62 @@ export const TEMPLE_STATIONS: TempleStation[] = [
       flightPosterUrl: "",
     },
     topicSlugs: [],
+    inWorldMarks: [
+      {
+        id: "overview-chumon",
+        kind: "lantern",
+        yaw: -1.18,
+        pitch: -0.28,
+        title: "01 · Chūmon — South Gate",
+        subtitle: "Python, Data Tooling & Foundations",
+        targetStationId: "chumon",
+      },
+      {
+        id: "overview-bridge",
+        kind: "ema",
+        yaw: -0.95,
+        pitch: -0.3,
+        title: "02 · Taiko-bashi — Arched Bridge",
+        subtitle: "Linear Algebra, Calculus & Probability",
+        targetStationId: "bridge",
+      },
+      {
+        id: "overview-pavilion",
+        kind: "lantern",
+        yaw: -0.44,
+        pitch: -0.42,
+        title: "03 · East Viewing Pavilion",
+        subtitle: "Classical ML, Ensembles & Kaggle",
+        targetStationId: "pavilion",
+      },
+      {
+        id: "overview-pagoda",
+        kind: "bell",
+        yaw: -1.02,
+        pitch: -0.08,
+        title: "04 · Gojū-no-tō — Five-Storey Pagoda",
+        subtitle: "Deep Learning, Transformers & LLMs",
+        targetStationId: "pagoda",
+      },
+      {
+        id: "overview-hondo",
+        kind: "ema",
+        yaw: -0.64,
+        pitch: -0.18,
+        title: "05 · Hondō — Main Hall Sanctum",
+        subtitle: "Agentic AI, RAG, MCP & Swarms",
+        targetStationId: "hondo",
+      },
+      {
+        id: "overview-shoro",
+        kind: "bell",
+        yaw: -0.24,
+        pitch: -0.2,
+        title: "06 · Shōrō — Bell Tower Overlook",
+        subtitle: "MLOps, Safety & System Design",
+        targetStationId: "shoro",
+      },
+    ],
   },
   {
     id: "chumon",

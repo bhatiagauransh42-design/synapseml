@@ -17,12 +17,17 @@ import {
   type KnowledgeScrollItem,
 } from "@/data/scrolls";
 import { useReadingMode } from "@/components/providers/ReadingModeProvider";
+import type { StationHubBundle } from "@/lib/kb-data";
 import { AmbientLifeCanvas } from "./AmbientLifeCanvas";
 import { TempleDirectoryMap } from "./TempleDirectoryMap";
 import { cn } from "@/lib/utils";
 
 interface TempleTourViewerProps {
   stationId: string;
+  totalHubCount?: number;
+  allModuleCounts?: Record<string, number>;
+  hubBundle?: StationHubBundle;
+  overviewBundles?: Record<string, StationHubBundle>;
 }
 
 interface ProjectedMark extends InWorldMark {
@@ -41,7 +46,13 @@ const RENDERED_STATIONS = new Set([
   "shoro",
 ]);
 
-export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
+export function TempleTourViewer({
+  stationId,
+  totalHubCount = 0,
+  allModuleCounts,
+  hubBundle,
+  overviewBundles,
+}: TempleTourViewerProps) {
   const router = useRouter();
   const { isCompleted, completedSlugs } = useReadingMode();
 
@@ -76,6 +87,9 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
   );
   const [selectedScroll, setSelectedScroll] =
     useState<KnowledgeScrollItem | null>(null);
+  const [previewStationId, setPreviewStationId] = useState<string | null>(null);
+  const [hubTypeFilter, setHubTypeFilter] = useState<string>("all");
+  const [hubQuery, setHubQuery] = useState<string>("");
 
   // Projected in-world marks + guiding wind screen position
   const [marks, setMarks] = useState<ProjectedMark[]>([]);
@@ -330,11 +344,44 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
     };
   }, [ext, isMobile, projectSpherical, station]);
 
+  const activeStation = useMemo(() => {
+    if (station.id === "overview" && previewStationId) {
+      return getStationById(previewStationId) ?? station;
+    }
+    return station;
+  }, [previewStationId, station]);
+
+  const activeStationScrolls = useMemo(
+    () => getScrollsByStation(activeStation.id),
+    [activeStation.id]
+  );
+
+  const activeHubBundle = useMemo(() => {
+    if (hubBundle && activeStation.id === station.id) return hubBundle;
+    return overviewBundles?.[activeStation.categorySlug] ?? hubBundle ?? null;
+  }, [activeStation.categorySlug, activeStation.id, hubBundle, overviewBundles, station.id]);
+
+  const filteredHubItems = useMemo(() => {
+    if (!activeHubBundle) return [];
+    const q = hubQuery.trim().toLowerCase();
+    return activeHubBundle.items
+      .filter((item) => {
+        if (hubTypeFilter !== "all" && item.type !== hubTypeFilter) return false;
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.source.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q)
+        );
+      })
+      .slice(0, 14);
+  }, [activeHubBundle, hubQuery, hubTypeFilter]);
+
   const topicsForStation = useMemo(() => {
-    return station.topicSlugs
-      .map((slug) => getTopicBySlug(station.categorySlug, slug))
+    return activeStation.topicSlugs
+      .map((slug) => getTopicBySlug(activeStation.categorySlug, slug))
       .filter(Boolean);
-  }, [station]);
+  }, [activeStation]);
 
   const selectedTopic = useMemo(() => {
     if (!selectedTopicSlug) return topicsForStation[0] ?? null;
@@ -381,13 +428,42 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
         />
       )}
 
-      {/* Minimal Persistent Corner HUD: Hanko Seal (M) + Thin Progress Line */}
+      {/* Minimal Persistent Corner HUD: Archive/Paths/Scrolls + Hanko Seal (M) + Progress */}
       <div
         className={cn(
           "fixed top-5 right-6 z-30 flex items-center gap-4 transition-opacity duration-700 temple-ease",
           hudVisible || directoryOpen ? "opacity-100" : "opacity-25 hover:opacity-100"
         )}
       >
+        <div className="hidden md:flex items-center gap-4 text-[11px] uppercase tracking-[0.18em] text-[#f2eadc]/80">
+          {station.id !== "overview" && (
+            <button
+              type="button"
+              data-interactive="true"
+              onClick={() => {
+                setSelectedScroll(null);
+                setScrollOpen(true);
+              }}
+              className="hover:text-[#c9a24d] transition-colors"
+            >
+              Scrolls{activeHubBundle ? ` (${activeHubBundle.totalCount})` : ""}
+            </button>
+          )}
+          <Link
+            href={
+              station.id === "overview"
+                ? "/explore"
+                : `/explore?module=${station.categorySlug}`
+            }
+            className="hover:text-[#c9a24d] transition-colors"
+          >
+            Explore{totalHubCount > 0 ? ` (${totalHubCount.toLocaleString()})` : ""}
+          </Link>
+          <Link href="/paths" className="hover:text-[#c9a24d] transition-colors">
+            Paths
+          </Link>
+        </div>
+
         {/* Thin progress mark */}
         <div
           className="hidden sm:flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#f2eadc]/80"
@@ -428,7 +504,7 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
               Walk the sunlit precinct from the South Gate to the Bell Tower.
               Follow the wind to begin.
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap items-center gap-6">
               <button
                 type="button"
                 onClick={() => navigateToStation("chumon")}
@@ -436,6 +512,18 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
               >
                 Enter Sanctuary →
               </button>
+              <Link
+                href="/explore"
+                className="brush-link text-xs text-[#c9a24d] hover:text-[#f2eadc]"
+              >
+                Explore Archive{totalHubCount > 0 ? ` (${totalHubCount.toLocaleString()})` : ""} →
+              </Link>
+              <Link
+                href="/paths"
+                className="brush-link text-xs text-[#b5aa97] hover:text-[#f2eadc]"
+              >
+                Learning Paths →
+              </Link>
             </div>
           </div>
         </div>
@@ -478,7 +566,14 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
             type="button"
             data-interactive="true"
             onClick={() => {
-              if (m.topicSlug) setSelectedTopicSlug(m.topicSlug);
+              if (m.targetStationId) {
+                setPreviewStationId(m.targetStationId);
+                setSelectedTopicSlug(null);
+                setHubTypeFilter("all");
+                setHubQuery("");
+              } else if (m.topicSlug) {
+                setSelectedTopicSlug(m.topicSlug);
+              }
               setSelectedScroll(null);
               setScrollOpen(true);
             }}
@@ -617,10 +712,12 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="text-[10px] uppercase tracking-[0.22em] text-[#a62c2b] font-medium">
-                {station.sectionTitle}
+                {activeStation.sectionTitle}
               </div>
               <h2 className="font-temple-serif text-xl font-semibold text-[#171411] mt-1">
-                {selectedScroll ? selectedScroll.title : selectedTopic?.topic.title ?? station.name}
+                {selectedScroll
+                  ? selectedScroll.title
+                  : selectedTopic?.topic.title ?? activeStation.name}
               </h2>
             </div>
             <button
@@ -631,6 +728,27 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
               Esc
             </button>
           </div>
+
+          {station.id === "overview" && previewStationId && (
+            <div className="mt-3 flex items-center justify-between gap-2 border-b border-[#171411]/15 pb-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setScrollOpen(false);
+                  navigateToStation(activeStation.id);
+                }}
+                className="brush-link text-xs font-medium text-[#a62c2b] hover:text-[#171411]"
+              >
+                Walk to {activeStation.name} →
+              </button>
+              <Link
+                href={`/explore?module=${activeStation.categorySlug}`}
+                className="text-[11px] underline text-[#171411]/75 hover:text-[#a62c2b]"
+              >
+                Full Module
+              </Link>
+            </div>
+          )}
 
           <div className="ink-divider my-4" />
 
@@ -757,12 +875,12 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
               )}
 
               {/* Ingested Station Scrolls */}
-              {stationScrolls.length > 0 && (
+              {activeStationScrolls.length > 0 && (
                 <div className="pt-3 border-t border-[#171411]/15 space-y-1.5">
                   <div className="text-[10px] uppercase tracking-[0.2em] text-[#a62c2b]">
-                    Station Scrolls ({stationScrolls.length})
+                    Station Scrolls ({activeStationScrolls.length})
                   </div>
-                  {stationScrolls.map((sc) => (
+                  {activeStationScrolls.map((sc) => (
                     <button
                       key={sc.id}
                       type="button"
@@ -786,6 +904,91 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
                   ))}
                 </div>
               )}
+
+              {/* Knowledge Hub Module Archive (Notes, Courses, Repos, Papers, Kaggle, Cheatsheets) */}
+              {activeHubBundle && activeHubBundle.items.length > 0 && (
+                <div className="pt-3 border-t border-[#171411]/15 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#a62c2b] font-medium">
+                      Knowledge Hub ({activeHubBundle.totalCount.toLocaleString()})
+                    </span>
+                    <Link
+                      href={`/explore?module=${activeStation.categorySlug}`}
+                      className="text-[10px] underline text-[#171411]/70 hover:text-[#a62c2b]"
+                    >
+                      View all →
+                    </Link>
+                  </div>
+
+                  <input
+                    type="search"
+                    value={hubQuery}
+                    onChange={(e) => setHubQuery(e.target.value)}
+                    placeholder={`Filter ${activeStation.categorySlug} resources...`}
+                    className="w-full bg-[#171411]/5 border border-[#171411]/20 px-2.5 py-1.5 text-xs text-[#171411] placeholder:text-[#171411]/45 focus:outline-none focus:border-[#a62c2b]"
+                  />
+
+                  <div className="flex flex-wrap gap-1">
+                    {[
+                      { id: "all", label: "All" },
+                      { id: "note", label: "Notes" },
+                      { id: "course", label: "Lessons" },
+                      { id: "repo", label: "Repos" },
+                      { id: "paper", label: "Papers" },
+                      { id: "kaggle", label: "Kaggle" },
+                      { id: "cheatsheet", label: "Sheets" },
+                      { id: "project", label: "Projects" },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setHubTypeFilter(tab.id)}
+                        className={cn(
+                          "px-2 py-0.5 text-[10px] uppercase tracking-wider border transition-colors",
+                          hubTypeFilter === tab.id
+                            ? "border-[#a62c2b] bg-[#a62c2b] text-[#f2eadc]"
+                            : "border-[#171411]/20 text-[#171411]/70 hover:border-[#a62c2b]"
+                        )}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {filteredHubItems.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={`/resources/${item.id}`}
+                        className="block px-3 py-2 border-l-2 border-[#171411]/20 hover:border-[#a62c2b] hover:bg-[#171411]/6 transition-colors"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-medium text-[#171411] line-clamp-1">
+                            {item.title}
+                          </span>
+                          <span className="shrink-0 text-[9px] uppercase tracking-wider text-[#a62c2b]">
+                            {item.type.replace("_", " ")}
+                          </span>
+                        </div>
+                        <div className="text-[10px] text-[#171411]/65 truncate mt-0.5">
+                          {item.source} · {item.difficulty}
+                        </div>
+                      </Link>
+                    ))}
+                    {filteredHubItems.length === 0 && (
+                      <div className="text-xs text-[#171411]/55 py-2">
+                        No matching items in preview.{" "}
+                        <Link
+                          href={`/explore?module=${activeStation.categorySlug}&q=${encodeURIComponent(hubQuery)}`}
+                          className="underline text-[#a62c2b]"
+                        >
+                          Search full {activeHubBundle.totalCount} items →
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </aside>
@@ -796,6 +999,8 @@ export function TempleTourViewer({ stationId }: TempleTourViewerProps) {
         open={directoryOpen}
         currentStationId={station.id}
         completedSlugs={completedSlugs}
+        moduleCounts={allModuleCounts}
+        totalHubCount={totalHubCount}
         onClose={() => setDirectoryOpen(false)}
         onSelectStation={(st) => {
           setDirectoryOpen(false);

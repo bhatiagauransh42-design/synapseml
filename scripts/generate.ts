@@ -111,7 +111,7 @@ export async function buildDatabase({ checkLinks = false }: { checkLinks?: boole
   // 1. Read raw fetched JSON caches
   if (fs.existsSync(RAW_DIR)) {
     for (const file of fs.readdirSync(RAW_DIR)) {
-      if (!file.endsWith(".json")) continue;
+      if (!file.endsWith(".json") || file.endsWith(".paths.json")) continue;
       const arr = JSON.parse(fs.readFileSync(path.join(RAW_DIR, file), "utf8")) as unknown[];
       for (const rawItem of arr) {
         if (rawItem && typeof rawItem === "object" && "id" in rawItem) {
@@ -218,6 +218,40 @@ export async function buildDatabase({ checkLinks = false }: { checkLinks?: boole
     },
   ];
 
+  // Append career learning paths from AI Engineering from Scratch (MIT)
+  const aefsPathsFile = path.join(RAW_DIR, "ai_engineering_paths.paths.json");
+  if (fs.existsSync(aefsPathsFile)) {
+    const careerPaths = JSON.parse(fs.readFileSync(aefsPathsFile, "utf8")) as Array<{
+      id: string;
+      title: string;
+      summary: string;
+      module: ModuleId;
+      difficulty: string;
+      keywords: string[];
+    }>;
+    for (const cp of careerPaths) {
+      const kws = cp.keywords.map((k) => k.toLowerCase());
+      const matchedIds = items
+        .filter((item) => {
+          if (!item.modules.includes(cp.module)) return false;
+          const hay = `${item.title} ${item.summary} ${item.topics.join(" ")}`.toLowerCase();
+          return kws.some((k) => k.length > 2 && hay.includes(k));
+        })
+        .slice(0, 15)
+        .map((i) => i.id);
+      if (matchedIds.length >= 3) {
+        paths.push({
+          id: cp.id,
+          title: cp.title,
+          module: cp.module,
+          difficulty: cp.difficulty,
+          description: cp.summary,
+          itemIds: matchedIds,
+        });
+      }
+    }
+  }
+
   // 6. Compute summary stats & write /data/*.json + MiniSearch static index
   const byType: Record<string, number> = {};
   const byModule: Record<string, number> = {};
@@ -268,6 +302,26 @@ export async function buildDatabase({ checkLinks = false }: { checkLinks?: boole
   fs.writeFileSync(path.join(DATA_DIR, "paths.json"), JSON.stringify(paths, null, 2), "utf8");
   fs.writeFileSync(path.join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2), "utf8");
   fs.writeFileSync(path.join(DATA_DIR, "search-index.json"), JSON.stringify(mini.toJSON()), "utf8");
+
+  // Lightweight static quick-search index for lazy "/" overlay inside the Temple
+  const quickDir = path.join(ROOT, "public", "kb");
+  fs.mkdirSync(quickDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(quickDir, "quick-index.json"),
+    JSON.stringify(
+      items.map((i) => ({
+        id: i.id,
+        type: i.type,
+        title: i.title,
+        source: i.source,
+        modules: i.modules,
+        difficulty: i.difficulty,
+        summary: i.summary.slice(0, 160),
+        url: i.url,
+      }))
+    ),
+    "utf8"
+  );
 
   // 7. Coverage report
   fs.mkdirSync(REPORTS_DIR, { recursive: true });

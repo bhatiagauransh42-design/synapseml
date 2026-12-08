@@ -9,6 +9,17 @@ import { KNOWLEDGE_SCROLLS, type KnowledgeScrollItem } from "@/data/scrolls";
 import { embedQuery, cosineSimilarity } from "@/lib/semanticSearch";
 import { useReadingMode } from "@/components/providers/ReadingModeProvider";
 
+interface QuickHubItem {
+  id: string;
+  type: string;
+  title: string;
+  source: string;
+  modules: string[];
+  difficulty: string;
+  summary: string;
+  url: string;
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -19,6 +30,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [hubIndex, setHubIndex] = useState<QuickHubItem[] | null>(null);
+
+  useEffect(() => {
+    if (!searchOpen || hubIndex !== null) return;
+    let active = true;
+    fetch("/kb/quick-index.json")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((data: QuickHubItem[]) => {
+        if (active && Array.isArray(data)) setHubIndex(data);
+      })
+      .catch(() => {
+        if (active) setHubIndex([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [hubIndex, searchOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -40,7 +68,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const filteredHubItems = useMemo(() => {
+    if (!hubIndex || hubIndex.length === 0) return [];
+    const q = query.trim().toLowerCase();
+    if (!q) return hubIndex.slice(0, 8);
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hits: { item: QuickHubItem; score: number }[] = [];
+    for (const item of hubIndex) {
+      const titleLow = item.title.toLowerCase();
+      const bodyLow = `${item.summary} ${item.source} ${item.modules.join(" ")} ${item.type}`.toLowerCase();
+      let score = 0;
+      let matchedAll = true;
+      for (const term of terms) {
+        if (titleLow.includes(term)) score += 3;
+        else if (bodyLow.includes(term)) score += 1;
+        else {
+          matchedAll = false;
+          break;
+        }
+      }
+      if (matchedAll) hits.push({ item, score });
+    }
+    return hits
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 12)
+      .map((h) => h.item);
+  }, [hubIndex, query]);
+
+  return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const allTopics = useMemo(() => getAllTopics(), []);
@@ -79,6 +134,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       .sort((a, b) => b.score - a.score)
       .slice(0, 10);
   }, [query]);
+
+  const filteredHubItems = useMemo(() => {
+    if (!hubIndex || hubIndex.length === 0) return [];
+    const q = query.trim().toLowerCase();
+    if (!q) return hubIndex.slice(0, 8);
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hits: { item: QuickHubItem; score: number }[] = [];
+    for (const item of hubIndex) {
+      const titleLow = item.title.toLowerCase();
+      const bodyLow = `${item.summary} ${item.source} ${item.modules.join(" ")} ${item.type}`.toLowerCase();
+      let score = 0;
+      let matchedAll = true;
+      for (const term of terms) {
+        if (titleLow.includes(term)) score += 3;
+        else if (bodyLow.includes(term)) score += 1;
+        else {
+          matchedAll = false;
+          break;
+        }
+      }
+      if (matchedAll) hits.push({ item, score });
+    }
+    return hits
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 12)
+      .map((h) => h.item);
+  }, [hubIndex, query]);
 
   return (
     <div className="min-h-screen bg-[#0e0c0a] text-[#f2eadc]">
@@ -170,7 +252,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="max-h-96 overflow-y-auto p-3 space-y-1">
-              {filteredTopics.length === 0 && filteredScrolls.length === 0 ? (
+              {filteredTopics.length === 0 &&
+              filteredScrolls.length === 0 &&
+              filteredHubItems.length === 0 ? (
                 <p className="p-6 text-center text-xs text-[#171411]/60">
                   No matching lessons or scrolls found.
                 </p>
@@ -220,6 +304,41 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       </span>
                     </button>
                   ))}
+
+                  {filteredHubItems.length > 0 && (
+                    <div className="pt-3 mt-2 border-t border-[#171411]/15">
+                      <div className="px-3 pb-1 text-[10px] uppercase tracking-widest text-[#a62c2b]">
+                        Knowledge Hub Archive ({hubIndex?.length.toLocaleString() ?? "..."} entries)
+                      </div>
+                      {filteredHubItems.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            setSearchOpen(false);
+                            setQuery("");
+                            router.push(`/resources/${item.id}`);
+                          }}
+                          className="flex w-full items-start justify-between gap-3 px-3 py-2 text-left hover:bg-[#171411]/8 transition-colors"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-sm font-medium text-[#171411] truncate">
+                              {item.title}
+                            </div>
+                            <div className="text-xs text-[#171411]/70 line-clamp-1 mt-0.5">
+                              {item.summary}
+                            </div>
+                            <div className="text-[10px] text-[#171411]/55 mt-0.5">
+                              {item.source} · {item.modules.join(", ")}
+                            </div>
+                          </div>
+                          <span className="shrink-0 border border-[#a62c2b]/40 px-1.5 py-0.5 text-[10px] uppercase text-[#a62c2b]">
+                            {item.type.replace("_", " ")}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   {filteredScrolls.length > 0 && (
                     <div className="pt-3 mt-2 border-t border-[#171411]/15">

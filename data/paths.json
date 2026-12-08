@@ -6,6 +6,7 @@
     "difficulty": "beginner",
     "description": "Master Python internals, DSA for ML, vectorized NumPy/Pandas/SciPy pipelines, Linear Algebra, Multivariable Calculus, Probability & Convex Optimization.",
     "itemIds": [
+      "aefs-course-portal",
       "cheatsheet-numpy-scipy-linear-algebra",
       "cheatsheet-pytorch-autograd-ddp",
       "cheatsheet-classical-ml-algorithms",
@@ -22,8 +23,7 @@
       "repo-keras-team-keras",
       "repo-roboflow-supervision",
       "repo-microsoft-qlib",
-      "repo-apache-airflow",
-      "repo-streamlit-streamlit"
+      "repo-apache-airflow"
     ]
   },
   {
@@ -33,6 +33,7 @@
     "difficulty": "intermediate",
     "description": "Supervised/unsupervised algorithms, gradient boosted trees (XGBoost/LightGBM/CatBoost), leak-free cross-validation, and time series.",
     "itemIds": [
+      "aefs-course-portal",
       "cheatsheet-classical-ml-algorithms",
       "roadmap-ml-foundations-to-sysdesign",
       "project-titanic-leak-free-pipeline",
@@ -49,8 +50,7 @@
       "repo-recommenders-team-recommenders",
       "repo-onnx-onnx",
       "repo-keon-awesome-nlp",
-      "repo-lightgbm-org-lightgbm",
-      "repo-hpcaitech-colossalai"
+      "repo-lightgbm-org-lightgbm"
     ]
   },
   {
@@ -60,6 +60,7 @@
     "difficulty": "intermediate",
     "description": "Neural networks from scratch, CNNs, GNNs, RL, Transformers, RoPE, FlashAttention, LoRA/QLoRA fine-tuning, and Computer Vision / Speech.",
     "itemIds": [
+      "aefs-course-portal",
       "cheatsheet-pytorch-autograd-ddp",
       "cheatsheet-llm-fine-tuning-kv-cache",
       "project-micrograd-gpt-from-scratch",
@@ -76,8 +77,7 @@
       "repo-patchy631-ai-engineering-hub",
       "repo-itzcrazykns-vane",
       "repo-lutzroeder-netron",
-      "repo-academic-awesome-datascience",
-      "repo-jaidedai-easyocr"
+      "repo-academic-awesome-datascience"
     ]
   },
   {
@@ -87,6 +87,7 @@
     "difficulty": "intermediate",
     "description": "Build reliable ReAct loops, function calling, Model Context Protocol (MCP) servers, LangGraph, CrewAI, AutoGen, Google ADK, and agent evals.",
     "itemIds": [
+      "aefs-course-portal",
       "project-mcp-multi-agent-rag",
       "repo-rohitg00-ai-engineering-from-scratch",
       "repo-streamlit-streamlit",
@@ -99,7 +100,6 @@
       "repo-arc53-docsgpt",
       "repo-camel-ai-camel",
       "repo-affaan-m-ecc",
-      "repo-nousresearch-hermes-agent",
       "repo-dietrichgebert-ponytail",
       "repo-graphify-labs-graphify",
       "repo-langchain-ai-langchain",
@@ -114,6 +114,7 @@
     "difficulty": "advanced",
     "description": "Docker, MLflow, W&B, DVC, vLLM serving, drift monitoring, HEP scikit-hep/uproot pipelines, and end-to-end interview case studies.",
     "itemIds": [
+      "aefs-course-portal",
       "cheatsheet-llm-fine-tuning-kv-cache",
       "project-mcp-multi-agent-rag",
       "project-mlops-vllm-monitoring",
@@ -130,8 +131,151 @@
       "repo-humansignal-label-studio",
       "repo-vllm-project-vllm",
       "repo-modelscope-funasr",
+      "repo-the-vibe-company-quivr"
+    ]
+  },
+  {
+    "id": "aefs-path-agentic-ai-engineer",
+    "title": "Agent Systems Engineering (AI Engineering from Scratch)",
+    "module": "agentic-ai",
+    "difficulty": "intermediate",
+    "description": "Engineer tool-using agent loops with explicit context, memory, orchestration, safety, evaluation, and production control.",
+    "itemIds": [
+      "aefs-course-portal",
+      "project-mcp-multi-agent-rag",
+      "repo-rohitg00-ai-engineering-from-scratch",
+      "repo-streamlit-streamlit",
+      "repo-patchy631-ai-engineering-hub",
+      "repo-itzcrazykns-vane",
+      "repo-marimo-team-marimo",
+      "repo-dipakkr-awesome-ai-engineering",
+      "repo-stefan-jansen-machine-learning-for-trading",
+      "repo-wanshuiyin-auto-claude-code-research-in-sleep",
+      "repo-arc53-docsgpt",
+      "repo-camel-ai-camel",
+      "repo-affaan-m-ecc",
+      "repo-dietrichgebert-ponytail",
+      "repo-graphify-labs-graphify"
+    ]
+  },
+  {
+    "id": "aefs-path-ai-data-engineer",
+    "title": "AI Data Systems (AI Engineering from Scratch)",
+    "module": "core-ml",
+    "difficulty": "intermediate",
+    "description": "Build reliable data, feature, embedding, retrieval, evaluation, and observability pipelines for AI systems.",
+    "itemIds": [
+      "aefs-course-portal",
+      "roadmap-ml-foundations-to-sysdesign",
+      "project-titanic-leak-free-pipeline",
+      "repo-microsoft-ml-for-beginners",
+      "repo-qdrant-qdrant",
+      "repo-dmlc-xgboost",
+      "repo-lukasmasuch-best-of-ml-python",
+      "repo-recommenders-team-recommenders",
+      "repo-lightgbm-org-lightgbm",
+      "repo-hpcaitech-colossalai",
+      "aefs-phase-02-ml-fundamentals",
+      "doc-distill-momentum",
+      "doc-sklearn-user-guide",
+      "course-made-with-ml",
+      "course-hsf-scikit-hep-training"
+    ]
+  },
+  {
+    "id": "aefs-path-ai-developer-relations-engineer",
+    "title": "Developer Experience and Education (AI Engineering from Scratch)",
+    "module": "agentic-ai",
+    "difficulty": "intermediate",
+    "description": "Build credible integrations, examples, and reusable agent packages, then turn developer friction into clearer tools and teaching.",
+    "itemIds": [
+      "repo-marimo-team-marimo",
+      "repo-affaan-m-ecc",
+      "repo-openhands-openhands",
       "repo-the-vibe-company-quivr",
-      "repo-sgl-project-sglang"
+      "repo-composiohq-composio",
+      "repo-kkkkhazix-khazix-skills",
+      "repo-swe-agent-swe-agent",
+      "aefs-interviews-hub",
+      "aefs-cert-claude-30-developer-application-capstone",
+      "aefs-cert-mcpa-08-tool-schemas-and-structured-content",
+      "doc-lillog-2023-03-15-prompt-engineering",
+      "repo-significant-gravitas-autogpt",
+      "repo-ebony-vinyl-dsh-our-free-model",
+      "repo-ottermind-chat2db",
+      "repo-transformeroptimus-superagi"
+    ]
+  },
+  {
+    "id": "aefs-path-ai-evaluation-reliability-engineer",
+    "title": "AI Evaluation and Reliability (AI Engineering from Scratch)",
+    "module": "agentic-ai",
+    "difficulty": "intermediate",
+    "description": "Measure model and agent behavior, expose failure modes, instrument the runtime, and build release and incident controls around evidence.",
+    "itemIds": [
+      "aefs-course-portal",
+      "project-mcp-multi-agent-rag",
+      "repo-rohitg00-ai-engineering-from-scratch",
+      "repo-patchy631-ai-engineering-hub",
+      "repo-dipakkr-awesome-ai-engineering",
+      "repo-stefan-jansen-machine-learning-for-trading",
+      "repo-langchain-ai-langchain",
+      "repo-paperclipai-paperclip",
+      "repo-headroomlabs-ai-headroom",
+      "repo-bojieli-ai-agent-book",
+      "repo-vectifyai-pageindex",
+      "repo-virgiliojr94-book-to-skill",
+      "repo-hkuds-vibe-trading",
+      "repo-esengine-deepseek-reasonix",
+      "repo-promptfoo-promptfoo"
+    ]
+  },
+  {
+    "id": "aefs-path-applied-ai-engineer",
+    "title": "LLM Product Engineering (AI Engineering from Scratch)",
+    "module": "deep-learning",
+    "difficulty": "intermediate",
+    "description": "Turn language-model capability into evaluated, safe, cost-aware product behavior that can survive production traffic.",
+    "itemIds": [
+      "aefs-course-portal",
+      "cheatsheet-llm-fine-tuning-kv-cache",
+      "repo-rohitg00-ai-engineering-from-scratch",
+      "repo-roboflow-supervision",
+      "repo-microsoft-qlib",
+      "repo-patchy631-ai-engineering-hub",
+      "repo-itzcrazykns-vane",
+      "repo-srbhr-resume-matcher",
+      "repo-mlflow-mlflow",
+      "repo-dipakkr-awesome-ai-engineering",
+      "repo-huggingface-datasets",
+      "repo-wanshuiyin-auto-claude-code-research-in-sleep",
+      "repo-stas00-ml-engineering",
+      "repo-datalab-to-marker",
+      "repo-mlc-ai-web-llm"
+    ]
+  },
+  {
+    "id": "aefs-path-forward-deployed-ai-engineer",
+    "title": "Customer AI Deployment (AI Engineering from Scratch)",
+    "module": "agentic-ai",
+    "difficulty": "intermediate",
+    "description": "Discover a customer workflow, reduce its riskiest assumptions, and carry a useful AI system through measurement and rollout.",
+    "itemIds": [
+      "aefs-course-portal",
+      "repo-rohitg00-ai-engineering-from-scratch",
+      "repo-streamlit-streamlit",
+      "repo-patchy631-ai-engineering-hub",
+      "repo-itzcrazykns-vane",
+      "repo-marimo-team-marimo",
+      "repo-dipakkr-awesome-ai-engineering",
+      "repo-stefan-jansen-machine-learning-for-trading",
+      "repo-wanshuiyin-auto-claude-code-research-in-sleep",
+      "repo-arc53-docsgpt",
+      "repo-camel-ai-camel",
+      "repo-affaan-m-ecc",
+      "repo-dietrichgebert-ponytail",
+      "repo-graphify-labs-graphify",
+      "repo-langchain-ai-langchain"
     ]
   }
 ]

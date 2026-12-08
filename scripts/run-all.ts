@@ -6,6 +6,7 @@ import { fetchKaggleItems } from "./fetch/kaggle.ts";
 import { fetchCoursesAndVideos } from "./fetch/videos_courses.ts";
 import { fetchBlogsAndDocs } from "./fetch/blogs_docs.ts";
 import { buildCuratedCatalogItems } from "./fetch/curated_catalog.ts";
+import { fetchAiEngineeringFromScratch } from "./fetch/ai_engineering_scratch.ts";
 import { buildDatabase } from "./generate.ts";
 
 async function main() {
@@ -41,6 +42,10 @@ async function main() {
     console.log("[kb] Step 7: Generating Cheatsheets, Roadmaps, Projects, and Interview Q&A...");
     const cat = buildCuratedCatalogItems();
     console.log(`[kb] Catalog items: ${cat.length}`);
+
+    console.log("[kb] Step 8: Fetching AI Engineering from Scratch (MIT curriculum)...");
+    const aefs = await fetchAiEngineeringFromScratch();
+    console.log(`[kb] AI Engineering from Scratch items: ${aefs.items.length}, career paths: ${aefs.careerPaths.length}`);
   }
 
   console.log("[kb] Validating (Zod), deduplicating, building /data/*.json + MiniSearch index...");

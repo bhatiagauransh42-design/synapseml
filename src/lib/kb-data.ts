@@ -62,3 +62,108 @@ export function getRecommendedResourcesForModule(
     .filter((r) => r.modules.includes(moduleId as ModuleId))
     .slice(0, limit);
 }
+
+export interface StationHubItem {
+  id: string;
+  type: ResourceItem["type"];
+  title: string;
+  source: string;
+  difficulty: ResourceItem["difficulty"];
+  url: string;
+  summary: string;
+  estimated_time: string;
+  license: string;
+}
+
+export interface StationHubBundle {
+  moduleId: ModuleId;
+  totalCount: number;
+  byType: Record<string, number>;
+  items: StationHubItem[];
+}
+
+const HUB_TYPE_ORDER: ResourceItem["type"][] = [
+  "note",
+  "course",
+  "cheatsheet",
+  "project",
+  "repo",
+  "paper",
+  "kaggle",
+  "roadmap",
+  "interview_qa",
+  "dataset",
+  "model",
+  "video",
+];
+
+export function getStationHubBundle(
+  moduleId: ModuleId,
+  perTypeLimit = 5
+): StationHubBundle {
+  const all = getAllKbResources().filter((r) => r.modules.includes(moduleId));
+  const byType: Record<string, number> = {};
+  const grouped = new Map<string, ResourceItem[]>();
+
+  for (const item of all) {
+    byType[item.type] = (byType[item.type] ?? 0) + 1;
+    const arr = grouped.get(item.type) ?? [];
+    arr.push(item);
+    grouped.set(item.type, arr);
+  }
+
+  const picked: StationHubItem[] = [];
+  for (const t of HUB_TYPE_ORDER) {
+    const arr = grouped.get(t) ?? [];
+    for (const item of arr.slice(0, perTypeLimit)) {
+      picked.push({
+        id: item.id,
+        type: item.type,
+        title: item.title,
+        source: item.source,
+        difficulty: item.difficulty,
+        url: item.url,
+        summary: item.summary,
+        estimated_time: item.estimated_time,
+        license: item.license,
+      });
+    }
+  }
+
+  return {
+    moduleId,
+    totalCount: all.length,
+    byType,
+    items: picked,
+  };
+}
+
+export function getAllModuleHubCounts(): {
+  totalItems: number;
+  byModule: Record<string, number>;
+} {
+  const meta = getKbMeta();
+  return {
+    totalItems: meta.total_items,
+    byModule: meta.by_module,
+  };
+}
+
+const ALL_MODULES: ModuleId[] = [
+  "python-libraries",
+  "mathematics",
+  "core-ml",
+  "deep-learning",
+  "agentic-ai",
+  "ml-system-design",
+];
+
+export function getOverviewStationBundles(
+  perTypeLimit = 3
+): Record<string, StationHubBundle> {
+  const result: Record<string, StationHubBundle> = {};
+  for (const m of ALL_MODULES) {
+    result[m] = getStationHubBundle(m, perTypeLimit);
+  }
+  return result;
+}

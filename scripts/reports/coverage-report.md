@@ -1,70 +1,70 @@
 # SynapseML Knowledge Base Coverage Report
 
-- **Last Updated**: 2026-12-07T20:00:36.255Z
-- **Total Validated Items**: 1283
-- **Duplicates Merged**: 19
+- **Last Updated**: 2026-12-08T16:45:14.812Z
+- **Total Validated Items**: 2144
+- **Duplicates Merged**: 182
 - **Stale (>2yr Non-Classic) Repos Dropped**: 140
 - **Dead Links Dropped**: 0
 - **Schema Rejections**: 0
 
 ## Counts by Type
-- `cheatsheet`: **4**
-- `roadmap`: **1**
-- `project`: **4**
-- `interview_qa`: **4**
+- `course`: **627**
+- `cheatsheet`: **162**
+- `roadmap`: **20**
+- `project`: **83**
+- `interview_qa`: **5**
 - `repo`: **602**
-- `course`: **23**
 - `video`: **5**
 - `paper`: **251**
-- `kaggle`: **124**
-- `dataset`: **44**
+- `kaggle`: **125**
+- `dataset`: **43**
 - `note`: **177**
 - `model`: **44**
 
 ## Counts by Module
-- `python-libraries`: **357**
-- `mathematics`: **60**
-- `deep-learning`: **686**
-- `core-ml`: **257**
-- `ml-system-design`: **157**
-- `agentic-ai`: **276**
+- `python-libraries`: **375**
+- `mathematics`: **95**
+- `core-ml`: **282**
+- `deep-learning`: **1018**
+- `agentic-ai`: **626**
+- `ml-system-design`: **357**
 
 ## Counts by Difficulty
-- `beginner`: **79**
-- `intermediate`: **988**
-- `advanced`: **216**
+- `beginner`: **116**
+- `intermediate`: **1571**
+- `advanced`: **457**
 
 ## Top Topics Covered
-- deep-learning: 321
-- core-ml: 158
+- First Principles: 537
+- deep-learning: 442
+- agentic-ai: 174
+- core-ml: 163
+- Cheatsheets: 156
 - ai: 154
-- machine-learning: 114
-- Kaggle Datasets: 112
+- machine-learning: 113
+- Kaggle Datasets: 113
+- Agentic AI: 102
+- Phase 19 · Capstone Projects: 85
 - llm: 80
+- Hands-on Projects: 79
 - ai-agents: 63
-- agentic-ai: 63
 - data-science: 61
+- Phase 14 · Agent Engineering: 55
 - artificial-intelligence: 49
 - pytorch: 48
 - agent: 48
+- Phase 13 · Tools & MCP Protocols: 46
+- Classical ML: 45
 - computer-vision: 45
-- Classical ML: 44
-- Datasets: 44
 - Recent Research: 44
 - Models: 44
 - agents: 43
+- Datasets: 43
 - Deep Learning: 40
-- mlops: 39
-- Transformers: 38
+- Transformers: 39
+- mlops: 38
+- Computer Vision: 38
 - Physics-ML: 38
-- Computer Vision: 37
-- Ensembles: 36
-- Fine-Tuning: 36
-- Agentic AI: 35
-- LLMs: 34
-- RAG: 33
-- chatgpt: 33
-- Generative AI: 33
 
 ## Thin Coverage / Optional Key Gaps
 - **GitHub**: Authenticated pull active.

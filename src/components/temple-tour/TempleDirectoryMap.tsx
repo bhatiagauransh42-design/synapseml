@@ -10,6 +10,8 @@ interface TempleDirectoryMapProps {
   open: boolean;
   currentStationId: string;
   completedSlugs: string[];
+  moduleCounts?: Record<string, number>;
+  totalHubCount?: number;
   onClose: () => void;
   onSelectStation: (station: TempleStation) => void;
 }
@@ -25,6 +27,8 @@ export function TempleDirectoryMap({
   open,
   currentStationId,
   completedSlugs,
+  moduleCounts,
+  totalHubCount,
   onClose,
   onSelectStation,
 }: TempleDirectoryMapProps) {
@@ -215,8 +219,10 @@ export function TempleDirectoryMap({
                   </span>
                   <span className="text-[11px] text-[#c9a24d]">
                     {st.topicSlugs.length > 0
-                      ? `${doneCount}/${st.topicSlugs.length} lit · ${scrollCount} scrolls`
-                      : "Entry Vantage"}
+                      ? `${doneCount}/${st.topicSlugs.length} lit · ${(
+                          moduleCounts?.[st.categorySlug] ?? scrollCount
+                        ).toLocaleString()} resources`
+                      : `Entry Vantage${totalHubCount ? ` · ${totalHubCount.toLocaleString()} total` : ""}`}
                   </span>
                 </div>
                 <div className="text-xs text-[#b5aa97]/80 mt-0.5">
@@ -233,7 +239,7 @@ export function TempleDirectoryMap({
                 onClick={onClose}
                 className="brush-link text-[#c9a24d]"
               >
-                Explore Hub
+                Explore Hub{totalHubCount ? ` (${totalHubCount.toLocaleString()})` : ""}
               </Link>
               <Link
                 href="/paths"
