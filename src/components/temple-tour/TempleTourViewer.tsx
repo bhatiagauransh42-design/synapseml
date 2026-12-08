@@ -429,12 +429,13 @@ export function TempleTourViewer({
       )}
 
       {/* Minimal Persistent Corner HUD: Archive/Paths/Scrolls + Hanko Seal (M) + Progress */}
-      <div
-        className={cn(
-          "fixed top-5 right-6 z-30 flex items-center gap-4 transition-opacity duration-700 temple-ease",
-          hudVisible || directoryOpen ? "opacity-100" : "opacity-25 hover:opacity-100"
-        )}
-      >
+      {!scrollOpen && (
+        <div
+          className={cn(
+            "fixed top-5 right-6 z-30 flex items-center gap-4 transition-opacity duration-700 temple-ease",
+            hudVisible || directoryOpen ? "opacity-100" : "opacity-25 hover:opacity-100"
+          )}
+        >
         <div className="hidden md:flex items-center gap-4 text-[11px] uppercase tracking-[0.18em] text-[#f2eadc]/80">
           {station.id !== "overview" && (
             <button
@@ -489,9 +490,10 @@ export function TempleTourViewer({
           {station.kanji}
         </button>
       </div>
+      )}
 
-      {/* Overview Opening Title + Single "Enter" Action */}
-      {station.id === "overview" && (
+      {/* Overview Opening Title + Single "Enter" Action (hidden while scroll or directory is open) */}
+      {station.id === "overview" && !scrollOpen && !directoryOpen && (
         <div className="pointer-events-none fixed inset-0 z-20 flex flex-col items-start justify-end p-8 sm:p-14 bg-gradient-to-tr from-[#0e0c0a]/75 via-[#0e0c0a]/20 to-transparent">
           <div className="pointer-events-auto max-w-xl animate-brush-reveal">
             <div className="text-[11px] uppercase tracking-[0.34em] text-[#c9a24d]">
@@ -543,8 +545,8 @@ export function TempleTourViewer({
         <span>/ Search</span>
       </div>
 
-      {/* Station Arrival Title Card: Brush-Stroke Reveal (~3s then fades) */}
-      {station.id !== "overview" && showArrivalTitle && (
+      {/* Station Arrival Title Card: Brush-Stroke Reveal (~3s then fades, hidden while scroll open) */}
+      {station.id !== "overview" && showArrivalTitle && !scrollOpen && !directoryOpen && (
         <div className="pointer-events-none fixed top-12 left-8 sm:left-14 z-20 animate-brush-reveal">
           <div className="text-[11px] uppercase tracking-[0.28em] text-[#c9a24d]">
             Station {station.order} of 6 · {station.japaneseName}
@@ -694,27 +696,28 @@ export function TempleTourViewer({
         </button>
       )}
 
-      {/* Opaque Washi Scroll Panel with Lacquered Scroll Dowel & Ink-Bleed Edge */}
+      {/* Hanging Scroll Panel: Dark Ink & Lacquered Timber with Soft Brush Edge */}
       {scrollOpen && (
         <aside
           aria-label="Lesson and Station Scrolls"
           className={cn(
-            "fixed z-40 washi-paper overflow-y-auto shadow-2xl transition-transform duration-500 temple-ease",
-            "bottom-0 left-0 right-0 max-h-[75dvh] p-6 sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[28vw] sm:min-w-[330px] sm:max-h-none sm:px-8 sm:py-7 ink-bleed-edge"
+            "fixed z-40 temple-scroll-panel overflow-y-auto shadow-2xl",
+            "bottom-0 left-0 right-0 max-h-[78dvh] p-6 sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[30vw] sm:min-w-[360px] sm:max-w-[440px] sm:max-h-none sm:pl-10 sm:pr-7 sm:py-7"
           )}
         >
-          {/* Top Lacquered Cedar & Bronze Scroll Roller Accent */}
-          <div className="mb-5 flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#c9a24d]" />
-            <span className="h-[3px] flex-1 bg-gradient-to-r from-[#171411] via-[#3a2d22] to-[#171411]" />
-            <span className="h-2 w-2 rounded-full bg-[#c9a24d]" />
+          {/* Delicate Muted-Gold Hanging Scroll Trim */}
+          <div className="mb-4 flex items-center gap-2.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#c9a24d]/80" />
+            <span className="h-[1px] flex-1 bg-gradient-to-r from-[#c9a24d]/20 via-[#c9a24d]/60 to-[#c9a24d]/20" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#c9a24d]/80" />
           </div>
+
           <div className="flex items-start justify-between gap-3">
-            <div>
-              <div className="text-[10px] uppercase tracking-[0.22em] text-[#a62c2b] font-medium">
+            <div className="min-w-0">
+              <div className="text-[10px] uppercase tracking-[0.22em] text-[#c9a24d] font-medium">
                 {activeStation.sectionTitle}
               </div>
-              <h2 className="font-temple-serif text-xl font-semibold text-[#171411] mt-1">
+              <h2 className="font-temple-serif text-xl font-semibold text-[#f2eadc] mt-1 leading-snug">
                 {selectedScroll
                   ? selectedScroll.title
                   : selectedTopic?.topic.title ?? activeStation.name}
@@ -723,64 +726,67 @@ export function TempleTourViewer({
             <button
               type="button"
               onClick={() => setScrollOpen(false)}
-              className="text-xs text-[#171411]/65 hover:text-[#a62c2b] shrink-0"
+              aria-label="Close hanging scroll"
+              className="temple-seal-btn shrink-0"
             >
-              Esc
+              <span>Close</span>
+              <span className="text-[#c9a24d]">Esc</span>
             </button>
           </div>
 
           {station.id === "overview" && previewStationId && (
-            <div className="mt-3 flex items-center justify-between gap-2 border-b border-[#171411]/15 pb-3">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-b border-[#c9a24d]/20 pb-3.5">
               <button
                 type="button"
                 onClick={() => {
                   setScrollOpen(false);
                   navigateToStation(activeStation.id);
                 }}
-                className="brush-link text-xs font-medium text-[#a62c2b] hover:text-[#171411]"
+                className="temple-plaque-btn text-xs flex-1 min-w-[180px] justify-between"
               >
-                Walk to {activeStation.name} →
+                <span className="truncate">Walk to {activeStation.name}</span>
+                <span className="text-[#c9a24d]">→</span>
               </button>
               <Link
                 href={`/explore?module=${activeStation.categorySlug}`}
-                className="text-[11px] underline text-[#171411]/75 hover:text-[#a62c2b]"
+                className="text-[11px] uppercase tracking-[0.14em] text-[#c9a24d] hover:text-[#f2eadc] shrink-0 px-2 py-1 border border-[#c9a24d]/25 hover:border-[#c9a24d]/60 transition-colors"
               >
                 Full Module
               </Link>
             </div>
           )}
 
-          <div className="ink-divider my-4" />
+          <div className="ink-divider-gold my-4" />
 
           {/* Selected Scroll Detail OR Selected Lesson Detail */}
           {selectedScroll ? (
-            <div className="space-y-3 text-sm text-[#171411]">
+            <div className="space-y-3 text-sm text-[#f2eadc]">
               <div className="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-wider">
-                <span className="text-[#a62c2b] font-medium">
+                <span className="text-[#c9a24d] font-medium">
                   {selectedScroll.type.replace("_", " ")} · {selectedScroll.difficulty}
                 </span>
                 {selectedScroll.reviewStatus !== "approved" && (
-                  <span className="border border-[#a62c2b] px-1.5 py-0.5 text-[#a62c2b]">
-                    Needs Review · Non-Authoritative
+                  <span className="border border-[#c9a24d]/20 px-1.5 py-0.5 text-[#c8bca8]/75 lowercase italic">
+                    unreviewed
                   </span>
                 )}
               </div>
-              <p className="text-xs leading-relaxed text-[#171411]/85">
+              <p className="text-xs leading-relaxed text-[#f2eadc]/90">
                 {selectedScroll.summary}
               </p>
               {selectedScroll.bodyMdx && (
-                <div className="border-l-2 border-[#a62c2b]/40 pl-3 text-xs leading-relaxed text-[#171411]/75 whitespace-pre-line">
+                <div className="border-l-2 border-[#c9a24d]/40 pl-3 text-xs leading-relaxed text-[#d6cab5] whitespace-pre-line">
                   {selectedScroll.bodyMdx}
                 </div>
               )}
               {selectedScroll.codeSnippet && (
-                <pre className="bg-[#171411] text-[#f2eadc] p-3 text-[11px] font-mono overflow-x-auto">
+                <pre className="bg-[#0e0c0a] border border-[#c9a24d]/20 text-[#f2eadc] p-3 text-[11px] font-mono overflow-x-auto">
                   <code>{selectedScroll.codeSnippet}</code>
                 </pre>
               )}
-              <div className="pt-2 border-t border-[#171411]/15 text-[11px] text-[#171411]/75 space-y-1">
+              <div className="pt-2 border-t border-[#c9a24d]/20 text-[11px] text-[#c8bca8] space-y-1">
                 <div>
-                  <strong className="text-[#171411]">Sources:</strong>{" "}
+                  <strong className="text-[#f2eadc]">Sources:</strong>{" "}
                   {selectedScroll.sources.map((src, i) => (
                     <React.Fragment key={src.url + i}>
                       {i > 0 && " · "}
@@ -788,7 +794,7 @@ export function TempleTourViewer({
                         href={src.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline hover:text-[#a62c2b]"
+                        className="underline hover:text-[#c9a24d]"
                       >
                         {src.source_name} ({src.license})
                       </a>
@@ -800,7 +806,7 @@ export function TempleTourViewer({
                     href={selectedScroll.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="brush-link text-[11px] text-[#a62c2b]"
+                    className="brush-link text-[11px] text-[#c9a24d] hover:text-[#f2eadc]"
                   >
                     Open Source
                   </a>
@@ -808,7 +814,7 @@ export function TempleTourViewer({
                     href={`mailto:curriculum@synapseml.local?subject=${encodeURIComponent(
                       `Report scroll issue: ${selectedScroll.id}`
                     )}`}
-                    className="underline text-[#171411]/60 hover:text-[#a62c2b]"
+                    className="underline text-[#c8bca8]/75 hover:text-[#c9a24d]"
                   >
                     Report a problem
                   </a>
@@ -817,7 +823,7 @@ export function TempleTourViewer({
               <button
                 type="button"
                 onClick={() => setSelectedScroll(null)}
-                className="text-xs underline text-[#171411]/70 hover:text-[#a62c2b]"
+                className="text-xs underline text-[#c8bca8] hover:text-[#c9a24d]"
               >
                 ← Back to station lessons
               </button>
@@ -826,16 +832,16 @@ export function TempleTourViewer({
             <div className="space-y-4">
               {selectedTopic && (
                 <div className="space-y-2.5">
-                  <p className="text-xs leading-relaxed text-[#171411]/85">
+                  <p className="text-xs leading-relaxed text-[#f2eadc]/90">
                     {selectedTopic.topic.description}
                   </p>
-                  <div className="flex items-center justify-between text-[11px] text-[#171411]/65">
+                  <div className="flex items-center justify-between text-[11px] text-[#c8bca8]">
                     <span>{selectedTopic.topic.readingTime}</span>
                     <Link
                       href={`/topics/${selectedTopic.topic.category}/${selectedTopic.topic.slug}`}
-                      className="brush-link text-xs text-[#a62c2b]"
+                      className="temple-plaque-btn text-xs"
                     >
-                      Open Lesson →
+                      Open Lesson <span className="text-[#c9a24d]">→</span>
                     </Link>
                   </div>
                 </div>
@@ -843,8 +849,8 @@ export function TempleTourViewer({
 
               {/* Station Lessons */}
               {topicsForStation.length > 0 && (
-                <div className="pt-3 border-t border-[#171411]/15 space-y-1.5">
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#171411]/60">
+                <div className="pt-3 border-t border-[#c9a24d]/20 space-y-1.5">
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#c9a24d]">
                     Lessons at this Station
                   </div>
                   {topicsForStation.map((entry) => {
@@ -860,13 +866,13 @@ export function TempleTourViewer({
                         className={cn(
                           "w-full text-left px-3 py-2 border-l-2 transition-colors",
                           active
-                            ? "border-[#a62c2b] bg-[#171411]/8"
-                            : "border-transparent hover:border-[#171411]/30"
+                            ? "border-[#a62c2b] bg-[#241c15]/80 text-[#f2eadc]"
+                            : "border-transparent text-[#d6cab5] hover:border-[#c9a24d]/50 hover:bg-[#1f1914]/60"
                         )}
                       >
-                        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#171411]">
+                        <div className="flex items-center justify-between gap-2 text-xs font-medium">
                           <span className="truncate">{topic.title}</span>
-                          {lit && <span className="text-[#a62c2b] text-[10px]">Lit</span>}
+                          {lit && <span className="text-[#c9a24d] text-[10px]">Lit</span>}
                         </div>
                       </button>
                     );
@@ -876,8 +882,8 @@ export function TempleTourViewer({
 
               {/* Ingested Station Scrolls */}
               {activeStationScrolls.length > 0 && (
-                <div className="pt-3 border-t border-[#171411]/15 space-y-1.5">
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#a62c2b]">
+                <div className="pt-3 border-t border-[#c9a24d]/20 space-y-1.5">
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#c9a24d]">
                     Station Scrolls ({activeStationScrolls.length})
                   </div>
                   {activeStationScrolls.map((sc) => (
@@ -885,19 +891,19 @@ export function TempleTourViewer({
                       key={sc.id}
                       type="button"
                       onClick={() => setSelectedScroll(sc)}
-                      className="w-full text-left px-3 py-2 border-l border-[#171411]/20 hover:border-[#a62c2b] hover:bg-[#171411]/6 transition-colors"
+                      className="w-full text-left px-3 py-2 border-l border-[#c9a24d]/25 hover:border-[#a62c2b] hover:bg-[#1f1914]/70 transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-[#171411] truncate">
+                        <span className="text-xs font-medium text-[#f2eadc] truncate">
                           {sc.title}
                         </span>
                         {sc.reviewStatus === "needs_review" && (
-                          <span className="shrink-0 text-[9px] uppercase text-[#a62c2b]">
-                            Needs Review
+                          <span className="shrink-0 text-[9px] lowercase italic text-[#c8bca8]/75 border border-[#c9a24d]/20 px-1.5 py-0.5">
+                            unreviewed
                           </span>
                         )}
                       </div>
-                      <div className="text-[10px] text-[#171411]/65 truncate">
+                      <div className="text-[10px] text-[#c8bca8]/80 truncate mt-0.5">
                         Sources: {sc.sourceName} · {sc.license}
                       </div>
                     </button>
@@ -907,14 +913,14 @@ export function TempleTourViewer({
 
               {/* Knowledge Hub Module Archive (Notes, Courses, Repos, Papers, Kaggle, Cheatsheets) */}
               {activeHubBundle && activeHubBundle.items.length > 0 && (
-                <div className="pt-3 border-t border-[#171411]/15 space-y-2.5">
+                <div className="pt-3 border-t border-[#c9a24d]/20 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#a62c2b] font-medium">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#c9a24d] font-medium">
                       Knowledge Hub ({activeHubBundle.totalCount.toLocaleString()})
                     </span>
                     <Link
                       href={`/explore?module=${activeStation.categorySlug}`}
-                      className="text-[10px] underline text-[#171411]/70 hover:text-[#a62c2b]"
+                      className="text-[10px] underline text-[#c8bca8] hover:text-[#c9a24d]"
                     >
                       View all →
                     </Link>
@@ -925,7 +931,7 @@ export function TempleTourViewer({
                     value={hubQuery}
                     onChange={(e) => setHubQuery(e.target.value)}
                     placeholder={`Filter ${activeStation.categorySlug} resources...`}
-                    className="w-full bg-[#171411]/5 border border-[#171411]/20 px-2.5 py-1.5 text-xs text-[#171411] placeholder:text-[#171411]/45 focus:outline-none focus:border-[#a62c2b]"
+                    className="w-full bg-[#0e0c0a]/80 border border-[#c9a24d]/25 px-2.5 py-1.5 text-xs text-[#f2eadc] placeholder:text-[#c8bca8]/50 focus:outline-none focus:border-[#c9a24d]"
                   />
 
                   <div className="flex flex-wrap gap-1">
@@ -947,7 +953,7 @@ export function TempleTourViewer({
                           "px-2 py-0.5 text-[10px] uppercase tracking-wider border transition-colors",
                           hubTypeFilter === tab.id
                             ? "border-[#a62c2b] bg-[#a62c2b] text-[#f2eadc]"
-                            : "border-[#171411]/20 text-[#171411]/70 hover:border-[#a62c2b]"
+                            : "border-[#c9a24d]/20 text-[#c8bca8] hover:border-[#c9a24d]/60 hover:text-[#f2eadc]"
                         )}
                       >
                         {tab.label}
@@ -960,27 +966,27 @@ export function TempleTourViewer({
                       <Link
                         key={item.id}
                         href={`/resources/${item.id}`}
-                        className="block px-3 py-2 border-l-2 border-[#171411]/20 hover:border-[#a62c2b] hover:bg-[#171411]/6 transition-colors"
+                        className="block px-3 py-2 border-l-2 border-[#c9a24d]/25 hover:border-[#a62c2b] hover:bg-[#1f1914]/70 transition-colors"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-[#171411] line-clamp-1">
+                          <span className="text-xs font-medium text-[#f2eadc] line-clamp-1">
                             {item.title}
                           </span>
-                          <span className="shrink-0 text-[9px] uppercase tracking-wider text-[#a62c2b]">
+                          <span className="shrink-0 text-[9px] uppercase tracking-wider text-[#c9a24d]">
                             {item.type.replace("_", " ")}
                           </span>
                         </div>
-                        <div className="text-[10px] text-[#171411]/65 truncate mt-0.5">
+                        <div className="text-[10px] text-[#c8bca8]/80 truncate mt-0.5">
                           {item.source} · {item.difficulty}
                         </div>
                       </Link>
                     ))}
                     {filteredHubItems.length === 0 && (
-                      <div className="text-xs text-[#171411]/55 py-2">
+                      <div className="text-xs text-[#c8bca8]/75 py-2">
                         No matching items in preview.{" "}
                         <Link
                           href={`/explore?module=${activeStation.categorySlug}&q=${encodeURIComponent(hubQuery)}`}
-                          className="underline text-[#a62c2b]"
+                          className="underline text-[#c9a24d]"
                         >
                           Search full {activeHubBundle.totalCount} items →
                         </Link>

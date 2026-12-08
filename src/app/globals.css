@@ -14,9 +14,14 @@
   --muted-foreground: #b5aa97;
   --accent: #c9a24d;            /* Gilt gold detail */
   --accent-foreground: #0e0c0a;
-  --vermilion: #a62c2b;         /* Vermilion lacquer (primary action only) */
+  --vermilion: #a62c2b;         /* Vermilion lacquer (active / seal accent only) */
   --washi: #f3ebd9;             /* Opaque washi paper */
-  --sumi: #171411;              /* Sumi ink on washi */
+  --sumi: #171411;              /* Sumi ink */
+  --temple-lacquer: rgba(17, 13, 10, 0.91);
+  --temple-timber: #241c15;
+  --temple-ivory: #f2eadc;
+  --temple-ivory-muted: #c8bca8;
+  --temple-gold: #c9a24d;
 }
 
 @theme inline {
@@ -72,6 +77,92 @@ h1, h2, h3, .font-temple-serif {
     #000 22px,
     #000 100%
   );
+}
+
+/* Ghost of Tsushima Dark Ink & Lacquered Timber Hanging Scroll Panel */
+@keyframes scrollUnroll {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 92% 0);
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+.temple-scroll-panel {
+  background-color: rgba(16, 13, 10, 0.91);
+  color: #f2eadc;
+  background-image:
+    linear-gradient(180deg, rgba(38, 29, 21, 0.42) 0%, rgba(14, 12, 10, 0.12) 18%, rgba(14, 12, 10, 0.35) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 162, 77, 0.015) 0px,
+      rgba(201, 162, 77, 0.015) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.38) 8px,
+    rgba(0, 0, 0, 0.85) 18px,
+    #000 28px,
+    #000 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.38) 8px,
+    rgba(0, 0, 0, 0.85) 18px,
+    #000 28px,
+    #000 100%
+  );
+  animation: scrollUnroll 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Weathered wooden plaque button */
+.temple-plaque-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: linear-gradient(180deg, #271f17 0%, #1a140f 100%);
+  border: 1px solid rgba(201, 162, 77, 0.36);
+  color: #f2eadc;
+  padding: 0.38rem 0.78rem;
+  font-family: var(--font-serif);
+  letter-spacing: 0.1em;
+  transition: border-color 220ms ease, color 220ms ease, background-color 220ms ease;
+}
+
+.temple-plaque-btn:hover {
+  border-color: rgba(201, 162, 77, 0.75);
+  color: #c9a24d;
+}
+
+/* Vermilion lacquer seal / close button */
+.temple-seal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(166, 44, 43, 0.16);
+  border: 1px solid rgba(166, 44, 43, 0.65);
+  color: #f2eadc;
+  padding: 0.28rem 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.temple-seal-btn:hover {
+  background: rgba(166, 44, 43, 0.34);
+  border-color: #a62c2b;
 }
 
 /* Brush-underlined primary action link */
