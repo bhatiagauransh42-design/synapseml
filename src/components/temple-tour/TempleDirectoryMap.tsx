@@ -249,6 +249,20 @@ export function TempleDirectoryMap({
                 Learning Paths
               </Link>
               <Link
+                href="/forge"
+                onClick={onClose}
+                className="brush-link text-[#c9a24d]"
+              >
+                Katana Forge
+              </Link>
+              <Link
+                href="/sanctum"
+                onClick={onClose}
+                className="brush-link text-[#f2eadc]"
+              >
+                Tree Sanctum
+              </Link>
+              <Link
                 href="/resources"
                 onClick={onClose}
                 className="text-[#b5aa97] hover:text-[#f2eadc]"

@@ -575,6 +575,12 @@ export function TempleTourViewer({
           <Link href="/paths" className="hover:text-[#c9a24d] transition-colors">
             Paths
           </Link>
+          <Link href="/forge" className="hover:text-[#c9a24d] transition-colors">
+            Forge
+          </Link>
+          <Link href="/sanctum" className="hover:text-[#c9a24d] transition-colors">
+            Tree Sanctum
+          </Link>
         </div>
 
         {/* Thin progress mark */}
@@ -637,6 +643,18 @@ export function TempleTourViewer({
                 className="brush-link text-xs text-[#b5aa97] hover:text-[#f2eadc]"
               >
                 Learning Paths →
+              </Link>
+              <Link
+                href="/sanctum"
+                className="brush-link text-xs text-[#c9a24d] hover:text-[#f2eadc]"
+              >
+                Tree Sanctum (Katana Lock) →
+              </Link>
+              <Link
+                href="/forge"
+                className="brush-link text-xs text-[#b5aa97] hover:text-[#f2eadc]"
+              >
+                Katana Forge →
               </Link>
             </div>
           </div>

@@ -166,6 +166,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Katana Forge
             </Link>
             <Link
+              href="/sanctum"
+              className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
+            >
+              Tree Sanctum
+            </Link>
+            <Link
               href="/resources"
               className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
             >
