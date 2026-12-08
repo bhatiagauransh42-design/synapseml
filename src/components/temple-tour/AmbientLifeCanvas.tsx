@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 
 interface AmbientLifeCanvasProps {
   reducedMotion: boolean;
+  paused?: boolean;
 }
 
 interface Particle {
@@ -18,11 +19,14 @@ interface Particle {
   kind: "petal" | "mote";
 }
 
-export function AmbientLifeCanvas({ reducedMotion }: AmbientLifeCanvasProps) {
+export function AmbientLifeCanvas({
+  reducedMotion,
+  paused: externalPaused = false,
+}: AmbientLifeCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || externalPaused) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -107,7 +111,7 @@ export function AmbientLifeCanvas({ reducedMotion }: AmbientLifeCanvasProps) {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", resize);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, externalPaused]);
 
   if (reducedMotion) return null;
 

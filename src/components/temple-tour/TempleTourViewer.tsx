@@ -21,6 +21,9 @@ import type { StationHubBundle } from "@/lib/kb-data";
 import { AmbientLifeCanvas } from "./AmbientLifeCanvas";
 import { TempleDirectoryMap } from "./TempleDirectoryMap";
 import { PrecinctMiniMap } from "./PrecinctMiniMap";
+import { KosatsuBoardMark } from "@/components/study-board/KosatsuBoardMark";
+import { StudyBoardPlayer } from "@/components/study-board/StudyBoardPlayer";
+import { getStudyBoardByTopicSlug } from "@/lib/study-board/registry";
 import { cn } from "@/lib/utils";
 
 interface TempleTourViewerProps {
@@ -46,6 +49,11 @@ const RENDERED_STATIONS = new Set([
   "hondo",
   "shoro",
 ]);
+
+const KOSATSU_MARK_COORDS: Record<string, { yaw: number; pitch: number }> = {
+  bridge: { yaw: -0.22, pitch: -0.02 },
+  overview: { yaw: -0.78, pitch: -0.22 },
+};
 
 export function TempleTourViewer({
   stationId,
@@ -92,6 +100,9 @@ export function TempleTourViewer({
   const [hubTypeFilter, setHubTypeFilter] = useState<string>("all");
   const [hubQuery, setHubQuery] = useState<string>("");
   const [miniMapOpen, setMiniMapOpen] = useState<boolean>(true);
+  const [studyBoardOpen, setStudyBoardOpen] = useState<boolean>(false);
+  const [studyBoardTopicSlug, setStudyBoardTopicSlug] = useState<string | null>(null);
+  const studyBoardOpenRef = useRef<boolean>(false);
 
   const allTopics = useMemo(() => getAllTopics(), []);
   const nextRecommendedTopic = useMemo(
@@ -122,6 +133,15 @@ export function TempleTourViewer({
 
   // Projected in-world marks + guiding wind screen position
   const [marks, setMarks] = useState<ProjectedMark[]>([]);
+  const [kosatsuPos, setKosatsuPos] = useState<{
+    x: number;
+    y: number;
+    visible: boolean;
+  }>({
+    x: 0,
+    y: 0,
+    visible: false,
+  });
   const [windPos, setWindPos] = useState<{ x: number; y: number; visible: boolean }>({
     x: 0,
     y: 0,
@@ -227,9 +247,45 @@ export function TempleTourViewer({
     [prefersReducedMotion, router, station]
   );
 
+  const openStudyBoard = useCallback(
+    (topicSlug?: string | null) => {
+      const coords = KOSATSU_MARK_COORDS[station.id];
+      if (coords && viewerRef.current && !prefersReducedMotion) {
+        try {
+          viewerRef.current.animate({
+            yaw: coords.yaw,
+            pitch: coords.pitch,
+            speed: "550ms",
+          });
+        } catch {
+          // Ignore camera animate errors
+        }
+      }
+      setStudyBoardTopicSlug(topicSlug ?? "linear-algebra");
+      if (coords && !prefersReducedMotion) {
+        window.setTimeout(() => setStudyBoardOpen(true), 280);
+      } else {
+        setStudyBoardOpen(true);
+      }
+    },
+    [prefersReducedMotion, station.id]
+  );
+
+  useEffect(() => {
+    studyBoardOpenRef.current = studyBoardOpen;
+    if (studyBoardOpen && viewerRef.current) {
+      try {
+        viewerRef.current.stopAnimation();
+      } catch {
+        // Ignore stopAnimation errors
+      }
+    }
+  }, [studyBoardOpen]);
+
   // Keyboard shortcuts: Esc closes washi scroll / directory, M toggles directory, Space triggers Guiding Wind
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (studyBoardOpen) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -263,7 +319,7 @@ export function TempleTourViewer({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [directoryOpen, navigateToStation, nextStation, prevStation, station.nextLink, windVisible]);
+  }, [directoryOpen, navigateToStation, nextStation, prevStation, station.nextLink, studyBoardOpen, windVisible]);
 
   // Project spherical coordinates (yaw, pitch) to 2D screen space
   const projectSpherical = useCallback(
@@ -307,7 +363,7 @@ export function TempleTourViewer({
     );
 
     const updateProjections = (v: Viewer) => {
-      if (disposed) return;
+      if (disposed || studyBoardOpenRef.current) return;
       if (station.inWorldMarks) {
         setMarks(
           station.inWorldMarks.map((m) => ({
@@ -317,6 +373,12 @@ export function TempleTourViewer({
         );
       } else {
         setMarks([]);
+      }
+      const kosatsuCoords = KOSATSU_MARK_COORDS[station.id];
+      if (kosatsuCoords) {
+        setKosatsuPos(projectSpherical(v, kosatsuCoords.yaw, kosatsuCoords.pitch));
+      } else {
+        setKosatsuPos({ x: 0, y: 0, visible: false });
       }
       if (station.nextLink) {
         setWindPos(
@@ -435,7 +497,7 @@ export function TempleTourViewer({
   return (
     <div
       className="relative h-[100dvh] w-[100vw] overflow-hidden bg-[#0e0c0a] text-[#f2eadc] select-none"
-      style={{ cursor: isMobile ? "auto" : "none" }}
+      style={{ cursor: isMobile || studyBoardOpen ? "auto" : "none" }}
     >
       {/* Full-Bleed 360° Panorama */}
       <div
@@ -445,7 +507,10 @@ export function TempleTourViewer({
       />
 
       {/* Ambient Petals, Dust Motes & Faint Mist */}
-      <AmbientLifeCanvas reducedMotion={prefersReducedMotion} />
+      <AmbientLifeCanvas
+        reducedMotion={prefersReducedMotion}
+        paused={studyBoardOpen}
+      />
 
       {/* Page-Level Vignette & Film Grain matching flight clips */}
       <div
@@ -687,6 +752,15 @@ export function TempleTourViewer({
           </h1>
           <div className="mt-2 h-[1px] w-48 bg-gradient-to-r from-[#a62c2b] via-[#c9a24d] to-transparent" />
         </div>
+      )}
+
+      {/* Kosatsu Study Board In-World Mark (bridge & overview) */}
+      {kosatsuPos.visible && !studyBoardOpen && (
+        <KosatsuBoardMark
+          x={kosatsuPos.x}
+          y={kosatsuPos.y}
+          onClick={() => openStudyBoard("linear-algebra")}
+        />
       )}
 
       {/* In-World Lesson & Scroll Marks (Lantern / Bell / Ema Plaque) */}
@@ -991,6 +1065,9 @@ export function TempleTourViewer({
                   {(() => {
                     const bestAfter = getBestAfterTitle(selectedTopic.topic.slug);
                     const lit = isCompleted(selectedTopic.topic.slug);
+                    const matchingBoard = getStudyBoardByTopicSlug(
+                      selectedTopic.topic.slug
+                    );
                     return (
                       <>
                         {bestAfter && !lit && (
@@ -1000,7 +1077,18 @@ export function TempleTourViewer({
                         )}
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#c8bca8]">
                           <span>{selectedTopic.topic.readingTime}</span>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {matchingBoard && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openStudyBoard(selectedTopic.topic.slug)
+                                }
+                                className="temple-plaque-btn text-xs border-[#c9a24d]/60 text-[#c9a24d]"
+                              >
+                                Watch on the board
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => toggleComplete(selectedTopic.topic.slug)}
@@ -1277,6 +1365,13 @@ export function TempleTourViewer({
         }}
       />
 
+      {/* Full-Screen Kosatsu Study Board Player */}
+      <StudyBoardPlayer
+        open={studyBoardOpen}
+        initialTopicSlug={studyBoardTopicSlug}
+        onClose={() => setStudyBoardOpen(false)}
+      />
+
       {/* Pre-Rendered Camera Flight Clip with Ink-Wipe Mask */}
       {flightTarget && station.nextLink && (
         <div className="fixed inset-0 z-50 bg-[#0e0c0a]">
@@ -1326,7 +1421,7 @@ export function TempleTourViewer({
       />
 
       {/* Custom Ring Cursor (desktop) */}
-      {!isMobile && (
+      {!isMobile && !studyBoardOpen && (
         <div
           aria-hidden="true"
           className={cn(
