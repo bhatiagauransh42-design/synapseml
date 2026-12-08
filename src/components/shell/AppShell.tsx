@@ -68,34 +68,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    const filteredHubItems = useMemo(() => {
-    if (!hubIndex || hubIndex.length === 0) return [];
-    const q = query.trim().toLowerCase();
-    if (!q) return hubIndex.slice(0, 8);
-    const terms = q.split(/\s+/).filter(Boolean);
-    const hits: { item: QuickHubItem; score: number }[] = [];
-    for (const item of hubIndex) {
-      const titleLow = item.title.toLowerCase();
-      const bodyLow = `${item.summary} ${item.source} ${item.modules.join(" ")} ${item.type}`.toLowerCase();
-      let score = 0;
-      let matchedAll = true;
-      for (const term of terms) {
-        if (titleLow.includes(term)) score += 3;
-        else if (bodyLow.includes(term)) score += 1;
-        else {
-          matchedAll = false;
-          break;
-        }
-      }
-      if (matchedAll) hits.push({ item, score });
-    }
-    return hits
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 12)
-      .map((h) => h.item);
-  }, [hubIndex, query]);
-
-  return () => window.removeEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const allTopics = useMemo(() => getAllTopics(), []);
