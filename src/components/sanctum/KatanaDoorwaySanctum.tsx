@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Sparkles, RotateCcw, Sword } from "lucide-react";
+import { RealTreeReflection3D } from "./RealTreeReflection3D";
 import { cn } from "@/lib/utils";
 
 interface BranchNode {
@@ -68,7 +69,6 @@ export function KatanaDoorwaySanctum() {
   const [doorSplit, setDoorSplit] = useState(0); // 0..1
   const [mode, setMode] = useState<"natural" | "cosmic">("natural");
   const [activeNode, setActiveNode] = useState<BranchNode | null>(TREE_BRANCH_NODES[2]);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Trigger Katana insertion -> spinning gears -> doorway opening
   const handleInsertKatana = () => {
@@ -98,192 +98,6 @@ export function KatanaDoorwaySanctum() {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [phase]);
-
-  // Luminous Jacaranda / Cosmic Tree + Real-Time Water Reflection Canvas
-  useEffect(() => {
-    if (phase !== "open") return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Offscreen tree buffer rendered cleanly once per mode change
-    const W = 1280;
-    const H = 800;
-    canvas.width = W;
-    canvas.height = H;
-    const horizonY = Math.round(H * 0.54);
-
-    const treeBuf = document.createElement("canvas");
-    treeBuf.width = W;
-    treeBuf.height = horizonY;
-    const tctx = treeBuf.getContext("2d")!;
-
-    // Seeded PRNG for deterministic lush blossoms
-    let seed = mode === "cosmic" ? 9137 : 4219;
-    const rand = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-
-    const drawStaticTree = () => {
-      tctx.clearRect(0, 0, W, horizonY);
-      // Sky glow behind tree
-      const skyGrad = tctx.createRadialGradient(W * 0.5, horizonY * 0.52, 20, W * 0.5, horizonY * 0.52, W * 0.52);
-      if (mode === "cosmic") {
-        skyGrad.addColorStop(0, "rgba(139, 92, 246, 0.28)");
-        skyGrad.addColorStop(0.5, "rgba(28, 16, 48, 0.25)");
-        skyGrad.addColorStop(1, "rgba(10, 8, 12, 0)");
-      } else {
-        skyGrad.addColorStop(0, "rgba(201, 162, 77, 0.22)");
-        skyGrad.addColorStop(0.5, "rgba(88, 42, 92, 0.16)");
-        skyGrad.addColorStop(1, "rgba(14, 12, 10, 0)");
-      }
-      tctx.fillStyle = skyGrad;
-      tctx.fillRect(0, 0, W, horizonY);
-
-      // Recursive twisted dark-timber trunk & branches
-      const blossomCenters: Array<{ x: number; y: number; r: number }> = [];
-      const drawBranch = (x: number, y: number, len: number, angle: number, thick: number, depth: number) => {
-        const x2 = x + Math.cos(angle) * len;
-        const y2 = y + Math.sin(angle) * len;
-        tctx.strokeStyle = mode === "cosmic" ? "#1b1426" : "#1c1510";
-        tctx.lineWidth = thick;
-        tctx.lineCap = "round";
-        tctx.beginPath();
-        tctx.moveTo(x, y);
-        tctx.quadraticCurveTo(
-          (x + x2) * 0.5 + (rand() - 0.5) * len * 0.18,
-          (y + y2) * 0.5 + (rand() - 0.5) * len * 0.12,
-          x2,
-          y2
-        );
-        tctx.stroke();
-
-        if (depth <= 2) {
-          blossomCenters.push({ x: x2, y: y2, r: 26 + rand() * 34 });
-        }
-        if (depth <= 0) return;
-
-        const spread = 0.34 + rand() * 0.2;
-        drawBranch(x2, y2, len * (0.72 + rand() * 0.1), angle - spread, thick * 0.68, depth - 1);
-        drawBranch(x2, y2, len * (0.7 + rand() * 0.12), angle + spread * 0.9, thick * 0.66, depth - 1);
-        if (depth >= 3 && rand() > 0.35) {
-          drawBranch(x2, y2, len * 0.62, angle + (rand() - 0.5) * 0.25, thick * 0.55, depth - 2);
-        }
-      };
-
-      drawBranch(W * 0.5, horizonY + 8, 92, -Math.PI / 2 + 0.04, 18, 6);
-
-      // Luminous Jacaranda / Cosmic blossom clusters
-      for (const c of blossomCenters) {
-        const count = mode === "cosmic" ? 24 : 20;
-        for (let i = 0; i < count; i++) {
-          const a = rand() * Math.PI * 2;
-          const d = Math.pow(rand(), 0.55) * c.r;
-          const px = c.x + Math.cos(a) * d;
-          const py = c.y + Math.sin(a) * d * 0.68;
-          const pr = 2.2 + rand() * 4.2;
-          const palette =
-            mode === "cosmic"
-              ? ["rgba(192,132,252,0.88)", "rgba(129,140,248,0.82)", "rgba(244,114,182,0.75)", "rgba(242,234,220,0.85)"]
-              : ["rgba(186,120,232,0.86)", "rgba(216,162,245,0.82)", "rgba(201,162,77,0.68)", "rgba(166,44,43,0.45)"];
-          tctx.fillStyle = palette[Math.floor(rand() * palette.length)];
-          tctx.beginPath();
-          tctx.arc(px, py, pr, 0, Math.PI * 2);
-          tctx.fill();
-        }
-      }
-    };
-
-    drawStaticTree();
-
-    // Floating glowing petals/motes
-    const petals = Array.from({ length: 46 }, (_, i) => ({
-      x: (i / 46) * W,
-      y: Math.random() * H,
-      vx: -0.35 + Math.random() * 0.7,
-      vy: 0.35 + Math.random() * 0.65,
-      size: 1.8 + Math.random() * 2.6,
-      phase: Math.random() * Math.PI * 2,
-    }));
-
-    let raf = 0;
-    const renderFrame = (now: number) => {
-      const t = now * 0.001;
-      ctx.fillStyle = "#0a0807";
-      ctx.fillRect(0, 0, W, H);
-
-      // Upper courtyard sky & moon/stars in cosmic mode
-      if (mode === "cosmic") {
-        for (let s = 0; s < 55; s++) {
-          const sx = ((s * 227) % W);
-          const sy = ((s * 139) % (horizonY - 20));
-          const tw = 0.25 + 0.55 * Math.abs(Math.sin(t * 1.4 + s));
-          ctx.fillStyle = `rgba(242, 234, 220, ${tw.toFixed(2)})`;
-          ctx.fillRect(sx, sy, 2, 2);
-        }
-      }
-
-      // Draw crisp upper tree
-      ctx.drawImage(treeBuf, 0, 0);
-
-      // Draw water pond base below horizonY
-      const pondGrad = ctx.createLinearGradient(0, horizonY, 0, H);
-      pondGrad.addColorStop(0, mode === "cosmic" ? "#110d1b" : "#120f0c");
-      pondGrad.addColorStop(1, "#070605");
-      ctx.fillStyle = pondGrad;
-      ctx.fillRect(0, horizonY, W, H - horizonY);
-
-      // Inverted water reflection scanlines with sine-wave ripple distortion
-      const reflH = H - horizonY;
-      const strip = 3;
-      ctx.save();
-      for (let dy = 0; dy < reflH; dy += strip) {
-        const srcY = Math.max(0, horizonY - 1 - dy * 1.12);
-        if (srcY <= 0) break;
-        const depthFactor = dy / reflH;
-        const waveX = Math.sin(dy * 0.14 - t * 2.4) * (1.8 + depthFactor * 7.5);
-        ctx.globalAlpha = Math.max(0.06, 0.52 * (1 - depthFactor * 0.72));
-        ctx.drawImage(treeBuf, 0, srcY, W, strip + 1, waveX, horizonY + dy, W, strip + 1);
-      }
-      ctx.restore();
-
-      // Subtle golden waterline shimmer & ripple rings
-      ctx.strokeStyle = mode === "cosmic" ? "rgba(192,132,252,0.28)" : "rgba(201,162,77,0.35)";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(0, horizonY);
-      ctx.lineTo(W, horizonY);
-      ctx.stroke();
-
-      for (let r = 0; r < 4; r++) {
-        const rx = W * (0.26 + r * 0.16);
-        const ry = horizonY + 45 + (r % 2) * 65;
-        const rad = ((t * 28 + r * 35) % 90) + 12;
-        const alpha = Math.max(0, 0.25 * (1 - rad / 102));
-        ctx.strokeStyle = mode === "cosmic" ? `rgba(192,132,252,${alpha})` : `rgba(201,162,77,${alpha})`;
-        ctx.beginPath();
-        ctx.ellipse(rx, ry, rad, rad * 0.24, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Drifting petals
-      for (const p of petals) {
-        p.x = (p.x + p.vx + Math.sin(t + p.phase) * 0.4 + W) % W;
-        p.y = (p.y + p.vy) % H;
-        ctx.fillStyle = mode === "cosmic" ? "rgba(216,180,254,0.75)" : "rgba(216,158,240,0.72)";
-        ctx.beginPath();
-        ctx.ellipse(p.x, p.y, p.size, p.size * 0.55, t + p.phase, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      raf = requestAnimationFrame(renderFrame);
-    };
-
-    raf = requestAnimationFrame(renderFrame);
-    return () => cancelAnimationFrame(raf);
-  }, [phase, mode]);
 
   return (
     <div className="relative min-h-[82vh] w-full overflow-hidden border border-[#c9a24d]/25 bg-[#0e0c0a] text-[#f2eadc]">
@@ -335,11 +149,7 @@ export function KatanaDoorwaySanctum() {
       <div className="relative h-[660px] w-full overflow-hidden bg-[#0a0807]">
         {phase === "open" && (
           <>
-            <canvas
-              ref={canvasRef}
-              className="h-full w-full object-cover"
-              aria-label="Luminous Courtyard Tree and Water Reflection"
-            />
+            <RealTreeReflection3D mode={mode} />
 
             {/* Courtyard Eaves Vignette Frame */}
             <div
