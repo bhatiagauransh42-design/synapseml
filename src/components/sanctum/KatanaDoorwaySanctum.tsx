@@ -84,11 +84,8 @@ export function KatanaDoorwaySanctum({ initialCinema = false }: { initialCinema?
   const [useFallback2D, setUseFallback2D] = useState(false);
   const [cinemaMode, setCinemaMode] = useState(initialCinema);
 
-  // Detect WebGL support, prefers-reduced-motion, and ?cinema=1 query param
+  // Detect WebGL support & ?cinema=1 query param (only fall back to 2D if WebGL is unavailable)
   useEffect(() => {
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     if (typeof window !== "undefined" && window.location.search.includes("cinema=1")) {
       setCinemaMode(true);
     }
@@ -101,7 +98,7 @@ export function KatanaDoorwaySanctum({ initialCinema = false }: { initialCinema?
         hasWebgl = false;
       }
     }
-    setUseFallback2D(Boolean(reduced || !hasWebgl));
+    setUseFallback2D(!hasWebgl);
   }, []);
 
   // Trigger Katana insertion -> spinning gears -> doorway opening
