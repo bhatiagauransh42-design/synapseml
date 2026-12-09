@@ -310,15 +310,21 @@ export function buildDoorsAndGears(
       pivot.add(rivet);
     }
 
-    // Diagonal iron X-spokes across the circular vault face (like the reference video)
-    for (const tilt of [Math.PI * 0.24, -Math.PI * 0.24]) {
-      const arm = new THREE.Mesh(crossArmGeo, mats.ironStud);
-      const offsetX = seamX + (side === "left" ? -0.78 : 0.78);
-      const offsetY = 2.55 + (tilt > 0 ? (side === "left" ? -0.64 : 0.64) : (side === "left" ? 0.64 : -0.64));
-      arm.position.set(offsetX, offsetY, 0.24);
-      arm.rotation.z = tilt;
-      arm.castShadow = true;
-      pivot.add(arm);
+    // 8 radial golden-bronze wheel spokes across the circular vault face (matching TARGET)
+    const spokeAngles =
+      side === "left"
+        ? [Math.PI * 0.625, Math.PI * 0.875, Math.PI * 1.125, Math.PI * 1.375]
+        : [-Math.PI * 0.375, -Math.PI * 0.125, Math.PI * 0.125, Math.PI * 0.375];
+    for (const ang of spokeAngles) {
+      const spoke = new THREE.Mesh(crossArmGeo, mats.agedGold);
+      spoke.position.set(
+        seamX + Math.cos(ang) * 1.08,
+        2.55 + Math.sin(ang) * 1.08,
+        0.24
+      );
+      spoke.rotation.z = ang;
+      spoke.castShadow = true;
+      pivot.add(spoke);
     }
 
     // Central circular keyhole medallion half
@@ -367,7 +373,7 @@ export function buildDoorsAndGears(
     }
   }
 
-  // Red glowing keyhole core behind the central keyhole medallion
+  // Red glowing keyhole core behind the central keyhole medallion (matching TARGET)
   const slotChannelMat = mats.redSlotGlow;
   const keyCoreGeo = new THREE.BoxGeometry(0.16, 0.44, 0.08);
   registry.geometries.push(keyCoreGeo);
@@ -375,7 +381,27 @@ export function buildDoorsAndGears(
   keyCore.position.set(2.15, 2.52, 0.14);
   leftDoorPivot.add(keyCore);
 
-  const slotPointLight = new THREE.PointLight("#ffb347", 0.6, 6.5, 1.7);
+  // Semicircular golden perimeter halo halves attached to each door leaf
+  const haloHalfGeo = new THREE.TorusGeometry(2.03, 0.032, 10, 48, Math.PI);
+  registry.geometries.push(haloHalfGeo);
+  const haloMat = new THREE.MeshBasicMaterial({
+    color: "#ffcf70",
+    transparent: true,
+    opacity: 0.72,
+  });
+  registry.materials.push(haloMat);
+
+  const leftHalo = new THREE.Mesh(haloHalfGeo, haloMat);
+  leftHalo.rotation.z = Math.PI * 0.5;
+  leftHalo.position.set(2.15, 2.55, 0.03);
+  leftDoorPivot.add(leftHalo);
+
+  const rightHalo = new THREE.Mesh(haloHalfGeo, haloMat);
+  rightHalo.rotation.z = -Math.PI * 0.5;
+  rightHalo.position.set(-2.15, 2.55, 0.03);
+  rightDoorPivot.add(rightHalo);
+
+  const slotPointLight = new THREE.PointLight("#ff7b3b", 1.1, 6.5, 1.7);
   slotPointLight.position.set(0, 2.55, 0.58);
   root.add(slotPointLight);
 

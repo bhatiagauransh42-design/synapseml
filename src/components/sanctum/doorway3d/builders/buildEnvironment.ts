@@ -78,9 +78,9 @@ export function buildProceduralEnvironment(
       void main() {
         vec3 dir = normalize(vWorldPos);
         float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
-        vec3 zenithNatural = vec3(0.022, 0.016, 0.014);
-        vec3 midNatural = vec3(0.048, 0.032, 0.022);
-        vec3 horizonNatural = vec3(0.095, 0.058, 0.030);
+        vec3 zenithNatural = vec3(0.055, 0.075, 0.145);
+        vec3 midNatural = vec3(0.11, 0.13, 0.22);
+        vec3 horizonNatural = vec3(0.19, 0.17, 0.24);
 
         vec3 zenithCosmic = vec3(0.015, 0.03, 0.06);
         vec3 horizonCosmic = vec3(0.05, 0.26, 0.2);
@@ -171,7 +171,21 @@ export function buildProceduralEnvironment(
   const smokeCount = Math.max(12, Math.round(35 * particleDensity));
   const sparkCount = 48;
 
-  const petalGeo = new THREE.PlaneGeometry(1, 1);
+  // Curved, notched Sakura petal geometry (not flat squares)
+  const petalShape = new THREE.Shape();
+  petalShape.moveTo(0, -0.55);
+  petalShape.quadraticCurveTo(0.52, -0.1, 0.36, 0.48);
+  petalShape.lineTo(0, 0.28);
+  petalShape.lineTo(-0.36, 0.48);
+  petalShape.quadraticCurveTo(-0.52, -0.1, 0, -0.55);
+  const petalGeo = new THREE.ShapeGeometry(petalShape, 4);
+  const pPos = petalGeo.attributes.position;
+  for (let i = 0; i < pPos.count; i++) {
+    const px = pPos.getX(i);
+    const py = pPos.getY(i);
+    pPos.setZ(i, (px * px + py * py) * 0.28);
+  }
+  petalGeo.computeVertexNormals();
   const emberGeo = new THREE.OctahedronGeometry(0.5, 0);
   const smokeGeo = new THREE.PlaneGeometry(1.4, 1.4);
   const sparkGeo = new THREE.BoxGeometry(0.03, 0.18, 0.03);
@@ -208,7 +222,7 @@ export function buildProceduralEnvironment(
   const smokeMat = new THREE.MeshBasicMaterial({
     map: smokeTex,
     transparent: true,
-    opacity: 0.28,
+    opacity: 0.09,
     depthWrite: false,
   });
   const sparkMat = new THREE.MeshBasicMaterial({
@@ -305,14 +319,14 @@ export function buildProceduralEnvironment(
     });
     embersMesh.instanceMatrix.needsUpdate = true;
 
-    // Drifting incense smoke
+    // Low-lying incense mist near stone floor (keeps vault crisp)
     smokes.forEach((s, i) => {
-      s.y += s.vy * delta * 0.35;
+      s.y += s.vy * delta * 0.25;
       s.x += Math.sin(time * 0.4 + i) * 0.08 * delta;
-      if (s.y > 4.8) s.y = 0.25;
-      dummy.position.set(s.x, s.y, s.z + 1.4);
+      if (s.y > 1.45) s.y = 0.12;
+      dummy.position.set(s.x * 1.4, s.y, s.z + 1.4);
       dummy.rotation.set(0, 0, s.rot + time * 0.08);
-      dummy.scale.setScalar(1.0 + s.y * 0.35);
+      dummy.scale.setScalar(1.1 + s.y * 0.35);
       dummy.updateMatrix();
       smokeMesh.setMatrixAt(i, dummy.matrix);
     });

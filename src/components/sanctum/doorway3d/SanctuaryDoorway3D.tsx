@@ -336,10 +336,10 @@ export default function SanctuaryDoorway3D({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2("#080605", 0.024);
+    scene.fog = new THREE.FogExp2("#0b0a12", 0.008);
 
     const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 100);
-    camera.position.set(0, 2.4, 9.4);
+    camera.position.set(0, 2.25, 9.8);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -463,7 +463,8 @@ export default function SanctuaryDoorway3D({
       }
       post.setFocus(sample.dofFocus);
 
-      // Katana transform (-Z keyhole plunge + X pitch + 90-degree key turn)
+      // Katana transform (-Z keyhole plunge + X pitch + 90-degree key turn; hides as doors open)
+      katana.root.visible = sample.doorSwingRad < 0.18;
       katana.root.position.set(0, sample.katanaY, sample.katanaZ);
       katana.root.rotation.x = sample.katanaRotX;
       katana.root.rotation.y = sample.katanaRotY;
