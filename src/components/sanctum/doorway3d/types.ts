@@ -40,10 +40,14 @@ export interface DisposableRegistry {
   disposeAll: () => void;
 }
 
+export type CameraMode = "cinematic" | "orbit";
+
 export interface SanctuaryDoorway3DProps {
   phase: DoorwayPhase;
   mode: SanctumMode;
   audioEnabled: boolean;
+  cinemaMode?: boolean;
+  onToggleAudio?: () => void;
   onInsertComplete?: () => void;
   onUnlock?: () => void;
   onPhaseSync?: (phase: DoorwayPhase) => void;

@@ -1,9 +1,11 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
+    cpus: 4,
   },
   turbopack: {
     rules: {
@@ -16,3 +18,4 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+

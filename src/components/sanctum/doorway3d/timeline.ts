@@ -1,16 +1,19 @@
 import * as THREE from "three";
 
 export interface TimelineSample {
-  masterTime: number; // 0..8.5
-  stage: "idle" | "inserting" | "gears" | "opening" | "reveal";
+  masterTime: number; // 0..15.0
+  stage: "idle" | "pushin" | "katana" | "gears" | "gate" | "reveal";
   katanaY: number;
+  katanaRotY: number;
   katanaTiltZ: number;
   slotGlow: number;
   sparkIntensity: number;
   shockwaveT: number;
   gearAngle: number;
   gearHighlightOrder: number;
-  doorSplit: number;
+  boltRetract: number;
+  grooveGlow: number;
+  doorSwingRad: number;
   godRayIntensity: number;
   treeReveal: number;
   cameraPos: THREE.Vector3;
@@ -18,28 +21,37 @@ export interface TimelineSample {
   dofFocus: number;
 }
 
-export const TIMELINE_DURATION = 8.5;
+export const TIMELINE_DURATION = 15.0;
+
+function clamp01(x: number): number {
+  return x < 0 ? 0 : x > 1 ? 1 : x;
+}
 
 function easeOutCubic(x: number): number {
-  const c = THREE.MathUtils.clamp(x, 0, 1);
+  const c = clamp01(x);
   return 1 - Math.pow(1 - c, 3);
 }
 
 function easeInOutCubic(x: number): number {
-  const c = THREE.MathUtils.clamp(x, 0, 1);
+  const c = clamp01(x);
   return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
 }
 
 function easeOutBack(x: number): number {
-  const c = THREE.MathUtils.clamp(x, 0, 1);
+  const c = clamp01(x);
   const c1 = 1.70158;
   const c3 = c1 + 1;
   return 1 + c3 * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
 }
 
 /**
- * Evaluates all animation channels deterministically from masterTime (seconds)
- * and ambientTime (continuous idle clock for breathing, lanterns, and sway).
+ * Exact 15.0-second deterministic timeline driven by one master clock:
+ * - Idle (t === 0): gentle hover & breathing
+ * - 0.0-3.5s: Establishing push-in
+ * - 3.5-7.0s: Katana entry + seat flash + shockwave
+ * - 7.0-11.0s: Katana turns 90° like a key, 32 gears cascade, bolts retract
+ * - 11.0-13.0s: Hinged double-leaf gates swing open + god rays flood hall
+ * - 13.0-15.0s: Wide heroic hold revealing the Reflected Tree over water
  */
 export function evaluateSanctumTimeline(
   masterTime: number,
@@ -48,89 +60,106 @@ export function evaluateSanctumTimeline(
   const t = THREE.MathUtils.clamp(masterTime, 0, TIMELINE_DURATION);
 
   let stage: TimelineSample["stage"] = "idle";
-  if (t > 0 && t < 1.6) stage = "inserting";
-  else if (t >= 1.6 && t < 4.4) stage = "gears";
-  else if (t >= 4.4 && t < 6.4) stage = "opening";
-  else if (t >= 6.4) stage = "reveal";
+  if (t > 0 && t < 3.5) stage = "pushin";
+  else if (t >= 3.5 && t < 7.0) stage = "katana";
+  else if (t >= 7.0 && t < 11.0) stage = "gears";
+  else if (t >= 11.0 && t < 13.0) stage = "gate";
+  else if (t >= 13.0) stage = "reveal";
 
-  // 1. Katana descent (0 -> 1.15s) with subtle hover when idle
-  const hoverOffset = t === 0 ? Math.sin(ambientTime * 1.6) * 0.08 : 0;
-  const insertT = THREE.MathUtils.clamp(t / 1.15, 0, 1);
-  const katanaY = THREE.MathUtils.lerp(4.25, 2.78, easeOutCubic(insertT)) + hoverOffset;
+  // 1. Katana descent (3.5 -> 5.5s) + 90-degree key turn (7.0 -> 7.8s)
+  const hoverOffset = t === 0 ? Math.sin(ambientTime * 1.6) * 0.09 : 0;
+  const insertP = easeOutCubic((t - 3.5) / 2.0);
+  const katanaY = THREE.MathUtils.lerp(4.32, 2.82, insertP) + hoverOffset;
+  const katanaRotY = easeInOutCubic((t - 7.0) / 0.8) * (Math.PI * 0.5);
   const katanaTiltZ =
     t === 0
-      ? Math.sin(ambientTime * 1.1) * 0.035
-      : Math.sin(insertT * Math.PI) * 0.06;
+      ? Math.sin(ambientTime * 1.1) * 0.03
+      : Math.sin(clamp01((t - 3.5) / 2.0) * Math.PI) * 0.04;
 
-  // 2. Sparks & shockwave on seat (~1.1s -> 1.9s)
-  const sparkWindow = THREE.MathUtils.clamp((t - 1.05) / 0.55, 0, 1);
-  const sparkIntensity = t >= 1.05 && t <= 1.6 ? 1 - sparkWindow : 0;
-  const shockwaveT = t >= 1.1 && t <= 2.3 ? (t - 1.1) / 1.2 : 0;
-  const slotGlow = t < 1.05 ? 0.35 : 0.35 + 2.8 * Math.min(1, (t - 1.05) / 0.4);
+  // 2. Sparks & shockwave on seat (~5.5s -> 6.6s) + camera shake
+  const sparkWin = clamp01((t - 5.45) / 0.65);
+  const sparkIntensity = t >= 5.45 && t <= 6.1 ? 1 - sparkWin : 0;
+  const shockwaveT = t >= 5.5 && t <= 6.8 ? (t - 5.5) / 1.3 : 0;
+  const slotGlow = t < 5.45 ? 0.35 : 0.35 + 3.0 * clamp01((t - 5.45) / 0.45);
 
-  // 3. Gears turning (1.6s -> 6.4s)
-  const gearT = THREE.MathUtils.clamp((t - 1.6) / 4.2, 0, 1);
-  const gearAngle = easeInOutCubic(gearT) * Math.PI * 6.5;
-  const gearHighlightOrder =
-    t < 1.6 ? -1 : Math.floor(((t - 1.6) / 2.6) * 5);
+  // 3. Cascading gears (7.2 -> 11.6s), bolts retract (8.0 -> 10.6s)
+  const gearSpinP = clamp01((t - 7.2) / 4.2);
+  const gearAngle = easeInOutCubic(gearSpinP) * Math.PI * 7.2;
+  const gearHighlightOrder = t < 7.2 ? -1 : Math.floor(((t - 7.2) / 3.2) * 6);
+  const boltRetract = easeInOutCubic((t - 8.0) / 2.6);
+  const grooveGlow = t >= 7.2 && t <= 12.2 ? Math.sin(clamp01((t - 7.2) / 5.0) * Math.PI) * 1.8 : 0;
 
-  // 4. Heavy doors parting (4.4s -> 6.4s) with slight overshoot
-  const doorRaw = THREE.MathUtils.clamp((t - 4.4) / 2.0, 0, 1);
-  const doorSplit = doorRaw === 0 ? 0 : easeOutBack(doorRaw) * 2.15;
-  const godRayIntensity = THREE.MathUtils.clamp((t - 4.6) / 1.5, 0, 1);
+  // 4. Hinged double-leaf gates swing open (11.0 -> 13.0s) with slight overshoot
+  const gateP = clamp01((t - 11.0) / 2.0);
+  const doorSwingRad = gateP === 0 ? 0 : easeOutBack(gateP) * (Math.PI * 0.44);
+  const godRayIntensity = Math.sin(clamp01((t - 11.1) / 2.6) * Math.PI * 0.85) + clamp01((t - 13.0) / 2.0) * 0.35;
 
-  // 5. Reflected Tree bloom reveal (5.2s -> 8.2s)
-  const treeReveal = easeOutCubic(THREE.MathUtils.clamp((t - 5.2) / 2.4, 0, 1));
+  // 5. Reflected Tree bloom reveal (11.6 -> 14.5s)
+  const treeReveal = easeOutCubic((t - 11.6) / 2.6);
 
   // 6. Camera choreography
-  const idlePush = t === 0 ? Math.sin(ambientTime * 0.25) * 0.35 : 0;
-  const camIdle = new THREE.Vector3(0, 2.35, 8.6 - idlePush);
-  const camInsert = new THREE.Vector3(0.45, 1.45, 5.2);
-  const camGears = new THREE.Vector3(-0.35, 2.3, 6.1);
-  const camOpen = new THREE.Vector3(0, 2.55, 8.2);
-  const camReveal = new THREE.Vector3(0, 2.85, 9.8);
+  const shakeEnv = t >= 5.5 && t <= 6.05 ? Math.exp(-(t - 5.5) * 8.0) : 0;
+  const shakeX = Math.sin(t * 68) * shakeEnv * 0.08;
+  const shakeY = Math.cos(t * 59) * shakeEnv * 0.06;
 
-  const targetDoor = new THREE.Vector3(0, 2.55, 0);
-  const targetSlot = new THREE.Vector3(0, 2.45, 0.25);
-  const targetTree = new THREE.Vector3(0, 2.3, -3.2);
+  const camIdle = new THREE.Vector3(0, 2.4, 9.4 + Math.sin(ambientTime * 0.35) * 0.18);
+  const camPushEnd = new THREE.Vector3(0, 2.35, 7.2);
+  const camKatanaClose = new THREE.Vector3(0.55, 1.85, 4.4);
+  const camGearsOrbit = new THREE.Vector3(-0.75, 2.5, 6.8);
+  const camGateOpen = new THREE.Vector3(0, 2.55, 8.6);
+  const camRevealHold = new THREE.Vector3(0, 2.95, 10.6);
+
+  const targetDoor = new THREE.Vector3(0, 2.52, 0);
+  const targetSlot = new THREE.Vector3(0, 2.48, 0.24);
+  const targetTree = new THREE.Vector3(0, 2.35, -3.5);
 
   const cameraPos = camIdle.clone();
   const cameraTarget = targetDoor.clone();
-  let dofFocus = 8.6;
+  let dofFocus = 9.4;
 
-  if (t > 0 && t <= 1.6) {
-    const k = easeInOutCubic(t / 1.6);
-    cameraPos.lerpVectors(camIdle, camInsert, k);
+  if (t > 0 && t <= 3.5) {
+    const k = easeInOutCubic(t / 3.5);
+    cameraPos.lerpVectors(camIdle, camPushEnd, k);
+    dofFocus = THREE.MathUtils.lerp(9.4, 7.2, k);
+  } else if (t > 3.5 && t <= 7.0) {
+    const k = easeInOutCubic((t - 3.5) / 3.5);
+    cameraPos.lerpVectors(camPushEnd, camKatanaClose, k);
     cameraTarget.lerpVectors(targetDoor, targetSlot, k);
-    dofFocus = THREE.MathUtils.lerp(8.6, 5.1, k);
-  } else if (t > 1.6 && t <= 4.4) {
-    const k = easeInOutCubic((t - 1.6) / 2.8);
-    cameraPos.lerpVectors(camInsert, camGears, k);
+    dofFocus = THREE.MathUtils.lerp(7.2, 4.4, k);
+  } else if (t > 7.0 && t <= 11.0) {
+    const k = easeInOutCubic((t - 7.0) / 4.0);
+    cameraPos.lerpVectors(camKatanaClose, camGearsOrbit, k);
     cameraTarget.lerpVectors(targetSlot, targetDoor, k);
-    dofFocus = THREE.MathUtils.lerp(5.1, 6.1, k);
-  } else if (t > 4.4 && t <= 6.4) {
-    const k = easeInOutCubic((t - 4.4) / 2.0);
-    cameraPos.lerpVectors(camGears, camOpen, k);
-    cameraTarget.lerpVectors(targetDoor, targetTree, k * 0.5);
-    dofFocus = THREE.MathUtils.lerp(6.1, 9.0, k);
-  } else if (t > 6.4) {
-    const k = easeOutCubic((t - 6.4) / 2.1);
-    cameraPos.lerpVectors(camOpen, camReveal, k);
-    cameraTarget.lerpVectors(targetDoor.clone().lerp(targetTree, 0.5), targetTree, k);
-    dofFocus = THREE.MathUtils.lerp(9.0, 12.5, k);
+    dofFocus = THREE.MathUtils.lerp(4.4, 6.8, k);
+  } else if (t > 11.0 && t <= 13.0) {
+    const k = easeInOutCubic((t - 11.0) / 2.0);
+    cameraPos.lerpVectors(camGearsOrbit, camGateOpen, k);
+    cameraTarget.lerpVectors(targetDoor, targetTree, k * 0.55);
+    dofFocus = THREE.MathUtils.lerp(6.8, 9.2, k);
+  } else if (t > 13.0) {
+    const k = easeOutCubic((t - 13.0) / 2.0);
+    cameraPos.lerpVectors(camGateOpen, camRevealHold, k);
+    cameraTarget.lerpVectors(targetDoor.clone().lerp(targetTree, 0.55), targetTree, k);
+    dofFocus = THREE.MathUtils.lerp(9.2, 13.5, k);
   }
+
+  cameraPos.x += shakeX;
+  cameraPos.y += shakeY;
 
   return {
     masterTime: t,
     stage,
     katanaY,
+    katanaRotY,
     katanaTiltZ,
     slotGlow,
     sparkIntensity,
     shockwaveT,
     gearAngle,
     gearHighlightOrder,
-    doorSplit,
+    boltRetract,
+    grooveGlow,
+    doorSwingRad,
     godRayIntensity,
     treeReveal,
     cameraPos,

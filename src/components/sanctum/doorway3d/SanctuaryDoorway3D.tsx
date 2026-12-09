@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { createProceduralTextures } from "./textures";
 import { createSanctumMaterials } from "./materials";
 import { buildTempleGate } from "./builders/buildGate";
@@ -13,7 +14,9 @@ import { createPostPipeline } from "./postprocessing";
 import { evaluateSanctumTimeline, TIMELINE_DURATION } from "./timeline";
 import { QUALITY_PRESETS, QualityManager } from "./quality";
 import { ProceduralSanctumAudio } from "./audio";
+import { CinemaHud } from "./ui/CinemaHud";
 import type {
+  CameraMode,
   DisposableRegistry,
   PerfStats,
   QualityTier,
@@ -24,6 +27,8 @@ export default function SanctuaryDoorway3D({
   phase,
   mode,
   audioEnabled,
+  cinemaMode = false,
+  onToggleAudio,
   onInsertComplete,
   onUnlock,
   onPhaseSync,
@@ -38,8 +43,17 @@ export default function SanctuaryDoorway3D({
   const [devOpen, setDevOpen] = useState(false);
   const [tier, setTier] = useState<QualityTier>("high");
   const [scrubTime, setScrubTime] = useState<number | null>(null);
+  const [isPlaying, setIsPlaying] = useState<boolean>(phase !== "locked" && phase !== "open");
+  const [hudTime, setHudTime] = useState<number>(phase === "open" ? TIMELINE_DURATION : 0);
+  const [cameraMode, setCameraMode] = useState<CameraMode>("cinematic");
+  const [isRecording, setIsRecording] = useState(false);
+
   const scrubRef = useRef<number | null>(null);
   scrubRef.current = scrubTime;
+  const isPlayingRef = useRef<boolean>(isPlaying);
+  isPlayingRef.current = isPlaying;
+  const cameraModeRef = useRef<CameraMode>(cameraMode);
+  cameraModeRef.current = cameraMode;
 
   const [stats, setStats] = useState<PerfStats>({
     fps: 60,
@@ -61,7 +75,6 @@ export default function SanctuaryDoorway3D({
   const gearSoundTickRef = useRef<number>(-1);
   const doorBoomFiredRef = useRef<boolean>(false);
 
-  // Sync external phase transitions into deterministic timeline clock
   useEffect(() => {
     phaseRef.current = phase;
     if (phase === "locked") {
@@ -70,11 +83,16 @@ export default function SanctuaryDoorway3D({
       insertFiredRef.current = false;
       gearSoundTickRef.current = -1;
       doorBoomFiredRef.current = false;
+      setIsPlaying(false);
+      setHudTime(0);
     } else if (phase === "inserting" && masterTimeRef.current === 0) {
       masterTimeRef.current = 0.01;
+      setIsPlaying(true);
       audioRef.current.playKatanaScrapeAndSeat();
     } else if (phase === "open") {
       masterTimeRef.current = TIMELINE_DURATION;
+      setIsPlaying(false);
+      setHudTime(TIMELINE_DURATION);
     }
   }, [phase]);
 
@@ -86,7 +104,6 @@ export default function SanctuaryDoorway3D({
     audioRef.current.setEnabled(audioEnabled);
   }, [audioEnabled]);
 
-  // Toggle hidden dev panel with `~` / Backquote
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "~" || e.key === "`" || e.code === "Backquote") {
@@ -101,6 +118,7 @@ export default function SanctuaryDoorway3D({
     renderer: THREE.WebGLRenderer;
     scene: THREE.Scene;
     camera: THREE.PerspectiveCamera;
+    controls: OrbitControls;
     post: ReturnType<typeof createPostPipeline>;
     applySize: () => void;
     renderAtTime: (t: number) => void;
@@ -130,7 +148,7 @@ export default function SanctuaryDoorway3D({
       camera.aspect = customW / customH;
       camera.updateProjectionMatrix();
       post.resize(customW, customH);
-      post.render(performance.now() * 0.001);
+      refs.renderAtTime(masterTimeRef.current);
     }
 
     const url = renderer.domElement.toDataURL("image/png");
@@ -145,36 +163,68 @@ export default function SanctuaryDoorway3D({
     }
   }, []);
 
-  const handle8KCinematicCapture = useCallback(async () => {
+  /** 8K (7680x4320) 2x2 Tiled Offline Render -> Stitched PNG Still */
+  const handle8KTiledCapture = useCallback(async () => {
     const refs = sceneRefs.current;
     if (!refs) return;
     const { renderer, camera, post } = refs;
+    setCaptureStatus("Rendering 8K (7680×4320) 2×2 tiles...");
 
-    setCaptureStatus("Rendering 8K still (7680×4320) & WebM sequence...");
     try {
-      // 1. Offline 8K PNG still at current deterministic frame
-      const maxTex = renderer.capabilities.maxTextureSize;
-      const targetW = Math.min(7680, maxTex);
-      const targetH = Math.round((targetW * 9) / 16);
+      const tileW = 3840;
+      const tileH = 2160;
+      const fullW = 7680;
+      const fullH = 4320;
+      const stitch = document.createElement("canvas");
+      stitch.width = fullW;
+      stitch.height = fullH;
+      const ctx = stitch.getContext("2d");
+      if (!ctx) throw new Error("2D canvas unavailable for 8K stitch");
 
       renderer.setPixelRatio(1);
+      renderer.setSize(tileW, tileH, false);
+      post.resize(tileW, tileH);
+
+      for (let ty = 0; ty < 2; ty++) {
+        for (let tx = 0; tx < 2; tx++) {
+          camera.setViewOffset(fullW, fullH, tx * tileW, ty * tileH, tileW, tileH);
+          camera.updateProjectionMatrix();
+          refs.renderAtTime(masterTimeRef.current);
+          ctx.drawImage(renderer.domElement, tx * tileW, ty * tileH, tileW, tileH);
+          await new Promise((r) => setTimeout(r, 10));
+        }
+      }
+      camera.clearViewOffset();
+
+      const pngUrl = stitch.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.href = pngUrl;
+      link.download = "sanctum-8k-7680x4320.png";
+      link.click();
+      setCaptureStatus("Exported 8K (7680×4320) PNG");
+    } catch (err) {
+      setCaptureStatus(`8K export failed: ${err instanceof Error ? err.message : "unknown"}`);
+    } finally {
+      refs.applySize();
+      setTimeout(() => setCaptureStatus(""), 5000);
+    }
+  }, []);
+
+  /** Deterministic Frame-Stepped 4K (3840x2160) WebM Export */
+  const handleDeterministic4KExport = useCallback(async () => {
+    const refs = sceneRefs.current;
+    if (!refs) return;
+    const { renderer, camera, post } = refs;
+    setCaptureStatus("Deterministic 4K export in progress...");
+
+    try {
+      const targetW = 3840;
+      const targetH = 2160;
+      renderer.setPixelRatio(1);
       renderer.setSize(targetW, targetH, false);
-      camera.aspect = targetW / targetH;
-      camera.updateProjectionMatrix();
-      post.resize(targetW, targetH);
-      refs.renderAtTime(masterTimeRef.current);
-
-      const pngUrl = renderer.domElement.toDataURL("image/png");
-      const pngLink = document.createElement("a");
-      pngLink.href = pngUrl;
-      pngLink.download = `sanctum-8k-${targetW}x${targetH}.png`;
-      pngLink.click();
-
-      // 2. Deterministic WebM sequence (1920x1080 @ 30fps via MediaRecorder)
-      renderer.setSize(1920, 1080, false);
       camera.aspect = 16 / 9;
       camera.updateProjectionMatrix();
-      post.resize(1920, 1080);
+      post.resize(targetW, targetH);
 
       if (typeof MediaRecorder !== "undefined" && renderer.domElement.captureStream) {
         const stream = renderer.domElement.captureStream(30);
@@ -187,7 +237,7 @@ export default function SanctuaryDoorway3D({
           recorder.onstop = () => resolve();
         });
         recorder.start();
-        const totalFrames = 60;
+        const totalFrames = 90;
         for (let f = 0; f <= totalFrames; f++) {
           const t = (f / totalFrames) * TIMELINE_DURATION;
           refs.renderAtTime(t);
@@ -197,21 +247,64 @@ export default function SanctuaryDoorway3D({
         await donePromise;
         const blob = new Blob(chunks, { type: "video/webm" });
         const webmUrl = URL.createObjectURL(blob);
-        const vidLink = document.createElement("a");
-        vidLink.href = webmUrl;
-        vidLink.download = "sanctum-cinematic-sequence.webm";
-        vidLink.click();
+        const link = document.createElement("a");
+        link.href = webmUrl;
+        link.download = "sanctum-4k-deterministic.webm";
+        link.click();
         URL.revokeObjectURL(webmUrl);
+        setCaptureStatus("Exported 4K deterministic .webm");
+      } else {
+        handleScreenshot(targetW, targetH);
+        setCaptureStatus("Exported 4K PNG still");
       }
-
-      setCaptureStatus(`Exported ${targetW}×${targetH} PNG + WebM`);
     } catch (err) {
-      setCaptureStatus(`Capture failed: ${err instanceof Error ? err.message : "unknown"}`);
+      setCaptureStatus(`4K export failed: ${err instanceof Error ? err.message : "unknown"}`);
     } finally {
       refs.applySize();
       setTimeout(() => setCaptureStatus(""), 5000);
     }
-  }, []);
+  }, [handleScreenshot]);
+
+  /** Live 60fps 15s Record & Download (.webm) via canvas.captureStream(60) */
+  const handleRecordWebm = useCallback(() => {
+    const refs = sceneRefs.current;
+    if (!refs || isRecording) return;
+    if (typeof MediaRecorder === "undefined" || !refs.renderer.domElement.captureStream) {
+      setCaptureStatus("MediaRecorder not supported in this browser");
+      return;
+    }
+
+    setIsRecording(true);
+    setCaptureStatus("Recording 15s @ 60fps...");
+    masterTimeRef.current = 0;
+    setScrubTime(null);
+    setIsPlaying(true);
+    unlockedFiredRef.current = false;
+    insertFiredRef.current = false;
+
+    const stream = refs.renderer.domElement.captureStream(60);
+    const recorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+    const chunks: BlobPart[] = [];
+    recorder.ondataavailable = (ev) => {
+      if (ev.data.size > 0) chunks.push(ev.data);
+    };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sanctum-doorway-15s.webm";
+      a.click();
+      URL.revokeObjectURL(url);
+      setIsRecording(false);
+      setCaptureStatus("Downloaded sanctum-doorway-15s.webm");
+      setTimeout(() => setCaptureStatus(""), 5000);
+    };
+    recorder.start();
+    window.setTimeout(() => {
+      if (recorder.state === "recording") recorder.stop();
+    }, (TIMELINE_DURATION + 0.2) * 1000);
+  }, [isRecording]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -243,10 +336,16 @@ export default function SanctuaryDoorway3D({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2("#0b0812", 0.024);
+    scene.fog = new THREE.FogExp2("#0b0812", 0.022);
 
     const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 100);
-    camera.position.set(0, 2.35, 8.6);
+    camera.position.set(0, 2.4, 9.4);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 2.52, 0);
+    controls.enabled = false;
 
     const preset = qualityMgrRef.current.getPreset();
     const textures = createProceduralTextures(registry);
@@ -256,11 +355,10 @@ export default function SanctuaryDoorway3D({
     scene.environment = env.envMap;
     scene.add(env.root);
 
-    // Key, Rim & Ambient Temple Lighting
-    const hemiLight = new THREE.HemisphereLight("#6f78a8", "#241914", 0.65);
+    const hemiLight = new THREE.HemisphereLight("#6f78a8", "#241914", 0.68);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight("#ffd9a8", 2.1);
+    const keyLight = new THREE.DirectionalLight("#ffd9a8", 2.15);
     keyLight.position.set(4.5, 9.5, 7.5);
     keyLight.castShadow = preset.enableShadows;
     keyLight.shadow.mapSize.set(preset.shadowMapSize, preset.shadowMapSize);
@@ -287,7 +385,7 @@ export default function SanctuaryDoorway3D({
     scene.add(doorsAndGears.root);
 
     const katana = buildProceduralKatana(mats, registry);
-    katana.root.position.set(0, 4.25, 0.22);
+    katana.root.position.set(0, 4.32, 0.22);
     scene.add(katana.root);
 
     const reflectedTree = buildProceduralReflectedTree(registry, {
@@ -317,7 +415,6 @@ export default function SanctuaryDoorway3D({
     };
     applySize();
 
-    // Pointer & touch parallax
     const pointerTarget = new THREE.Vector2(0, 0);
     const pointerSmooth = new THREE.Vector2(0, 0);
     const onPointerMove = (e: PointerEvent) => {
@@ -352,27 +449,45 @@ export default function SanctuaryDoorway3D({
         Math.max(0.001, deltaSec)
       );
 
-      // Parallax-augmented camera
-      camera.position.set(
-        sample.cameraPos.x + pointerSmooth.x * 0.42,
-        sample.cameraPos.y + pointerSmooth.y * 0.24,
-        sample.cameraPos.z
-      );
-      camera.lookAt(sample.cameraTarget);
+      if (cameraModeRef.current === "cinematic") {
+        controls.enabled = false;
+        camera.position.set(
+          sample.cameraPos.x + pointerSmooth.x * 0.4,
+          sample.cameraPos.y + pointerSmooth.y * 0.22,
+          sample.cameraPos.z
+        );
+        camera.lookAt(sample.cameraTarget);
+      } else {
+        controls.enabled = true;
+        controls.update();
+      }
       post.setFocus(sample.dofFocus);
 
-      // Katana transform
+      // Katana transform (descent + 90-degree key turn)
       katana.root.position.set(0, sample.katanaY, 0.22);
+      katana.root.rotation.y = sample.katanaRotY;
       katana.root.rotation.z = sample.katanaTiltZ;
 
-      // Doors & Gears
-      doorsAndGears.leftDoorGroup.position.x = -sample.doorSplit;
-      doorsAndGears.rightDoorGroup.position.x = sample.doorSplit;
+      // Hinged Double-Leaf Gate swing
+      doorsAndGears.leftDoorPivot.rotation.y = -sample.doorSwingRad;
+      doorsAndGears.rightDoorPivot.rotation.y = sample.doorSwingRad;
       doorsAndGears.slotChannelMat.emissiveIntensity = sample.slotGlow;
       doorsAndGears.slotPointLight.intensity = sample.slotGlow * 1.4;
 
+      // Locking bolts retract & amber grooves pulse
+      for (const b of doorsAndGears.lockingBolts) {
+        b.mesh.position.x = b.restX + b.retractDx * sample.boltRetract;
+      }
+      for (const gm of doorsAndGears.grooveMats) {
+        gm.emissiveIntensity = 0.05 + sample.grooveGlow;
+      }
+      doorsAndGears.concentricRings.forEach((ring, idx) => {
+        ring.rotation.z = (idx % 2 === 0 ? 1 : -1) * (Math.PI / 2 + sample.gearAngle * 0.25);
+      });
+
+      // 32 meshing gears
       for (const g of doorsAndGears.gears) {
-        g.group.rotation.z = sample.gearAngle * g.spec.ratio;
+        g.group.rotation.z = g.spec.phaseOffset + sample.gearAngle * g.spec.ratio;
         const lit = sample.gearHighlightOrder >= g.spec.order ? 1 : 0;
         g.material.emissiveIntensity = 0.05 + lit * 0.55;
         (g.trailRing.material as THREE.MeshBasicMaterial).opacity =
@@ -407,6 +522,7 @@ export default function SanctuaryDoorway3D({
       renderer,
       scene,
       camera,
+      controls,
       post,
       applySize,
       renderAtTime: (t: number) => applyTimelineAndRender(t, ambientTime, 0.016),
@@ -428,30 +544,34 @@ export default function SanctuaryDoorway3D({
 
       if (scrubRef.current !== null) {
         masterTimeRef.current = scrubRef.current;
-      } else if (phaseRef.current === "inserting" || phaseRef.current === "gears") {
+      } else if (isPlayingRef.current || phaseRef.current === "inserting" || phaseRef.current === "gears") {
         masterTimeRef.current = Math.min(TIMELINE_DURATION, masterTimeRef.current + deltaSec);
         callbacksRef.current.onTimelineProgress?.(masterTimeRef.current / TIMELINE_DURATION);
 
-        if (masterTimeRef.current >= 1.6 && !insertFiredRef.current) {
+        if (masterTimeRef.current >= 7.0 && !insertFiredRef.current) {
           insertFiredRef.current = true;
           callbacksRef.current.onInsertComplete?.();
           callbacksRef.current.onPhaseSync?.("gears");
         }
-        if (masterTimeRef.current >= 1.6 && masterTimeRef.current < 4.4) {
-          const tick = Math.floor((masterTimeRef.current - 1.6) / 0.35);
+        if (masterTimeRef.current >= 7.0 && masterTimeRef.current < 11.0) {
+          const tick = Math.floor((masterTimeRef.current - 7.0) / 0.35);
           if (tick !== gearSoundTickRef.current) {
             gearSoundTickRef.current = tick;
             audioRef.current.playGearClick(1 + (tick % 4) * 0.08);
           }
         }
-        if (masterTimeRef.current >= 4.4 && !doorBoomFiredRef.current) {
+        if (masterTimeRef.current >= 11.0 && !doorBoomFiredRef.current) {
           doorBoomFiredRef.current = true;
           audioRef.current.playDoorBoom();
         }
         if (masterTimeRef.current >= TIMELINE_DURATION && !unlockedFiredRef.current) {
           unlockedFiredRef.current = true;
-          callbacksRef.current.onPhaseSync?.("open");
-          callbacksRef.current.onUnlock?.();
+          isPlayingRef.current = false;
+          setIsPlaying(false);
+          if (!cinemaMode) {
+            callbacksRef.current.onPhaseSync?.("open");
+            callbacksRef.current.onUnlock?.();
+          }
         }
       }
 
@@ -461,8 +581,9 @@ export default function SanctuaryDoorway3D({
 
       applyTimelineAndRender(masterTimeRef.current, ambientTime, deltaSec);
 
-      if (now - lastStatsReport > 450) {
+      if (now - lastStatsReport > 250) {
         lastStatsReport = now;
+        setHudTime(masterTimeRef.current);
         const sz = new THREE.Vector2();
         renderer.getSize(sz);
         setStats(
@@ -483,6 +604,7 @@ export default function SanctuaryDoorway3D({
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("resize", applySize);
+      controls.dispose();
       post.dispose();
       registry.disposeAll();
       renderer.dispose();
@@ -492,11 +614,54 @@ export default function SanctuaryDoorway3D({
       }
       sceneRefs.current = null;
     };
-  }, []);
+  }, [cinemaMode]);
 
   return (
     <div className="relative h-full w-full select-none bg-[#070609]">
       <div ref={containerRef} className="h-full w-full" />
+
+      {cinemaMode && (
+        <CinemaHud
+          isPlaying={isPlaying}
+          currentTime={scrubTime ?? hudTime}
+          cameraMode={cameraMode}
+          audioEnabled={audioEnabled}
+          isRecording={isRecording}
+          exportStatus={captureStatus}
+          stats={stats}
+          onTogglePlay={() => {
+            setScrubTime(null);
+            if (masterTimeRef.current >= TIMELINE_DURATION) {
+              masterTimeRef.current = 0;
+              unlockedFiredRef.current = false;
+              insertFiredRef.current = false;
+            }
+            setIsPlaying((p) => !p);
+          }}
+          onReplay={() => {
+            setScrubTime(null);
+            masterTimeRef.current = 0;
+            unlockedFiredRef.current = false;
+            insertFiredRef.current = false;
+            gearSoundTickRef.current = -1;
+            doorBoomFiredRef.current = false;
+            setIsPlaying(true);
+            audioRef.current.playKatanaScrapeAndSeat();
+          }}
+          onScrub={(t) => {
+            setIsPlaying(false);
+            setScrubTime(t);
+            setHudTime(t);
+          }}
+          onToggleCamera={() =>
+            setCameraMode((m) => (m === "cinematic" ? "orbit" : "cinematic"))
+          }
+          onToggleAudio={() => onToggleAudio?.()}
+          onRecordWebm={handleRecordWebm}
+          onDeterministicExport4K={() => void handleDeterministic4KExport()}
+          onDeterministicExport8K={() => void handle8KTiledCapture()}
+        />
+      )}
 
       {/* Hidden Dev Panel (Press ~ to toggle) */}
       {devOpen && (
@@ -544,14 +709,14 @@ export default function SanctuaryDoorway3D({
           </div>
 
           <label className="block text-[10px] uppercase tracking-wider text-[#c9a24d] mb-1">
-            Timeline Scrubber ({(scrubTime ?? masterTimeRef.current).toFixed(2)}s / {TIMELINE_DURATION}s)
+            Timeline Scrubber ({(scrubTime ?? hudTime).toFixed(2)}s / {TIMELINE_DURATION}s)
           </label>
           <input
             type="range"
             min={0}
             max={TIMELINE_DURATION}
             step={0.05}
-            value={scrubTime ?? masterTimeRef.current}
+            value={scrubTime ?? hudTime}
             onChange={(e) => setScrubTime(parseFloat(e.target.value))}
             className="w-full accent-[#c9a24d] mb-2"
           />
@@ -575,10 +740,10 @@ export default function SanctuaryDoorway3D({
             </button>
             <button
               type="button"
-              onClick={() => void handle8KCinematicCapture()}
+              onClick={() => void handle8KTiledCapture()}
               className="flex-1 border border-[#c9a24d]/35 bg-[#a62c2b]/80 py-1 text-[10px] hover:bg-[#a62c2b]"
             >
-              8K Capture
+              8K Tiled Still
             </button>
           </div>
           {captureStatus && (

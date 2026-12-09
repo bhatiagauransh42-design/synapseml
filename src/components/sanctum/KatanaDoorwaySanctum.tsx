@@ -73,7 +73,7 @@ function gearPath(cx: number, cy: number, r: number, teeth: number): string {
   return pts.join(" ");
 }
 
-export function KatanaDoorwaySanctum() {
+export function KatanaDoorwaySanctum({ initialCinema = false }: { initialCinema?: boolean } = {}) {
   // phase: "locked" -> "inserting" -> "gears" -> "open"
   const [phase, setPhase] = useState<DoorwayPhase>("locked");
   const [gearAngle, setGearAngle] = useState(0);
@@ -82,12 +82,16 @@ export function KatanaDoorwaySanctum() {
   const [activeNode, setActiveNode] = useState<BranchNode | null>(TREE_BRANCH_NODES[2]);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [useFallback2D, setUseFallback2D] = useState(false);
+  const [cinemaMode, setCinemaMode] = useState(initialCinema);
 
-  // Detect WebGL support & prefers-reduced-motion for 2D SVG fallback
+  // Detect WebGL support, prefers-reduced-motion, and ?cinema=1 query param
   useEffect(() => {
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (typeof window !== "undefined" && window.location.search.includes("cinema=1")) {
+      setCinemaMode(true);
+    }
     let hasWebgl = false;
     if (typeof document !== "undefined") {
       try {
@@ -255,6 +259,8 @@ export function KatanaDoorwaySanctum() {
                 phase={phase}
                 mode={mode}
                 audioEnabled={audioEnabled}
+                cinemaMode={cinemaMode}
+                onToggleAudio={() => setAudioEnabled((v) => !v)}
                 onPhaseSync={(nextPhase) => setPhase(nextPhase)}
                 onUnlock={() => setPhase("open")}
               />
@@ -327,7 +333,7 @@ export function KatanaDoorwaySanctum() {
             )}
 
             {/* Bottom Action Prompt */}
-            <div className="absolute bottom-8 flex flex-col items-center gap-2 text-center px-4">
+            <div className={cn("absolute flex flex-col items-center gap-2 text-center px-4 z-20", cinemaMode ? "bottom-28" : "bottom-8")}>
               {phase === "locked" ? (
                 <>
                   <p className="text-xs text-[#c8bca8]">
