@@ -1,10 +1,21 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Sparkles, RotateCcw, Sword } from "lucide-react";
+import { Sparkles, RotateCcw, Sword, Volume2, VolumeX } from "lucide-react";
 import { RealTreeReflection3D } from "./RealTreeReflection3D";
 import { cn } from "@/lib/utils";
+import type { DoorwayPhase } from "./doorway3d/types";
+
+const SanctuaryDoorway3D = dynamic(() => import("./doorway3d/SanctuaryDoorway3D"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full w-full items-center justify-center bg-[#070609] text-xs uppercase tracking-[0.24em] text-[#c9a24d]">
+      Awakening Sanctuary Gate...
+    </div>
+  ),
+});
 
 interface BranchNode {
   id: string;
@@ -64,28 +75,48 @@ function gearPath(cx: number, cy: number, r: number, teeth: number): string {
 
 export function KatanaDoorwaySanctum() {
   // phase: "locked" -> "inserting" -> "gears" -> "open"
-  const [phase, setPhase] = useState<"locked" | "inserting" | "gears" | "open">("locked");
+  const [phase, setPhase] = useState<DoorwayPhase>("locked");
   const [gearAngle, setGearAngle] = useState(0);
   const [doorSplit, setDoorSplit] = useState(0); // 0..1
   const [mode, setMode] = useState<"natural" | "cosmic">("natural");
   const [activeNode, setActiveNode] = useState<BranchNode | null>(TREE_BRANCH_NODES[2]);
+  const [audioEnabled, setAudioEnabled] = useState(false);
+  const [useFallback2D, setUseFallback2D] = useState(false);
+
+  // Detect WebGL support & prefers-reduced-motion for 2D SVG fallback
+  useEffect(() => {
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    let hasWebgl = false;
+    if (typeof document !== "undefined") {
+      try {
+        const c = document.createElement("canvas");
+        hasWebgl = Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+      } catch {
+        hasWebgl = false;
+      }
+    }
+    setUseFallback2D(Boolean(reduced || !hasWebgl));
+  }, []);
 
   // Trigger Katana insertion -> spinning gears -> doorway opening
   const handleInsertKatana = () => {
     if (phase !== "locked") return;
     setPhase("inserting");
-    setTimeout(() => setPhase("gears"), 550);
+    if (useFallback2D) {
+      setTimeout(() => setPhase("gears"), 550);
+    }
   };
 
-  // Animate interlocking gears & parting doors
+  // Fallback 2D gear & door animation when WebGL is unavailable or reduced-motion is on
   useEffect(() => {
-    if (phase !== "gears") return;
+    if (!useFallback2D || phase !== "gears") return;
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(1, elapsed / 2200);
-      // Fast interlocking spin easing out as doors slide open
       setGearAngle(elapsed * 0.14);
       const splitT = Math.max(0, Math.min(1, (elapsed - 650) / 1450));
       setDoorSplit(1 - Math.pow(1 - splitT, 3));
@@ -97,7 +128,7 @@ export function KatanaDoorwaySanctum() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [phase]);
+  }, [phase, useFallback2D]);
 
   return (
     <div className="fixed inset-0 z-40 h-dvh w-screen overflow-hidden bg-[#070609] text-[#f2eadc]">
@@ -115,6 +146,21 @@ export function KatanaDoorwaySanctum() {
         </div>
 
         <div className="pointer-events-auto flex items-center gap-3">
+          {!useFallback2D && (
+            <button
+              type="button"
+              onClick={() => setAudioEnabled((v) => !v)}
+              className="temple-plaque-btn text-xs"
+              aria-label={audioEnabled ? "Mute Sanctuary Audio" : "Enable Sanctuary Audio"}
+            >
+              {audioEnabled ? (
+                <Volume2 className="h-3.5 w-3.5 text-[#c9a24d]" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5 text-[#c8bca8]" />
+              )}
+              <span>{audioEnabled ? "Sound On" : "Sound Off"}</span>
+            </button>
+          )}
           {phase === "open" && (
             <>
               <button
@@ -201,15 +247,24 @@ export function KatanaDoorwaySanctum() {
           </>
         )}
 
-        {/* ACT I: Katana Doorway & Interlocking Gear Mechanism */}
+        {/* ACT I: Katana Doorway & Interlocking Gear Mechanism (3D Procedural + 2D Fallback) */}
         {phase !== "open" && (
           <div className="relative h-full w-full flex flex-col items-center justify-center">
-            {/* Left & Right Parting Cedar Doors with Moving Gears */}
-            <svg
-              viewBox="0 0 800 520"
-              className="w-full h-full max-h-[620px] select-none"
-              aria-label="Katana Doorway Gear Lock"
-            >
+            {!useFallback2D ? (
+              <SanctuaryDoorway3D
+                phase={phase}
+                mode={mode}
+                audioEnabled={audioEnabled}
+                onPhaseSync={(nextPhase) => setPhase(nextPhase)}
+                onUnlock={() => setPhase("open")}
+              />
+            ) : (
+              /* Fallback 2D SVG Doorway when WebGL is unavailable or reduced-motion is active */
+              <svg
+                viewBox="0 0 800 520"
+                className="w-full h-full max-h-[620px] select-none"
+                aria-label="Katana Doorway Gear Lock"
+              >
               {/* Glowing Tree Peek Behind Parting Doors */}
               <defs>
                 <radialGradient id="sanctumGlow" cx="50%" cy="50%" r="50%">
@@ -269,6 +324,7 @@ export function KatanaDoorwaySanctum() {
                 <polygon points="395,175 405,175 403,310 400,326 397,310" fill="#f2eadc" stroke="#c9a24d" strokeWidth="0.9" />
               </g>
             </svg>
+            )}
 
             {/* Bottom Action Prompt */}
             <div className="absolute bottom-8 flex flex-col items-center gap-2 text-center px-4">
