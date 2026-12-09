@@ -96,9 +96,9 @@ const LivingTreeShader = {
         blended.rgb += colB.rgb * vec3(0.0, 0.35, 0.18) * (uProgress - 0.4) * cosmicPulse;
       }
 
-      // Soft edge vignette so the plane blends seamlessly into the sanctum void & water
-      float edgeX = smoothstep(0.0, 0.09, uv.x) * smoothstep(1.0, 0.91, uv.x);
-      float edgeY = smoothstep(0.0, 0.06, uv.y) * smoothstep(1.0, 0.94, uv.y);
+      // Soft edge feathering so the 3D tree blends naturally without hard box seams
+      float edgeX = smoothstep(0.0, 0.05, uv.x) * smoothstep(1.0, 0.95, uv.x);
+      float edgeY = smoothstep(0.0, 0.04, uv.y) * smoothstep(1.0, 0.96, uv.y);
       float alpha = edgeX * edgeY;
 
       gl_FragColor = vec4(blended.rgb, alpha);
@@ -107,19 +107,19 @@ const LivingTreeShader = {
 };
 
 function Floating3DPetals({ progressRef }: { progressRef: React.MutableRefObject<number> }) {
-  const count = 90;
+  const count = 120;
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
 
   const particles = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({
-        x: (((i * 73) % 100) / 100 - 0.5) * 5.2,
-        y: (((i * 37) % 100) / 100 - 0.2) * 5.6,
-        z: ((i * 19) % 100) / 100 * 1.6 + 0.25,
+        x: (((i * 73) % 100) / 100 - 0.5) * 9.5,
+        y: (((i * 37) % 100) / 100 - 0.5) * 9.0,
+        z: ((i * 19) % 100) / 100 * 2.2 + 0.3,
         speedY: 0.16 + ((i * 11) % 25) / 100,
         rotSpeed: (((i * 29) % 100) / 100 - 0.5) * 1.4,
-        scale: 0.024 + ((i * 17) % 20) / 1000,
+        scale: 0.032 + ((i * 17) % 24) / 1000,
         rot: ((i * 41) % 628) / 100,
       })),
     []
@@ -219,7 +219,7 @@ function PhotorealisticJacarandaTree({ mode }: { mode: "natural" | "cosmic" }) {
 
   return (
     <group>
-      <mesh ref={meshRef} position={[0, 1.38, 0]} scale={[0.58, 0.58, 0.58]}>
+      <mesh ref={meshRef} position={[0, 0.45, 0]} scale={[1.08, 1.08, 1.08]}>
         <planeGeometry args={[7.2, 9.6, 256, 256]} />
         <shaderMaterial
           ref={materialRef}
@@ -237,20 +237,20 @@ function PhotorealisticJacarandaTree({ mode }: { mode: "natural" | "cosmic" }) {
 
 function WaterPondReflection() {
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.35, 0]} receiveShadow>
-      <circleGeometry args={[14, 64]} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.45, 0]} receiveShadow>
+      <circleGeometry args={[18, 64]} />
       <MeshReflectorMaterial
-        blur={[140, 36]}
+        blur={[160, 40]}
         resolution={1024}
-        mixBlur={0.5}
-        mixStrength={70}
+        mixBlur={0.55}
+        mixStrength={65}
         roughness={0.14}
         depthScale={1.0}
         minDepthThreshold={0.4}
         maxDepthThreshold={1.4}
-        color="#0b0d14"
+        color="#090b12"
         metalness={0.82}
-        mirror={0.94}
+        mirror={0.92}
       />
     </mesh>
   );
@@ -261,7 +261,7 @@ export function RealTreeReflection3D({ mode }: RealTreeReflection3DProps) {
     <div className="h-full w-full bg-[#070609]">
       <Canvas
         dpr={[1, 2]}
-        camera={{ position: [0, 0.55, 7.6], fov: 46, near: 0.1, far: 60 }}
+        camera={{ position: [0, 0.05, 8.2], fov: 48, near: 0.1, far: 60 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -269,7 +269,7 @@ export function RealTreeReflection3D({ mode }: RealTreeReflection3DProps) {
         }}
       >
         <color attach="background" args={[mode === "cosmic" ? "#05070e" : "#08060a"]} />
-        <fog attach="fog" args={[mode === "cosmic" ? "#05070e" : "#08060a", 12, 26]} />
+        <fog attach="fog" args={[mode === "cosmic" ? "#05070e" : "#08060a", 14, 30]} />
 
         <Suspense fallback={null}>
           <PhotorealisticJacarandaTree mode={mode} />
@@ -281,12 +281,12 @@ export function RealTreeReflection3D({ mode }: RealTreeReflection3DProps) {
           enableDamping
           dampingFactor={0.06}
           minDistance={4.8}
-          maxDistance={11.5}
-          minPolarAngle={Math.PI / 3.2}
-          maxPolarAngle={Math.PI * 0.485}
+          maxDistance={12.5}
+          minPolarAngle={Math.PI / 3.0}
+          maxPolarAngle={Math.PI * 0.49}
           minAzimuthAngle={-Math.PI / 5}
           maxAzimuthAngle={Math.PI / 5}
-          target={[0, 0.35, 0]}
+          target={[0, 0.25, 0]}
         />
       </Canvas>
     </div>

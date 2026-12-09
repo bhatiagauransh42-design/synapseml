@@ -100,10 +100,10 @@ export function KatanaDoorwaySanctum() {
   }, [phase]);
 
   return (
-    <div className="relative min-h-[82vh] w-full overflow-hidden border border-[#c9a24d]/25 bg-[#0e0c0a] text-[#f2eadc]">
-      {/* Top Sanctum Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#c9a24d]/20 bg-[#120f0c] px-6 py-4">
-        <div>
+    <div className="fixed inset-0 z-40 h-dvh w-screen overflow-hidden bg-[#070609] text-[#f2eadc]">
+      {/* Floating Top Sanctum Bar */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 z-20 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-b from-[#070609]/90 via-[#070609]/45 to-transparent px-6 py-4">
+        <div className="pointer-events-auto">
           <div className="text-[10px] uppercase tracking-[0.26em] text-[#c9a24d]">
             Hidden Precinct Courtyard · Katana Mechanism
           </div>
@@ -114,7 +114,7 @@ export function KatanaDoorwaySanctum() {
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="pointer-events-auto flex items-center gap-3">
           {phase === "open" && (
             <>
               <button
@@ -145,17 +145,11 @@ export function KatanaDoorwaySanctum() {
         </div>
       </div>
 
-      {/* ACT II: The Tree Reflection in Water (revealed behind parting doors) */}
-      <div className="relative h-[660px] w-full overflow-hidden bg-[#0a0807]">
+      {/* ACT II: Full-Viewport Tree & Mirror Pond (revealed behind parting doors) */}
+      <div className="relative h-full w-full overflow-hidden bg-[#070609]">
         {phase === "open" && (
           <>
             <RealTreeReflection3D mode={mode} />
-
-            {/* Courtyard Eaves Vignette Frame */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 border-[14px] border-[#14100d]/90 shadow-[inset_0_0_80px_rgba(10,8,7,0.85)]"
-            />
 
             {/* Interactive Glowing Branch Nodes (6 Modules) */}
             {TREE_BRANCH_NODES.map((node) => {
