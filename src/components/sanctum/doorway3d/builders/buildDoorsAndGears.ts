@@ -11,7 +11,6 @@ export interface GearSpec3D {
   radius: number;
   thickness: number;
   teeth: number;
-  /** Angular velocity multiplier = ±(14 / teeth) for true meshed gear ratios */
   ratio: number;
   phaseOffset: number;
   kind: "gold" | "red" | "bronze" | "teal";
@@ -75,54 +74,46 @@ function makeGear(
 }
 
 /**
- * 10 hero butterfly gears + 22 supporting planetary/chain gears (32 total)
- * with exact inverse-tooth-count angular velocities & alternating directions.
+ * 32 gears packed inside the circular golden vault behind diagonal iron cross-bars.
  */
 const GEAR_SPECS: GearSpec3D[] = [
-  // --- 10 HERO GEARS (Symmetric Butterfly Layout) ---
-  makeGear("h_gold_L", "left", -1.16, 2.48, 0.18, 0.44, 0.085, 14, 1, "gold", 1, 0),
-  makeGear("h_gold_R", "right", 1.16, 2.48, 0.18, 0.44, 0.085, 14, -1, "gold", 1, Math.PI / 14),
+  // Hero butterfly gears (gold, red, bronze, teal accents)
+  makeGear("h_gold_L", "left", -1.08, 2.55, 0.14, 0.44, 0.085, 14, 1, "gold", 1, 0),
+  makeGear("h_gold_R", "right", 1.08, 2.55, 0.14, 0.44, 0.085, 14, -1, "gold", 1, Math.PI / 14),
+  makeGear("h_red_L", "left", -0.52, 3.05, 0.14, 0.30, 0.08, 10, -1, "red", 2, Math.PI / 10),
+  makeGear("h_red_R", "right", 0.52, 3.05, 0.14, 0.30, 0.08, 10, 1, "red", 2, 0),
+  makeGear("h_bronze_L", "left", -0.52, 2.02, 0.14, 0.36, 0.085, 12, -1, "bronze", 3, 0),
+  makeGear("h_bronze_R", "right", 0.52, 2.02, 0.14, 0.36, 0.085, 12, 1, "bronze", 3, Math.PI / 12),
+  makeGear("h_teal_L", "left", -0.98, 3.45, 0.14, 0.25, 0.075, 9, -1, "teal", 0, Math.PI / 9),
+  makeGear("h_teal_R", "right", 0.98, 3.45, 0.14, 0.25, 0.075, 9, 1, "teal", 0, 0),
+  makeGear("h_gold_bot_L", "left", -0.96, 1.62, 0.14, 0.28, 0.08, 10, -1, "gold", 4, 0),
+  makeGear("h_gold_bot_R", "right", 0.96, 1.62, 0.14, 0.28, 0.08, 10, 1, "gold", 4, Math.PI / 10),
 
-  makeGear("h_red_L", "left", -0.49, 2.82, 0.18, 0.31, 0.08, 10, -1, "red", 2, Math.PI / 10),
-  makeGear("h_red_R", "right", 0.49, 2.82, 0.18, 0.31, 0.08, 10, 1, "red", 2, 0),
-
-  makeGear("h_bronze_L", "left", -0.46, 2.06, 0.18, 0.37, 0.085, 12, -1, "bronze", 3, 0),
-  makeGear("h_bronze_R", "right", 0.46, 2.06, 0.18, 0.37, 0.085, 12, 1, "bronze", 3, Math.PI / 12),
-
-  makeGear("h_teal_L", "left", -1.68, 3.08, 0.18, 0.25, 0.075, 9, -1, "teal", 0, Math.PI / 9),
-  makeGear("h_teal_R", "right", 1.68, 3.08, 0.18, 0.25, 0.075, 9, 1, "teal", 0, 0),
-
-  makeGear("h_gold_bot_L", "left", -1.64, 1.84, 0.18, 0.28, 0.08, 10, -1, "gold", 4, 0),
-  makeGear("h_gold_bot_R", "right", 1.64, 1.84, 0.18, 0.28, 0.08, 10, 1, "gold", 4, Math.PI / 10),
-
-  // --- 22 SUPPORTING GEARS (Planetary, Lintel & Threshold Trains) ---
-  makeGear("s_01", "left", -0.82, 3.35, 0.15, 0.21, 0.06, 8, 1, "bronze", 2),
-  makeGear("s_02", "right", 0.82, 3.35, 0.15, 0.21, 0.06, 8, -1, "bronze", 2, Math.PI / 8),
-  makeGear("s_03", "left", -1.25, 3.58, 0.14, 0.24, 0.06, 9, -1, "gold", 3),
-  makeGear("s_04", "right", 1.25, 3.58, 0.14, 0.24, 0.06, 9, 1, "gold", 3),
-  makeGear("s_05", "left", -1.78, 2.48, 0.15, 0.20, 0.055, 8, -1, "bronze", 2),
-  makeGear("s_06", "right", 1.78, 2.48, 0.15, 0.20, 0.055, 8, 1, "bronze", 2),
-  makeGear("s_07", "left", -0.88, 1.55, 0.15, 0.23, 0.06, 9, 1, "gold", 3),
-  makeGear("s_08", "right", 0.88, 1.55, 0.15, 0.23, 0.06, 9, -1, "gold", 3),
-  makeGear("s_09", "left", -0.40, 1.38, 0.14, 0.18, 0.055, 7, -1, "bronze", 4),
-  makeGear("s_10", "right", 0.40, 1.38, 0.14, 0.18, 0.055, 7, 1, "bronze", 4),
-  makeGear("s_11", "left", -1.32, 1.25, 0.14, 0.22, 0.06, 8, 1, "bronze", 4),
-  makeGear("s_12", "right", 1.32, 1.25, 0.14, 0.22, 0.06, 8, -1, "bronze", 4),
-  makeGear("s_13", "left", -1.76, 3.72, 0.14, 0.19, 0.05, 8, 1, "gold", 4),
-  makeGear("s_14", "right", 1.76, 3.72, 0.14, 0.19, 0.05, 8, -1, "gold", 4),
-  makeGear("s_15", "left", -0.46, 3.68, 0.14, 0.17, 0.05, 7, -1, "gold", 3),
-  makeGear("s_16", "right", 0.46, 3.68, 0.14, 0.17, 0.05, 7, 1, "gold", 3),
-  makeGear("s_17", "left", -1.76, 1.18, 0.14, 0.18, 0.055, 8, -1, "gold", 5),
-  makeGear("s_18", "right", 1.76, 1.18, 0.14, 0.18, 0.055, 8, 1, "gold", 5),
-  makeGear("s_19", "left", -0.95, 2.98, 0.22, 0.15, 0.05, 7, 1, "bronze", 2),
-  makeGear("s_20", "right", 0.95, 2.98, 0.22, 0.15, 0.05, 7, -1, "bronze", 2),
-  makeGear("s_21", "left", -0.96, 1.98, 0.22, 0.15, 0.05, 7, -1, "bronze", 3),
-  makeGear("s_22", "right", 0.96, 1.98, 0.22, 0.15, 0.05, 7, 1, "bronze", 3),
+  // 22 supporting brass/bronze gears filling the circular vault recess
+  makeGear("s_01", "left", -0.35, 3.62, 0.11, 0.21, 0.06, 8, 1, "bronze", 2),
+  makeGear("s_02", "right", 0.35, 3.62, 0.11, 0.21, 0.06, 8, -1, "bronze", 2),
+  makeGear("s_03", "left", -1.42, 2.95, 0.11, 0.22, 0.06, 9, -1, "gold", 3),
+  makeGear("s_04", "right", 1.42, 2.95, 0.11, 0.22, 0.06, 9, 1, "gold", 3),
+  makeGear("s_05", "left", -1.48, 2.12, 0.11, 0.20, 0.055, 8, -1, "bronze", 2),
+  makeGear("s_06", "right", 1.48, 2.12, 0.11, 0.20, 0.055, 8, 1, "bronze", 2),
+  makeGear("s_07", "left", -0.36, 1.45, 0.11, 0.22, 0.06, 9, 1, "gold", 3),
+  makeGear("s_08", "right", 0.36, 1.45, 0.11, 0.22, 0.06, 9, -1, "gold", 3),
+  makeGear("s_09", "left", -0.78, 2.55, 0.18, 0.18, 0.05, 7, -1, "bronze", 4),
+  makeGear("s_10", "right", 0.78, 2.55, 0.18, 0.18, 0.05, 7, 1, "bronze", 4),
+  makeGear("s_11", "left", -1.32, 3.38, 0.10, 0.17, 0.05, 8, 1, "bronze", 4),
+  makeGear("s_12", "right", 1.32, 3.38, 0.10, 0.17, 0.05, 8, -1, "bronze", 4),
+  makeGear("s_13", "left", -1.32, 1.72, 0.10, 0.17, 0.05, 8, 1, "gold", 4),
+  makeGear("s_14", "right", 1.32, 1.72, 0.10, 0.17, 0.05, 8, -1, "gold", 4),
+  makeGear("s_15", "left", -0.68, 3.72, 0.10, 0.15, 0.05, 7, -1, "gold", 3),
+  makeGear("s_16", "right", 0.68, 3.72, 0.10, 0.15, 0.05, 7, 1, "gold", 3),
+  makeGear("s_17", "left", -0.68, 1.38, 0.10, 0.15, 0.05, 7, -1, "gold", 5),
+  makeGear("s_18", "right", 0.68, 1.38, 0.10, 0.15, 0.05, 7, 1, "gold", 5),
+  makeGear("s_19", "left", -1.56, 2.55, 0.12, 0.16, 0.05, 7, 1, "bronze", 2),
+  makeGear("s_20", "right", 1.56, 2.55, 0.12, 0.16, 0.05, 7, -1, "bronze", 2),
+  makeGear("s_21", "left", -0.24, 2.55, 0.10, 0.14, 0.05, 7, -1, "bronze", 3),
+  makeGear("s_22", "right", 0.24, 2.55, 0.10, 0.14, 0.05, 7, 1, "bronze", 3),
 ];
 
-/**
- * Builds an involute-style toothed gear geometry with center bore and spoke cutouts.
- */
 function buildInvoluteGearGeometry(
   radius: number,
   thickness: number,
@@ -137,20 +128,13 @@ function buildInvoluteGearGeometry(
 
   for (let i = 0; i < teeth; i++) {
     const aBase = i * step;
-    const a0 = aBase;
-    const a1 = aBase + step * 0.14;
-    const a2 = aBase + step * 0.26;
-    const a3 = aBase + step * 0.46;
-    const a4 = aBase + step * 0.58;
-    const a5 = aBase + step * 0.78;
-
     const pts: [number, number][] = [
-      [Math.cos(a0) * rootR, Math.sin(a0) * rootR],
-      [Math.cos(a1) * pitchR, Math.sin(a1) * pitchR],
-      [Math.cos(a2) * tipR, Math.sin(a2) * tipR],
-      [Math.cos(a3) * tipR, Math.sin(a3) * tipR],
-      [Math.cos(a4) * pitchR, Math.sin(a4) * pitchR],
-      [Math.cos(a5) * rootR, Math.sin(a5) * rootR],
+      [Math.cos(aBase) * rootR, Math.sin(aBase) * rootR],
+      [Math.cos(aBase + step * 0.14) * pitchR, Math.sin(aBase + step * 0.14) * pitchR],
+      [Math.cos(aBase + step * 0.26) * tipR, Math.sin(aBase + step * 0.26) * tipR],
+      [Math.cos(aBase + step * 0.46) * tipR, Math.sin(aBase + step * 0.46) * tipR],
+      [Math.cos(aBase + step * 0.58) * pitchR, Math.sin(aBase + step * 0.58) * pitchR],
+      [Math.cos(aBase + step * 0.78) * rootR, Math.sin(aBase + step * 0.78) * rootR],
     ];
     pts.forEach(([px, py], idx) => {
       if (i === 0 && idx === 0) shape.moveTo(px, py);
@@ -159,15 +143,14 @@ function buildInvoluteGearGeometry(
   }
   shape.closePath();
 
-  // Center axle hole + 4 decorative spoke cutouts
   const axle = new THREE.Path();
   axle.absarc(0, 0, radius * 0.21, 0, Math.PI * 2, true);
   shape.holes.push(axle);
 
-  for (let s = 0; s < 4; s++) {
-    const ang = (s * Math.PI) / 2;
+  for (let s = 0; s < 5; s++) {
+    const ang = (s * Math.PI * 2) / 5;
     const hole = new THREE.Path();
-    hole.absarc(Math.cos(ang) * radius * 0.51, Math.sin(ang) * radius * 0.51, radius * 0.135, 0, Math.PI * 2, true);
+    hole.absarc(Math.cos(ang) * radius * 0.52, Math.sin(ang) * radius * 0.52, radius * 0.13, 0, Math.PI * 2, true);
     shape.holes.push(hole);
   }
 
@@ -184,13 +167,70 @@ function buildInvoluteGearGeometry(
   return geo;
 }
 
+/** Build a semicircular outer vault ring arc (left or right half) */
+function buildVaultRingHalf(side: "left" | "right", registry: DisposableRegistry): THREE.ExtrudeGeometry {
+  const shape = new THREE.Shape();
+  const outerR = 2.02;
+  const innerR = 1.68;
+  const aStart = side === "left" ? Math.PI * 0.5 : -Math.PI * 0.5;
+  const aEnd = side === "left" ? Math.PI * 1.5 : Math.PI * 0.5;
+
+  shape.absarc(0, 0, outerR, aStart, aEnd, false);
+  shape.absarc(0, 0, innerR, aEnd, aStart, true);
+  shape.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.24,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    steps: 1,
+    bevelSize: 0.025,
+    bevelThickness: 0.025,
+  });
+  registry.geometries.push(geo);
+  return geo;
+}
+
+/** Build a semicircular medallion with a true keyhole silhouette cutout */
+function buildKeyholeMedallionHalf(side: "left" | "right", registry: DisposableRegistry): THREE.ExtrudeGeometry {
+  const shape = new THREE.Shape();
+  const r = 0.46;
+  const aStart = side === "left" ? Math.PI * 0.5 : -Math.PI * 0.5;
+  const aEnd = side === "left" ? Math.PI * 1.5 : Math.PI * 0.5;
+  shape.absarc(0, 0, r, aStart, aEnd, false);
+
+  // Carve inner half of the keyhole silhouette
+  if (side === "left") {
+    shape.lineTo(0, -0.22);
+    shape.lineTo(-0.11, -0.22);
+    shape.lineTo(-0.055, -0.02);
+    shape.absarc(0, 0.07, 0.095, -Math.PI * 0.65, Math.PI * 0.5, true);
+  } else {
+    shape.lineTo(0, 0.165);
+    shape.absarc(0, 0.07, 0.095, Math.PI * 0.5, -Math.PI * 0.35, true);
+    shape.lineTo(0.11, -0.22);
+    shape.lineTo(0, -0.22);
+  }
+  shape.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.14,
+    bevelEnabled: true,
+    bevelSegments: 2,
+    steps: 1,
+    bevelSize: 0.015,
+    bevelThickness: 0.015,
+  });
+  registry.geometries.push(geo);
+  return geo;
+}
+
 export function buildDoorsAndGears(
   mats: SanctumMaterialLibrary,
   registry: DisposableRegistry
 ): DoorsAndGearsHandles {
   const root = new THREE.Group();
 
-  // Outer hinge pivots at x = -2.15 and x = +2.15 so doors physically swing open
   const leftDoorPivot = new THREE.Group();
   leftDoorPivot.position.set(-2.15, 0, 0);
   const rightDoorPivot = new THREE.Group();
@@ -200,27 +240,25 @@ export function buildDoorsAndGears(
   const doorPanelGeo = new THREE.BoxGeometry(2.15, 4.38, 0.22);
   const frameVGeo = new THREE.BoxGeometry(0.14, 4.38, 0.26);
   const frameHGeo = new THREE.BoxGeometry(2.15, 0.16, 0.26);
-  const crossBeamGeo = new THREE.BoxGeometry(2.05, 0.14, 0.25);
-  const studGeo = new THREE.SphereGeometry(0.036, 10, 8);
-  const plateGeo = new THREE.BoxGeometry(0.46, 0.46, 0.04);
-  const slotFrameGeo = new THREE.BoxGeometry(0.30, 1.38, 0.14);
-  const slotChannelGeo = new THREE.BoxGeometry(0.085, 1.18, 0.16);
-  const pinGeo = new THREE.CylinderGeometry(0.024, 0.024, 0.15, 10);
-  const boltGeo = new THREE.BoxGeometry(0.65, 0.11, 0.11);
-  const grooveGeo = new THREE.BoxGeometry(1.72, 0.028, 0.03);
+  const crossArmGeo = new THREE.BoxGeometry(1.55, 0.12, 0.11);
+  const studGeo = new THREE.SphereGeometry(0.038, 10, 8);
+  const plateGeo = new THREE.BoxGeometry(0.52, 0.52, 0.05);
+  const pinGeo = new THREE.CylinderGeometry(0.024, 0.024, 0.16, 10);
+  const boltGeo = new THREE.BoxGeometry(1.25, 0.16, 0.14);
+  const lockCylGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.55, 16);
+  const seamGlowGeo = new THREE.BoxGeometry(0.05, 3.85, 0.08);
 
   registry.geometries.push(
     doorPanelGeo,
     frameVGeo,
     frameHGeo,
-    crossBeamGeo,
+    crossArmGeo,
     studGeo,
     plateGeo,
-    slotFrameGeo,
-    slotChannelGeo,
     pinGeo,
     boltGeo,
-    grooveGeo
+    lockCylGeo,
+    seamGlowGeo
   );
 
   const lockingBolts: LockingBolt[] = [];
@@ -228,17 +266,17 @@ export function buildDoorsAndGears(
 
   for (const side of ["left", "right"] as const) {
     const pivot = side === "left" ? leftDoorPivot : rightDoorPivot;
-    // Local center of each leaf relative to outer hinge (±2.15)
     const cx = side === "left" ? 1.075 : -1.075;
+    const seamX = side === "left" ? 2.15 : -2.15;
     const sign = side === "left" ? -1 : 1;
 
+    // Backing door leaf (dark carved timber/bronze vault backing)
     const panel = new THREE.Mesh(doorPanelGeo, mats.hinokiWood);
-    panel.position.set(cx, 2.55, 0);
+    panel.position.set(cx, 2.55, -0.02);
     panel.castShadow = true;
     panel.receiveShadow = true;
     pivot.add(panel);
 
-    // Black lacquer trim rails & gilded horizontal crossbeams
     for (const fx of [cx - 1.0, cx + 1.0]) {
       const fv = new THREE.Mesh(frameVGeo, mats.blackLacquer);
       fv.position.set(fx, 2.55, 0);
@@ -249,92 +287,117 @@ export function buildDoorsAndGears(
       fh.position.set(cx, fy, 0);
       pivot.add(fh);
     }
-    for (const by of [1.1, 3.92]) {
-      const cb = new THREE.Mesh(crossBeamGeo, mats.agedGold);
-      cb.position.set(cx, by, 0.02);
-      pivot.add(cb);
-    }
 
-    // Gold kazari-kanagu corner plates & black-iron studs
-    for (const py of [0.78, 4.28]) {
+    // Gold kazari-kanagu corner fittings
+    for (const py of [0.76, 4.34]) {
       const plate = new THREE.Mesh(plateGeo, mats.karakusaGold);
-      plate.position.set(cx + sign * 0.62, py, 0.12);
+      plate.position.set(cx + sign * 0.65, py, 0.10);
       pivot.add(plate);
     }
-    for (const sy of [0.68, 1.38, 3.68, 4.42]) {
-      for (let i = -2; i <= 2; i++) {
-        const stud = new THREE.Mesh(studGeo, mats.ironStud);
-        stud.position.set(cx + i * 0.42, sy, 0.12);
-        pivot.add(stud);
-      }
+
+    // Outer circular golden vault ring half + rivets
+    const ringHalfGeo = buildVaultRingHalf(side, registry);
+    const ringHalf = new THREE.Mesh(ringHalfGeo, mats.agedGold);
+    ringHalf.position.set(seamX, 2.55, 0.06);
+    ringHalf.castShadow = true;
+    pivot.add(ringHalf);
+
+    const a0 = side === "left" ? Math.PI * 0.55 : -Math.PI * 0.45;
+    for (let r = 0; r < 6; r++) {
+      const ang = a0 + (r / 5) * Math.PI * 0.9;
+      const rivet = new THREE.Mesh(studGeo, mats.ironStud);
+      rivet.position.set(seamX + Math.cos(ang) * 1.85, 2.55 + Math.sin(ang) * 1.85, 0.31);
+      pivot.add(rivet);
     }
 
-    // Carved glowing amber grooves + heavy sliding locking bolts
-    for (const by of [1.52, 3.44]) {
-      const gMat = new THREE.MeshStandardMaterial({
-        color: "#6b3d10",
-        emissive: "#ffb347",
-        emissiveIntensity: 0.05,
-        roughness: 0.35,
-      });
-      registry.materials.push(gMat);
-      grooveMats.push(gMat);
+    // Diagonal iron X-spokes across the circular vault face (like the reference video)
+    for (const tilt of [Math.PI * 0.24, -Math.PI * 0.24]) {
+      const arm = new THREE.Mesh(crossArmGeo, mats.ironStud);
+      const offsetX = seamX + (side === "left" ? -0.78 : 0.78);
+      const offsetY = 2.55 + (tilt > 0 ? (side === "left" ? -0.64 : 0.64) : (side === "left" ? 0.64 : -0.64));
+      arm.position.set(offsetX, offsetY, 0.24);
+      arm.rotation.z = tilt;
+      arm.castShadow = true;
+      pivot.add(arm);
+    }
 
-      const groove = new THREE.Mesh(grooveGeo, gMat);
-      groove.position.set(cx, by, 0.115);
-      pivot.add(groove);
+    // Central circular keyhole medallion half
+    const keyHalfGeo = buildKeyholeMedallionHalf(side, registry);
+    const keyHalf = new THREE.Mesh(keyHalfGeo, mats.karakusaGold);
+    keyHalf.position.set(seamX, 2.55, 0.22);
+    keyHalf.castShadow = true;
+    pivot.add(keyHalf);
 
-      const boltRestX = side === "left" ? 1.82 : -1.82;
+    // Top, bottom & outer heavy bronze locking cylinders
+    const topCyl = new THREE.Mesh(lockCylGeo, mats.gearBronze);
+    topCyl.position.set(seamX + (side === "left" ? -0.08 : 0.08), 4.18, 0.22);
+    pivot.add(topCyl);
+
+    const botCyl = new THREE.Mesh(lockCylGeo, mats.gearBronze);
+    botCyl.position.set(seamX + (side === "left" ? -0.08 : 0.08), 0.92, 0.22);
+    pivot.add(botCyl);
+
+    // Glowing golden backlit seam light inside the circular vault
+    const gMat = new THREE.MeshStandardMaterial({
+      color: "#7a4408",
+      emissive: "#ffae38",
+      emissiveIntensity: 0.08,
+      roughness: 0.3,
+    });
+    registry.materials.push(gMat);
+    grooveMats.push(gMat);
+
+    const seamGlow = new THREE.Mesh(seamGlowGeo, gMat);
+    seamGlow.position.set(seamX + (side === "left" ? -0.03 : 0.03), 2.55, 0.09);
+    pivot.add(seamGlow);
+
+    // Heavy horizontal iron locking bolts sliding outward on unlock (like ref_f5)
+    for (const by of [1.45, 2.55, 3.65]) {
+      const boltRestX = seamX + (side === "left" ? -0.85 : 0.85);
       const bolt = new THREE.Mesh(boltGeo, mats.ironStud);
-      bolt.position.set(boltRestX, by, 0.24);
+      bolt.position.set(boltRestX, by, 0.19);
       bolt.castShadow = true;
       pivot.add(bolt);
       lockingBolts.push({
         mesh: bolt,
         side,
         restX: boltRestX,
-        retractDx: side === "left" ? -0.68 : 0.68,
+        retractDx: side === "left" ? -0.85 : 0.85,
       });
     }
   }
 
-  // Central Katana receptacle mounted on inner edge of left leaf (local x = +2.15)
-  const slotFrame = new THREE.Mesh(slotFrameGeo, mats.agedGold);
-  slotFrame.position.set(2.15, 2.48, 0.15);
-  leftDoorPivot.add(slotFrame);
-
+  // Red glowing keyhole core behind the central keyhole medallion
   const slotChannelMat = mats.redSlotGlow;
-  const slotChannel = new THREE.Mesh(slotChannelGeo, slotChannelMat);
-  slotChannel.position.set(2.15, 2.48, 0.16);
-  leftDoorPivot.add(slotChannel);
+  const keyCoreGeo = new THREE.BoxGeometry(0.16, 0.44, 0.08);
+  registry.geometries.push(keyCoreGeo);
+  const keyCore = new THREE.Mesh(keyCoreGeo, slotChannelMat);
+  keyCore.position.set(2.15, 2.52, 0.14);
+  leftDoorPivot.add(keyCore);
 
-  const slotPointLight = new THREE.PointLight("#ff2d26", 0.5, 5.5, 1.8);
-  slotPointLight.position.set(0, 2.48, 0.52);
+  const slotPointLight = new THREE.PointLight("#ffb347", 0.6, 6.5, 1.7);
+  slotPointLight.position.set(0, 2.55, 0.58);
   root.add(slotPointLight);
 
-  // Concentric rotating vault rings + samurai Kamon crest around the keyhole
+  // Concentric rotating brass rings inside vault
   const concentricRings: THREE.Mesh[] = [];
-  for (const [rInner, rOuter, zOff] of [
-    [0.64, 0.72, 0.14],
-    [1.18, 1.25, 0.135],
-    [1.56, 1.62, 0.13],
-  ] as const) {
-    const rGeo = new THREE.RingGeometry(rInner, rOuter, 48, 1, 0, Math.PI);
+  for (const rInner of [0.76, 1.32]) {
+    const rGeo = new THREE.RingGeometry(rInner, rInner + 0.06, 48, 1, 0, Math.PI);
     registry.geometries.push(rGeo);
     const leftArc = new THREE.Mesh(rGeo, mats.karakusaGold);
     leftArc.rotation.z = Math.PI / 2;
-    leftArc.position.set(2.15, 2.48, zOff);
+    leftArc.position.set(2.15, 2.55, 0.13);
     leftDoorPivot.add(leftArc);
     concentricRings.push(leftArc);
 
     const rightArc = new THREE.Mesh(rGeo, mats.karakusaGold);
     rightArc.rotation.z = -Math.PI / 2;
-    rightArc.position.set(-2.15, 2.48, zOff);
+    rightArc.position.set(-2.15, 2.55, 0.13);
     rightDoorPivot.add(rightArc);
     concentricRings.push(rightArc);
   }
 
-  // Build 32 3D involute gears mounted on the hinged door leaves
+  // 32 involute gears
   const gears: GearInstance[] = [];
   for (const spec of GEAR_SPECS) {
     const baseMat =
@@ -363,12 +426,6 @@ export function buildDoorsAndGears(
     pin.rotation.x = Math.PI / 2;
     gGroup.add(pin);
 
-    const ringGeo = new THREE.RingGeometry(spec.radius * 0.24, spec.radius * 0.34, 24);
-    registry.geometries.push(ringGeo);
-    const ring = new THREE.Mesh(ringGeo, mats.agedGold);
-    ring.position.z = spec.thickness * 0.52;
-    gGroup.add(ring);
-
     const trailGeo = new THREE.TorusGeometry(spec.radius * 0.96, 0.012, 8, 32);
     registry.geometries.push(trailGeo);
     const trailMat = new THREE.MeshBasicMaterial({
@@ -384,12 +441,7 @@ export function buildDoorsAndGears(
     const parentPivot = spec.side === "left" ? leftDoorPivot : rightDoorPivot;
     parentPivot.add(gGroup);
 
-    gears.push({
-      spec,
-      group: gGroup,
-      trailRing,
-      material: gearMat,
-    });
+    gears.push({ spec, group: gGroup, trailRing, material: gearMat });
   }
 
   return {

@@ -16,7 +16,7 @@ export interface EnvironmentHandles {
   update: (
     time: number,
     delta: number,
-    opts: { doorOpen: number; sparkIntensity: number; shockwaveT: number; cosmic: number }
+    opts: { doorOpen: number; sparkIntensity: number; shockwaveT: number; steamJetIntensity?: number; cosmic: number }
   ) => void;
 }
 
@@ -223,7 +223,19 @@ export function buildProceduralEnvironment(
   const embersMesh = new THREE.InstancedMesh(emberGeo, emberMat, emberCount);
   const smokeMesh = new THREE.InstancedMesh(smokeGeo, smokeMat, smokeCount);
   const sparksMesh = new THREE.InstancedMesh(sparkGeo, sparkMat, sparkCount);
-  root.add(petalsMesh, embersMesh, smokeMesh, sparksMesh);
+
+  // 8 radial steam jet puffs around the circular vault perimeter (like ref_f3/ref_f4)
+  const jetCount = 48;
+  const jetMat = new THREE.MeshBasicMaterial({
+    map: smokeTex,
+    color: "#fff3db",
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+  });
+  registry.materials.push(jetMat);
+  const steamJetsMesh = new THREE.InstancedMesh(smokeGeo, jetMat, jetCount);
+  root.add(petalsMesh, embersMesh, smokeMesh, sparksMesh, steamJetsMesh);
 
   const petals = makeParticles(petalCount, [12, 7.5, 9], 0.2);
   const embers = makeParticles(emberCount, [8, 6.5, 6], 0.1);
@@ -259,7 +271,7 @@ export function buildProceduralEnvironment(
   const update = (
     time: number,
     delta: number,
-    opts: { doorOpen: number; sparkIntensity: number; shockwaveT: number; cosmic: number }
+    opts: { doorOpen: number; sparkIntensity: number; shockwaveT: number; steamJetIntensity?: number; cosmic: number }
   ) => {
     skyMat.uniforms.uTime.value = time;
     skyMat.uniforms.uCosmic.value = opts.cosmic;
@@ -322,6 +334,28 @@ export function buildProceduralEnvironment(
         sparksMesh.setMatrixAt(i, dummy.matrix);
       });
       sparksMesh.instanceMatrix.needsUpdate = true;
+    }
+
+    // Radial steam jets around the circular vault rim (R ~ 2.02 around (0, 2.55))
+    const jetInt = opts.steamJetIntensity ?? 0;
+    jetMat.opacity = jetInt * 0.42;
+    if (jetInt > 0.01) {
+      const jetAngles = [0.55, 1.05, 2.09, 2.59, 3.69, 4.19, 5.23, 5.73];
+      for (let i = 0; i < jetCount; i++) {
+        const ang = jetAngles[i % jetAngles.length];
+        const phase = ((time * 1.45 + (i / jetCount)) % 1.0);
+        const rad = 1.92 + phase * 1.45;
+        dummy.position.set(
+          Math.cos(ang) * rad,
+          2.55 + Math.sin(ang) * rad,
+          0.35 + phase * 0.4
+        );
+        dummy.rotation.set(0, 0, ang + phase * 2.0);
+        dummy.scale.setScalar((0.35 + phase * 0.85) * jetInt);
+        dummy.updateMatrix();
+        steamJetsMesh.setMatrixAt(i, dummy.matrix);
+      }
+      steamJetsMesh.instanceMatrix.needsUpdate = true;
     }
 
     // Shockwave ring across stone steps

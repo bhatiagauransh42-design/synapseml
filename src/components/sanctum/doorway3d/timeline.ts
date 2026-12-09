@@ -4,11 +4,14 @@ export interface TimelineSample {
   masterTime: number; // 0..15.0
   stage: "idle" | "pushin" | "katana" | "gears" | "gate" | "reveal";
   katanaY: number;
+  katanaZ: number;
+  katanaRotX: number;
   katanaRotY: number;
   katanaTiltZ: number;
   slotGlow: number;
   sparkIntensity: number;
   shockwaveT: number;
+  steamJetIntensity: number;
   gearAngle: number;
   gearHighlightOrder: number;
   boltRetract: number;
@@ -66,21 +69,25 @@ export function evaluateSanctumTimeline(
   else if (t >= 11.0 && t < 13.0) stage = "gate";
   else if (t >= 13.0) stage = "reveal";
 
-  // 1. Katana descent (3.5 -> 5.5s) + 90-degree key turn (7.0 -> 7.8s)
-  const hoverOffset = t === 0 ? Math.sin(ambientTime * 1.6) * 0.09 : 0;
-  const insertP = easeOutCubic((t - 3.5) / 2.0);
-  const katanaY = THREE.MathUtils.lerp(4.32, 2.82, insertP) + hoverOffset;
-  const katanaRotY = easeInOutCubic((t - 7.0) / 0.8) * (Math.PI * 0.5);
+  // 1. Katana: hovers vertically above vault -> pitches forward & plunges (-Z) into central keyhole -> turns 90° like a key
+  const hoverOffset = t === 0 ? Math.sin(ambientTime * 1.6) * 0.08 : 0;
+  const pitchP = easeInOutCubic((t - 3.5) / 0.85);
+  const plungeP = easeOutCubic((t - 4.1) / 1.4);
+  const katanaY = THREE.MathUtils.lerp(4.32, 2.55, pitchP) + hoverOffset;
+  const katanaZ = THREE.MathUtils.lerp(0.48, 2.15, pitchP) - plungeP * 1.52;
+  const katanaRotX = -pitchP * (Math.PI * 0.5);
+  const katanaRotY = 0;
   const katanaTiltZ =
     t === 0
       ? Math.sin(ambientTime * 1.1) * 0.03
-      : Math.sin(clamp01((t - 3.5) / 2.0) * Math.PI) * 0.04;
+      : easeInOutCubic((t - 7.0) / 0.8) * (Math.PI * 0.5);
 
-  // 2. Sparks & shockwave on seat (~5.5s -> 6.6s) + camera shake
+  // 2. Sparks, steam jets & shockwave on seat (~5.5s -> 6.6s) + camera shake
   const sparkWin = clamp01((t - 5.45) / 0.65);
   const sparkIntensity = t >= 5.45 && t <= 6.1 ? 1 - sparkWin : 0;
   const shockwaveT = t >= 5.5 && t <= 6.8 ? (t - 5.5) / 1.3 : 0;
   const slotGlow = t < 5.45 ? 0.35 : 0.35 + 3.0 * clamp01((t - 5.45) / 0.45);
+  const steamJetIntensity = t >= 7.2 && t <= 12.6 ? Math.sin(clamp01((t - 7.2) / 5.4) * Math.PI) : 0;
 
   // 3. Cascading gears (7.2 -> 11.6s), bolts retract (8.0 -> 10.6s)
   const gearSpinP = clamp01((t - 7.2) / 4.2);
@@ -150,11 +157,14 @@ export function evaluateSanctumTimeline(
     masterTime: t,
     stage,
     katanaY,
+    katanaZ,
+    katanaRotX,
     katanaRotY,
     katanaTiltZ,
     slotGlow,
     sparkIntensity,
     shockwaveT,
+    steamJetIntensity,
     gearAngle,
     gearHighlightOrder,
     boltRetract,

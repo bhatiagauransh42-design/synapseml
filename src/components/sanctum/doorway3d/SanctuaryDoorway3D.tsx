@@ -463,8 +463,9 @@ export default function SanctuaryDoorway3D({
       }
       post.setFocus(sample.dofFocus);
 
-      // Katana transform (descent + 90-degree key turn)
-      katana.root.position.set(0, sample.katanaY, 0.22);
+      // Katana transform (-Z keyhole plunge + X pitch + 90-degree key turn)
+      katana.root.position.set(0, sample.katanaY, sample.katanaZ);
+      katana.root.rotation.x = sample.katanaRotX;
       katana.root.rotation.y = sample.katanaRotY;
       katana.root.rotation.z = sample.katanaTiltZ;
 
@@ -511,6 +512,7 @@ export default function SanctuaryDoorway3D({
         doorOpen: sample.godRayIntensity,
         sparkIntensity: sample.sparkIntensity,
         shockwaveT: sample.shockwaveT,
+        steamJetIntensity: sample.steamJetIntensity,
         cosmic: cosmicBlend,
       });
 

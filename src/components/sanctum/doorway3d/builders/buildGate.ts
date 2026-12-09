@@ -105,11 +105,26 @@ export function buildTempleGate(
   const collarGeo = trackGeo(new THREE.CylinderGeometry(0.345, 0.345, 0.14, 24), registry);
 
   for (const px of [-2.45, 2.45]) {
-    addMesh(root, pillarGeo, mats.vermilionLacquer, [px, 3.0, 0]);
+    addMesh(root, pillarGeo, mats.blackLacquer, [px, 3.0, 0]);
     addMesh(root, baseGeo, mats.blackLacquer, [px, 0.35, 0]);
     addMesh(root, collarGeo, mats.agedGold, [px, 0.62, 0]);
     addMesh(root, collarGeo, mats.agedGold, [px, 4.95, 0]);
     addMesh(root, collarGeo, mats.blackLacquer, [px, 5.55, 0]);
+
+    // Coiled golden dragon relief wrapping the main vault pillars (from ref_f0)
+    const dragonPts: THREE.Vector3[] = [];
+    const dir = px < 0 ? 1 : -1;
+    for (let s = 0; s <= 32; s++) {
+      const u = s / 32;
+      const ang = u * Math.PI * 4.5 * dir;
+      dragonPts.push(new THREE.Vector3(px + Math.cos(ang) * 0.38, 1.0 + u * 3.4, Math.sin(ang) * 0.38));
+    }
+    const dragonCurve = new THREE.CatmullRomCurve3(dragonPts);
+    const dragonGeo = trackGeo(new THREE.TubeGeometry(dragonCurve, 40, 0.055, 8, false), registry);
+    addMesh(root, dragonGeo, mats.karakusaGold, [0, 0, 0]);
+
+    const headGeo = trackGeo(new THREE.DodecahedronGeometry(0.14, 0), registry);
+    addMesh(root, headGeo, mats.agedGold, [px + dir * 0.32, 4.45, 0.25]);
   }
 
   // Outer wing pillars & Kumiko lattice screens
@@ -222,11 +237,13 @@ export function buildTempleGate(
     root.add(cg);
   }
 
-  // Pair of stone Tōrō lanterns flanking the steps
+  // Pair of stone Tōrō lanterns + iron fire braziers flanking the vault
   const toroBaseGeo = trackGeo(new THREE.CylinderGeometry(0.26, 0.38, 0.45, 6), registry);
   const toroShaftGeo = trackGeo(new THREE.CylinderGeometry(0.14, 0.17, 1.05, 8), registry);
   const toroBoxGeo = trackGeo(new THREE.BoxGeometry(0.36, 0.36, 0.36), registry);
   const toroRoofGeo = trackGeo(new THREE.ConeGeometry(0.44, 0.32, 6), registry);
+  const brazierBowlGeo = trackGeo(new THREE.CylinderGeometry(0.34, 0.18, 0.28, 8), registry);
+  const flameGeo = trackGeo(new THREE.ConeGeometry(0.22, 0.52, 8), registry);
 
   for (const tx of [-3.65, 3.65]) {
     const tz = 2.15;
@@ -235,10 +252,20 @@ export function buildTempleGate(
     addMesh(root, toroBoxGeo, mats.washiLantern, [tx, 1.64, tz], { castShadow: false });
     addMesh(root, toroRoofGeo, mats.stoneToroo, [tx, 1.98, tz]);
 
-    const tLight = new THREE.PointLight("#ffb35c", 5.5, 8.5, 1.7);
+    const tLight = new THREE.PointLight("#ffb35c", 6.2, 9.5, 1.6);
     tLight.position.set(tx, 1.66, tz);
     root.add(tLight);
     lanternLights.push(tLight);
+
+    // Flaming iron fire brazier (like ref_f0)
+    const bx = tx < 0 ? -4.55 : 4.55;
+    addMesh(root, toroShaftGeo, mats.ironStud, [bx, 0.6, 1.2]);
+    addMesh(root, brazierBowlGeo, mats.ironStud, [bx, 1.22, 1.2]);
+    addMesh(root, flameGeo, mats.washiLantern, [bx, 1.56, 1.2], { castShadow: false });
+    const fLight = new THREE.PointLight("#ff8a2b", 7.0, 10, 1.6);
+    fLight.position.set(bx, 1.65, 1.25);
+    root.add(fLight);
+    lanternLights.push(fLight);
   }
 
   // Warm god-ray spotlight shining from behind the doorway
