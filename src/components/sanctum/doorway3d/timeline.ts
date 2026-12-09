@@ -86,7 +86,7 @@ export function evaluateSanctumTimeline(
   const sparkWin = clamp01((t - 5.45) / 0.65);
   const sparkIntensity = t >= 5.45 && t <= 6.1 ? 1 - sparkWin : 0;
   const shockwaveT = t >= 5.5 && t <= 6.8 ? (t - 5.5) / 1.3 : 0;
-  const slotGlow = t < 5.45 ? 0.35 : 0.35 + 3.0 * clamp01((t - 5.45) / 0.45);
+  const slotGlow = t < 5.45 ? 0.0 : 2.2 * clamp01((t - 5.45) / 0.45);
   const steamJetIntensity = t >= 7.2 && t <= 12.6 ? Math.sin(clamp01((t - 7.2) / 5.4) * Math.PI) : 0;
 
   // 3. Cascading gears (7.2 -> 11.6s), bolts retract (8.0 -> 10.6s)

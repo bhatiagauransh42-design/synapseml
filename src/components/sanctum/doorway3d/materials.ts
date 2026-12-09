@@ -72,32 +72,32 @@ export function createSanctumMaterials(
     ),
     agedGold: track(
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("#cfa54a"),
+        color: new THREE.Color("#b88d3d"),
         bumpMap: tex.goldInlayBump,
-        bumpScale: 0.012,
-        metalness: 0.92,
-        roughness: 0.24,
+        bumpScale: 0.018,
+        metalness: 0.88,
+        roughness: 0.34,
         anisotropy: 0.65,
-        clearcoat: 0.25,
+        clearcoat: 0.15,
       }),
       registry
     ),
     karakusaGold: track(
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("#d8b058"),
+        color: new THREE.Color("#c49642"),
         bumpMap: tex.karakusaBump,
-        bumpScale: 0.025,
-        metalness: 0.9,
-        roughness: 0.28,
+        bumpScale: 0.032,
+        metalness: 0.86,
+        roughness: 0.36,
         anisotropy: 0.5,
       }),
       registry
     ),
     ironStud: track(
       new THREE.MeshStandardMaterial({
-        color: new THREE.Color("#1c1c1e"),
-        metalness: 0.82,
-        roughness: 0.45,
+        color: new THREE.Color("#25272b"),
+        metalness: 0.85,
+        roughness: 0.42,
       }),
       registry
     ),
@@ -228,54 +228,54 @@ export function createSanctumMaterials(
     ),
     redSlotGlow: track(
       new THREE.MeshStandardMaterial({
-        color: new THREE.Color("#6b1010"),
-        emissive: new THREE.Color("#e02824"),
-        emissiveIntensity: 0.35,
-        roughness: 0.3,
-        metalness: 0.4,
+        color: new THREE.Color("#070505"),
+        emissive: new THREE.Color("#d96b1f"),
+        emissiveIntensity: 0.0,
+        roughness: 0.8,
+        metalness: 0.2,
       }),
       registry
     ),
     gearGold: track(
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("#c9a24d"),
-        emissive: new THREE.Color("#c9a24d"),
-        emissiveIntensity: 0.04,
-        metalness: 0.92,
-        roughness: 0.22,
+        color: new THREE.Color("#b58a3a"),
+        emissive: new THREE.Color("#d99a2b"),
+        emissiveIntensity: 0.02,
+        metalness: 0.88,
+        roughness: 0.32,
         anisotropy: 0.7,
       }),
       registry
     ),
     gearRed: track(
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("#a62c2b"),
-        emissive: new THREE.Color("#d93829"),
-        emissiveIntensity: 0.05,
-        metalness: 0.75,
-        roughness: 0.26,
-        clearcoat: 0.85,
+        color: new THREE.Color("#7d4e24"),
+        emissive: new THREE.Color("#c94a24"),
+        emissiveIntensity: 0.02,
+        metalness: 0.82,
+        roughness: 0.36,
+        clearcoat: 0.35,
       }),
       registry
     ),
     gearBronze: track(
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("#8c6d32"),
+        color: new THREE.Color("#6e5226"),
         emissive: new THREE.Color("#b3883b"),
-        emissiveIntensity: 0.04,
-        metalness: 0.88,
-        roughness: 0.3,
+        emissiveIntensity: 0.02,
+        metalness: 0.86,
+        roughness: 0.38,
         anisotropy: 0.55,
       }),
       registry
     ),
     gearTeal: track(
       new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color("#4d8c76"),
-        emissive: new THREE.Color("#6fa68e"),
-        emissiveIntensity: 0.06,
-        metalness: 0.82,
-        roughness: 0.28,
+        color: new THREE.Color("#495d54"),
+        emissive: new THREE.Color("#5ca388"),
+        emissiveIntensity: 0.02,
+        metalness: 0.84,
+        roughness: 0.36,
         anisotropy: 0.55,
       }),
       registry

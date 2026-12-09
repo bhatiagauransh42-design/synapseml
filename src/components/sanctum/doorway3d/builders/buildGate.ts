@@ -135,7 +135,7 @@ export function buildTempleGate(
 
   for (const side of [-1, 1]) {
     const ox = side * 4.4;
-    addMesh(root, outerPillarGeo, mats.vermilionLacquer, [ox, 2.55, -0.15]);
+    addMesh(root, outerPillarGeo, mats.blackLacquer, [ox, 2.55, -0.15]);
     addMesh(root, baseGeo, mats.blackLacquer, [ox, 0.25, -0.15], { scale: [0.78, 0.85, 0.78] });
     // Kumiko lattice panel between main & outer pillar
     const kx = side * 3.42;
@@ -152,7 +152,7 @@ export function buildTempleGate(
   const lowerBeamGeo = trackGeo(new THREE.BoxGeometry(9.8, 0.36, 0.44), registry);
   const upperBeamGeo = trackGeo(new THREE.BoxGeometry(10.6, 0.42, 0.56), registry);
   const goldStripGeo = trackGeo(new THREE.BoxGeometry(9.6, 0.06, 0.46), registry);
-  addMesh(root, lowerBeamGeo, mats.vermilionLacquer, [0, 4.95, 0]);
+  addMesh(root, lowerBeamGeo, mats.blackLacquer, [0, 4.95, 0]);
   addMesh(root, upperBeamGeo, mats.blackLacquer, [0, 5.65, 0]);
   addMesh(root, goldStripGeo, mats.karakusaGold, [0, 4.95, 0.01]);
 
@@ -164,8 +164,8 @@ export function buildTempleGate(
   const blockGeo = trackGeo(new THREE.BoxGeometry(0.55, 0.22, 0.55), registry);
   const armGeo = trackGeo(new THREE.BoxGeometry(1.15, 0.18, 0.26), registry);
   for (const bx of [-3.6, -2.45, -1.2, 0, 1.2, 2.45, 3.6]) {
-    addMesh(root, blockGeo, mats.vermilionLacquer, [bx, 5.32, 0.15]);
-    addMesh(root, armGeo, mats.blackLacquer, [bx, 5.48, 0.22]);
+    addMesh(root, blockGeo, mats.blackLacquer, [bx, 5.32, 0.15]);
+    addMesh(root, armGeo, mats.karakusaGold, [bx, 5.48, 0.22]);
   }
 
   const rafterGeo = trackGeo(new THREE.BoxGeometry(0.11, 0.14, 3.2), registry);
@@ -192,49 +192,34 @@ export function buildTempleGate(
     });
   }
 
-  // --- 5. Shimenawa Rope & Swaying Shide Paper Streamers ---
+  // Dark coffered temple hall ceiling + background railings + twin lintel dragons (matching ref_f0)
   const shimenawaGroup = new THREE.Group();
-  shimenawaGroup.position.set(0, 4.65, 0.32);
+  shimenawaGroup.position.set(0, 5.25, 0.32);
   root.add(shimenawaGroup);
 
-  const curve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-2.35, 0.16, 0),
-    new THREE.Vector3(-1.1, -0.08, 0.04),
-    new THREE.Vector3(0, -0.15, 0.05),
-    new THREE.Vector3(1.1, -0.08, 0.04),
-    new THREE.Vector3(2.35, 0.16, 0),
-  ]);
-  const ropeGeo = trackGeo(new THREE.TubeGeometry(curve, 36, 0.11, 12, false), registry);
-  addMesh(shimenawaGroup, ropeGeo, mats.shimenawaRope, [0, 0, 0]);
-
-  const shideGeo = trackGeo(new THREE.PlaneGeometry(0.14, 0.42), registry);
-  for (const sx of [-1.5, -0.75, 0, 0.75, 1.5]) {
-    const sy = -0.12 + Math.abs(sx) * 0.04;
-    const shide = addMesh(shimenawaGroup, shideGeo, mats.shidePaper, [sx, sy - 0.22, 0.06], {
-      castShadow: false,
-    });
-    shideMeshes.push(shide);
+  for (const side of [-1, 1]) {
+    const dragonBodyPts = [
+      new THREE.Vector3(side * 0.35, 0.15, 0.08),
+      new THREE.Vector3(side * 0.95, 0.38, 0.14),
+      new THREE.Vector3(side * 1.55, 0.12, 0.10),
+      new THREE.Vector3(side * 2.05, 0.35, 0.06),
+    ];
+    const dCurve = new THREE.CatmullRomCurve3(dragonBodyPts);
+    const dGeo = trackGeo(new THREE.TubeGeometry(dCurve, 24, 0.09, 8, false), registry);
+    addMesh(shimenawaGroup, dGeo, mats.karakusaGold, [0, 0, 0]);
   }
 
-  // --- 6. Hanging Chochin Lanterns + Stone Toro Lanterns ---
-  const lanternBodyGeo = trackGeo(new THREE.SphereGeometry(0.24, 18, 14), registry);
-  const lanternCapGeo = trackGeo(new THREE.CylinderGeometry(0.15, 0.15, 0.06, 16), registry);
-  const chainGeo = trackGeo(new THREE.CylinderGeometry(0.014, 0.014, 0.65, 8), registry);
-
-  for (const lx of [-2.95, 2.95]) {
-    const cg = new THREE.Group();
-    cg.position.set(lx, 4.45, 0.65);
-    addMesh(cg, chainGeo, mats.ironStud, [0, 0.35, 0], { castShadow: false });
-    addMesh(cg, lanternBodyGeo, mats.washiLantern, [0, 0, 0], { scale: [1, 1.32, 1], castShadow: false });
-    addMesh(cg, lanternCapGeo, mats.blackLacquer, [0, 0.31, 0], { castShadow: false });
-    addMesh(cg, lanternCapGeo, mats.blackLacquer, [0, -0.31, 0], { castShadow: false });
-
-    const light = new THREE.PointLight("#ff9d42", 7.5, 10, 1.6);
-    light.position.set(0, -0.05, 0.12);
-    cg.add(light);
-    lanternLights.push(light);
-    chochinGroups.push(cg);
-    root.add(cg);
+  // Dark wooden temple hall railings & distant candle stands (left & right wings)
+  const railGeo = trackGeo(new THREE.BoxGeometry(3.2, 0.12, 0.14), registry);
+  const candleStandGeo = trackGeo(new THREE.CylinderGeometry(0.03, 0.05, 1.35, 8), registry);
+  const candleFlameGeo = trackGeo(new THREE.SphereGeometry(0.06, 8, 8), registry);
+  for (const side of [-1, 1]) {
+    addMesh(root, railGeo, mats.hinokiWood, [side * 5.6, 1.25, -0.8], { castShadow: false });
+    addMesh(root, railGeo, mats.hinokiWood, [side * 5.6, 0.72, -0.8], { castShadow: false });
+    for (const cx of [side * 5.2, side * 5.7, side * 6.2]) {
+      addMesh(root, candleStandGeo, mats.ironStud, [cx, 1.55, -1.6], { castShadow: false });
+      addMesh(root, candleFlameGeo, mats.washiLantern, [cx, 2.26, -1.6], { castShadow: false });
+    }
   }
 
   // Pair of stone Tōrō lanterns + iron fire braziers flanking the vault

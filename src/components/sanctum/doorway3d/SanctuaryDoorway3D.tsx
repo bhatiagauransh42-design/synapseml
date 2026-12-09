@@ -336,7 +336,7 @@ export default function SanctuaryDoorway3D({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2("#0b0812", 0.022);
+    scene.fog = new THREE.FogExp2("#080605", 0.024);
 
     const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 100);
     camera.position.set(0, 2.4, 9.4);
@@ -355,10 +355,10 @@ export default function SanctuaryDoorway3D({
     scene.environment = env.envMap;
     scene.add(env.root);
 
-    const hemiLight = new THREE.HemisphereLight("#6f78a8", "#241914", 0.68);
+    const hemiLight = new THREE.HemisphereLight("#3b3026", "#120d0a", 0.42);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight("#ffd9a8", 2.15);
+    const keyLight = new THREE.DirectionalLight("#ffd199", 1.35);
     keyLight.position.set(4.5, 9.5, 7.5);
     keyLight.castShadow = preset.enableShadows;
     keyLight.shadow.mapSize.set(preset.shadowMapSize, preset.shadowMapSize);

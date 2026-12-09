@@ -78,9 +78,9 @@ export function buildProceduralEnvironment(
       void main() {
         vec3 dir = normalize(vWorldPos);
         float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
-        vec3 zenithNatural = vec3(0.035, 0.03, 0.085);
-        vec3 midNatural = vec3(0.11, 0.07, 0.18);
-        vec3 horizonNatural = vec3(0.45, 0.26, 0.12);
+        vec3 zenithNatural = vec3(0.022, 0.016, 0.014);
+        vec3 midNatural = vec3(0.048, 0.032, 0.022);
+        vec3 horizonNatural = vec3(0.095, 0.058, 0.030);
 
         vec3 zenithCosmic = vec3(0.015, 0.03, 0.06);
         vec3 horizonCosmic = vec3(0.05, 0.26, 0.2);
