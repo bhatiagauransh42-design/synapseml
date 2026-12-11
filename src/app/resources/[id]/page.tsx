@@ -53,6 +53,19 @@ export default async function ResourceDetailPage({
     }
   }
 
+  const allResources = getAllKbResources();
+  const aefsPhases =
+    item.id === "aefs-course-portal"
+      ? allResources.filter((r) => r.id.startsWith("aefs-phase-"))
+      : [];
+  const aefsPhaseLessons = item.id.startsWith("aefs-phase-")
+    ? allResources.filter((r) =>
+        r.id.startsWith(`aefs-lesson-${item.id.slice("aefs-phase-".length)}-`)
+      )
+    : item.id === "aefs-course-portal"
+    ? allResources.filter((r) => r.id.startsWith("aefs-lesson-"))
+    : [];
+
   const related = getRecommendedResourcesForModule(item.modules[0], 5).filter(
     (r) => r.id !== item.id
   );
@@ -197,6 +210,57 @@ export default async function ResourceDetailPage({
             <PracticeEngine questions={aefsMaterial.questions} />
           )}
         </div>
+      )}
+
+      {/* AEFS Phases & Full Imported Lesson Index (for portal & phase pages) */}
+      {(aefsPhases.length > 0 || aefsPhaseLessons.length > 0) && (
+        <section className="space-y-6 border-t border-[#c9a24d]/20 pt-6">
+          {aefsPhases.length > 0 && (
+            <div className="space-y-3">
+              <h2 className="font-temple-serif text-xl font-medium text-[#f2eadc]">
+                All Curriculum Phases ({aefsPhases.length})
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {aefsPhases.map((phase) => (
+                  <Link
+                    key={phase.id}
+                    href={`/resources/${encodeURIComponent(phase.id)}`}
+                    className="border border-[#c9a24d]/25 bg-[#14110e] p-3.5 hover:border-[#c9a24d]/60 transition-colors"
+                  >
+                    <div className="text-[10px] uppercase tracking-wider text-[#c9a24d]">
+                      Phase Overview
+                    </div>
+                    <div className="text-sm font-medium text-[#f2eadc] mt-1">
+                      {phase.title.replace("AI Engineering from Scratch: ", "")}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {aefsPhaseLessons.length > 0 && (
+            <div className="space-y-3">
+              <h2 className="font-temple-serif text-xl font-medium text-[#f2eadc]">
+                Imported Full Lessons ({aefsPhaseLessons.length})
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                {aefsPhaseLessons.map((lesson) => (
+                  <Link
+                    key={lesson.id}
+                    href={`/resources/${encodeURIComponent(lesson.id)}`}
+                    className="border border-[#c9a24d]/20 bg-[#120f0c] px-3.5 py-2.5 hover:border-[#c9a24d]/55 transition-colors flex items-center justify-between gap-3"
+                  >
+                    <span className="text-sm text-[#f2eadc] truncate">{lesson.title}</span>
+                    <span className="text-[10px] uppercase tracking-wider text-[#c9a24d] shrink-0">
+                      Read →
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
       )}
 
       {/* Related Resources in Same Module */}
