@@ -44,6 +44,7 @@ export default async function CourseLessonPage({
   const { content } = await compileMDX({
     source: loaded.mdxSource,
     options: {
+      blockJS: false,
       mdxOptions: {
         remarkPlugins: [remarkGfm, remarkMath],
         rehypePlugins: [rehypeKatex],

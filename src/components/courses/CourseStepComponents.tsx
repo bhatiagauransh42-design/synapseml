@@ -40,8 +40,8 @@ export function CourseAnimation({ animationId }: { animationId: string }) {
 export function CourseDiagram({
   title,
   caption,
-  nodes,
-  edges,
+  nodes = [],
+  edges = [],
 }: {
   title: string;
   caption: string;
@@ -80,8 +80,8 @@ export function CourseDiagram({
 
 export function SyncedFlowchart({
   diagramId,
-  nodes,
-  edges,
+  nodes = [],
+  edges = [],
 }: {
   diagramId: string;
   nodes: Array<{ id: string; label: string; kind: string; x: number; y: number }>;
@@ -135,8 +135,8 @@ export function SyncedFlowchart({
 
 export function PseudocodeAnimator({
   flowchartId,
-  lines,
-  steps,
+  lines = [],
+  steps = [],
 }: {
   flowchartId: string;
   lines: string[];
@@ -214,7 +214,7 @@ export function PseudocodeAnimator({
 }
 
 export function CourseMainCode({
-  tabs,
+  tabs = [],
 }: {
   tabs: Array<{ language: "python" | "cpp" | "javascript"; label: string; code: string }>;
 }) {

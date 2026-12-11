@@ -74,7 +74,7 @@ export async function runLocalCode(params: {
     if (params.language === "javascript") {
       const jsPath = path.join(tmpDir, "main.js");
       fs.writeFileSync(jsPath, params.code, "utf8");
-      const run = spawnSync("node", [jsPath], {
+      const run = spawnSync(process.execPath, [jsPath], {
         input: params.stdin ?? "",
         timeout: TIMEOUT_MS,
         maxBuffer: MAX_OUTPUT_BYTES,
