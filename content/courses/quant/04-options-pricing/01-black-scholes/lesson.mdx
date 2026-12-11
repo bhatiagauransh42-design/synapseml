@@ -1,0 +1,119 @@
+---
+id: "quant-04-01-black-scholes"
+course: "quant"
+module: "04-options-pricing"
+order: 1
+title: "Black-Scholes Options Pricing & Greeks"
+aliases: ["black scholes", "option pricing", "delta gamma vega"]
+tags: ["quant", "options", "derivatives", "black-scholes"]
+keywords: ["call", "put", "implied volatility", "delta", "put-call parity"]
+prerequisites: ["ml-00-01-python-variables-types"]
+difficulty: "intermediate"
+estimatedMinutes: 30
+sources:
+  - title: "Quantitative Finance — Black-Scholes Replication Derivation"
+    url: "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model"
+    license: "CC BY-SA 4.0"
+animationId: "black-scholes-greeks"
+status: "ready"
+---
+
+<StepSection step={1} title="Theory Basics">
+A **European call option** gives you the right (not obligation) to buy an asset at **strike price** $K$ at **expiration** $T$. Black-Scholes prices it by **continuous delta-hedging**: holding $\Delta = N(d_1)$ shares of the underlying stock eliminates directional risk, leaving a risk-free portfolio growing at rate $r$:
+$$C = S N(d_1) - K e^{-rT} N(d_2), \qquad d_1 = \frac{\ln(S/K) + (r + \frac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}, \quad d_2 = d_1 - \sigma\sqrt{T}$$
+Here $S$ is spot price, $\sigma$ is annualized **volatility**, and $N(\cdot)$ is the standard normal CDF.
+</StepSection>
+
+<StepSection step={2} title="Interactive Chalk Animation">
+<CourseAnimation animationId="black-scholes-greeks" />
+</StepSection>
+
+<StepSection step={3} title="Real-Life & Intuition Examples">
+**Real-Life Analogy — Fire Insurance:** Buying an out-of-the-money put option is like buying home insurance. When uncertainty ($\sigma$) spikes during a storm, insurance premiums (option prices via **Vega**) jump immediately even if the house hasn't moved.
+
+**Desk Example:** An options market maker sells 100 call contracts with $\Delta = 0.54$ and immediately buys $54 \times 100$ shares of stock to stay **delta-neutral**.
+</StepSection>
+
+<StepSection step={4} title="Data-Driven Diagram">
+<CourseDiagram
+  title="Black-Scholes Pricing Pipeline"
+  caption="Five market inputs feed d1/d2, option fair value, and hedge sensitivities."
+  nodes={[
+    { id: "in", label: "S, K, T, r, sigma", kind: "label" },
+    { id: "d12", label: "Compute d1, d2", kind: "process" },
+    { id: "price", label: "Call & Put via N(d1), N(d2)", kind: "memory" },
+    { id: "greeks", label: "Delta, Gamma, Vega", kind: "process" }
+  ]}
+  edges={[
+    { from: "in", to: "d12" },
+    { from: "d12", to: "price" },
+    { from: "d12", to: "greeks" }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={5} title="Synchronized Flowchart">
+<SyncedFlowchart
+  diagramId="bs-flow"
+  nodes={[
+    { id: "n1", label: "Read S, K, T, r, sigma", kind: "start", x: 180, y: 30 },
+    { id: "n2", label: "Compute d1 & d2", kind: "process", x: 180, y: 110 },
+    { id: "n3", label: "Evaluate N(d1), N(d2)", kind: "process", x: 180, y: 190 },
+    { id: "n4", label: "Return Call & Put", kind: "end", x: 180, y: 270 }
+  ]}
+  edges={[
+    { from: "n1", to: "n2" },
+    { from: "n2", to: "n3" },
+    { from: "n3", to: "n4" }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={6} title="Animated Pseudocode">
+<PseudocodeAnimator
+  flowchartId="bs-flow"
+  lines={[
+    "S, K, T, r, sig = 100, 100, 1.0, 0.05, 0.2",
+    "d1 = (ln(S/K) + (r + 0.5*sig^2)*T) / (sig*sqrt(T))",
+    "d2 = d1 - sig*sqrt(T)",
+    "C = S*N(d1) - K*exp(-r*T)*N(d2)",
+    "P = C - S + K*exp(-r*T)"
+  ]}
+  steps={[
+    { line: 1, nodeId: "n1", vars: { S: 100, K: 100, sig: 0.2 }, note: "At-the-money 1-year option parameters." },
+    { line: 2, nodeId: "n2", vars: { d1: 0.35 }, note: "d1 = (0 + 0.07) / 0.2 = 0.35." },
+    { line: 3, nodeId: "n2", vars: { d1: 0.35, d2: 0.15 }, note: "d2 = 0.35 - 0.20 = 0.15." },
+    { line: 4, nodeId: "n3", vars: { N_d1: 0.6368, call: 10.45 }, note: "Call fair value = $10.45, Delta = 0.637." },
+    { line: 5, nodeId: "n4", vars: { call: 10.45, put: 5.57 }, note: "Put-call parity yields Put = $5.57." }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={7} title="Runnable Main Code">
+<CourseMainCode
+  tabs={[
+    {
+      language: "python",
+      label: "Python (math)",
+      code: `import math\n\ndef norm_cdf(x):\n    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))\n\ndef bs_call_put(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + 0.5 * sigma**2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    call = S * norm_cdf(d1) - K * math.exp(-r * T) * norm_cdf(d2)\n    put = call - S + K * math.exp(-r * T)\n    return call, put\n\nc, p = bs_call_put(100, 100, 1.0, 0.05, 0.2)\nprint(f"Call: {c:.4f}, Put: {p:.4f}")`
+    }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={8} title="Practice Coding Problems">
+<CoursePracticeSection />
+</StepSection>
+
+<StepSection step={9} title="Intuition-Building Questions">
+<CourseIntuitionSection />
+</StepSection>
+
+<StepSection step={10} title="Lesson Complete">
+<CourseLessonComplete
+  xp={180}
+  summary="You priced European calls and puts via Black-Scholes and verified Put-Call Parity."
+  nextHref="/explore"
+  nextTitle="Browse Full Knowledge Hub"
+/>
+</StepSection>

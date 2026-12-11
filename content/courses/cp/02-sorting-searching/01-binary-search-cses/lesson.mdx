@@ -1,0 +1,132 @@
+---
+id: "cp-02-01-binary-search-cses"
+course: "cp"
+module: "02-sorting-searching"
+order: 1
+title: "Binary Search & Lower Bound (CSES Sorting & Searching)"
+aliases: ["binary search", "lower_bound", "bisect", "cses binary search"]
+tags: ["cp", "binary-search", "cses", "sorting-searching"]
+keywords: ["invariant", "O(log n)", "monotonic predicate", "bisect_left"]
+prerequisites: []
+difficulty: "beginner"
+estimatedMinutes: 25
+sources:
+  - title: "CSES Problem Set — Sorting and Searching"
+    url: "https://cses.fi/problemset/"
+    license: "Educational Reference"
+  - title: "Competitive Programmer's Handbook — Chapter 3 (Binary Search)"
+    url: "https://cses.fi/book/book.pdf"
+    license: "CC BY-NC-SA 4.0"
+animationId: "binary-search-bounds"
+status: "ready"
+---
+
+<StepSection step={1} title="Theory Basics">
+Given a **sorted** array $A[0 \dots n-1]$ or any **monotonic predicate** `ok(x)` (where `False, False, ..., True, True`), **Binary Search** halves the search interval every step, finding the exact boundary in $O(\log n)$ time — turning $10^9$ possibilities into at most $30$ checks!
+
+To avoid off-by-one infinite loops, keep a strict **half-open** or **answer-tracking** invariant:
+- Maintain `lo = 0, hi = n - 1, ans = -1`.
+- Compute `mid = lo + (hi - lo) // 2` (prevents 32-bit overflow in C++).
+- For **first index with `A[mid] >= target`** (`lower_bound`): if `A[mid] >= target`, record `ans = mid` and search left (`hi = mid - 1`); otherwise search right (`lo = mid + 1`).
+</StepSection>
+
+<StepSection step={2} title="Interactive Chalk Animation">
+<CourseAnimation animationId="binary-search-bounds" />
+</StepSection>
+
+<StepSection step={3} title="Real-Life & Intuition Examples">
+**Real-Life Analogy — Guessing a Number 1 to 1000:** Guessing 500 eliminates half the space immediately. Even for 1 billion numbers, 30 guesses suffice.
+
+**CSES Competitive Programming Pattern — Binary Search on the Answer:** In *Factory Machines* (CSES 1620), instead of simulating time, you binary-search the minimum time $T$ such that $\sum \lfloor T / k_i \rfloor \ge t$ products can be built.
+</StepSection>
+
+<StepSection step={4} title="Data-Driven Diagram">
+<CourseDiagram
+  title="Monotonic Predicate Boundary"
+  caption="Binary search locates the first True index in O(log n)."
+  nodes={[
+    { id: "arr", label: "Sorted A[lo .. hi]", kind: "label" },
+    { id: "mid", label: "mid = lo + (hi - lo) // 2", kind: "process" },
+    { id: "left", label: "A[mid] >= x -> ans=mid; hi=mid-1", kind: "memory" },
+    { id: "right", label: "A[mid] < x -> lo=mid+1", kind: "memory" }
+  ]}
+  edges={[
+    { from: "arr", to: "mid" },
+    { from: "mid", to: "left", label: "True" },
+    { from: "mid", to: "right", label: "False" }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={5} title="Synchronized Flowchart">
+<SyncedFlowchart
+  diagramId="bs-cp-flow"
+  nodes={[
+    { id: "n1", label: "lo=0, hi=n-1, ans=-1", kind: "start", x: 180, y: 30 },
+    { id: "n2", label: "mid = lo + (hi - lo)//2", kind: "process", x: 180, y: 110 },
+    { id: "n3", label: "A[mid] >= target?", kind: "decision", x: 180, y: 190 },
+    { id: "n4", label: "Return ans", kind: "end", x: 180, y: 270 }
+  ]}
+  edges={[
+    { from: "n1", to: "n2" },
+    { from: "n2", to: "n3" },
+    { from: "n3", to: "n4", label: "when lo > hi" }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={6} title="Animated Pseudocode">
+<PseudocodeAnimator
+  flowchartId="bs-cp-flow"
+  lines={[
+    "lo = 0; hi = len(A) - 1; ans = len(A)",
+    "while lo <= hi:",
+    "  mid = lo + (hi - lo) // 2",
+    "  if A[mid] >= target: ans = mid; hi = mid - 1",
+    "  else: lo = mid + 1",
+    "return ans"
+  ]}
+  steps={[
+    { line: 1, nodeId: "n1", vars: { lo: 0, hi: 5, ans: 6, target: 7 }, note: "Array A = [1, 3, 5, 7, 7, 9], target = 7." },
+    { line: 3, nodeId: "n2", vars: { lo: 0, hi: 5, mid: 2, "A[mid]": 5 }, note: "mid=2 -> A[2]=5 < 7, discard left half." },
+    { line: 5, nodeId: "n3", vars: { lo: 3, hi: 5, ans: 6 }, note: "Advance lo = 3." },
+    { line: 4, nodeId: "n3", vars: { lo: 3, hi: 5, mid: 4, "A[mid]": 7, ans: 4 }, note: "mid=4 -> A[4]=7 >= 7, record ans=4, search left (hi=3)." },
+    { line: 4, nodeId: "n3", vars: { lo: 3, hi: 3, mid: 3, "A[mid]": 7, ans: 3 }, note: "mid=3 -> A[3]=7 >= 7, tighten ans=3, hi=2." },
+    { line: 6, nodeId: "n4", vars: { lo: 3, hi: 2, ans: 3 }, note: "lo > hi -> loop terminates, first index is 3." }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={7} title="Runnable Main Code">
+<CourseMainCode
+  tabs={[
+    {
+      language: "python",
+      label: "Python (bisect / scratch)",
+      code: `from bisect import bisect_left\n\ndef lower_bound(arr, target):\n    lo, hi, ans = 0, len(arr) - 1, len(arr)\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if arr[mid] >= target:\n            ans = mid\n            hi = mid - 1\n        else:\n            lo = mid + 1\n    return ans\n\narr = [1, 3, 5, 7, 7, 9]\nprint("scratch:", lower_bound(arr, 7), "bisect_left:", bisect_left(arr, 7))`
+    },
+    {
+      language: "cpp",
+      label: "C++17 (STL)",
+      code: `#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 3, 5, 7, 7, 9};\n    auto it = lower_bound(a.begin(), a.end(), 7);\n    cout << "lower_bound index: " << (it - a.begin()) << "\\n";\n}`
+    }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={8} title="Practice Coding Problems">
+<CoursePracticeSection />
+</StepSection>
+
+<StepSection step={9} title="Intuition-Building Questions">
+<CourseIntuitionSection />
+</StepSection>
+
+<StepSection step={10} title="Lesson Complete">
+<CourseLessonComplete
+  xp={150}
+  summary="You mastered overflow-safe lower_bound binary search and monotonic answer-space bisection."
+  nextHref="/explore"
+  nextTitle="Browse Full Knowledge Hub"
+/>
+</StepSection>

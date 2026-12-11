@@ -10,7 +10,10 @@
     "test:kb": "node --test scripts/tests/kb.test.ts",
     "test:board": "node --test scripts/tests/study-board.test.ts",
     "kb:refresh": "node scripts/run-all.ts",
-    "kb:build-index": "node scripts/run-all.ts --generate-only"
+    "kb:build-index": "node scripts/run-all.ts --generate-only",
+    "content:validate": "node --experimental-strip-types scripts/courses-validate.ts",
+    "content:index": "node --experimental-strip-types scripts/courses-index.ts",
+    "content:report": "node --experimental-strip-types scripts/courses-report.ts"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",

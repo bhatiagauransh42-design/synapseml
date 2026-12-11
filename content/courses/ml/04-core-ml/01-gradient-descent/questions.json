@@ -1,0 +1,116 @@
+{
+  "lessonId": "ml-04-01-gradient-descent",
+  "practice": [
+    {
+      "id": "gd-p1",
+      "title": "Single Gradient Descent Step",
+      "difficulty": "Easy",
+      "prompt": "Read `w grad lr` from stdin and print the updated weight `w - lr * grad` rounded to 4 decimal places.",
+      "languages": ["python"],
+      "starterCode": {
+        "python": "w, grad, lr = map(float, input().split())\n# Compute and print w_next\n"
+      },
+      "floatTolerance": 1e-4,
+      "visibleTests": [
+        { "id": "gd-p1-v1", "label": "Positive gradient", "input": "5.0 4.0 0.25\n", "expectedOutput": "4.0", "hidden": false, "floatTolerance": 1e-4 }
+      ],
+      "hiddenTests": [
+        { "id": "gd-p1-h1", "label": "Negative gradient", "input": "-2.0 -6.0 0.1\n", "expectedOutput": "-1.4", "hidden": true, "floatTolerance": 1e-4 }
+      ],
+      "referenceSolution": {
+        "python": "w, grad, lr = map(float, input().split())\nprint(round(w - lr * grad, 4))"
+      }
+    },
+    {
+      "id": "gd-p2",
+      "title": "Minimize Quadratic (w - target)^2",
+      "difficulty": "Medium",
+      "prompt": "Read `w0 target lr steps` (`steps` integer). Run `steps` iterations of gradient descent on `(w - target)^2` and print final `w`.",
+      "languages": ["python"],
+      "starterCode": {
+        "python": "parts = input().split()\nw, target, lr = float(parts[0]), float(parts[1]), float(parts[2])\nsteps = int(parts[3])\n"
+      },
+      "floatTolerance": 1e-4,
+      "visibleTests": [
+        { "id": "gd-p2-v1", "label": "Converge toward 3", "input": "0.0 3.0 0.5 5\n", "expectedOutput": "3.0", "hidden": false, "floatTolerance": 1e-4 }
+      ],
+      "hiddenTests": [
+        { "id": "gd-p2-h1", "label": "2 steps lr 0.1", "input": "10.0 0.0 0.1 2\n", "expectedOutput": "6.4", "hidden": true, "floatTolerance": 1e-4 }
+      ],
+      "referenceSolution": {
+        "python": "parts = input().split()\nw, target, lr, steps = float(parts[0]), float(parts[1]), float(parts[2]), int(parts[3])\nfor _ in range(steps):\n    w -= lr * 2.0 * (w - target)\nprint(round(w, 6))"
+      }
+    },
+    {
+      "id": "gd-p3",
+      "title": "1D Linear Regression Step (NumPy)",
+      "difficulty": "Hard",
+      "prompt": "Read comma-separated `x` values on line 1, `y` values on line 2, and `lr` on line 3. Starting from `w=0.0`, run 200 GD steps on MSE `mean((w*x - y)^2)` and print final `w`.",
+      "languages": ["python"],
+      "starterCode": {
+        "python": "import numpy as np\nx = np.array([float(v) for v in input().split(',')])\ny = np.array([float(v) for v in input().split(',')])\nlr = float(input())\n"
+      },
+      "floatTolerance": 1e-2,
+      "visibleTests": [
+        { "id": "gd-p3-v1", "label": "y = 2x", "input": "1,2,3,4\n2,4,6,8\n0.05\n", "expectedOutput": "2.0", "hidden": false, "floatTolerance": 1e-2 }
+      ],
+      "hiddenTests": [
+        { "id": "gd-p3-h1", "label": "y = -1.5x", "input": "1,2,3\n-1.5,-3.0,-4.5\n0.05\n", "expectedOutput": "-1.5", "hidden": true, "floatTolerance": 1e-2 }
+      ],
+      "referenceSolution": {
+        "python": "import numpy as np\nx = np.array([float(v) for v in input().split(',')])\ny = np.array([float(v) for v in input().split(',')])\nlr = float(input())\nw = 0.0\nfor _ in range(200):\n    w -= lr * float(2.0 * np.mean((w * x - y) * x))\nprint(round(w, 5))"
+      }
+    }
+  ],
+  "intuition": [
+    {
+      "id": "gd-i1",
+      "variant": "change-constraint",
+      "prompt": "For `L(w) = (w - 3)^2`, what happens if you set learning rate `lr = 1.1`?",
+      "options": [
+        "Converges twice as fast",
+        "Overshoots across w=3 and diverges to infinity",
+        "Stops immediately at w=3",
+        "Gradient becomes zero"
+      ],
+      "correctIndex": 1,
+      "explanation": "Since grad = 2(w-3), w_next - 3 = (1 - 2*lr)(w - 3). At lr=1.1, multiplier is -1.2, so error grows by 20% every step!",
+      "hints": [
+        "Compute the update factor `(1 - 2 * lr)` on `(w - 3)`.",
+        "When `|1 - 2 * lr| > 1`, the distance to 3 grows every step.",
+        "At lr=1.1, error flips sign and multiplies by -1.2 each iteration."
+      ]
+    },
+    {
+      "id": "gd-i2",
+      "variant": "predict-output",
+      "prompt": "If `w` is ALREADY at a local minimum where `grad = 0`, what does one GD update do?",
+      "options": [
+        "Jumps randomly",
+        "Keeps w unchanged",
+        "Moves w by -lr",
+        "Divides w by 2"
+      ],
+      "correctIndex": 1,
+      "explanation": "`w - lr * 0 = w`, so gradient descent naturally stops at stationary points.",
+      "hints": [
+        "Plug `grad = 0` into `w - lr * grad`.",
+        "Any number times zero is zero.",
+        "Therefore `w_{t+1} = w_t - 0 = w_t`."
+      ]
+    },
+    {
+      "id": "gd-i3",
+      "variant": "complexity",
+      "prompt": "What is the time complexity of ONE full-batch gradient descent step on `n` samples with `d` features?",
+      "options": ["O(1)", "O(n + d)", "O(n * d)", "O(d^3)"],
+      "correctIndex": 2,
+      "explanation": "Computing predictions `X @ w` and gradient `X.T @ err` each touch all `n * d` entries once.",
+      "hints": [
+        "Think about the dimensions of matrix X (`n x d`).",
+        "Matrix-vector multiply `X @ w` takes `O(n * d)` operations.",
+        "Unlike normal equations `O(d^3)`, GD is linear in both `n` and `d`."
+      ]
+    }
+  ]
+}

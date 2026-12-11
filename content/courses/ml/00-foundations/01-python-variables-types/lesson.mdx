@@ -1,0 +1,129 @@
+---
+id: "ml-00-01-python-variables-types"
+course: "ml"
+module: "00-foundations"
+order: 1
+title: "Python Variables, Types & Memory Binding"
+aliases: ["python variables", "data types", "dynamic typing"]
+tags: ["python", "foundations", "types", "memory"]
+keywords: ["int", "float", "str", "bool", "object reference", "mutability"]
+prerequisites: []
+difficulty: "beginner"
+estimatedMinutes: 20
+sources:
+  - title: "Python Official Tutorial — An Informal Introduction"
+    url: "https://docs.python.org/3/tutorial/introduction.html"
+    license: "PSF-2.0"
+  - title: "AI Engineering from Scratch — Python Foundations"
+    url: "https://aiengineeringfromscratch.com/"
+    license: "MIT"
+animationId: "python-variables-memory"
+status: "ready"
+---
+
+<StepSection step={1} title="Theory Basics">
+In Python, a **variable** is not a fixed-size box in memory; it is a **name tag** bound to an **object** that already knows its own type and value. Every object has three traits: an **identity** (`id(x)`), a **type** (`type(x)`), and a **value**.
+
+Core primitive types you will use in every ML, Quant, and CP program:
+- **`int`**: exact arbitrary-precision integers (e.g., `epoch = 10`, `n = 10**18`).
+- **`float`**: 64-bit IEEE-754 floating-point numbers (e.g., `lr = 0.001`). Beware tiny rounding noise like `0.1 + 0.2 == 0.30000000000000004`.
+- **`bool`**: `True` or `False` (a subclass of `int` where `True == 1` and `False == 0`).
+- **`str`**: immutable Unicode text sequences (e.g., `"synapse"`).
+- **`NoneType`**: `None`, representing the absence of a value.
+</StepSection>
+
+<StepSection step={2} title="Interactive Chalk Animation">
+<CourseAnimation animationId="python-variables-memory" />
+</StepSection>
+
+<StepSection step={3} title="Real-Life & Intuition Examples">
+**Real-Life Analogy — Library Call Slips:** Think of a variable name like a sticky note on a library shelf. Assigning `b = a` copies the *sticky note* to point at the same book, not the book itself. If the book is *immutable* (like `int` or `str`), writing `a = a + 1` simply moves `a`'s sticky note to a new book (`43`), leaving `b` at `42`.
+
+**ML Intuition:** When you set `learning_rate = 3e-4` and `batch_size = 64`, `learning_rate` must be a `float` (so division stays fractional) while `batch_size` must be an `int` (for tensor indexing).
+</StepSection>
+
+<StepSection step={4} title="Data-Driven Diagram">
+<CourseDiagram
+  title="Name-to-Object Binding"
+  caption="Rebinding x moves the label to a new object; y stays attached to 42."
+  nodes={[
+    { id: "x", label: "Name: x", kind: "label" },
+    { id: "y", label: "Name: y", kind: "label" },
+    { id: "obj1", label: "int(42) [old]", kind: "memory" },
+    { id: "obj2", label: "int(43) [new]", kind: "memory" }
+  ]}
+  edges={[
+    { from: "y", to: "obj1", label: "still bound" },
+    { from: "x", to: "obj2", label: "rebound x = x + 1" }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={5} title="Synchronized Flowchart">
+<SyncedFlowchart
+  diagramId="python-vars-flow"
+  nodes={[
+    { id: "n1", label: "Bind x = 10", kind: "start", x: 180, y: 30 },
+    { id: "n2", label: "Alias y = x", kind: "process", x: 180, y: 110 },
+    { id: "n3", label: "Rebind x = x + 5", kind: "process", x: 180, y: 190 },
+    { id: "n4", label: "Inspect x, y", kind: "end", x: 180, y: 270 }
+  ]}
+  edges={[
+    { from: "n1", to: "n2" },
+    { from: "n2", to: "n3" },
+    { from: "n3", to: "n4" }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={6} title="Animated Pseudocode">
+<PseudocodeAnimator
+  flowchartId="python-vars-flow"
+  lines={[
+    "x = 10",
+    "y = x",
+    "x = x + 5",
+    "print(x, y)"
+  ]}
+  steps={[
+    { line: 1, nodeId: "n1", vars: { x: 10, id_x: "0x100" }, note: "Create int(10) and bind name x." },
+    { line: 2, nodeId: "n2", vars: { x: 10, y: 10, same_obj: "True" }, note: "y points to the exact same int(10) object." },
+    { line: 3, nodeId: "n3", vars: { x: 15, y: 10, same_obj: "False" }, note: "int is immutable, so x moves to new int(15); y stays 10." },
+    { line: 4, nodeId: "n4", vars: { x: 15, y: 10, output: "15 10" }, note: "Output prints 15 and 10." }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={7} title="Runnable Main Code">
+<CourseMainCode
+  tabs={[
+    {
+      language: "python",
+      label: "Python 3",
+      code: `epochs = 10\nlr = 0.001\nmodel_name = "ShrineNet"\nis_ready = True\n\n# Reference binding vs rebinding\na = 42\nb = a\na = a + 1\nprint(f"a={a}, b={b}, types=({type(epochs).__name__}, {type(lr).__name__})")\nprint(f"Float check: abs((0.1 + 0.2) - 0.3) < 1e-9 -> {abs((0.1 + 0.2) - 0.3) < 1e-9}")`
+    },
+    {
+      language: "cpp",
+      label: "C++17",
+      code: `#include <iostream>\n#include <cmath>\nint main() {\n    int epochs = 10;\n    double lr = 0.001;\n    int a = 42, b = a;\n    a = a + 1;\n    std::cout << "a=" << a << ", b=" << b << "\\n";\n    std::cout << "Float check: " << (std::abs((0.1 + 0.2) - 0.3) < 1e-9) << "\\n";\n}`
+    }
+  ]}
+/>
+</StepSection>
+
+<StepSection step={8} title="Practice Coding Problems">
+<CoursePracticeSection />
+</StepSection>
+
+<StepSection step={9} title="Intuition-Building Questions">
+<CourseIntuitionSection />
+</StepSection>
+
+<StepSection step={10} title="Lesson Complete">
+<CourseLessonComplete
+  xp={120}
+  summary="You mastered Python name-to-object binding, primitive types (int, float, bool, str, None), and why floating-point comparisons require a tolerance."
+  nextHref="/course/ml/04-core-ml/01-gradient-descent"
+  nextTitle="Gradient Descent & Learning Rates"
+/>
+</StepSection>

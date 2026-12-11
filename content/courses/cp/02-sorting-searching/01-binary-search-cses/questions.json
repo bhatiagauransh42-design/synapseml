@@ -1,0 +1,125 @@
+{
+  "lessonId": "cp-02-01-binary-search-cses",
+  "practice": [
+    {
+      "id": "bs-cp-p1",
+      "title": "First Index >= Target (Lower Bound)",
+      "difficulty": "Easy",
+      "prompt": "Line 1: `n target`. Line 2: `n` sorted integers. Print the 0-based index of the first element `>= target`, or `n` if none exists.",
+      "languages": ["python", "cpp"],
+      "starterCode": {
+        "python": "n, target = map(int, input().split())\narr = list(map(int, input().split()))\n",
+        "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; long long target;\n    cin >> n >> target;\n    vector<long long> a(n);\n    for (int i = 0; i < n; ++i) cin >> a[i];\n}\n"
+      },
+      "visibleTests": [
+        { "id": "bs-cp-p1-v1", "label": "Duplicate target", "input": "6 7\n1 3 5 7 7 9\n", "expectedOutput": "3", "hidden": false }
+      ],
+      "hiddenTests": [
+        { "id": "bs-cp-p1-h1", "label": "Larger than all", "input": "4 20\n2 4 6 8\n", "expectedOutput": "4", "hidden": true },
+        { "id": "bs-cp-p1-h2", "label": "Smaller than all", "input": "3 -5\n1 2 3\n", "expectedOutput": "0", "hidden": true }
+      ],
+      "referenceSolution": {
+        "python": "n, target = map(int, input().split())\narr = list(map(int, input().split()))\nlo, hi, ans = 0, n - 1, n\nwhile lo <= hi:\n    mid = lo + (hi - lo) // 2\n    if arr[mid] >= target:\n        ans = mid; hi = mid - 1\n    else:\n        lo = mid + 1\nprint(ans)",
+        "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; long long target; cin >> n >> target;\n    vector<long long> a(n); for (int i = 0; i < n; ++i) cin >> a[i];\n    int lo = 0, hi = n - 1, ans = n;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] >= target) { ans = mid; hi = mid - 1; } else lo = mid + 1;\n    }\n    cout << ans << '\\n';\n}"
+      }
+    },
+    {
+      "id": "bs-cp-p2",
+      "title": "Count Occurrences in Sorted Array",
+      "difficulty": "Medium",
+      "prompt": "Line 1: `n target`. Line 2: `n` sorted integers. Print how many times `target` appears using binary search in O(log n).",
+      "languages": ["python", "cpp"],
+      "starterCode": {
+        "python": "n, target = map(int, input().split())\narr = list(map(int, input().split()))\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; long long target; cin >> n >> target;\n    vector<long long> a(n); for (int i = 0; i < n; ++i) cin >> a[i];\n}\n"
+      },
+      "visibleTests": [
+        { "id": "bs-cp-p2-v1", "label": "Appears 3 times", "input": "7 4\n1 2 4 4 4 8 9\n", "expectedOutput": "3", "hidden": false }
+      ],
+      "hiddenTests": [
+        { "id": "bs-cp-p2-h1", "label": "Not present", "input": "5 6\n1 2 4 8 9\n", "expectedOutput": "0", "hidden": true }
+      ],
+      "referenceSolution": {
+        "python": "from bisect import bisect_left, bisect_right\nn, target = map(int, input().split())\narr = list(map(int, input().split()))\nprint(bisect_right(arr, target) - bisect_left(arr, target))",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; long long target; cin >> n >> target;\n    vector<long long> a(n); for (int i = 0; i < n; ++i) cin >> a[i];\n    cout << (upper_bound(a.begin(), a.end(), target) - lower_bound(a.begin(), a.end(), target)) << '\\n';\n}"
+      }
+    },
+    {
+      "id": "bs-cp-p3",
+      "title": "CSES Factory Machines (Binary Search on Answer)",
+      "difficulty": "Hard",
+      "prompt": "Line 1: `n t` (`n` machines, need `t` products). Line 2: `n` integers `k_i` (seconds per product for machine `i`). Print minimum seconds to produce at least `t` products.",
+      "languages": ["python", "cpp"],
+      "starterCode": {
+        "python": "n, t = map(int, input().split())\nks = list(map(int, input().split()))\n",
+        "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; long long t; cin >> n >> t;\n    vector<long long> k(n); for (int i = 0; i < n; ++i) cin >> k[i];\n}\n"
+      },
+      "visibleTests": [
+        { "id": "bs-cp-p3-v1", "label": "CSES sample", "input": "3 7\n3 2 5\n", "expectedOutput": "8", "hidden": false }
+      ],
+      "hiddenTests": [
+        { "id": "bs-cp-p3-h1", "label": "Single fast machine", "input": "2 10\n1 100\n", "expectedOutput": "10", "hidden": true }
+      ],
+      "referenceSolution": {
+        "python": "n, t = map(int, input().split())\nks = list(map(int, input().split()))\nlo, hi = 1, min(ks) * t\nans = hi\nwhile lo <= hi:\n    mid = lo + (hi - lo) // 2\n    made = sum(mid // k for k in ks)\n    if made >= t:\n        ans = mid; hi = mid - 1\n    else:\n        lo = mid + 1\nprint(ans)",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n; long long t; cin >> n >> t;\n    vector<long long> ks(n); long long mn = 1e18;\n    for (int i = 0; i < n; ++i) { cin >> ks[i]; mn = min(mn, ks[i]); }\n    long long lo = 1, hi = mn * t, ans = hi;\n    while (lo <= hi) {\n        long long mid = lo + (hi - lo) / 2, made = 0;\n        for (long long k : ks) { made += mid / k; if (made >= t) break; }\n        if (made >= t) { ans = mid; hi = mid - 1; } else lo = mid + 1;\n    }\n    cout << ans << '\\n';\n}"
+      }
+    }
+  ],
+  "intuition": [
+    {
+      "id": "bs-cp-i1",
+      "variant": "spot-bug",
+      "prompt": "In C++, why should you write `mid = lo + (hi - lo) / 2` instead of `mid = (lo + hi) / 2`?",
+      "options": [
+        "It runs in O(1) instead of O(log n)",
+        "It avoids signed 32-bit integer overflow when lo + hi > 2^31 - 1",
+        "It handles unsorted arrays",
+        "It rounds up instead of down"
+      ],
+      "correctIndex": 1,
+      "explanation": "If `lo` and `hi` are around `1.5e9`, `lo + hi` overflows `int` before dividing by 2; `lo + (hi - lo) / 2` never exceeds `hi`.",
+      "hints": [
+        "Think about the maximum value of a 32-bit signed `int` (~2.14e9).",
+        "What happens if `lo = 1.5e9` and `hi = 2.0e9`?",
+        "`hi - lo` is always `<= hi`, so `lo + (hi - lo) / 2` cannot overflow."
+      ]
+    },
+    {
+      "id": "bs-cp-i2",
+      "variant": "change-constraint",
+      "prompt": "What happens if you run binary search on an UNSORTED array like `[9, 1, 7, 3]` for `target = 1`?",
+      "options": [
+        "It still works in O(log n)",
+        "It can discard the half containing 1 because the monotonic invariant does not hold",
+        "It automatically sorts the array first",
+        "It takes O(n)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Binary search relies on monotonicity: checking `mid` (`7 >= 1`) moves left or right assuming one side cannot contain a valid answer.",
+      "hints": [
+        "Check what `mid` sees on `[9, 1, 7, 3]`.",
+        "Without sorted order, `A[mid] > target` does not guarantee everything to the right is `> target`.",
+        "Sort the array first or verify monotonicity of your predicate."
+      ]
+    },
+    {
+      "id": "bs-cp-i3",
+      "variant": "complexity",
+      "prompt": "In CSES Factory Machines (`n <= 2e5`, `t <= 1e9`, `k_i <= 1e9`), what is the total time complexity of Binary Search on Answer?",
+      "options": [
+        "O(n)",
+        "O(n log(min(k) * t))",
+        "O(t log n)",
+        "O(n^2)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each of the ~60 binary-search iterations sums `mid // k_i` across `n` machines in O(n), giving ~1.2e7 operations — easily < 1s.",
+      "hints": [
+        "Count how many iterations `while lo <= hi` runs when `hi <= 10^18`.",
+        "log2(10^18) ≈ 60 iterations.",
+        "Each iteration runs one O(n) pass over the `n` machines."
+      ]
+    }
+  ]
+}

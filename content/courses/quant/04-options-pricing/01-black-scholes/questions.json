@@ -1,0 +1,116 @@
+{
+  "lessonId": "quant-04-01-black-scholes",
+  "practice": [
+    {
+      "id": "bs-p1",
+      "title": "Black-Scholes Call Price",
+      "difficulty": "Easy",
+      "prompt": "Read `S K T r sigma` from stdin and print the European call price rounded to 4 decimal places.",
+      "languages": ["python"],
+      "starterCode": {
+        "python": "import math\nS, K, T, r, sigma = map(float, input().split())\n"
+      },
+      "floatTolerance": 1e-2,
+      "visibleTests": [
+        { "id": "bs-p1-v1", "label": "ATM 1yr", "input": "100 100 1.0 0.05 0.2\n", "expectedOutput": "10.4506", "hidden": false, "floatTolerance": 1e-2 }
+      ],
+      "hiddenTests": [
+        { "id": "bs-p1-h1", "label": "ITM call", "input": "120 100 0.5 0.03 0.25\n", "expectedOutput": "22.5594", "hidden": true, "floatTolerance": 5e-2 }
+      ],
+      "referenceSolution": {
+        "python": "import math\nS, K, T, r, sigma = map(float, input().split())\ncdf = lambda x: 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))\nd1 = (math.log(S/K) + (r + 0.5*sigma**2)*T) / (sigma*math.sqrt(T))\nd2 = d1 - sigma*math.sqrt(T)\nprint(round(S*cdf(d1) - K*math.exp(-r*T)*cdf(d2), 4))"
+      }
+    },
+    {
+      "id": "bs-p2",
+      "title": "Put via Put-Call Parity",
+      "difficulty": "Medium",
+      "prompt": "Read `call_price S K T r` and print the European put price using put-call parity.",
+      "languages": ["python"],
+      "starterCode": {
+        "python": "import math\nC, S, K, T, r = map(float, input().split())\n"
+      },
+      "floatTolerance": 1e-3,
+      "visibleTests": [
+        { "id": "bs-p2-v1", "label": "ATM parity", "input": "10.4506 100 100 1.0 0.05\n", "expectedOutput": "5.5735", "hidden": false, "floatTolerance": 1e-3 }
+      ],
+      "hiddenTests": [
+        { "id": "bs-p2-h1", "label": "Zero rate", "input": "8.0 105 100 1.0 0.0\n", "expectedOutput": "3.0", "hidden": true, "floatTolerance": 1e-3 }
+      ],
+      "referenceSolution": {
+        "python": "import math\nC, S, K, T, r = map(float, input().split())\nprint(round(C - S + K * math.exp(-r * T), 4))"
+      }
+    },
+    {
+      "id": "bs-p3",
+      "title": "Call Delta",
+      "difficulty": "Hard",
+      "prompt": "Read `S K T r sigma` and print the call Delta `N(d1)` rounded to 4 decimal places.",
+      "languages": ["python"],
+      "starterCode": {
+        "python": "import math\nS, K, T, r, sigma = map(float, input().split())\n"
+      },
+      "floatTolerance": 1e-3,
+      "visibleTests": [
+        { "id": "bs-p3-v1", "label": "ATM delta", "input": "100 100 1.0 0.05 0.2\n", "expectedOutput": "0.6368", "hidden": false, "floatTolerance": 1e-3 }
+      ],
+      "hiddenTests": [
+        { "id": "bs-p3-h1", "label": "Deep ITM", "input": "200 100 1.0 0.05 0.2\n", "expectedOutput": "0.9999", "hidden": true, "floatTolerance": 1e-2 }
+      ],
+      "referenceSolution": {
+        "python": "import math\nS, K, T, r, sigma = map(float, input().split())\ncdf = lambda x: 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))\nd1 = (math.log(S/K) + (r + 0.5*sigma**2)*T) / (sigma*math.sqrt(T))\nprint(round(cdf(d1), 4))"
+      }
+    }
+  ],
+  "intuition": [
+    {
+      "id": "bs-i1",
+      "variant": "what-if",
+      "prompt": "What happens to BOTH European Call and Put prices if implied volatility `sigma` doubles while everything else stays fixed?",
+      "options": [
+        "Call rises, Put falls",
+        "Both Call and Put prices increase",
+        "Both Call and Put prices fall",
+        "Neither changes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Both calls and puts have positive Vega: higher volatility widens the distribution of outcomes, raising optionality value.",
+      "hints": [
+        "Think about the downside protection of an option (payoff cannot go below 0).",
+        "Higher volatility increases upside tail potential while downside remains capped at 0.",
+        "Vega > 0 for both European calls and European puts."
+      ]
+    },
+    {
+      "id": "bs-i2",
+      "variant": "change-constraint",
+      "prompt": "If `S = 100, K = 100, r = 0` and time `T -> 0`, what does the ATM Call Delta `N(d1)` approach?",
+      "options": ["0.0", "0.5", "1.0", "Infinity"],
+      "correctIndex": 1,
+      "explanation": "At S=K and r=0, d1 = 0.5*sigma*sqrt(T) -> 0 as T -> 0, and N(0) = 0.5.",
+      "hints": [
+        "Substitute S=K and r=0 into the d1 formula.",
+        "ln(1) = 0, leaving 0.5*sigma*sqrt(T).",
+        "N(0) is the midpoint of the standard normal CDF: 0.5."
+      ]
+    },
+    {
+      "id": "bs-i3",
+      "variant": "spot-bug",
+      "prompt": "A trader uses `T = 30` (days) instead of `T = 30/365` with annual `sigma = 0.20`. What goes wrong?",
+      "options": [
+        "Nothing, units cancel out",
+        "The model treats the option as having 30 years to expiry, massively overpricing it",
+        "Delta becomes negative",
+        "Put-Call parity breaks"
+      ],
+      "correctIndex": 1,
+      "explanation": "Volatility `sigma` and rate `r` are annualized, so `T` must always be expressed in years.",
+      "hints": [
+        "Check the units of `sigma * sqrt(T)` and `r * T`.",
+        "`sigma` is annualized volatility (per sqrt(year)).",
+        "Passing days as `T` inflates variance `sigma^2 * T` by 365x."
+      ]
+    }
+  ]
+}
