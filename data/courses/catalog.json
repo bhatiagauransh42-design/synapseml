@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-11T21:19:50.369Z",
+  "generatedAt": "2026-12-11T21:28:09.332Z",
   "lessons": [
     {
       "id": "cp-02-01-binary-search-cses",
       "course": "cp",
       "module": "02-sorting-searching",
       "order": 1,
-      "title": "Binary Search & Lower Bound (CSES Sorting & Searching)",
+      "title": "Binary Search: Finding Anything in Sorted Data in 30 Steps",
       "aliases": [
         "binary search",
         "lower_bound",
@@ -50,7 +50,7 @@
       "course": "ml",
       "module": "00-foundations",
       "order": 1,
-      "title": "Python Variables, Types & Memory Binding",
+      "title": "Python Variables, Types & How Python Remembers Data",
       "aliases": [
         "python variables",
         "data types",
@@ -95,7 +95,7 @@
       "course": "ml",
       "module": "04-core-ml",
       "order": 1,
-      "title": "Gradient Descent & Learning Rates",
+      "title": "Gradient Descent: How AI Learns by Taking Small Steps Downhill",
       "aliases": [
         "gd",
         "steepest descent",
@@ -140,7 +140,7 @@
       "course": "quant",
       "module": "04-options-pricing",
       "order": 1,
-      "title": "Black-Scholes Options Pricing & Greeks",
+      "title": "Black-Scholes Options Pricing: Fair Value & The Greeks",
       "aliases": [
         "black scholes",
         "option pricing",

@@ -3,7 +3,7 @@ id: "quant-04-01-black-scholes"
 course: "quant"
 module: "04-options-pricing"
 order: 1
-title: "Black-Scholes Options Pricing & Greeks"
+title: "Black-Scholes Options Pricing: Fair Value & The Greeks"
 aliases: ["black scholes", "option pricing", "delta gamma vega"]
 tags: ["quant", "options", "derivatives", "black-scholes"]
 keywords: ["call", "put", "implied volatility", "delta", "put-call parity"]
@@ -19,9 +19,22 @@ status: "ready"
 ---
 
 <StepSection step={1} title="Theory Basics">
-A **European call option** gives you the right (not obligation) to buy an asset at **strike price** $K$ at **expiration** $T$. Black-Scholes prices it by **continuous delta-hedging**: holding $\Delta = N(d_1)$ shares of the underlying stock eliminates directional risk, leaving a risk-free portfolio growing at rate $r$:
-$$C = S N(d_1) - K e^{-rT} N(d_2), \qquad d_1 = \frac{\ln(S/K) + (r + \frac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}, \quad d_2 = d_1 - \sigma\sqrt{T}$$
-Here $S$ is spot price, $\sigma$ is annualized **volatility**, and $N(\cdot)$ is the standard normal CDF.
+First, what is an **option**? Imagine you want to buy a rare collectible card that costs **\$100 today** ($S = 100$), and you're worried its price might shoot up to \$150 next year. A **Call Option** is a ticket you buy today that locks in the **right (not the obligation)** to buy that card for **\$100** (**strike price** $K = 100$) one year from now ($T = 1$ year):
+- If the card rises to \$130, you use your ticket to buy at \$100 and immediately own something worth \$130 — a **\$30 profit**!
+- If the card drops to \$70, you simply throw the ticket away and lose nothing extra!
+
+Because that ticket protects you from losses while letting you keep the upside, it isn't free. **How much is that ticket worth today?** That is what the **Black-Scholes formula** calculates using 5 plain ingredients:
+- **$S$ (Spot Price):** Current price of the stock/asset today (e.g., \$100).
+- **$K$ (Strike Price):** The locked-in price written on your option ticket (e.g., \$100).
+- **$T$ (Time to Expiry):** Years left until the ticket expires (e.g., 6 months = `0.5`).
+- **$r$ (Risk-Free Rate):** Annual bank/Treasury interest rate (e.g., 5% = `0.05`).
+- **$\sigma$ (Volatility):** How wildly the stock swings up and down per year (e.g., 20% = `0.20`). Higher swings = higher chance of huge upside = **more expensive option**!
+
+**The Formula (Decoded Piece by Piece):**
+$$C = S N(d_1) - K e^{-rT} N(d_2)$$
+Think of it as: *(Expected value of the stock you get if the option finishes in the money)* **minus** *(Discounted strike cash you'll have to pay)*. Here $N(\cdot)$ is just the standard bell-curve probability (from 0% to 100%), and:
+$$d_1 = \frac{\ln(S/K) + (r + \frac{1}{2}\sigma^2)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}$$
+And what is **Delta ($\Delta = N(d_1)$)**? It tells you how many cents the option moves when the stock moves up by \$1. If $\Delta = 0.64$, a \$1 rise in the stock raises the call option by about \$0.64!
 </StepSection>
 
 <StepSection step={2} title="Interactive Chalk Animation">
@@ -29,20 +42,22 @@ Here $S$ is spot price, $\sigma$ is annualized **volatility**, and $N(\cdot)$ is
 </StepSection>
 
 <StepSection step={3} title="Real-Life & Intuition Examples">
-**Real-Life Analogy — Fire Insurance:** Buying an out-of-the-money put option is like buying home insurance. When uncertainty ($\sigma$) spikes during a storm, insurance premiums (option prices via **Vega**) jump immediately even if the house hasn't moved.
+**Real-Life Analogy — Home Insurance:**
+A **Put Option** (the right to *sell* at a fixed price) works just like fire insurance. If storm season arrives and uncertainty ($\sigma$) doubles, insurance premiums jump immediately — even if your house price ($S$) hasn't changed at all!
 
-**Desk Example:** An options market maker sells 100 call contracts with $\Delta = 0.54$ and immediately buys $54 \times 100$ shares of stock to stay **delta-neutral**.
+**Wall Street Desk Example — Delta Hedging:**
+Suppose a trader sells 100 call tickets with $\Delta = 0.64$. If the stock jumps \$1, the trader owes \$64 more on those tickets. To cancel out that risk, the trader buys **64 shares** of the stock right away so gains and losses balance out!
 </StepSection>
 
 <StepSection step={4} title="Data-Driven Diagram">
 <CourseDiagram
-  title="Black-Scholes Pricing Pipeline"
-  caption="Five market inputs feed d1/d2, option fair value, and hedge sensitivities."
+  title="How 5 Market Numbers Turn Into a Fair Option Price"
+  caption="Feed in S, K, T, r, and volatility sigma -> compute z-scores d1, d2 -> get Call, Put, and Delta."
   nodes={[
-    { id: "in", label: "S, K, T, r, sigma", kind: "label" },
-    { id: "d12", label: "Compute d1, d2", kind: "process" },
-    { id: "price", label: "Call & Put via N(d1), N(d2)", kind: "memory" },
-    { id: "greeks", label: "Delta, Gamma, Vega", kind: "process" }
+    { id: "in", label: "5 Inputs: S, K, T, r, σ", kind: "label" },
+    { id: "d12", label: "Bell-Curve Scores: d1, d2", kind: "process" },
+    { id: "price", label: "Fair Call $C & Put $P", kind: "memory" },
+    { id: "greeks", label: "Hedge Ratio (Delta)", kind: "process" }
   ]}
   edges={[
     { from: "in", to: "d12" },
@@ -56,10 +71,10 @@ Here $S$ is spot price, $\sigma$ is annualized **volatility**, and $N(\cdot)$ is
 <SyncedFlowchart
   diagramId="bs-flow"
   nodes={[
-    { id: "n1", label: "Read S, K, T, r, sigma", kind: "start", x: 180, y: 30 },
-    { id: "n2", label: "Compute d1 & d2", kind: "process", x: 180, y: 110 },
-    { id: "n3", label: "Evaluate N(d1), N(d2)", kind: "process", x: 180, y: 190 },
-    { id: "n4", label: "Return Call & Put", kind: "end", x: 180, y: 270 }
+    { id: "n1", label: "1. Read S, K, T, r, sigma", kind: "start", x: 180, y: 30 },
+    { id: "n2", label: "2. Compute d1 and d2", kind: "process", x: 180, y: 110 },
+    { id: "n3", label: "3. Look up bell curve N(d1), N(d2)", kind: "process", x: 180, y: 190 },
+    { id: "n4", label: "4. Output Call & Put prices", kind: "end", x: 180, y: 270 }
   ]}
   edges={[
     { from: "n1", to: "n2" },
@@ -80,11 +95,11 @@ Here $S$ is spot price, $\sigma$ is annualized **volatility**, and $N(\cdot)$ is
     "P = C - S + K*exp(-r*T)"
   ]}
   steps={[
-    { line: 1, nodeId: "n1", vars: { S: 100, K: 100, sig: 0.2 }, note: "At-the-money 1-year option parameters." },
-    { line: 2, nodeId: "n2", vars: { d1: 0.35 }, note: "d1 = (0 + 0.07) / 0.2 = 0.35." },
-    { line: 3, nodeId: "n2", vars: { d1: 0.35, d2: 0.15 }, note: "d2 = 0.35 - 0.20 = 0.15." },
-    { line: 4, nodeId: "n3", vars: { N_d1: 0.6368, call: 10.45 }, note: "Call fair value = $10.45, Delta = 0.637." },
-    { line: 5, nodeId: "n4", vars: { call: 10.45, put: 5.57 }, note: "Put-call parity yields Put = $5.57." }
+    { line: 1, nodeId: "n1", vars: { S: 100, K: 100, sig: 0.2 }, note: "Stock=$100, Strike=$100, 1 year, 5% rate, 20% volatility." },
+    { line: 2, nodeId: "n2", vars: { d1: 0.35 }, note: "ln(100/100)=0, so d1 = (0.05 + 0.02) / 0.20 = 0.35." },
+    { line: 3, nodeId: "n2", vars: { d1: 0.35, d2: 0.15 }, note: "Subtract 1 year of volatility: d2 = 0.35 - 0.20 = 0.15." },
+    { line: 4, nodeId: "n3", vars: { Delta: 0.6368, Call: "$10.45" }, note: "Bell curve gives N(0.35)=0.6368 -> Call ticket costs $10.45." },
+    { line: 5, nodeId: "n4", vars: { Call: "$10.45", Put: "$5.57" }, note: "Put-Call Parity gives the matching Put ticket price: $5.57." }
   ]}
 />
 </StepSection>
@@ -95,7 +110,7 @@ Here $S$ is spot price, $\sigma$ is annualized **volatility**, and $N(\cdot)$ is
     {
       language: "python",
       label: "Python (math)",
-      code: `import math\n\ndef norm_cdf(x):\n    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))\n\ndef bs_call_put(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + 0.5 * sigma**2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    call = S * norm_cdf(d1) - K * math.exp(-r * T) * norm_cdf(d2)\n    put = call - S + K * math.exp(-r * T)\n    return call, put\n\nc, p = bs_call_put(100, 100, 1.0, 0.05, 0.2)\nprint(f"Call: {c:.4f}, Put: {p:.4f}")`
+      code: `import math\n\ndef bell_curve_cdf(x):\n    # Probability that a standard normal random number is <= x\n    return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))\n\ndef black_scholes(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + 0.5 * sigma**2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    call_price = S * bell_curve_cdf(d1) - K * math.exp(-r * T) * bell_curve_cdf(d2)\n    put_price = call_price - S + K * math.exp(-r * T)\n    delta = bell_curve_cdf(d1)\n    return call_price, put_price, delta\n\nc, p, d = black_scholes(S=100, K=100, T=1.0, r=0.05, sigma=0.20)\nprint(f"Fair Call: \${c:.2f} | Fair Put: \${p:.2f} | Call Delta: {d:.3f}")`
     }
   ]}
 />
@@ -112,7 +127,7 @@ Here $S$ is spot price, $\sigma$ is annualized **volatility**, and $N(\cdot)$ is
 <StepSection step={10} title="Lesson Complete">
 <CourseLessonComplete
   xp={180}
-  summary="You priced European calls and puts via Black-Scholes and verified Put-Call Parity."
+  summary="You decoded every input in Black-Scholes, priced Calls and Puts from scratch, and learned how Delta measures stock sensitivity."
   nextHref="/explore"
   nextTitle="Browse Full Knowledge Hub"
 />

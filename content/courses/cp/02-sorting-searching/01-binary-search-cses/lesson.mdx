@@ -3,7 +3,7 @@ id: "cp-02-01-binary-search-cses"
 course: "cp"
 module: "02-sorting-searching"
 order: 1
-title: "Binary Search & Lower Bound (CSES Sorting & Searching)"
+title: "Binary Search: Finding Anything in Sorted Data in 30 Steps"
 aliases: ["binary search", "lower_bound", "bisect", "cses binary search"]
 tags: ["cp", "binary-search", "cses", "sorting-searching"]
 keywords: ["invariant", "O(log n)", "monotonic predicate", "bisect_left"]
@@ -22,12 +22,18 @@ status: "ready"
 ---
 
 <StepSection step={1} title="Theory Basics">
-Given a **sorted** array $A[0 \dots n-1]$ or any **monotonic predicate** `ok(x)` (where `False, False, ..., True, True`), **Binary Search** halves the search interval every step, finding the exact boundary in $O(\log n)$ time — turning $10^9$ possibilities into at most $30$ checks!
+Suppose I am thinking of a secret number between **1 and 1,000,000,000** (one billion!). If you guess 1, 2, 3 one by one, you could be here for years. Instead, you guess the **exact middle**: `500,000,000`.
+If I say *"Too high!"*, you immediately throw away 500 million numbers in a single question! Doing that just **30 times** narrows 1 billion possibilities down to **1 exact number**.
 
-To avoid off-by-one infinite loops, keep a strict **half-open** or **answer-tracking** invariant:
-- Maintain `lo = 0, hi = n - 1, ans = -1`.
-- Compute `mid = lo + (hi - lo) // 2` (prevents 32-bit overflow in C++).
-- For **first index with `A[mid] >= target`** (`lower_bound`): if `A[mid] >= target`, record `ans = mid` and search left (`hi = mid - 1`); otherwise search right (`lo = mid + 1`).
+That is **Binary Search**. It works whenever data is **sorted** (smallest to largest) or has a **clean yes/no tipping point** (`No, No, No, Yes, Yes, Yes`).
+
+**Why Beginners Get Stuck (and How to Never Have an Infinite Loop):**
+Most bugs happen when `lo` and `hi` get stuck next to each other. Use this rock-solid recipe every time to find the **first index where `A[mid] >= target`** (called `lower_bound`):
+1. Keep track of the valid window `[lo, hi]` starting at `lo = 0`, `hi = len(A) - 1`, and `ans = len(A)` (in case nothing is big enough).
+2. While `lo <= hi`:
+   - Pick the middle index safely: `mid = lo + (hi - lo) // 2` *(using `lo + (hi - lo) // 2` avoids integer overflow in C++ when numbers are huge)*.
+   - **If `A[mid] >= target`:** `mid` works! Save `ans = mid`, then look to the **left** (`hi = mid - 1`) to see if an even earlier index works.
+   - **Else (`A[mid] < target`):** `mid` is too small, so throw away `mid` and everything left of it (`lo = mid + 1`).
 </StepSection>
 
 <StepSection step={2} title="Interactive Chalk Animation">
@@ -35,25 +41,30 @@ To avoid off-by-one infinite loops, keep a strict **half-open** or **answer-trac
 </StepSection>
 
 <StepSection step={3} title="Real-Life & Intuition Examples">
-**Real-Life Analogy — Guessing a Number 1 to 1000:** Guessing 500 eliminates half the space immediately. Even for 1 billion numbers, 30 guesses suffice.
+**Real-Life Analogy — Looking Up a Word in a Paper Dictionary:**
+Nobody starts at page 1 and flips one page at a time to find `"Katana"`. You open the book near the middle (`M`), see `K` comes earlier, throw away the second half, and repeat!
 
-**CSES Competitive Programming Pattern — Binary Search on the Answer:** In *Factory Machines* (CSES 1620), instead of simulating time, you binary-search the minimum time $T$ such that $\sum \lfloor T / k_i \rfloor \ge t$ products can be built.
+**Competitive Programming Secret Weapon — "Binary Search on the Answer":**
+In **CSES Factory Machines**, 3 machines take `3, 2, 5` seconds per toy, and you need 7 toys. You don't need to simulate every second! Just ask: *"Can we make 7 toys in `T` seconds?"*
+- At `T = 8` seconds: `8//3 + 8//2 + 8//5 = 2 + 4 + 1 = 7` toys → **Yes!**
+- At `T = 7` seconds: `7//3 + 7//2 + 7//5 = 2 + 3 + 1 = 6` toys → **No!**
+Because "Yes" only grows as `T` increases (`No, No, ..., Yes, Yes`), Binary Search finds the exact minimum time `8` in milliseconds!
 </StepSection>
 
 <StepSection step={4} title="Data-Driven Diagram">
 <CourseDiagram
-  title="Monotonic Predicate Boundary"
-  caption="Binary search locates the first True index in O(log n)."
+  title="How Each Check Cuts the Array in Half"
+  caption="Every comparison discards half of the remaining window in O(1) work -> O(log n) total."
   nodes={[
-    { id: "arr", label: "Sorted A[lo .. hi]", kind: "label" },
-    { id: "mid", label: "mid = lo + (hi - lo) // 2", kind: "process" },
-    { id: "left", label: "A[mid] >= x -> ans=mid; hi=mid-1", kind: "memory" },
-    { id: "right", label: "A[mid] < x -> lo=mid+1", kind: "memory" }
+    { id: "arr", label: "Window A[lo .. hi]", kind: "label" },
+    { id: "mid", label: "Check middle A[mid]", kind: "process" },
+    { id: "left", label: "Big enough -> save ans, go left", kind: "memory" },
+    { id: "right", label: "Too small -> discard left, go right", kind: "memory" }
   ]}
   edges={[
     { from: "arr", to: "mid" },
-    { from: "mid", to: "left", label: "True" },
-    { from: "mid", to: "right", label: "False" }
+    { from: "mid", to: "left", label: "A[mid] >= target" },
+    { from: "mid", to: "right", label: "A[mid] < target" }
   ]}
 />
 </StepSection>
@@ -62,10 +73,10 @@ To avoid off-by-one infinite loops, keep a strict **half-open** or **answer-trac
 <SyncedFlowchart
   diagramId="bs-cp-flow"
   nodes={[
-    { id: "n1", label: "lo=0, hi=n-1, ans=-1", kind: "start", x: 180, y: 30 },
-    { id: "n2", label: "mid = lo + (hi - lo)//2", kind: "process", x: 180, y: 110 },
-    { id: "n3", label: "A[mid] >= target?", kind: "decision", x: 180, y: 190 },
-    { id: "n4", label: "Return ans", kind: "end", x: 180, y: 270 }
+    { id: "n1", label: "1. lo=0, hi=n-1, ans=n", kind: "start", x: 180, y: 30 },
+    { id: "n2", label: "2. Pick mid = lo + (hi-lo)//2", kind: "process", x: 180, y: 110 },
+    { id: "n3", label: "3. Is A[mid] >= target?", kind: "decision", x: 180, y: 190 },
+    { id: "n4", label: "4. Done! Return ans", kind: "end", x: 180, y: 270 }
   ]}
   edges={[
     { from: "n1", to: "n2" },
@@ -87,12 +98,12 @@ To avoid off-by-one infinite loops, keep a strict **half-open** or **answer-trac
     "return ans"
   ]}
   steps={[
-    { line: 1, nodeId: "n1", vars: { lo: 0, hi: 5, ans: 6, target: 7 }, note: "Array A = [1, 3, 5, 7, 7, 9], target = 7." },
-    { line: 3, nodeId: "n2", vars: { lo: 0, hi: 5, mid: 2, "A[mid]": 5 }, note: "mid=2 -> A[2]=5 < 7, discard left half." },
-    { line: 5, nodeId: "n3", vars: { lo: 3, hi: 5, ans: 6 }, note: "Advance lo = 3." },
-    { line: 4, nodeId: "n3", vars: { lo: 3, hi: 5, mid: 4, "A[mid]": 7, ans: 4 }, note: "mid=4 -> A[4]=7 >= 7, record ans=4, search left (hi=3)." },
-    { line: 4, nodeId: "n3", vars: { lo: 3, hi: 3, mid: 3, "A[mid]": 7, ans: 3 }, note: "mid=3 -> A[3]=7 >= 7, tighten ans=3, hi=2." },
-    { line: 6, nodeId: "n4", vars: { lo: 3, hi: 2, ans: 3 }, note: "lo > hi -> loop terminates, first index is 3." }
+    { line: 1, nodeId: "n1", vars: { lo: 0, hi: 5, ans: 6, target: 7 }, note: "Find first 7 in [1, 3, 5, 7, 7, 9]." },
+    { line: 3, nodeId: "n2", vars: { lo: 0, hi: 5, mid: 2, "A[mid]": 5 }, note: "Middle index 2 has value 5, which is < 7." },
+    { line: 5, nodeId: "n3", vars: { lo: 3, hi: 5, ans: 6 }, note: "5 is too small, so jump lo to index 3." },
+    { line: 4, nodeId: "n3", vars: { lo: 3, hi: 5, mid: 4, "A[mid]": 7, ans: 4 }, note: "Index 4 has 7! Save ans=4, and check left (hi=3) for an earlier 7." },
+    { line: 4, nodeId: "n3", vars: { lo: 3, hi: 3, mid: 3, "A[mid]": 7, ans: 3 }, note: "Index 3 also has 7! Update ans=3, set hi=2." },
+    { line: 6, nodeId: "n4", vars: { lo: 3, hi: 2, ans: 3 }, note: "Now lo > hi, so stop. The first 7 is at index 3!" }
   ]}
 />
 </StepSection>
@@ -102,13 +113,13 @@ To avoid off-by-one infinite loops, keep a strict **half-open** or **answer-trac
   tabs={[
     {
       language: "python",
-      label: "Python (bisect / scratch)",
-      code: `from bisect import bisect_left\n\ndef lower_bound(arr, target):\n    lo, hi, ans = 0, len(arr) - 1, len(arr)\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if arr[mid] >= target:\n            ans = mid\n            hi = mid - 1\n        else:\n            lo = mid + 1\n    return ans\n\narr = [1, 3, 5, 7, 7, 9]\nprint("scratch:", lower_bound(arr, 7), "bisect_left:", bisect_left(arr, 7))`
+      label: "Python 3 (Scratch & bisect)",
+      code: `from bisect import bisect_left\n\ndef lower_bound(arr, target):\n    lo, hi, ans = 0, len(arr) - 1, len(arr)\n    while lo <= hi:\n        mid = lo + (hi - lo) // 2\n        if arr[mid] >= target:\n            ans = mid          # Found a candidate, keep checking left!\n            hi = mid - 1\n        else:\n            lo = mid + 1       # Too small, discard left side\n    return ans\n\narr = [1, 3, 5, 7, 7, 9]\nprint("Our function:", lower_bound(arr, 7), "| Python bisect_left:", bisect_left(arr, 7))`
     },
     {
       language: "cpp",
       label: "C++17 (STL)",
-      code: `#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 3, 5, 7, 7, 9};\n    auto it = lower_bound(a.begin(), a.end(), 7);\n    cout << "lower_bound index: " << (it - a.begin()) << "\\n";\n}`
+      code: `#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    vector<int> a = {1, 3, 5, 7, 7, 9};\n    auto it = lower_bound(a.begin(), a.end(), 7);\n    cout << "First index >= 7 is: " << (it - a.begin()) << "\\n";\n}`
     }
   ]}
 />
@@ -125,7 +136,7 @@ To avoid off-by-one infinite loops, keep a strict **half-open** or **answer-trac
 <StepSection step={10} title="Lesson Complete">
 <CourseLessonComplete
   xp={150}
-  summary="You mastered overflow-safe lower_bound binary search and monotonic answer-space bisection."
+  summary="You mastered bug-free lower_bound binary search and learned how CSES solves optimization problems by binary-searching the answer."
   nextHref="/explore"
   nextTitle="Browse Full Knowledge Hub"
 />
