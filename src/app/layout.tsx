@@ -3,6 +3,7 @@ import { Shippori_Mincho, Zen_Kaku_Gothic_New } from "next/font/google";
 import "./globals.css";
 import { ReadingModeProvider } from "@/components/providers/ReadingModeProvider";
 import { AppShell } from "@/components/shell/AppShell";
+import { CourseSearchOverlay } from "@/components/courses/CourseSearchOverlay";
 
 const shipporiMincho = Shippori_Mincho({
   subsets: ["latin"],
@@ -37,6 +38,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-[#0e0c0a] text-[#f2eadc]">
         <ReadingModeProvider>
+          <CourseSearchOverlay />
           <AppShell>{children}</AppShell>
         </ReadingModeProvider>
       </body>

@@ -187,7 +187,11 @@ export function buildCourseIndex() {
   };
 
   fs.writeFileSync(path.join(outDir, "catalog.json"), JSON.stringify(catalog, null, 2), "utf8");
-  fs.writeFileSync(path.join(outDir, "search-index.json"), JSON.stringify(mini.toJSON()), "utf8");
+  const idxJson = JSON.stringify(mini.toJSON());
+  fs.writeFileSync(path.join(outDir, "search-index.json"), idxJson, "utf8");
+  const pubDir = path.join(process.cwd(), "public", "courses");
+  fs.mkdirSync(pubDir, { recursive: true });
+  fs.writeFileSync(path.join(pubDir, "search-index.json"), idxJson, "utf8");
   return catalog.stats;
 }
 
