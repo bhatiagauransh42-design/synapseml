@@ -1,8 +1,10 @@
 import { validateConcept } from "@/lib/concepts/validate";
 import type { ConceptDefinition } from "@/lib/concepts/types";
 import { gradientDescentConcept } from "./gradient-descent";
+import { PYTHON_BASICS_CONCEPTS } from "./python-basics";
 
 export const CONCEPT_REGISTRY: readonly ConceptDefinition[] = [
+  ...PYTHON_BASICS_CONCEPTS,
   gradientDescentConcept,
 ];
 

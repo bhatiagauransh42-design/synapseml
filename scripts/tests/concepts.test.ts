@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { gradientDescentConcept } from "../../src/data/concepts/gradient-descent.ts";
+import { PYTHON_BASICS_CONCEPTS } from "../../src/data/concepts/python-basics.ts";
 import { CURRICULUM_MAP, CURRICULUM_TRACKS } from "../../src/data/concepts/curriculum-map.ts";
 import { validateConcept } from "../../src/lib/concepts/validate.ts";
 
-const CONCEPTS = [gradientDescentConcept];
+const CONCEPTS = [...PYTHON_BASICS_CONCEPTS, gradientDescentConcept];
 
 test("all concepts pass 9-section schema validation and Python reference tests", () => {
   assert.ok(CONCEPTS.length >= 1);
