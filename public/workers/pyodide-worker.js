@@ -5,15 +5,22 @@
  * and evaluates visible/hidden unit tests safely.
  */
 
-const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v0.27.5/full/";
+const PYODIDE_LOCAL = "/pyodide/";
+const PYODIDE_CDN = "https://cdn.jsdelivr.net/pyodide/v0.27.5/full/";
 let pyodideReadyPromise = null;
 
 async function ensurePyodide() {
   if (!pyodideReadyPromise) {
     pyodideReadyPromise = (async () => {
-      self.postMessage({ type: "status", status: "booting", message: "Loading Python runtime (Pyodide)..." });
-      importScripts(PYODIDE_BASE + "pyodide.js");
-      const pyodide = await self.loadPyodide({ indexURL: PYODIDE_BASE });
+      self.postMessage({ type: "status", status: "booting", message: "Loading self-hosted Python runtime (Pyodide)..." });
+      let base = PYODIDE_LOCAL;
+      try {
+        importScripts(PYODIDE_LOCAL + "pyodide.js");
+      } catch {
+        base = PYODIDE_CDN;
+        importScripts(PYODIDE_CDN + "pyodide.js");
+      }
+      const pyodide = await self.loadPyodide({ indexURL: base });
       await pyodide.runPythonAsync(`
 import sys, io, base64, traceback
 `);

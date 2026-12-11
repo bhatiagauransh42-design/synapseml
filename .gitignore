@@ -28,6 +28,7 @@
 /scripts/.cache/
 /scripts/raw/
 /ingest/temple_kb.db*
+/public/pyodide/
 
 .DS_Store
 *.pem

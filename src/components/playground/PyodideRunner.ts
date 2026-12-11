@@ -152,3 +152,15 @@ export class PyodideRunner {
     this.stop();
   }
 }
+
+let sharedRunner: PyodideRunner | null = null;
+
+export function runPythonInWorker(
+  code: string,
+  tests: PythonTestCase[] = [],
+  onStatus?: (msg: string) => void
+): Promise<PythonRunResult> {
+  if (!sharedRunner) sharedRunner = new PyodideRunner();
+  if (onStatus) onStatus("Running in Pyodide Web Worker...");
+  return sharedRunner.run(code, { tests });
+}
