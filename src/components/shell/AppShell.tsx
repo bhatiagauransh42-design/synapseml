@@ -26,7 +26,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { readingMode, toggleReadingMode } = useReadingMode();
 
   const isTempleViewport =
-    pathname === "/" || pathname.startsWith("/stations/");
+    pathname === "/" || pathname === "/temple" || pathname.startsWith("/stations/");
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
