@@ -154,6 +154,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Explore Hub
             </Link>
             <Link
+              href="/schools"
+              className="text-xs tracking-wider uppercase text-[#c9a24d] hover:text-[#f2eadc]"
+            >
+              12 Schools
+            </Link>
+            <Link
               href="/paths"
               className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
             >

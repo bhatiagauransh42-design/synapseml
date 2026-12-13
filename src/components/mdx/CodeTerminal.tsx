@@ -2,9 +2,10 @@ import React from "react";
 import { codeToHtml } from "shiki";
 import { Terminal } from "lucide-react";
 import { CopyButton } from "./CopyButton";
+import { SystemCodeRunner } from "@/components/playground/SystemCodeRunner";
 
 interface CodeTerminalProps {
-  language?: "python" | "bash" | "json" | "sql" | "typescript";
+  language?: "python" | "bash" | "json" | "sql" | "typescript" | "cpp" | "javascript";
   title?: string;
   code?: string;
   children?: React.ReactNode;
@@ -61,6 +62,9 @@ export async function CodeTerminal({
         className="overflow-x-auto text-[13px] leading-6 [&>pre]:!bg-transparent [&>pre]:p-4 [&>pre]:m-0 font-mono"
         dangerouslySetInnerHTML={{ __html: highlightedHtml }}
       />
+
+      {/* Interactive Local / In-Browser System Compiler */}
+      <SystemCodeRunner initialCode={rawCode} language={language} />
     </div>
   );
 }

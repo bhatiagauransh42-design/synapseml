@@ -510,6 +510,15 @@ export function CinematicIntro3D() {
             >
               {beat === "STRIKE_1" ? "Final Strike" : "Strike Seal"}
             </button>
+            <div className="pt-2 flex justify-center">
+              <button
+                type="button"
+                onClick={() => router.push("/schools")}
+                className="border border-[#c9a24d]/40 bg-[#14110e]/90 px-5 py-2 text-xs uppercase tracking-[0.2em] text-[#c9a24d] hover:border-[#c9a24d]"
+              >
+                Open Full 12-School Blueprint →
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -557,6 +566,15 @@ export function CinematicIntro3D() {
                   </button>
                 );
               })}
+            </div>
+            <div className="pt-2 flex justify-center">
+              <button
+                type="button"
+                onClick={() => router.push("/schools")}
+                className="border border-[#c9a24d]/40 bg-[#14110e]/90 px-5 py-2 text-xs uppercase tracking-[0.2em] text-[#c9a24d] hover:border-[#c9a24d]"
+              >
+                Open Full 12-School Blueprint →
+              </button>
             </div>
           </div>
         </div>
