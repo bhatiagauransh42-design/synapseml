@@ -65,16 +65,21 @@ export function SchoolsHubClient({
   const [trackMode, setTrackMode] = useState<TrackMode>("all");
 
   useEffect(() => {
-    try {
-      const raw = JSON.parse(localStorage.getItem("synapse_schools_progress_v1") || "{}");
-      setCompleted(raw.completed || {});
-      const chosen = localStorage.getItem("synapse_chosen_course");
-      if (chosen === "ml" || chosen === "quant" || chosen === "cp") {
-        setTrackMode(chosen);
+    const sync = () => {
+      try {
+        const raw = JSON.parse(localStorage.getItem("synapse_schools_progress_v1") || "{}");
+        setCompleted(raw.completed || {});
+        const chosen = localStorage.getItem("synapse_chosen_course");
+        if (chosen === "ml" || chosen === "quant" || chosen === "cp") {
+          setTrackMode(chosen);
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    };
+    sync();
+    window.addEventListener("synapse-track-change", sync);
+    return () => window.removeEventListener("synapse-track-change", sync);
   }, []);
 
   const handleSelectTrack = (mode: TrackMode) => {
@@ -82,6 +87,7 @@ export function SchoolsHubClient({
     try {
       if (mode !== "all") {
         localStorage.setItem("synapse_chosen_course", mode);
+        window.dispatchEvent(new Event("synapse-track-change"));
       }
     } catch {
       // ignore

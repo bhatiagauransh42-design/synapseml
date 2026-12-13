@@ -31,6 +31,68 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [hubIndex, setHubIndex] = useState<QuickHubItem[] | null>(null);
+  const [activeTrack, setActiveTrack] = useState<"ml" | "quant" | "cp">("ml");
+
+  useEffect(() => {
+    const syncTrack = () => {
+      try {
+        const chosen = localStorage.getItem("synapse_chosen_course");
+        if (chosen === "ml" || chosen === "quant" || chosen === "cp") {
+          setActiveTrack(chosen);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    syncTrack();
+    window.addEventListener("synapse-track-change", syncTrack);
+    window.addEventListener("storage", syncTrack);
+    return () => {
+      window.removeEventListener("synapse-track-change", syncTrack);
+      window.removeEventListener("storage", syncTrack);
+    };
+  }, [pathname]);
+
+  const switchTrack = (t: "ml" | "quant" | "cp") => {
+    setActiveTrack(t);
+    try {
+      localStorage.setItem("synapse_chosen_course", t);
+      window.dispatchEvent(new Event("synapse-track-change"));
+    } catch {
+      // ignore
+    }
+  };
+
+  const trackNavSchools = useMemo(() => {
+    if (activeTrack === "quant") {
+      return [
+        { label: "Math", href: "/schools/math" },
+        { label: "Python", href: "/schools/python" },
+        { label: "C++", href: "/schools/cpp-systems" },
+        { label: "Quant", href: "/schools/quant" },
+        { label: "Data", href: "/schools/data-science" },
+        { label: "Testing", href: "/schools/testing" },
+      ];
+    }
+    if (activeTrack === "cp") {
+      return [
+        { label: "C++", href: "/schools/cpp-systems" },
+        { label: "DSA", href: "/schools/dsa" },
+        { label: "CP", href: "/schools/cp" },
+        { label: "Math", href: "/schools/math" },
+        { label: "Python", href: "/schools/python" },
+        { label: "Testing", href: "/schools/testing" },
+      ];
+    }
+    return [
+      { label: "Python", href: "/schools/python" },
+      { label: "Math", href: "/schools/math" },
+      { label: "ML", href: "/schools/ml" },
+      { label: "Deep Learning", href: "/schools/deep-learning" },
+      { label: "AI Agents", href: "/schools/ai-agents" },
+      { label: "Deploy", href: "/schools/research-deploy" },
+    ];
+  }, [activeTrack]);
 
   useEffect(() => {
     if (!searchOpen || hubIndex !== null) return;
@@ -137,55 +199,63 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[#0e0c0a] text-[#f2eadc]">
-      {/* Minimal header only on /topics and /resources reading pages; zero chrome on 3D Temple */}
+      {/* Track-specific 12-School navigation; zero chrome on 3D Temple */}
       {!isTempleViewport && (
-        <header className="sticky top-0 z-40 h-14 border-b border-[#c9a24d]/20 bg-[#0e0c0a] px-6 flex items-center justify-between">
-          <div className="flex items-center gap-6">
+        <header className="sticky top-0 z-40 h-14 border-b border-[#c9a24d]/20 bg-[#0e0c0a] px-4 sm:px-6 flex items-center justify-between gap-4 overflow-x-auto">
+          <div className="flex items-center gap-4 sm:gap-5 shrink-0">
             <Link
-              href="/stations/chumon"
+              href="/temple"
               className="brush-link text-xs text-[#f2eadc] hover:text-[#c9a24d]"
             >
-              Return to Sanctuary
-            </Link>
-            <Link
-              href="/explore"
-              className="text-xs tracking-wider uppercase text-[#c9a24d] hover:text-[#f2eadc]"
-            >
-              Explore Hub
+              Temple
             </Link>
             <Link
               href="/schools"
-              className="text-xs tracking-wider uppercase text-[#c9a24d] hover:text-[#f2eadc]"
+              className={`text-xs tracking-wider uppercase ${
+                pathname === "/schools" ? "text-[#f2eadc] border-b border-[#a62c2b]" : "text-[#c9a24d] hover:text-[#f2eadc]"
+              }`}
             >
               12 Schools
             </Link>
-            <Link
-              href="/paths"
-              className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
-            >
-              Learning Paths
-            </Link>
-            <Link
-              href="/forge"
-              className="text-xs tracking-wider uppercase text-[#c9a24d] hover:text-[#f2eadc]"
-            >
-              Katana Forge
-            </Link>
-            <Link
-              href="/sanctum"
-              className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
-            >
-              Tree Sanctum
-            </Link>
-            <Link
-              href="/resources"
-              className="text-xs tracking-wider uppercase text-[#b5aa97] hover:text-[#f2eadc]"
-            >
-              Vault
-            </Link>
+
+            <div className="flex items-center border border-[#c9a24d]/25 bg-[#14110e] p-0.5 text-[11px]">
+              {(["ml", "quant", "cp"] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => switchTrack(t)}
+                  className={
+                    activeTrack === t
+                      ? "px-2 py-0.5 bg-[#a62c2b]/40 text-[#f2eadc] uppercase font-medium"
+                      : "px-2 py-0.5 text-[#9c8e78] hover:text-[#f2eadc] uppercase"
+                  }
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+
+            <nav className="flex items-center gap-3.5 text-xs">
+              {trackNavSchools.map((item) => {
+                const active = pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={
+                      active
+                        ? "text-[#f2eadc] border-b border-[#c9a24d] pb-0.5"
+                        : "text-[#b5aa97] hover:text-[#c9a24d]"
+                    }
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
