@@ -154,14 +154,35 @@ export function CinematicIntro3D() {
       BLACK: { next: "KATANA", ms: 1400 },
       KATANA: { next: "SMOKE", ms: 4200 },
       SMOKE: { next: "CLOUDS", ms: 2200 },
-      CLOUDS: { next: "SCROLL", ms: 2800 },
+      CLOUDS: { next: "SCROLL", ms: 3600 },
     };
     const cfg = durations[beat];
     if (!cfg) return;
     if (beat === "KATANA") audioRef.current?.playShing();
-    if (beat === "CLOUDS") audioRef.current?.playSlash();
+
+    const slashTimers: number[] = [];
+    if (beat === "CLOUDS") {
+      const trails = [
+        "M 180 140 Q 720 420 1260 760",
+        "M 1260 160 Q 720 440 180 740",
+        "M 120 460 Q 720 420 1320 450",
+      ];
+      [180, 1250, 2350].forEach((delay, idx) => {
+        slashTimers.push(
+          window.setTimeout(() => {
+            audioRef.current?.playSlash();
+            setSlashTrail(trails[idx]);
+            window.setTimeout(() => setSlashTrail(""), 320);
+          }, delay)
+        );
+      });
+    }
+
     const t = window.setTimeout(() => setBeatSync(cfg.next), cfg.ms);
-    return () => window.clearTimeout(t);
+    return () => {
+      window.clearTimeout(t);
+      slashTimers.forEach((id) => window.clearTimeout(id));
+    };
   }, [beat, setBeatSync]);
 
   // Trigger seal strikes
@@ -286,10 +307,12 @@ export function CinematicIntro3D() {
     katanaGroup.add(bladeGroup);
     scene.add(katanaGroup);
 
-    // Volumetric FBM Smoke full-screen shader plane
+    // Volumetric FBM Smoke full-screen shader plane with katana-cleave cuts
     const smokeUniforms = {
       uTime: { value: 0 },
       uOpacity: { value: 0 },
+      uCleave: { value: 0 },
+      uFlash: { value: 0 },
     };
     const smokeMat = new THREE.ShaderMaterial({
       transparent: true,
@@ -297,7 +320,7 @@ export function CinematicIntro3D() {
       uniforms: smokeUniforms,
       vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }`,
       fragmentShader: `
-        uniform float uTime; uniform float uOpacity; varying vec2 vUv;
+        uniform float uTime; uniform float uOpacity; uniform float uCleave; uniform float uFlash; varying vec2 vUv;
         float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
         float noise(vec2 p){
           vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
@@ -305,9 +328,17 @@ export function CinematicIntro3D() {
         }
         float fbm(vec2 p){ float v=0.0,a=0.5; for(int i=0;i<4;i++){v+=a*noise(p); p*=2.02; a*=0.5;} return v; }
         void main(){
+          vec2 p = vUv - 0.5;
+          float d1 = abs(p.x * 0.65 + p.y * 0.76);
+          float d2 = abs(p.x * 0.65 - p.y * 0.76);
+          float d3 = abs(p.y);
+          float cut1 = smoothstep(0.0, 0.28 * clamp(uCleave * 3.0, 0.0, 1.0), d1);
+          float cut2 = smoothstep(0.0, 0.30 * clamp((uCleave - 0.33) * 3.0, 0.0, 1.0), d2);
+          float cut3 = smoothstep(0.0, 0.45 * clamp((uCleave - 0.66) * 3.0, 0.0, 1.0), d3);
+          float parted = (uCleave > 0.01 ? cut1 : 1.0) * (uCleave > 0.33 ? cut2 : 1.0) * (uCleave > 0.66 ? cut3 : 1.0);
           float n = fbm(vUv*3.5 + vec2(uTime*0.25, -uTime*0.18));
-          vec3 col = mix(vec3(0.05,0.04,0.04), vec3(0.78,0.68,0.52), n*0.75);
-          gl_FragColor = vec4(col, uOpacity * smoothstep(0.15, 0.95, n + uOpacity*0.4));
+          vec3 col = mix(vec3(0.05,0.04,0.04), vec3(0.78,0.68,0.52), n*0.75) + vec3(1.0, 0.85, 0.55) * uFlash * 0.45;
+          gl_FragColor = vec4(col, parted * uOpacity * smoothstep(0.15, 0.95, n + uOpacity*0.4));
         }
       `,
     });
@@ -341,6 +372,8 @@ export function CinematicIntro3D() {
 
       if (b === "BLACK") {
         smokeUniforms.uOpacity.value = 0;
+        smokeUniforms.uCleave.value = 0;
+        smokeUniforms.uFlash.value = 0;
       } else if (b === "KATANA") {
         camera.position.set(Math.sin(t * 0.4) * 0.45, 0.25, 3.8 - Math.min(t * 0.2, 0.8));
         camera.lookAt(0, 0, 0);
@@ -348,14 +381,27 @@ export function CinematicIntro3D() {
         bladeGroup.position.x = draw * 1.45;
         katanaGroup.rotation.y = Math.sin(t * 0.5) * 0.25;
         smokeUniforms.uOpacity.value = 0.05;
+        smokeUniforms.uCleave.value = 0;
       } else if (b === "SMOKE") {
         smokeUniforms.uOpacity.value = Math.min(1.0, smokeUniforms.uOpacity.value + dt * 0.9);
+        smokeUniforms.uCleave.value = 0;
       } else if (b === "CLOUDS") {
-        smokeUniforms.uOpacity.value = Math.max(0.15, smokeUniforms.uOpacity.value - dt * 0.55);
-        katanaGroup.rotation.z = Math.sin(t * 9.0) * 0.35;
-        camera.position.x = (Math.random() - 0.5) * 0.06;
+        smokeUniforms.uCleave.value = Math.min(1.0, smokeUniforms.uCleave.value + dt * 0.28);
+        smokeUniforms.uOpacity.value = Math.max(0.0, smokeUniforms.uOpacity.value - dt * 0.28);
+        const pulse = Math.abs(Math.sin(smokeUniforms.uCleave.value * Math.PI * 3.0));
+        smokeUniforms.uFlash.value = Math.pow(pulse, 4.0);
+        bladeGroup.position.x = 1.6;
+        katanaGroup.rotation.z = Math.sin(t * 11.0) * 0.75;
+        katanaGroup.rotation.y = Math.cos(t * 5.5) * 0.45;
+        katanaGroup.position.x = Math.sin(t * 8.0) * 0.55;
+        camera.position.x = (Math.random() - 0.5) * 0.08 * pulse;
+        camera.position.y = 0.35 + (Math.random() - 0.5) * 0.05 * pulse;
       } else {
-        smokeUniforms.uOpacity.value = Math.max(0, smokeUniforms.uOpacity.value - dt * 0.8);
+        smokeUniforms.uOpacity.value = Math.max(0, smokeUniforms.uOpacity.value - dt * 0.9);
+        smokeUniforms.uFlash.value = 0;
+        katanaGroup.position.x = 0;
+        camera.position.x = 0;
+        camera.position.y = 0.35;
       }
 
       renderer.render(scene, camera);
