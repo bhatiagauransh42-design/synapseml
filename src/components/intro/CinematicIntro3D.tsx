@@ -46,6 +46,93 @@ function createItoNormalTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+function createBlackRedSayaTexture(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 128;
+  const ctx = c.getContext("2d")!;
+  // Glossy obsidian-black lacquer base
+  ctx.fillStyle = "#070709";
+  ctx.fillRect(0, 0, 512, 128);
+
+  // Subtle crimson-red lacquer streaks & dragon-ember mottling like the reference saya
+  ctx.fillStyle = "rgba(158, 18, 22, 0.72)";
+  for (let i = 0; i < 14; i++) {
+    const x = 35 + i * 33;
+    const y = 44 + ((i * 29) % 42);
+    ctx.beginPath();
+    ctx.ellipse(x, y, 22, 4.5, (i % 3) * 0.12 - 0.12, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+function createRedBlackItoColorTexture(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 128;
+  const ctx = c.getContext("2d")!;
+  // Ivory/white samegawa ray-skin base visible through the diamond windows
+  ctx.fillStyle = "#ebe3d5";
+  ctx.fillRect(0, 0, 256, 128);
+
+  // Alternating crimson-red & obsidian-black diamond-braided tsuka-ito
+  for (let i = -128; i < 384; i += 32) {
+    const isRed = Math.floor(i / 32) % 2 === 0;
+    ctx.strokeStyle = isRed ? "#9e1418" : "#111114";
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i + 128, 128);
+    ctx.stroke();
+
+    ctx.strokeStyle = isRed ? "#111114" : "#9e1418";
+    ctx.beginPath();
+    ctx.moveTo(i + 128, 0);
+    ctx.lineTo(i, 128);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 1);
+  return tex;
+}
+
+function createRedFlameBladeTexture(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 128;
+  const ctx = c.getContext("2d")!;
+  // Darkened blackened-steel shinogi-ji spine
+  ctx.fillStyle = "#14151a";
+  ctx.fillRect(0, 0, 512, 128);
+
+  // Metallic specular ridge highlight along spine
+  ctx.fillStyle = "#3a3d46";
+  ctx.fillRect(0, 14, 512, 10);
+
+  // Vivid crimson-red sawtooth flame hamon along the cutting edge
+  ctx.fillStyle = "#9c1416";
+  ctx.beginPath();
+  ctx.moveTo(0, 128);
+  for (let x = 0; x <= 512; x += 16) {
+    const peak = 54 + Math.sin(x * 0.25) * 10;
+    ctx.lineTo(x + 8, peak);
+    ctx.lineTo(x + 16, 102);
+  }
+  ctx.lineTo(512, 128);
+  ctx.closePath();
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 class IntroAudioSynth {
   private ctx: AudioContext | null = null;
   unlock() {
@@ -154,7 +241,7 @@ export function CinematicIntro3D() {
       BLACK: { next: "KATANA", ms: 1400 },
       KATANA: { next: "SMOKE", ms: 4200 },
       SMOKE: { next: "CLOUDS", ms: 2200 },
-      CLOUDS: { next: "SCROLL", ms: 3600 },
+      CLOUDS: { next: "SCROLL", ms: 4200 },
     };
     const cfg = durations[beat];
     if (!cfg) return;
@@ -163,16 +250,18 @@ export function CinematicIntro3D() {
     const slashTimers: number[] = [];
     if (beat === "CLOUDS") {
       const trails = [
-        "M 180 140 Q 720 420 1260 760",
-        "M 1260 160 Q 720 440 180 740",
-        "M 120 460 Q 720 420 1320 450",
+        "M 160 150 Q 720 430 1280 750",
+        "M 1280 160 Q 720 440 160 740",
+        "M 100 450 Q 720 410 1340 450",
+        "M 260 110 Q 720 450 1180 790",
+        "M 1220 340 Q 720 460 220 560",
       ];
-      [180, 1250, 2350].forEach((delay, idx) => {
+      [150, 900, 1650, 2400, 3150].forEach((delay, idx) => {
         slashTimers.push(
           window.setTimeout(() => {
             audioRef.current?.playSlash();
             setSlashTrail(trails[idx]);
-            window.setTimeout(() => setSlashTrail(""), 320);
+            window.setTimeout(() => setSlashTrail(""), 300);
           }, delay)
         );
       });
@@ -258,52 +347,103 @@ export function CinematicIntro3D() {
     fillLight.position.set(-3, 1, 2);
     scene.add(fillLight);
 
-    // Katana & Saya group
+    // Katana & Saya group (Exact reference: Black & Red Lacquer Saya, Striped Sageo, Black/Red Flame Blade, Gold Habaki, Red/Black/White Tsuka-ito)
     const katanaGroup = new THREE.Group();
     const itoTex = createItoNormalTexture();
+    const sayaTex = createBlackRedSayaTexture();
+    const itoColorTex = createRedBlackItoColorTexture();
+    const bladeTex = createRedFlameBladeTexture();
+
     const lacquerMat = new THREE.MeshPhysicalMaterial({
-      color: 0x110e0c,
-      roughness: 0.14,
-      metalness: 0.05,
+      color: 0xffffff,
+      map: sayaTex,
+      roughness: 0.09,
+      metalness: 0.15,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
+      clearcoatRoughness: 0.04,
     });
     const steelMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe6ecf2,
-      metalness: 0.96,
-      roughness: 0.12,
-      clearcoat: 0.35,
+      color: 0xffffff,
+      map: bladeTex,
+      metalness: 0.92,
+      roughness: 0.16,
+      clearcoat: 0.45,
     });
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xc9a24d, metalness: 0.85, roughness: 0.25 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xe2b84c, metalness: 0.94, roughness: 0.18 });
+    const darkIronMat = new THREE.MeshStandardMaterial({ color: 0x16161a, metalness: 0.85, roughness: 0.35 });
     const itoMat = new THREE.MeshStandardMaterial({
-      color: 0x1a1714,
-      roughness: 0.85,
+      color: 0xffffff,
+      map: itoColorTex,
+      roughness: 0.78,
       normalMap: itoTex,
     });
+    const sageoMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: itoColorTex,
+      roughness: 0.82,
+    });
 
-    const sayaGeo = new THREE.BoxGeometry(2.8, 0.085, 0.055);
+    // Curved saya (scabbard) with subtle sori arc
+    const sayaShape = new THREE.Shape();
+    sayaShape.moveTo(-2.1, -0.045);
+    sayaShape.quadraticCurveTo(-0.7, -0.095, 0.72, -0.042);
+    sayaShape.lineTo(0.72, 0.044);
+    sayaShape.quadraticCurveTo(-0.7, -0.01, -2.1, 0.038);
+    sayaShape.closePath();
+    const sayaGeo = new THREE.ExtrudeGeometry(sayaShape, { depth: 0.048, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006 });
+    sayaGeo.translate(0, 0, -0.024);
     const sayaMesh = new THREE.Mesh(sayaGeo, lacquerMat);
-    sayaMesh.position.set(-0.7, 0, 0);
-    katanaGroup.add(sayaMesh);
+
+    // Red-and-black striped sageo cord knot near mouth of saya
+    const sageoGeo = new THREE.TorusGeometry(0.068, 0.02, 10, 24);
+    const sageoMesh = new THREE.Mesh(sageoGeo, sageoMat);
+    sageoMesh.position.set(0.32, -0.01, 0);
+    sageoMesh.rotation.y = Math.PI / 2;
+    const sageoTailGeo = new THREE.BoxGeometry(0.38, 0.05, 0.022);
+    const sageoTail = new THREE.Mesh(sageoTailGeo, sageoMat);
+    sageoTail.position.set(0.18, -0.1, 0.02);
+    sageoTail.rotation.z = 0.42;
+    katanaGroup.add(sayaMesh, sageoMesh, sageoTail);
 
     const bladeGroup = new THREE.Group();
-    const bladeGeo = new THREE.BoxGeometry(2.65, 0.055, 0.016);
+    // Curved blackened blade with crimson flame hamon
+    const bladeShape = new THREE.Shape();
+    bladeShape.moveTo(-1.95, -0.022);
+    bladeShape.quadraticCurveTo(-0.6, -0.068, 0.72, -0.028);
+    bladeShape.lineTo(0.72, 0.026);
+    bladeShape.quadraticCurveTo(-0.6, -0.012, -1.85, 0.022);
+    bladeShape.lineTo(-1.95, -0.022);
+    const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002 });
+    bladeGeo.translate(0, 0, -0.006);
     const bladeMesh = new THREE.Mesh(bladeGeo, steelMat);
-    bladeMesh.position.set(-0.6, 0, 0);
+
+    // Polished brass/gold habaki collar
+    const habakiGeo = new THREE.BoxGeometry(0.095, 0.064, 0.032);
+    const habakiMesh = new THREE.Mesh(habakiGeo, goldMat);
+    habakiMesh.position.set(0.70, -0.002, 0);
+
+    // Dark iron tsuba guard with cutout & gold rim
     const tsubaShape = new THREE.Shape();
-    tsubaShape.absarc(0, 0, 0.13, 0, Math.PI * 2, false);
+    tsubaShape.absarc(0, 0, 0.135, 0, Math.PI * 2, false);
     const hole = new THREE.Path();
-    hole.absarc(0.055, 0, 0.025, 0, Math.PI * 2, true);
+    hole.absarc(0.06, 0, 0.026, 0, Math.PI * 2, true);
     tsubaShape.holes.push(hole);
-    const tsubaGeo = new THREE.ExtrudeGeometry(tsubaShape, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004 });
-    const tsubaMesh = new THREE.Mesh(tsubaGeo, goldMat);
+    const tsubaGeo = new THREE.ExtrudeGeometry(tsubaShape, { depth: 0.016, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004 });
+    const tsubaMesh = new THREE.Mesh(tsubaGeo, darkIronMat);
     tsubaMesh.rotation.y = Math.PI / 2;
     tsubaMesh.position.set(0.75, 0, 0);
-    const tsukaGeo = new THREE.CylinderGeometry(0.036, 0.038, 0.85, 16);
+
+    // Red-and-black diamond tsuka-ito over white samegawa hilt
+    const tsukaGeo = new THREE.CylinderGeometry(0.035, 0.038, 0.88, 16);
     const tsukaMesh = new THREE.Mesh(tsukaGeo, itoMat);
     tsukaMesh.rotation.z = Math.PI / 2;
-    tsukaMesh.position.set(1.18, 0, 0);
-    bladeGroup.add(bladeMesh, tsubaMesh, tsukaMesh);
+    tsukaMesh.position.set(1.20, 0, 0);
+    const kashiraGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.045, 16);
+    const kashiraMesh = new THREE.Mesh(kashiraGeo, darkIronMat);
+    kashiraMesh.rotation.z = Math.PI / 2;
+    kashiraMesh.position.set(1.65, 0, 0);
+
+    bladeGroup.add(bladeMesh, habakiMesh, tsubaMesh, tsukaMesh, kashiraMesh);
     katanaGroup.add(bladeGroup);
     scene.add(katanaGroup);
 
@@ -386,16 +526,16 @@ export function CinematicIntro3D() {
         smokeUniforms.uOpacity.value = Math.min(1.0, smokeUniforms.uOpacity.value + dt * 0.9);
         smokeUniforms.uCleave.value = 0;
       } else if (b === "CLOUDS") {
-        smokeUniforms.uCleave.value = Math.min(1.0, smokeUniforms.uCleave.value + dt * 0.28);
-        smokeUniforms.uOpacity.value = Math.max(0.0, smokeUniforms.uOpacity.value - dt * 0.28);
-        const pulse = Math.abs(Math.sin(smokeUniforms.uCleave.value * Math.PI * 3.0));
+        smokeUniforms.uCleave.value = Math.min(1.0, smokeUniforms.uCleave.value + dt * 0.25);
+        smokeUniforms.uOpacity.value = Math.max(0.0, smokeUniforms.uOpacity.value - dt * 0.25);
+        const pulse = Math.abs(Math.sin(smokeUniforms.uCleave.value * Math.PI * 5.0));
         smokeUniforms.uFlash.value = Math.pow(pulse, 4.0);
         bladeGroup.position.x = 1.6;
-        katanaGroup.rotation.z = Math.sin(t * 11.0) * 0.75;
-        katanaGroup.rotation.y = Math.cos(t * 5.5) * 0.45;
-        katanaGroup.position.x = Math.sin(t * 8.0) * 0.55;
-        camera.position.x = (Math.random() - 0.5) * 0.08 * pulse;
-        camera.position.y = 0.35 + (Math.random() - 0.5) * 0.05 * pulse;
+        // Katana & camera stay completely still while 5 slash arcs cleave the clouds
+        katanaGroup.rotation.set(0, 0, 0.12);
+        katanaGroup.position.set(0, 0, 0);
+        camera.position.set(0, 0.35, 3.6);
+        camera.lookAt(0, 0, 0);
       } else {
         smokeUniforms.uOpacity.value = Math.max(0, smokeUniforms.uOpacity.value - dt * 0.9);
         smokeUniforms.uFlash.value = 0;
@@ -420,14 +560,23 @@ export function CinematicIntro3D() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       sayaGeo.dispose();
+      sageoGeo.dispose();
+      sageoTailGeo.dispose();
       bladeGeo.dispose();
+      habakiGeo.dispose();
       tsubaGeo.dispose();
       tsukaGeo.dispose();
+      kashiraGeo.dispose();
       lacquerMat.dispose();
       steelMat.dispose();
       goldMat.dispose();
+      darkIronMat.dispose();
       itoMat.dispose();
+      sageoMat.dispose();
       itoTex.dispose();
+      sayaTex.dispose();
+      itoColorTex.dispose();
+      bladeTex.dispose();
       smokePlane.geometry.dispose();
       smokeMat.dispose();
       envRT.dispose();

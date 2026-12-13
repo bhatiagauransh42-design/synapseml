@@ -2,8 +2,46 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Download, Upload, ArrowRight, CheckCircle2 } from "lucide-react";
-import type { SchoolChapter, SchoolDefinition } from "@/lib/schools/schema";
+import { Download, Upload, ArrowRight, CheckCircle2, Compass } from "lucide-react";
+import type { SchoolChapter, SchoolDefinition, SchoolId } from "@/lib/schools/schema";
+
+type TrackMode = "all" | "ml" | "quant" | "cp";
+
+interface TrackConfig {
+  id: Exclude<TrackMode, "all">;
+  label: string;
+  subtitle: string;
+  anchorTexts: string;
+  coreOrder: SchoolId[];
+  supportingOrder: SchoolId[];
+}
+
+const TRACK_CONFIGS: Record<Exclude<TrackMode, "all">, TrackConfig> = {
+  ml: {
+    id: "ml",
+    label: "AI / ML Track",
+    subtitle: "Python & math foundations -> classical ML -> neural nets -> LLM agents & production deployment.",
+    anchorTexts: "Bishop (PRML) · Hastie/Tibshirani (ESL) · Goodfellow (DL) · AI Engineering from Scratch",
+    coreOrder: ["python", "math", "data-science", "ml", "deep-learning", "ai-agents", "research-deploy", "testing"],
+    supportingOrder: ["dsa", "cpp-systems", "quant", "cp"],
+  },
+  quant: {
+    id: "quant",
+    label: "Quant & Trading Track",
+    subtitle: "Measure/stochastic math & numerical Python -> low-latency C++ -> derivatives, microstructure & backtesting.",
+    anchorTexts: "Shreve (Stochastic Calculus) · Glasserman (Monte Carlo) · López de Prado · Hull",
+    coreOrder: ["math", "python", "data-science", "cpp-systems", "quant", "ml", "testing"],
+    supportingOrder: ["deep-learning", "dsa", "cp", "ai-agents", "research-deploy"],
+  },
+  cp: {
+    id: "cp",
+    label: "Competitive Programming Track",
+    subtitle: "Systems C++ & STL speed -> DSA proof patterns -> CSES/Codeforces contests -> discrete math & stress testing.",
+    anchorTexts: "Laaksonen (CP Handbook) · CSES Problem Set · CP-Algorithms · USACO Guide · CLRS",
+    coreOrder: ["cpp-systems", "dsa", "cp", "math", "python", "testing"],
+    supportingOrder: ["data-science", "ml", "quant", "deep-learning", "ai-agents", "research-deploy"],
+  },
+};
 
 const PHASES = [
   { phase: "Phase 1 · Foundations", schools: "Python L1, C++ L1, Math L1, Git & CLI" },
@@ -24,15 +62,31 @@ export function SchoolsHubClient({
 }) {
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
   const [importMsg, setImportMsg] = useState("");
+  const [trackMode, setTrackMode] = useState<TrackMode>("all");
 
   useEffect(() => {
     try {
       const raw = JSON.parse(localStorage.getItem("synapse_schools_progress_v1") || "{}");
       setCompleted(raw.completed || {});
+      const chosen = localStorage.getItem("synapse_chosen_course");
+      if (chosen === "ml" || chosen === "quant" || chosen === "cp") {
+        setTrackMode(chosen);
+      }
     } catch {
       // ignore
     }
   }, []);
+
+  const handleSelectTrack = (mode: TrackMode) => {
+    setTrackMode(mode);
+    try {
+      if (mode !== "all") {
+        localStorage.setItem("synapse_chosen_course", mode);
+      }
+    } catch {
+      // ignore
+    }
+  };
 
   const readyCount = chapters.filter((c) => c.status === "ready").length;
   const completedCount = Object.values(completed).filter(Boolean).length;
@@ -98,6 +152,52 @@ export function SchoolsHubClient({
         {importMsg && <div className="text-xs text-[#6fa68e]">{importMsg}</div>}
       </header>
 
+      {/* Track Organization Switcher (12-School Method per Discipline) */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#c9a24d]/25 bg-[#14110e] p-3">
+          <div className="flex items-center gap-2 text-xs text-[#c9a24d]">
+            <Compass className="w-4 h-4" />
+            <span className="uppercase tracking-[0.16em]">Organize 12 Schools By Discipline</span>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            {(
+              [
+                { id: "all", label: "All 12 Schools (Master Order)" },
+                { id: "ml", label: "AI / ML Track" },
+                { id: "quant", label: "Quant Track" },
+                { id: "cp", label: "CP Track" },
+              ] as const
+            ).map((tab) => {
+              const active = trackMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleSelectTrack(tab.id)}
+                  className={
+                    active
+                      ? "border border-[#a62c2b] bg-[#a62c2b]/30 px-3 py-1.5 text-[#f2eadc] font-medium"
+                      : "border border-[#c9a24d]/25 bg-[#0c0a08] px-3 py-1.5 text-[#b5aa97] hover:border-[#c9a24d]/60 hover:text-[#f2eadc]"
+                  }
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {trackMode !== "all" && (
+          <div className="border-l-2 border-[#a62c2b] bg-[#14110e] px-4 py-3 space-y-1">
+            <div className="text-sm font-temple-serif text-[#f2eadc]">{TRACK_CONFIGS[trackMode].label}</div>
+            <p className="text-xs text-[#c8bca8]">{TRACK_CONFIGS[trackMode].subtitle}</p>
+            <div className="text-[11px] font-mono text-[#c9a24d]">
+              Anchor Texts: {TRACK_CONFIGS[trackMode].anchorTexts}
+            </div>
+          </div>
+        )}
+      </section>
+
       {/* Dependency-Aware 7-Phase Order */}
       <section className="space-y-3">
         <h2 className="font-temple-serif text-xl text-[#c9a24d]">Recommended 7-Phase Dependency Order</h2>
@@ -112,51 +212,89 @@ export function SchoolsHubClient({
       </section>
 
       {/* 12 Schools Grid */}
-      <section className="space-y-4">
-        <h2 className="font-temple-serif text-xl text-[#c9a24d]">All 12 Schools</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {schools.map((s) => {
-            const schoolChs = chapters.filter((c) => c.school === s.id);
-            const firstReady = schoolChs.find((c) => c.status === "ready");
-            const masteredHere = schoolChs.filter((c) => completed[`${s.id}/${c.slug}`]).length;
-            return (
-              <div key={s.id} className="border border-[#c9a24d]/25 bg-[#14110e] p-5 flex flex-col justify-between space-y-4 hover:border-[#c9a24d]/60 transition-colors">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs text-[#c9a24d]">
-                    <span className="font-mono">SCHOOL {String(s.number).padStart(2, "0")} · {s.phaseRange}</span>
-                    <span className="font-temple-serif text-2xl">{s.kanji}</span>
-                  </div>
-                  <h3 className="font-temple-serif text-lg text-[#f2eadc]">{s.title}</h3>
-                  <p className="text-xs text-[#b5aa97] leading-relaxed">{s.description}</p>
-                  <div className="text-[11px] font-mono text-[#9c8e78]">
-                    Prerequisites: {s.dependsOn.length ? s.dependsOn.join(", ") : "None (Entry School)"}
-                  </div>
+      {(() => {
+        const renderSchoolCard = (s: SchoolDefinition, stepBadge?: string) => {
+          const schoolChs = chapters.filter((c) => c.school === s.id);
+          const readyHere = schoolChs.filter((c) => c.status === "ready").length;
+          const firstReady = schoolChs.find((c) => c.status === "ready");
+          const masteredHere = schoolChs.filter((c) => completed[`${s.id}/${c.slug}`]).length;
+          return (
+            <div key={s.id} className="border border-[#c9a24d]/25 bg-[#14110e] p-5 flex flex-col justify-between space-y-4 hover:border-[#c9a24d]/60 transition-colors">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-[#c9a24d]">
+                  <span className="font-mono">
+                    {stepBadge ? `${stepBadge} · ` : ""}SCHOOL {String(s.number).padStart(2, "0")} · {s.phaseRange}
+                  </span>
+                  <span className="font-temple-serif text-2xl">{s.kanji}</span>
                 </div>
-
-                <div className="space-y-2 pt-2 border-t border-[#c9a24d]/15">
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-[#6fa68e] inline-flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> L1 Ready ({masteredHere} mastered)
-                    </span>
-                    <Link href={`/schools/${s.id}`} className="text-[#c9a24d] hover:underline">
-                      L1-L4 Tree →
-                    </Link>
-                  </div>
-                  {firstReady && (
-                    <Link
-                      href={`/schools/${s.id}/${firstReady.slug}`}
-                      className="w-full inline-flex items-center justify-between bg-[#a62c2b]/20 hover:bg-[#a62c2b]/35 border border-[#c9a24d]/30 px-3 py-2 text-xs text-[#f2eadc]"
-                    >
-                      <span className="truncate">Start L1: {firstReady.title}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#c9a24d] shrink-0" />
-                    </Link>
-                  )}
+                <h3 className="font-temple-serif text-lg text-[#f2eadc]">{s.title}</h3>
+                <p className="text-xs text-[#b5aa97] leading-relaxed">{s.description}</p>
+                <div className="text-[11px] font-mono text-[#9c8e78]">
+                  Prerequisites: {s.dependsOn.length ? s.dependsOn.join(", ") : "None (Entry School)"}
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </section>
+
+              <div className="space-y-2 pt-2 border-t border-[#c9a24d]/15">
+                <div className="flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-[#6fa68e] inline-flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" /> {readyHere} Ready ({masteredHere} mastered)
+                  </span>
+                  <Link href={`/schools/${s.id}`} className="text-[#c9a24d] hover:underline">
+                    L1-L4 Tree →
+                  </Link>
+                </div>
+                {firstReady && (
+                  <Link
+                    href={`/schools/${s.id}/${firstReady.slug}`}
+                    className="w-full inline-flex items-center justify-between bg-[#a62c2b]/20 hover:bg-[#a62c2b]/35 border border-[#c9a24d]/30 px-3 py-2 text-xs text-[#f2eadc]"
+                  >
+                    <span className="truncate">Start: {firstReady.title}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#c9a24d] shrink-0" />
+                  </Link>
+                )}
+              </div>
+            </div>
+          );
+        };
+
+        if (trackMode === "all") {
+          return (
+            <section className="space-y-4">
+              <h2 className="font-temple-serif text-xl text-[#c9a24d]">All 12 Schools</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {schools.map((s) => renderSchoolCard(s))}
+              </div>
+            </section>
+          );
+        }
+
+        const cfg = TRACK_CONFIGS[trackMode];
+        const byId = new Map(schools.map((s) => [s.id, s]));
+        const coreSchools = cfg.coreOrder.map((id) => byId.get(id)).filter((s): s is SchoolDefinition => Boolean(s));
+        const supportingSchools = cfg.supportingOrder.map((id) => byId.get(id)).filter((s): s is SchoolDefinition => Boolean(s));
+
+        return (
+          <div className="space-y-8">
+            <section className="space-y-4">
+              <h2 className="font-temple-serif text-xl text-[#c9a24d]">
+                Core Sequence · {cfg.label} ({coreSchools.length} Schools)
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {coreSchools.map((s, idx) => renderSchoolCard(s, `STEP ${String(idx + 1).padStart(2, "0")}`))}
+              </div>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="font-temple-serif text-lg text-[#9c8e78]">
+                Supporting & Cross-Discipline Schools ({supportingSchools.length} Schools)
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 opacity-90">
+                {supportingSchools.map((s) => renderSchoolCard(s, "ELECTIVE"))}
+              </div>
+            </section>
+          </div>
+        );
+      })()}
     </div>
   );
 }

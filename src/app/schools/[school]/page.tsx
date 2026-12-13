@@ -1,8 +1,12 @@
 import React from "react";
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TWELVE_SCHOOLS } from "@/lib/schools/schools-meta";
 import { getChaptersForSchool, getSchoolById } from "@/lib/schools/catalog";
+import { SystemCodeRunner } from "@/components/playground/SystemCodeRunner";
+import type { EnrichedStudyEntry } from "../../../../scripts/build-schools-knowledge";
 
 export const dynamic = "force-static";
 
@@ -20,6 +24,16 @@ export default async function SchoolDetailPage({
   if (!school) notFound();
 
   const chapters = getChaptersForSchool(school.id);
+  let enriched: EnrichedStudyEntry[] = [];
+  try {
+    const enrichPath = path.join(process.cwd(), "data", "schools", "enrichment.json");
+    if (fs.existsSync(enrichPath)) {
+      const all = JSON.parse(fs.readFileSync(enrichPath, "utf8")) as Record<string, EnrichedStudyEntry[]>;
+      enriched = all[school.id] ?? [];
+    }
+  } catch {
+    enriched = [];
+  }
 
   return (
     <div className="min-h-screen bg-[#0c0a08] text-[#f2eadc] px-4 sm:px-8 py-10 max-w-5xl mx-auto space-y-8">
@@ -76,6 +90,43 @@ export default async function SchoolDetailPage({
           );
         })}
       </div>
+
+      {enriched.length > 0 && (
+        <section className="space-y-4 border-t border-[#c9a24d]/20 pt-8">
+          <div className="space-y-1">
+            <h2 className="font-temple-serif text-2xl text-[#c9a24d]">
+              In-Site Study Library ({enriched.length} Deep Topics & Runnable Snippets)
+            </h2>
+            <p className="text-xs text-[#9c8e78]">
+              Brought directly onto this page from AI Engineering from Scratch (MIT), SynapseML Original Notes, and Wikipedia (CC BY-SA).
+            </p>
+          </div>
+          <div className="space-y-4">
+            {enriched.map((entry) => (
+              <article key={entry.id} className="border border-[#c9a24d]/20 bg-[#14110e] p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[10px] uppercase tracking-widest text-[#c9a24d]">
+                    {entry.sourceLabel} · {entry.license}
+                  </span>
+                  {entry.internalHref && (
+                    <Link href={entry.internalHref} className="text-xs text-[#c9a24d] hover:underline">
+                      Open Full In-Site Lesson →
+                    </Link>
+                  )}
+                </div>
+                <h3 className="font-temple-serif text-lg text-[#f2eadc]">{entry.title}</h3>
+                <p className="text-xs text-[#d8ccb8] leading-relaxed">{entry.summary}</p>
+                {entry.code && (
+                  <div className="border border-[#c9a24d]/20 bg-[#080a09]">
+                    <pre className="p-3 text-xs font-mono text-[#f2eadc] overflow-x-auto">{entry.code}</pre>
+                    <SystemCodeRunner initialCode={entry.code} language={entry.codeLang ?? "python"} />
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
