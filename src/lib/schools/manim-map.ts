@@ -126,16 +126,85 @@ const CLIPS: Record<string, ManimClipMeta> = {
     title: "Serving Tail Latency (P50 vs P99)",
     caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Queueing delay in tail distributions.",
   },
+  fenwick: {
+    file: "/manim/FenwickTreeBITScene.mp4",
+    sceneName: "FenwickTreeBITScene",
+    title: "Fenwick Tree (Binary Indexed Tree)",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · O(log n) prefix sums & point updates via idx & -idx.",
+  },
+  flow: {
+    file: "/manim/NetworkFlowDinicScene.mp4",
+    sceneName: "NetworkFlowDinicScene",
+    title: "Dinic Max-Flow (Level Graph + Blocking Flow)",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · BFS level layering & DFS augmenting paths.",
+  },
+  kmp: {
+    file: "/manim/KMPStringMatchingScene.mp4",
+    sceneName: "KMPStringMatchingScene",
+    title: "KMP String Matching & Prefix Function",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Linear O(N + M) pattern matching via pi[] failure links.",
+  },
+  geometry: {
+    file: "/manim/ConvexHullGeometryScene.mp4",
+    sceneName: "ConvexHullGeometryScene",
+    title: "Monotone Chain Convex Hull",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · O(n log n) orientation-based hull construction.",
+  },
+  number_theory: {
+    file: "/manim/NumberTheorySieveModScene.mp4",
+    sceneName: "NumberTheorySieveModScene",
+    title: "Sieve of Eratosthenes & Modular Arithmetic",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · O(n log log n) primes & Fermat modular inverse.",
+  },
+  ito_lemma: {
+    file: "/manim/StochasticCalculusItoLemmaScene.mp4",
+    sceneName: "StochasticCalculusItoLemmaScene",
+    title: "Stochastic Calculus & Itô's Lemma",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Quadratic variation (dW)^2 = dt & -0.5 sigma^2 drift.",
+  },
+  stat_arb: {
+    file: "/manim/PortfolioStatArbCointegrationScene.mp4",
+    sceneName: "PortfolioStatArbCointegrationScene",
+    title: "Statistical Arbitrage & Cointegration",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Stationary spread z-score mean reversion.",
+  },
+  lob: {
+    file: "/manim/OrderBookMicrostructureScene.mp4",
+    sceneName: "OrderBookMicrostructureScene",
+    title: "Market Microstructure & Limit Order Book",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Bid/ask depth, spread cost & market impact.",
+  },
+  monte_carlo: {
+    file: "/manim/MonteCarloVarianceReductionScene.mp4",
+    sceneName: "MonteCarloVarianceReductionScene",
+    title: "Monte Carlo & Antithetic Variance Reduction",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Paired (+Z, -Z) sample paths.",
+  },
+  hft_twap: {
+    file: "/manim/HFTExecutionTWAPScene.mp4",
+    sceneName: "HFTExecutionTWAPScene",
+    title: "Optimal Execution (TWAP / VWAP / Almgren-Chriss)",
+    caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Child-order slicing to reduce impact.",
+  },
 };
 
 export function resolveManimClip(hint: string, schoolId?: string): ManimClipMeta {
   const s = `${schoolId || ""} ${hint}`.toLowerCase();
+  if (/twap|vwap|execution|almgren|hft/.test(s)) return CLIPS.hft_twap;
+  if (/order.?book|lob\b|microstructure|bid.?ask|spread/.test(s)) return CLIPS.lob;
+  if (/cointegrat|stat.?arb|pairs|mean.?rever|ornstein/.test(s)) return CLIPS.stat_arb;
+  if (/monte.?carlo|antithetic|variance.?reduction/.test(s)) return CLIPS.monte_carlo;
+  if (/ito|stochastic.?calc|quadratic.?variation|brownian/.test(s)) return CLIPS.ito_lemma;
   if (/black.?scholes|option|greek|derivative|implied/.test(s)) return CLIPS.black_scholes;
-  if (/ito|stochastic|brownian|monte|diffusion/.test(s)) return CLIPS.ito;
-  if (/markowitz|portfolio|sharpe|frontier|stat.?arb/.test(s)) return CLIPS.markowitz;
-  if (/walk.?forward|backtest|time.?series|microstructure|slippage/.test(s)) return CLIPS.walk_forward;
-  if (/segment|fenwick|range.?query|bit\b/.test(s)) return CLIPS.segtree;
-  if (/dijkstra|graph|shortest|flow|tree|lca/.test(s)) return CLIPS.dijkstra;
+  if (/markowitz|portfolio|sharpe|frontier/.test(s)) return CLIPS.markowitz;
+  if (/walk.?forward|backtest|time.?series|slippage/.test(s)) return CLIPS.walk_forward;
+  if (/fenwick|bit\b|binary.?indexed/.test(s)) return CLIPS.fenwick;
+  if (/flow|dinic|edmonds|bipartite|matching|hungarian/.test(s)) return CLIPS.flow;
+  if (/kmp|aho|corasick|suffix|trie|manacher|string.?alg/.test(s)) return CLIPS.kmp;
+  if (/geometry|convex.?hull|polygon|sweep/.test(s)) return CLIPS.geometry;
+  if (/sieve|prime|number.?theory|modinv|totient|crt|gcd/.test(s)) return CLIPS.number_theory;
+  if (/segment|range.?query|segtree/.test(s)) return CLIPS.segtree;
+  if (/dijkstra|graph|shortest|tree|lca/.test(s)) return CLIPS.dijkstra;
   if (/dp\b|dynamic|knapsack|coin|lis\b/.test(s)) return CLIPS.dp;
   if (/binary.?search|sort|two.?pointer|sliding/.test(s)) return CLIPS.binary_search;
   if (/cpp|c\+\+|raii|pointer|low.?latency|stl/.test(s)) return CLIPS.cpp;
