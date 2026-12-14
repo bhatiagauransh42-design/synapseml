@@ -13,6 +13,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 CP_REPOS = [
@@ -314,33 +315,22 @@ def main() -> None:
             "status": "accessed",
         })
 
-        # Select balanced sample up to 18 high-value files per repo for deep extraction
-        selected = sorted(
-            edu_files,
-            key=lambda p: (0 if p.lower().endswith((".cpp", ".py", ".ipynb")) else 1, len(p)),
-        )[:18]
-
-        for rel_path in edu_files:
-            if rel_path not in selected:
-                manifest_entries.append({
-                    "track": track,
-                    "repo": slug,
-                    "path": rel_path,
-                    "status": "indexed_unextracted",
-                    "reason": "Batch cap reached; recorded in manifest",
-                })
-                continue
-
+        # Pre-fetch all educational files in this repo concurrently (cached on disk)
+        def _fetch_if_needed(rel_path: str) -> tuple[str, str]:
             safe_name = hashlib.sha1(rel_path.encode("utf-8")).hexdigest()[:16] + Path(rel_path).suffix
             f_cache = cache_dir / safe_name
             if f_cache.exists():
-                raw_content = f_cache.read_text(encoding="utf-8", errors="ignore")
-            else:
-                raw_url = f"https://raw.githubusercontent.com/{slug}/{branch}/{urllib.parse.quote(rel_path)}"
-                raw_content = http_get(raw_url, is_json=False) or ""
-                f_cache.write_text(raw_content, encoding="utf-8")
-                time.sleep(0.06)
+                return rel_path, f_cache.read_text(encoding="utf-8", errors="ignore")
+            raw_url = f"https://raw.githubusercontent.com/{slug}/{branch}/{urllib.parse.quote(rel_path)}"
+            content = http_get(raw_url, is_json=False) or ""
+            f_cache.write_text(content, encoding="utf-8")
+            return rel_path, content
 
+        print(f"[fetch] {slug}: extracting all {len(edu_files)} educational files (permissive={permissive})...")
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            fetched_pairs = list(pool.map(_fetch_if_needed, edu_files))
+
+        for rel_path, raw_content in fetched_pairs:
             if not raw_content.strip():
                 manifest_entries.append({"track": track, "repo": slug, "path": rel_path, "status": "skipped_empty"})
                 continue
