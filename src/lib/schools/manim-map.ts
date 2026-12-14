@@ -186,10 +186,54 @@ const CLIPS: Record<string, ManimClipMeta> = {
     title: "Optimal Execution (TWAP / VWAP / Almgren-Chriss)",
     caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Child-order slicing to reduce impact.",
   },
+  cp02_stl: { file: "/manim/CP02STLComplexityScene.mp4", sceneName: "CP02STLComplexityScene", title: "STL Containers & Asymptotic Growth", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · O(n log n) vs O(n^2) scaling." },
+  cp03_math: { file: "/manim/CP03MathModularScene.mp4", sceneName: "CP03MathModularScene", title: "Modular Arithmetic & Euclidean GCD", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Recursive Euclidean reduction." },
+  cp04_prefix: { file: "/manim/CP04PrefixHashingScene.mp4", sceneName: "CP04PrefixHashingScene", title: "Prefix Sums & Rolling Polynomial Hash", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · O(1) range sum queries." },
+  cp05_twoptr: { file: "/manim/CP05TwoPointersWindowScene.mp4", sceneName: "CP05TwoPointersWindowScene", title: "Two Pointers & Sliding Window", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Monotonic O(N) window traversal." },
+  cp07_rec: { file: "/manim/CP07RecursionBacktrackScene.mp4", sceneName: "CP07RecursionBacktrackScene", title: "Recursion & Backtracking Search Tree", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · State tree & early pruning." },
+  cp08_greedy: { file: "/manim/CP08GreedyIntervalScene.mp4", sceneName: "CP08GreedyIntervalScene", title: "Greedy Interval Scheduling", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Earliest finish time optimality." },
+  cp09_dnc: { file: "/manim/CP09DivideConquerMergeScene.mp4", sceneName: "CP09DivideConquerMergeScene", title: "Divide & Conquer Merge Tree", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · O(n log n) split & merge." },
+  cp12_trees: { file: "/manim/CP12TreesBinaryLiftingScene.mp4", sceneName: "CP12TreesBinaryLiftingScene", title: "Trees & Binary Lifting (LCA)", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · 2^k ancestor jump table." },
+  cp14_comb: { file: "/manim/CP14CombinatoricsPascalScene.mp4", sceneName: "CP14CombinatoricsPascalScene", title: "Combinatorics & Pascal's Identity", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · O(1) nCr mod P queries." },
+  cp15_dsu: { file: "/manim/CP15DSUUnionFindScene.mp4", sceneName: "CP15DSUUnionFindScene", title: "Disjoint Set Union (Path Compression)", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Amortized O(alpha(N)) unions." },
+  cp20_game: { file: "/manim/CP20GameTheoryNimScene.mp4", sceneName: "CP20GameTheoryNimScene", title: "Game Theory & Nim-Sum XOR", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Sprague-Grundy XOR invariant." },
+  q01_math: { file: "/manim/Q01MathFoundationsScene.mp4", sceneName: "Q01MathFoundationsScene", title: "Quant Math Foundations & Convexity", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Jensen's inequality & gamma." },
+  q03_calc: { file: "/manim/Q03CalculusTaylorScene.mp4", sceneName: "Q03CalculusTaylorScene", title: "Taylor Series & Delta-Gamma Expansion", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · First vs second-order fit." },
+  q04_prob: { file: "/manim/Q04ProbabilityBayesScene.mp4", sceneName: "Q04ProbabilityBayesScene", title: "Bayesian Updating (Prior -> Posterior)", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Conditioning beliefs on data." },
+  q05_stat: { file: "/manim/Q05StatisticsCLTScene.mp4", sceneName: "Q05StatisticsCLTScene", title: "Central Limit Theorem & Standard Error", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Sample mean convergence." },
+  q10_mkt: { file: "/manim/Q10FinancialMarketsPayoffScene.mp4", sceneName: "Q10FinancialMarketsPayoffScene", title: "Financial Markets Linear & Collar Payoffs", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Spot vs bounded risk." },
+  q11_bond: { file: "/manim/Q11BondYieldConvexityScene.mp4", sceneName: "Q11BondYieldConvexityScene", title: "Fixed Income Price-Yield Convexity", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Duration tangent vs bond curve." },
+  q15_ts: { file: "/manim/Q15TimeSeriesARIMAGARCHScene.mp4", sceneName: "Q15TimeSeriesARIMAGARCHScene", title: "Time Series Volatility Clustering (GARCH)", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Regime-dependent variance." },
+  q18_ic: { file: "/manim/Q18FactorAlphaICScene.mp4", sceneName: "Q18FactorAlphaICScene", title: "Fundamental Law of Active Management", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · IR ~ IC * sqrt(Breadth)." },
+  q21_spsc: { file: "/manim/Q21LockFreeRingBufferScene.mp4", sceneName: "Q21LockFreeRingBufferScene", title: "Low-Latency Lock-Free SPSC Ring Buffer", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Cache-line aligned atomics." },
+  q22_vol: { file: "/manim/Q22VolSurfaceSmileScene.mp4", sceneName: "Q22VolSurfaceSmileScene", title: "Implied Volatility Smile & Skew", caption: "Rendered with 3b1b/manim (ManimGL v1.7.2) · Strike-dependent implied vol." },
 };
 
 export function resolveManimClip(hint: string, schoolId?: string): ManimClipMeta {
   const s = `${schoolId || ""} ${hint}`.toLowerCase();
+  // Exact module-id matches for 100% 1-to-1 CP & Quant coverage
+  if (/02-stl-complexity/.test(s)) return CLIPS.cp02_stl;
+  if (/03-math-cp/.test(s)) return CLIPS.cp03_math;
+  if (/04-arrays-strings-hashing/.test(s)) return CLIPS.cp04_prefix;
+  if (/05-two-pointers-sliding-window/.test(s)) return CLIPS.cp05_twoptr;
+  if (/07-recursion-backtracking/.test(s)) return CLIPS.cp07_rec;
+  if (/08-greedy/.test(s)) return CLIPS.cp08_greedy;
+  if (/09-divide-conquer/.test(s)) return CLIPS.cp09_dnc;
+  if (/12-trees-binary-lifting/.test(s)) return CLIPS.cp12_trees;
+  if (/14-combinatorics/.test(s)) return CLIPS.cp14_comb;
+  if (/15-advanced-ds/.test(s)) return CLIPS.cp15_dsu;
+  if (/20-advanced-cp/.test(s)) return CLIPS.cp20_game;
+  if (/01-math-foundations/.test(s)) return CLIPS.q01_math;
+  if (/03-calculus/.test(s)) return CLIPS.q03_calc;
+  if (/04-probability/.test(s)) return CLIPS.q04_prob;
+  if (/05-statistics/.test(s)) return CLIPS.q05_stat;
+  if (/10-financial-markets/.test(s)) return CLIPS.q10_mkt;
+  if (/11-financial-math/.test(s)) return CLIPS.q11_bond;
+  if (/15-time-series/.test(s)) return CLIPS.q15_ts;
+  if (/18-quant-research/.test(s)) return CLIPS.q18_ic;
+  if (/21-low-latency/.test(s)) return CLIPS.q21_spsc;
+  if (/22-advanced-quant/.test(s)) return CLIPS.q22_vol;
+
   if (/twap|vwap|execution|almgren|hft/.test(s)) return CLIPS.hft_twap;
   if (/order.?book|lob\b|microstructure|bid.?ask|spread/.test(s)) return CLIPS.lob;
   if (/cointegrat|stat.?arb|pairs|mean.?rever|ornstein/.test(s)) return CLIPS.stat_arb;
