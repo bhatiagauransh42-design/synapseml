@@ -1,34 +1,34 @@
 {
-  "last_updated": "2026-12-08T18:36:47.648Z",
-  "total_items": 2164,
+  "last_updated": "2026-12-14T20:18:41.041Z",
+  "total_items": 2321,
   "by_type": {
-    "course": 627,
+    "course": 902,
     "cheatsheet": 162,
     "roadmap": 20,
     "project": 83,
     "interview_qa": 5,
-    "repo": 602,
-    "video": 5,
+    "repo": 601,
+    "video": 1,
     "paper": 251,
-    "kaggle": 125,
+    "kaggle": 12,
     "dataset": 43,
     "note": 197,
     "model": 44
   },
   "by_module": {
-    "python-libraries": 367,
-    "mathematics": 81,
-    "core-ml": 287,
-    "deep-learning": 1027,
-    "agentic-ai": 628,
-    "ml-system-design": 395
+    "python-libraries": 254,
+    "ml-system-design": 714,
+    "mathematics": 78,
+    "core-ml": 196,
+    "deep-learning": 1009,
+    "agentic-ai": 892
   },
   "by_difficulty": {
     "beginner": 116,
-    "intermediate": 1581,
-    "advanced": 467
+    "intermediate": 1740,
+    "advanced": 465
   },
   "dead_links_dropped": 0,
-  "stale_repos_dropped": 140,
-  "duplicates_merged": 182
+  "stale_repos_dropped": 141,
+  "duplicates_merged": 178
 }
