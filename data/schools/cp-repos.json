@@ -1,0 +1,613 @@
+[
+  {
+    "repo": "jeffrey-xiao/competitive-programming",
+    "name": "Competitive Programmer's Codebook (C++, Java, Pseudocode)",
+    "url": "https://github.com/jeffrey-xiao/competitive-programming",
+    "license": "Apache-2.0",
+    "permissive": true,
+    "stars": 138,
+    "description": "Compilation of all the programs for practice and contests",
+    "totalFiles": 335,
+    "items": [
+      {
+        "path": "src/contest/spoj/DynamicLca.cc",
+        "title": "Dynamiclca",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `src/contest/spoj/DynamicLca.cc` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "#include <bits/stdc++.h>\n\nusing namespace std;\n\nstruct LinkCut {\n  struct Node {\n    int index, sz;\n    Node *child[2], *par, *pathPar;\n    Node(int index, int sz) : index(index), sz(sz) {\n      child[0] = this;\n      child[1] = this;\n      par = this;\n      pathPar = this;\n    }\n  };\n\n  static Node *null;\n  vector<Node *> nodes;\n\n  LinkCut(int N) : nodes(N) {\n    for (int i = 0; i < N; i++) {\n      nodes[i] = new Node(i + 1, 1);\n      nodes[i]->child[0] = nodes[i]->child[1] = nodes[i]->par = nodes[i]->pathPar = null;\n    }\n  }\n\n  static void update(Node *u) {\n    if (u == null)\n      return;\n    u->sz = 1 + u->child[0]->sz + u->child[1]->sz;\n  }\n\n  static int getDir(Node *u, Node *p) {\n    return p->child[0] == u ? 0 : 1;\n  }\n\n  static void connect(Node *u, Node *v, int dir) {\n    u->child[dir] = v;\n    v->par = u;\n  }\n\n  static Node *rotate(Node *u, int dir) {\n    Node *c = u->child[dir ^ 1], *p = u->par, *pp = p->par;\n    connect(p, c, dir);\n    connect(u, p, dir ^ 1);\n    connect(pp, u, getDir(p, pp));\n\n    u->pathPar = p->pathPar;\n    p->pathPar = null;\n    update(p);\n    update(u);\n    update(pp);\n    return u;\n  }\n\n  static void splay(Node *u) {\n    while (u->par != null) {\n      Node *p = u->par, *pp = p->par;\n      int dp = getDir(u, p), dpp = getDir(p, pp);\n      if (pp == null)\n        rotate(u, dp);\n      else if (dp == dpp)\n        rotate(p, dpp), rotate(u, dp);\n  "
+      },
+      {
+        "path": "src/contest/misc/Dynamic_LCA.cc",
+        "title": "Dynamic Lca",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `src/contest/misc/Dynamic_LCA.cc` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "#include <bits/stdc++.h>\n\nusing namespace std;\n\nstruct LinkCut {\n  struct Node {\n    int index, sz;\n    Node *child[2], *par, *pathPar;\n    Node(int index, int sz) : index(index), sz(sz) {\n      child[0] = this;\n      child[1] = this;\n      par = this;\n      pathPar = this;\n    }\n  };\n\n  static Node *null;\n  vector<Node *> nodes;\n\n  LinkCut(int N) : nodes(N) {\n    for (int i = 0; i < N; i++) {\n      nodes[i] = new Node(i + 1, 1);\n      nodes[i]->child[0] = nodes[i]->child[1] = nodes[i]->par = nodes[i]->pathPar = null;\n    }\n  }\n\n  static void update(Node *u) {\n    if (u == null)\n      return;\n    u->sz = 1 + u->child[0]->sz + u->child[1]->sz;\n  }\n\n  static int getDir(Node *u, Node *p) {\n    return p->child[0] == u ? 0 : 1;\n  }\n\n  static void connect(Node *u, Node *v, int dir) {\n    u->child[dir] = v;\n    v->par = u;\n  }\n\n  static Node *rotate(Node *u, int dir) {\n    Node *c = u->child[dir ^ 1], *p = u->par, *pp = p->par;\n    connect(p, c, dir);\n    connect(u, p, dir ^ 1);\n    connect(pp, u, getDir(p, pp));\n\n    u->pathPar = p->pathPar;\n    p->pathPar = null;\n    update(p);\n    update(u);\n    update(pp);\n    return u;\n  }\n\n  static void splay(Node *u) {\n    while (u->par != null) {\n      Node *p = u->par, *pp = p->par;\n      int dp = getDir(u, p), dpp = getDir(p, pp);\n      if (pp == null)\n        rotate(u, dp);\n      else if (dp == dpp)\n        rotate(p, dpp), rotate(u, dp);\n  "
+      },
+      {
+        "path": "src/codebook/dp/ConvexHullTrick.cc",
+        "title": "Convexhulltrick",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `src/codebook/dp/ConvexHullTrick.cc` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "/*\n * Convex Hull Trick is a technique used to determine efficiently, after preprocessing,\n * which member of a set of linear functions in which one variable attains an extremal value\n * for a given value of the independent variable.\n *\n * Suppose you have a set of lines yi = ai*x + bi and you want to find the smallest yi for given x.\n * Naively you could evaluate all yi for this x and choose the smallest one.\n * But if you want to evaluate a series of values for x, then you can determine where yi intersects\n * and then for each interval between the intersections determine which yi is the smallest.\n * Then, given any x, you choose the corresponding interval and only evaluate the yi that is\n * smallest on that interval.\n *\n * Reference problem: IOI 2002 Batch Scheduling\n */\n\n#include <bits/stdc++.h>\n\nusing namespace std;\n\n#define SIZE 10005\n\nint N, S;\nint T[SIZE], F[SIZE];\nint dp[SIZE], sumT[SIZE], sumF[SIZE];\n\ndeque<int> q;\n\ninline double f(int k, int i) {\n  return ((double)dp[k] - (double)dp[i]) / ((double)sumT[k] - (double)sumT[i]);\n}\nint main() {\n  scanf(\"%d%d\", &N, &S);\n  for (int x = 0; x < N; x++)\n    scanf(\"%d%d\", &T[x], &F[x]);\n  for (int i = N - 1; i >= 0; i--) {\n    sumT[i] = sumT[i + 1] + T[i];\n    sumF[i] = sumF[i + 1] + F[i];\n  }\n  q.push_back(N);\n  for (int i = N - 1; i >= 0; i--) {\n    while (q.size() >= 2 && f(q[0], q[1]) < (double)sumF[i])\n      q.pop_front();\n"
+      },
+      {
+        "path": "src/codebook/dp/KnuthOptimization.cc",
+        "title": "Knuthoptimization",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `src/codebook/dp/KnuthOptimization.cc` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "/*\n * Using Knuth's Optimization to reduce the runtime of this dynamic programming algorithm from\n * O(N^3) to O(N^2). The asymptotic time complexity can be proven by analyzing the telescoping\n * series.\n *\n * Time complexity: O(N^2)\n *\n * Reference problem: http://acm.zju.edu.cn/onlinejudge/showProblem.do?problemId=1860\n */\n\n#include <bits/stdc++.h>\n\n#define mp make_pair\n#define pb push_back\n#define INF 1 << 30\n#define MOD 1000000007\n#define rint(x) scanf(\"%d\", &(x))\n#define rlong(x) scanf(\"%lld\", &(x))\n#define SIZE 1005\n#define l(x) x << 1\n#define r(x) x << 1 | 1\n#define m(x, y) (x + y) / 2\n\nusing namespace std;\n\ntypedef long long ll;\ntypedef pair<int, int> pi;\ntypedef pair<ll, ll> pll;\n\nll dp[SIZE][SIZE];\nint mid[SIZE][SIZE];\nint pos[SIZE];\nint n, m;\n\nint main() {\n  // freopen(\"in.txt\", \"r\", stdin);\n  // freopen(\"out.txt\", \"w\", stdout);\n\n  while (scanf(\"%d%d\", &n, &m) != EOF) {\n    for (int i = 1; i <= m; i++)\n      rint(pos[i]);\n    pos[0] = 0;\n    pos[m + 1] = n;\n\n    for (int i = 0; i <= m + 1; i++) {       // length of section of cuts to compute\n      for (int j = 0; j + i <= m + 1; j++) { // section of cuts to compute: [j, j + i]\n        if (i < 2) {\n          dp[j][j + i] = 0ll;\n          mid[j][j + i] = j;\n          continue;\n        }\n        dp[j][j + i] = 1ll << 60;\n        for (int k = mid[j][i + j - 1]; k <= mid[j + 1][i + j]; k++) { // optimal place to cut\n     "
+      },
+      {
+        "path": "src/contest/dmoj/Segment_Tree_Test.cc",
+        "title": "Segment Tree Test",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `src/contest/dmoj/Segment_Tree_Test.cc` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "#include <bits/stdc++.h>\n\n#define mp make_pair\n#define pb push_back\n#define INF 1 << 30\n#define MOD 1000000007\n#define rint(x) scanf(\"%d\", &(x))\n#define rlong(x) scanf(\"%lld\", &(x))\n#define SIZE 100005\n#define l(x) x << 1\n#define r(x) x << 1 | 1\n#define m(x, y) (x + y) / 2\n\nusing namespace std;\n\ntypedef long long ll;\ntypedef pair<int, int> pi;\ntypedef pair<ll, ll> pll;\n\nstruct node {\n  int l, r, val, minVal, gcf, cnt;\n} tree[3 * SIZE];\n\nint n, m;\nint a[SIZE];\n\nint gcf(int a, int b) {\n  return b == 0 ? a : gcf(b, a % b);\n}\n\nvoid pushUp(int i) {\n  tree[i].minVal = min(tree[l(i)].minVal, tree[r(i)].minVal);\n  tree[i].gcf = gcf(tree[l(i)].gcf, tree[r(i)].gcf);\n  tree[i].cnt = 0;\n  if (tree[i].gcf == tree[l(i)].gcf) {\n    tree[i].cnt += tree[l(i)].cnt;\n  }\n  if (tree[i].gcf == tree[r(i)].gcf) {\n    tree[i].cnt += tree[r(i)].cnt;\n  }\n}\nvoid build(int l, int r, int i) {\n  tree[i].l = l;\n  tree[i].r = r;\n  if (l == r) {\n    tree[i].minVal = tree[i].gcf = a[l];\n    tree[i].cnt = 1;\n    return;\n  }\n  int mid = m(l, r);\n  build(l, mid, l(i));\n  build(mid + 1, r, r(i));\n  pushUp(i);\n}\nvoid update(int x, int v, int i) {\n  if (tree[i].l == x && tree[i].r == x) {\n    tree[i].minVal = tree[i].gcf = v;\n    tree[i].cnt = 1;\n    return;\n  }\n  int mid = m(tree[i].l, tree[i].r);\n  if (x <= mid)\n    update(x, v, l(i));\n  else\n    update(x, v, r(i));\n  pushUp(i);\n}\nint getMin(int l, int r, int i) {\n "
+      },
+      {
+        "path": "src/codebook/Template.cc",
+        "title": "Template",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `src/codebook/Template.cc` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "#include <bits/stdc++.h>\n\n#define mp make_pair\n#define pb push_back\n#define INF 1 << 30\n#define MOD 1000000007\n#define rint(x) scanf(\"%d\", &(x))\n#define rlong(x) scanf(\"%lld\", &(x))\n#define SIZE 500100\n#define l(x) x << 1\n#define r(x) x << 1 | 1\n#define m(x, y) (x + y) / 2\n\nusing namespace std;\n\ntypedef long long ll;\ntypedef pair<int, int> pi;\ntypedef pair<ll, ll> pll;\n\nint main() {\n  freopen(\"in.txt\", \"r\", stdin);\n  freopen(\"out.txt\", \"w\", stdout);\n\n  return 0;\n}\n"
+      },
+      {
+        "path": "src/contest/dmoj/inaho.h",
+        "title": "Inaho",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `src/contest/dmoj/inaho.h` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "#ifndef INAHO_H_\n#define INAHO_H_\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif /* __cplusplus */\n\n    void Init(int N);\n    void AddEdge(int U, int V);\n    void RemoveLastEdge();\n    int GetSize(int U);\n\n#ifdef __cplusplus\n}\n#endif /* __cplusplus */\n\n#endif  /* INAHO_H_ */\n"
+      },
+      {
+        "path": "src/contest/dmoj/Yokan.cc",
+        "title": "Yokan",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `src/contest/dmoj/Yokan.cc` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "#include <bits/stdc++.h>\n\n#define mp make_pair\n\nusing namespace std;\n\ntypedef pair<int, int> pi;\n\nbool cmp(pi i, pi j) {\n  if (i.first == j.first)\n    return i.second < j.second;\n  return i.first < j.first;\n}\nint n, m, q;\npi cc[200000];\nint in[200000];\nbool done[200001];\n\nint lower(int v, int i) {\n  int lo = 0;\n  int hi = n - 1;\n  while (lo <= hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (cc[mid].first < v || (cc[mid].first == v && cc[mid].second <= i))\n      lo = mid + 1;\n    else\n      hi = mid - 1;\n  }\n  return hi;\n}\nint higher(int v, int i) {\n  int lo = 0;\n  int hi = n - 1;\n  while (lo <= hi) {\n    int mid = lo + (hi - lo) / 2;\n\n    if (cc[mid].first < v || (cc[mid].first == v && cc[mid].second < i))\n      lo = mid + 1;\n    else\n      hi = mid - 1;\n  }\n  return lo;\n}\nint main() {\n  srand((unsigned)time(0));\n  scanf(\"%d\", &n);\n  scanf(\"%d\", &m);\n  for (int i = 0; i < n; i++) {\n    scanf(\"%d\", &in[i]);\n    cc[i] = mp(in[i], i);\n  }\n  sort(cc, cc + n, cmp);\n  scanf(\"%d\", &q);\n  unordered_set<int> hs;\n  for (int i = 0; i < q; i++) {\n    int l, r;\n    scanf(\"%d%d\", &l, &r);\n    l--;\n    r--;\n    bool valid = false;\n    int res = 0;\n    hs.clear();\n    for (int j = 0; j < 30; j++) {\n      int ran = (long long)(r - l + 1) * rand() / RAND_MAX + l;\n      int cnt = lower(in[ran], r) - max(0, higher(in[ran], l)) + 1;\n      if (cnt * 3 >= (r - l + 1) * 2) {\n        valid = true;\n    "
+      },
+      {
+        "path": "src/contest/acm/ACM_ACPC_2016_F.py",
+        "title": "Acm Acpc 2016 F",
+        "lang": "python",
+        "summary": "Competitive programming implementation `src/contest/acm/ACM_ACPC_2016_F.py` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "import sys\n\nUNK = 0\nINT = 1\nADD = 2\nCON = 3\nASS = 4\n\n\ndef bits(x):\n    ret = []\n    for i in range(10):\n        ret.append(x % 2)\n        x /= 2\n    return ret\n\n\ndef parse(l, i):\n    if l[i] == '[':\n        x = l[i + 1]\n        a = []\n        for j in range(i + 3, len(l)):\n            if l[j] == ']':\n                break\n            a.append(l[j])\n        if a == ['?']:\n            return (UNK, x), j + 1\n        elif len(a) >= 3 and a[1] == '+':\n            return (ADD, x, a[0], a[2]), j + 1\n        else:\n            return (INT, x, int(''.join(map(str, a)))), j + 1\n    elif l[i] == '(':\n        x = l[i + 1]\n        y = l[i + 3]\n        k = i + 5\n        exs = []\n        while l[k] != '}':\n            ex, k = parse(l, k)\n            exs.append(ex)\n        return (CON, x, y, exs), k + 2\n    else:\n        x = l[i + 1]\n        y = l[i + 3]\n        return (ASS, x, y), i + 5\n\n\ndef run(l, a, var=None):\n    if var is None:\n        var = {}\n    curunk = 0\n\n    for expr in l:\n        if expr[0] == UNK:\n            var[expr[1]] = a[curunk]\n            curunk += 1\n        elif expr[0] == INT:\n            var[expr[1]] = expr[2]\n        elif expr[0] == ADD:\n            var[expr[1]] = var.get(expr[2], 0) + var.get(expr[3], 0)\n        elif expr[0] == CON:\n            if var.get(expr[1], 0) < var.get(expr[2], 0):\n                if not run(expr[3], a, var):\n                    return False\n  "
+      },
+      {
+        "path": "src/contest/acm/ACM_Greater_New_York_2015_B.py",
+        "title": "Acm Greater New York 2015 B",
+        "lang": "python",
+        "summary": "Competitive programming implementation `src/contest/acm/ACM_Greater_New_York_2015_B.py` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "def choose(x, y):\n    ret = 1\n    for i in range(x - y + 1, x + 1):\n        ret *= i\n    for i in range(1, y + 1):\n        ret //= i\n    return ret\n\n\nT = int(input())\n\nfor _ in range(T):\n    x, y = map(int, input().split())\n    ans = 0\n    for i in range(y + 1):\n        for j in range(i + 1):\n            if 4 * i + 2 * j != y:\n                continue\n            ans += choose(i + j, j)**2\n    print(x, ans)\n"
+      },
+      {
+        "path": "src/contest/acm/ACM_Greater_New_York_2015_D.py",
+        "title": "Acm Greater New York 2015 D",
+        "lang": "python",
+        "summary": "Competitive programming implementation `src/contest/acm/ACM_Greater_New_York_2015_D.py` from Competitive Programmer's Codebook (C++, Java, Pseudocode).",
+        "code": "primes = []\nfor i in range(2, 10000):\n    for p in primes:\n        if i % p == 0:\n            break\n    else:\n        primes.append(i)\n\nphi = [0 for i in range(10001)]\nfor i in range(2, 10001):\n    for p in primes:\n        if i % p == 0:\n            pwr = 0\n            ic = i\n            while ic % p == 0:\n                pwr += 1\n                ic //= p\n            if ic == 1:\n                phi[i] = i - p**(pwr - 1)\n            else:\n                phi[i] = (p**pwr - p**(pwr - 1)) * phi[ic]\n            break\n\npfx = [0]\nfor i in phi:\n    pfx.append(pfx[-1] + i)\nN = int(input())\n\nfor i in range(N):\n    x, y = map(int, input().split())\n    print(x, pfx[y + 1] + 2)\n"
+      }
+    ]
+  },
+  {
+    "repo": "ADJA/algos",
+    "name": "ADJA \u2013 Competitive Programming Algorithms",
+    "url": "https://github.com/ADJA/algos",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 731,
+    "description": "Competitive programming algorithms in C++",
+    "totalFiles": 58,
+    "items": [
+      {
+        "path": "DP/LIS.cpp",
+        "title": "Lis",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `DP/LIS.cpp` from ADJA \u2013 Competitive Programming Algorithms.",
+        "code": "/****************************************************************************************************\r\n\r\n    Finding Longest Increasing Sequence in O(NlogN)\r\n    About it: http://e-maxx.ru/algo/longest_increasing_subseq_log\r\n    Based on problem http://informatics.mccme.ru/mod/statements/view3.php?id=766&chapterid=1794\r\n\r\n****************************************************************************************************/\r\n\r\n#include <iostream>\r\n#include <fstream>\r\n#include <cmath>\r\n#include <algorithm>\r\n#include <vector>\r\n#include <set>\r\n#include <map>\r\n#include <stack>\r\n#include <queue>\r\n#include <cstdlib>\r\n#include <cstdio>\r\n#include <string>\r\n#include <cstring>\r\n#include <cassert>\r\n#include <utility>\r\n#include <iomanip>\r\n\r\nusing namespace std;\r\n\r\nconst int MAXN = 105000;\r\nconst int INF = 1000 * 1000 * 1000;\r\n\r\nint n;\r\nint k, b, m; \r\nint a[MAXN];\r\nint d[MAXN];\r\nint ind[MAXN], pr[MAXN];\r\nvector <int> ansv;\r\nint ans = 1;\r\n\r\nint main() {\r\n    //assert(freopen(\"input.txt\",\"r\",stdin));\r\n    //assert(freopen(\"output.txt\",\"w\",stdout));\r\n\r\n    scanf(\"%d\", &n);\r\n    scanf(\"%d %d %d %d\", &a[1], &k, &b, &m);\r\n\r\n    for (int i = 2; i <= n; i++)\r\n        a[i] = (k * a[i - 1] + b) % m; \r\n\r\n    d[0] = -INF;\r\n    for (int i = 1; i <= n; i++)\r\n        d[i] = INF;\r\n\r\n    for (int i = 1; i <= n; i++) {\r\n        int pos = upper_bound(d + 1, d + n + 1, a[i]) - d;\r\n        if (d[pos - 1] < a[i] &"
+      },
+      {
+        "path": "Strings/Trie.cpp",
+        "title": "Trie",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Strings/Trie.cpp` from ADJA \u2013 Competitive Programming Algorithms.",
+        "code": "/****************************************************************************\r\n\r\n    Trie. Builds tree from the set of strings. O(total length of strings)\r\n\r\n    This code counts number of different substrings in the string.           \r\n    Based on problem B from here: http://codeforces.ru/gym/100133\r\n\r\n****************************************************************************/\r\n\r\n#include <iostream>\r\n#include <fstream>\r\n#include <cmath>\r\n#include <algorithm>\r\n#include <vector>\r\n#include <set>\r\n#include <map>\r\n#include <stack>\r\n#include <queue>\r\n#include <cstdlib>\r\n#include <cstdio>\r\n#include <string>\r\n#include <cstring>\r\n#include <cassert>\r\n#include <utility>\r\n#include <iomanip>\r\n\r\nusing namespace std;\r\n\r\nconst int ALPH = 26;\r\nconst int MAXN = 100500;\r\n\r\nstruct node {\r\n    int go[ALPH];\r\n};\r\n\r\nstring s;\r\nnode trie[MAXN];\r\nint node_num;\r\n\r\nint main() {\r\n    assert(freopen(\"unequal.in\",\"r\",stdin));\r\n    assert(freopen(\"unequal.out\",\"w\",stdout));\r\n\r\n    getline(cin, s);\r\n\r\n    for (int i = 0; i < (int) s.length(); i++) {\r\n        int cur = 0;\r\n        for (int j = i; j < (int) s.length(); j++) {\r\n            int ch = s[j] - 'a';\r\n            if (trie[cur].go[ch] == 0) {\r\n                node_num++;\r\n                trie[cur].go[ch] = node_num;\r\n            }       \r\n            cur = trie[cur].go[ch];\r\n        }\r\n    }\r\n\r\n    printf(\"%d\\n\", node_num);\r\n\r\n    return 0;\r\n}\r\n"
+      },
+      {
+        "path": "Graphs/LCAHLD.cpp",
+        "title": "Lcahld",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/LCAHLD.cpp` from ADJA \u2013 Competitive Programming Algorithms.",
+        "code": "/************************************************************************************\r\n\r\n    Finding LCA (Least common ancestor) of two vertices in the tree.\r\n    Uses heavy-light decomposition. \r\n    O(N) for preprocessing, O(logN) on query.\r\n\r\n    Based on problem 111796 from informatics.mccme.ru \r\n    http://informatics.mccme.ru/moodle/mod/statements/view.php?chapterid=111796\r\n\r\n************************************************************************************/\r\n\r\n#include <iostream>\r\n#include <fstream>\r\n#include <cmath>\r\n#include <algorithm>\r\n#include <vector>\r\n#include <set>\r\n#include <map>\r\n#include <stack>\r\n#include <queue>\r\n#include <cstdlib>\r\n#include <cstdio>\r\n#include <string>\r\n#include <cstring>\r\n#include <cassert>\r\n#include <utility>\r\n#include <iomanip>\r\n\r\nusing namespace std;\r\n\r\nconst int MAXN = 105000;\r\n\r\nint n, qn;\r\nvector <int> g[MAXN];   \r\nint tin[MAXN], tout[MAXN];\r\nint p[MAXN];\r\nint sz[MAXN];\r\nint chain[MAXN], chainRoot[MAXN]; \r\nint chainNum;\r\nint timer;\r\n\r\nint a[2 * MAXN];\r\nint x, y, z;\r\n\r\nlong long ans;\r\n\r\nvoid dfs(int v, int par = -1) {\r\n    timer++;\r\n    tin[v] = timer;\r\n    p[v] = par;\r\n    sz[v] = 1;\r\n\r\n    for (int i = 0; i < (int) g[v].size(); i++) {\r\n        int to = g[v][i];\r\n        if (to == par)\r\n            continue;\r\n        dfs(to, v);\r\n        sz[v] += sz[to];\r\n    }\r\n\r\n    timer++;\r\n    tout[v] = timer;    \r\n}\r\n\r\nbool isHeavy(int from, in"
+      },
+      {
+        "path": "Graphs/LCABinary.cpp",
+        "title": "Lcabinary",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/LCABinary.cpp` from ADJA \u2013 Competitive Programming Algorithms.",
+        "code": "/************************************************************************************\r\n\r\n    Finding LCA (Least common ancestor) of two vertices in the tree.\r\n    Uses dp calculated on powers of 2. \r\n    O(NlogN) for preprocessing, O(logN) on query.\r\n\r\n    Based on problem 111796 from informatics.mccme.ru \r\n    http://informatics.mccme.ru/moodle/mod/statements/view.php?chapterid=111796\r\n\r\n************************************************************************************/\r\n\r\n#include <iostream>\r\n#include <fstream>\r\n#include <cmath>\r\n#include <algorithm>\r\n#include <vector>\r\n#include <set>\r\n#include <map>\r\n#include <stack>\r\n#include <queue>\r\n#include <cstdlib>\r\n#include <cstdio>\r\n#include <string>\r\n#include <cstring>\r\n#include <cassert>\r\n#include <utility>\r\n#include <iomanip>\r\n\r\nusing namespace std;\r\n\r\nconst int MAXN = 405000;\r\nconst int MAXLOG = 22;\r\n\r\nint n, qn;\r\nvector <int> g[MAXN];   \r\nint dp[MAXN][MAXLOG];\r\nint tin[MAXN], tout[MAXN];\r\nint timer;\r\n\r\nint a[MAXN];\r\nint x, y, z;\r\nlong long ans;\r\n\r\nvoid dfs(int v, int par = 1) {\r\n    timer++;\r\n    tin[v] = timer;\r\n\r\n    dp[v][0] = par;\r\n    for (int i = 1; i < MAXLOG; i++) \r\n        dp[v][i] = dp[dp[v][i - 1]][i - 1];\r\n\r\n    for (int i = 0; i < (int) g[v].size(); i++) {\r\n        int to = g[v][i];\r\n        if (to != par)\r\n            dfs(to, v);\r\n    }\r\n\r\n    timer++;\r\n    tout[v] = timer;\r\n}\r\n\r\nbool isParent(int a, int b) {\r\n  "
+      },
+      {
+        "path": "NumberTheory/FFT.cpp",
+        "title": "Fft",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `NumberTheory/FFT.cpp` from ADJA \u2013 Competitive Programming Algorithms.",
+        "code": "/********************************************************************************\r\n\r\n    Fast Fourier transformation used to multiply long numbers.\r\n    Fast non-recursive version. O(NlogN).\r\n    Based on problem 317 from E-Olimp: http://www.e-olimp.com.ua/problems/317\r\n\r\n********************************************************************************/\r\n\r\n#include <iostream>\r\n#include <fstream>\r\n#include <cmath>\r\n#include <algorithm>\r\n#include <vector>\r\n#include <set>\r\n#include <map>\r\n#include <stack>\r\n#include <queue>\r\n#include <cstdlib>\r\n#include <cstdio>\r\n#include <string>\r\n#include <cstring>\r\n#include <cassert>\r\n#include <utility>\r\n#include <iomanip>\r\n#include <complex>\r\n\r\nusing namespace std;\r\n\r\ntypedef complex<double> comp;\r\nconst double pi = acos(-1.0);\r\nconst int MAXN = 505000;\r\n\r\nint rev[MAXN * 2];\r\n\r\nvoid fft( comp p[], int n, bool invert) {\r\n    int dig = 0;    \r\n    while ((1 << dig) < n)\r\n        dig++;\r\n\r\n    for (int i = 0; i < n; i++) {\r\n        rev[i] = (rev[i >> 1] >> 1) | ((i & 1) << (dig - 1));\r\n        if (rev[i] > i)\r\n            swap(p[i], p[rev[i]]);\r\n    }\r\n\r\n    for (int len = 2; len <= n; len <<= 1) {\r\n        double angle = 2 * pi / len;\r\n        if (invert)\r\n            angle *= -1;\r\n        comp wgo(cos(angle), sin(angle));\r\n        for (int i = 0; i < n; i += len) {\r\n            comp w(1);\r\n            for (int j = 0; j < (len >> 1); j++) {\r\n     "
+      },
+      {
+        "path": "DP/ConvexHullTrick.cpp",
+        "title": "Convexhulltrick",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `DP/ConvexHullTrick.cpp` from ADJA \u2013 Competitive Programming Algorithms.",
+        "code": "/********************************************************************************\r\n\r\n    Convex Hull trick. About it: http://wcipeg.com/wiki/Convex_hull_trick\r\n    Based on CFR #189, task C: http://codeforces.ru/contest/319/problem/C\r\n\r\n********************************************************************************/\r\n\r\n#include <iostream>\r\n#include <fstream>\r\n#include <cmath>\r\n#include <algorithm>\r\n#include <vector>\r\n#include <set>\r\n#include <map>\r\n#include <stack>\r\n#include <queue>\r\n#include <cstdlib>\r\n#include <cstdio>\r\n#include <string>\r\n#include <cstring>\r\n#include <cassert>\r\n#include <utility>\r\n#include <iomanip>\r\n\r\nusing namespace std;\r\n\r\nconst int MAXN = 105000;\r\n\r\nint n;\r\nlong long height[MAXN], tax[MAXN];\r\nlong long dp[MAXN];\r\nvector <long long> mvals, bvals;\r\nint cur = 0;\r\n\r\n// Suppose the last 3 lines added are : (l1, l2, l3)\r\n// Line l2 becomes irrelevant, if l1/l3 x-intersection is to the left of l1/l2 x-intersection\r\nbool bad(long long m1, long long b1, long long m2, long long b2, long long m3, long long b3) {\r\n    // Cast to double to avoid long long overflow\r\n    return 1.0 * (b1 - b3) * (m2 - m1) < 1.0 * (b1 - b2) * (m3 - m1);\r\n}\r\n\r\nvoid add(long long m, long long b) {\r\n    while ( (int) mvals.size() >= 2 && bad(mvals[mvals.size() - 2], bvals[bvals.size() - 2], mvals[mvals.size() - 1], bvals[bvals.size() - 1], m, b)) {\r\n        mvals.pop_back(); bvals.pop_back"
+      },
+      {
+        "path": "Graphs/DijkstraSet.cpp",
+        "title": "Dijkstraset",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/DijkstraSet.cpp` from ADJA \u2013 Competitive Programming Algorithms.",
+        "code": "/**************************************************************************************\r\n    \r\n     Dijkstra on set for sparse graphs - O(MlogM). Slower than heap version\r\n     Based on problem 20C from codeforces: http://codeforces.ru/contest/20/problem/C\r\n\r\n**************************************************************************************/\r\n\r\n#include <iostream>\r\n#include <fstream>\r\n#include <cmath>\r\n#include <algorithm>\r\n#include <vector>\r\n#include <set>\r\n#include <map>\r\n#include <stack>\r\n#include <queue>\r\n#include <cstdlib>\r\n#include <cstdio>\r\n#include <string>\r\n#include <cstring>\r\n#include <cassert>\r\n#include <utility>\r\n#include <iomanip>\r\n\r\nusing namespace std;\r\n\r\nconst long long INF = (long long)1e12;\r\nconst int MAXN = 105000;\r\n\r\nstruct edge {\r\n    int to, w;\r\n};\r\n\r\nint n, m;\r\nvector <edge> g[MAXN];\r\nlong long dist[MAXN];\r\nint par[MAXN];\r\nset < pair<long long, int> > s;\r\nvector <int> ans;\r\nedge e;\r\n\r\nint main() {\r\n    //freopen(\"input.txt\",\"r\",stdin);\r\n    //freopen(\"output.txt\",\"w\",stdout);\r\n    scanf(\"%d %d\", &n, &m);\r\n    for (int i = 1; i <= m; i++) {\r\n        int a, b, w;\r\n        scanf(\"%d %d %d\", &a, &b, &w);\r\n        e.to = b; e.w = w;\r\n        g[a].push_back(e);\r\n        e.to = a;\r\n        g[b].push_back(e);\r\n    }\r\n\r\n    s.insert(make_pair(0, 1));\r\n    for (int i = 2; i <= n; i++) {\r\n        dist[i] = INF;\r\n        s.insert(make_pair(INF, i));\r\n    }\r\n\r\n   "
+      },
+      {
+        "path": "Graphs/DijkstraHeap.cpp",
+        "title": "Dijkstraheap",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/DijkstraHeap.cpp` from ADJA \u2013 Competitive Programming Algorithms.",
+        "code": "/**************************************************************************************\r\n\r\n    Dijkstra on heap for sparse graphs - O(MlogM)\r\n    Based on problem 20C from codeforces: http://codeforces.ru/contest/20/problem/C\r\n\r\n**************************************************************************************/\r\n\r\n#include <iostream>\r\n#include <fstream>\r\n#include <cmath>\r\n#include <algorithm>\r\n#include <vector>\r\n#include <set>\r\n#include <map>\r\n#include <stack>\r\n#include <queue>\r\n#include <cstdlib>\r\n#include <cstdio>\r\n#include <string>\r\n#include <cstring>\r\n#include <cassert>\r\n#include <utility>\r\n#include <iomanip>\r\n\r\nusing namespace std;\r\n\r\nconst long long INF = (long long) 1e12;\r\nconst int MAXN = 105000;\r\n\r\nstruct edge {\r\n    int to, w;\r\n};\r\n\r\nint n, m;\r\nvector <edge> g[MAXN];\r\nlong long dist[MAXN];\r\nint par[MAXN];\r\npriority_queue < pair<long long, int> > q;\r\nvector <int> ans;\r\nedge e;\r\n\r\nint main() {\r\n    //freopen(\"input.txt\",\"r\",stdin);\r\n    //freopen(\"output.txt\",\"w\",stdout);\r\n    scanf(\"%d %d\", &n, &m);\r\n    for (int i = 1; i <= m; i++) {\r\n        int a, b, w;\r\n        scanf(\"%d %d %d\", &a, &b, &w);\r\n        e.to = b; e.w = w;\r\n        g[a].push_back(e);\r\n        e.to = a;\r\n        g[b].push_back(e);\r\n    }\r\n\r\n    q.push(make_pair(0, 1));\r\n    for (int i = 2; i <= n; i++) {\r\n        dist[i] = INF;\r\n        q.push(make_pair(-INF, i));\r\n    }\r\n\r\n    while (!q.empty()) {\r"
+      }
+    ]
+  },
+  {
+    "repo": "ShahjalalShohag/code-library",
+    "name": "ShahjalalShohag \u2013 Competitive Programming Code Library",
+    "url": "https://github.com/ShahjalalShohag/code-library",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 3787,
+    "description": "Templates, algorithms and data structures implemented and collected for programming contests.",
+    "totalFiles": 391,
+    "items": [
+      {
+        "path": "Math/FFT.cpp",
+        "title": "Fft",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Math/FFT.cpp` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "#include<bits/stdc++.h>\r\nusing namespace std;\r\n\r\nconst int N = 3e5 + 9;\r\n\r\nconst double PI = acos(-1);\r\nstruct base {\r\n  double a, b;\r\n  base(double a = 0, double b = 0) : a(a), b(b) {}\r\n  const base operator + (const base &c) const\r\n    { return base(a + c.a, b + c.b); }\r\n  const base operator - (const base &c) const\r\n    { return base(a - c.a, b - c.b); }\r\n  const base operator * (const base &c) const\r\n    { return base(a * c.a - b * c.b, a * c.b + b * c.a); }\r\n};\r\nvoid fft(vector<base> &p, bool inv = 0) {\r\n  int n = p.size(), i = 0;\r\n  for(int j = 1; j < n - 1; ++j) {\r\n    for(int k = n >> 1; k > (i ^= k); k >>= 1);\r\n    if(j < i) swap(p[i], p[j]);\r\n  }\r\n  for(int l = 1, m; (m = l << 1) <= n; l <<= 1) {\r\n    double ang = 2 * PI / m;\r\n    base wn = base(cos(ang), (inv ? 1. : -1.) * sin(ang)), w;\r\n    for(int i = 0, j, k; i < n; i += m) {\r\n      for(w = base(1, 0), j = i, k = i + l; j < k; ++j, w = w * wn) {\r\n        base t = w * p[j + l];\r\n        p[j + l] = p[j] - t;\r\n        p[j] = p[j] + t;\r\n      }\r\n    }\r\n  }\r\n  if(inv) for(int i = 0; i < n; ++i) p[i].a /= n, p[i].b /= n;\r\n}\r\nvector<long long> multiply(vector<int> &a, vector<int> &b) {\r\n  int n = a.size(), m = b.size(), t = n + m - 1, sz = 1;\r\n  while(sz < t) sz <<= 1;\r\n  vector<base> x(sz), y(sz), z(sz);\r\n  for(int i = 0 ; i < sz; ++i) {\r\n    x[i] = i < (int)a.size() ? base(a[i], 0) : base(0, 0);\r\n    y[i] = i < (int)b."
+      },
+      {
+        "path": "Strings/KMP.cpp",
+        "title": "Kmp",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Strings/KMP.cpp` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\n\nconst int N = 3e5 + 9;\n\n// returns the longest proper prefix array of pattern p\n// where lps[i]=longest proper prefix which is also suffix of p[0...i]\nvector<int> build_lps(string p) {\n  int sz = p.size();\n  vector<int> lps;\n  lps.assign(sz + 1, 0);\n  int j = 0;\n  lps[0] = 0;\n  for(int i = 1; i < sz; i++) {\n    while(j >= 0 && p[i] != p[j]) {\n      if(j >= 1) j = lps[j - 1];\n      else j = -1;\n    }\n    j++;\n    lps[i] = j;\n  }\n  return lps;\n}\nvector<int>ans;\n// returns matches in vector ans in 0-indexed\nvoid kmp(vector<int> lps, string s, string p) {\n  int psz = p.size(), sz = s.size();\n  int j = 0;\n  for(int i = 0; i < sz; i++) {\n    while(j >= 0 && p[j] != s[i])\n      if(j >= 1) j = lps[j - 1];\n      else j = -1;\n    j++;\n    if(j == psz) {\n      j = lps[j - 1];\n      // pattern found in string s at position i-psz+1\n      ans.push_back(i - psz + 1);\n    }\n    // after each loop we have j=longest common suffix of s[0..i] which is also prefix of p\n  }\n}\n\nint main() {\n  int i, j, k, n, m, t;\n  cin >> t;\n  while(t--) {\n    string s, p;\n    cin >> s >> p;\n    vector<int>lps = build_lps(p);\n    kmp(lps, s, p);\n    if(ans.empty()) cout << \"Not Found\\n\";\n    else {\n      cout << ans.size() << endl;\n      for(auto x : ans) cout << x << ' ';\n      cout << endl;\n    }\n    ans.clear();\n    cout << endl;\n  }\n  return 0;\n}\n"
+      },
+      {
+        "path": "Basics/Bitmasks.cpp",
+        "title": "Bitmasks",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Basics/Bitmasks.cpp` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "#include<iostream>\nusing namespace std;\n\nint main() {\n  int n, l, r, x; cin >> n >> l >> r >> x;\n  int c[n];\n  for (int i = 0; i < n; i++) {\n    cin >> c[i];\n  }\n  int ans = 0;\n  for (int mask = 0; mask < (1 << n); mask++) {\n    // fix the subset as the elements under this bitmask\n    int total_problems = 0, total_difficulty = 0;\n    int min_difficulty = 1e6 + 9, max_difficulty = 0;\n    for (int i = 0; i < n; i++) {\n      if ((mask >> i) & 1) {\n        total_problems++;\n        total_difficulty += c[i];\n        min_difficulty = min(min_difficulty, c[i]);\n        max_difficulty = max(max_difficulty, c[i]);\n      }\n    }\n    if (total_problems >= 2 and total_difficulty >= l and total_difficulty <= r\n      and abs(min_difficulty - max_difficulty) >= x) {\n      ans++;\n    }\n  }\n  cout << ans << '\\n';\n  return 0;\n}\n// Time: O(n * 2^n)\n// Space: O(n)\n// https://codeforces.com/problemset/problem/550/B\n"
+      },
+      {
+        "path": "Strings/Bit LCS.cpp",
+        "title": "Bit Lcs",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Strings/Bit LCS.cpp` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "#pragma GCC optimize(\"Ofast\")\r\n#pragma GCC target(\"sse,sse2,sse3,ssse3,sse4,popcnt,abm,mmx,avx,avx2,fma\")\r\n#pragma GCC optimize(\"unroll-loops\")\r\n\r\n#include <bits/stdc++.h>\r\nusing namespace std;\r\n/* Bit-String Longest Common Subsequence Algorithm\r\nO(nm/w)*/\r\nconst int N = 5e4 + 9, SIGMA = 26;\r\nconst int W = 62;\r\nint M;\r\nstruct Bitset {\r\n    long long u[N / W + 5];\r\n    void clear() {\r\n        memset(u, 0, sizeof(u));\r\n    }\r\n    void set(int x) {\r\n        u[x / W] |= 1ll << (x % W);\r\n    }\r\n    Bitset operator | (const Bitset &r) const {\r\n        Bitset s;\r\n        for (int i = 0; i < M; ++ i) {\r\n            s.u[i] = u[i] | r.u[i];\r\n        }\r\n        return s;\r\n    }\r\n    void yo(const Bitset &r) {\r\n        for (int i = 0; i < M; ++ i) {\r\n            u[i] = (u[i] ^ r.u[i]) & r.u[i];\r\n        }\r\n    }\r\n    void sub(const Bitset &r) {\r\n        for (int i = 0; i < M; ++ i) u[i] = r.u[i] - u[i];\r\n        for (int i = 0; i < M; ++ i) if (u[i] < 0) {\r\n                u[i] += 1ll << W;\r\n                u[i + 1] --;\r\n            }\r\n    }\r\n    void shl() {\r\n        long long c = 1;\r\n        for (long i = 0; i < M; ++ i) {\r\n            u[i] <<= 1;\r\n            u[i] |= c;\r\n            c = u[i] >> W & 1;\r\n            u[i] ^= c << W;\r\n        }\r\n    }\r\n    int count() const {\r\n        int c = 0;\r\n        for (int i = 0; i < M; ++ i) {\r\n            c += __builtin_popcountll(u[i]);\r\n        }"
+      },
+      {
+        "path": "Graph Theory/LCA.cpp",
+        "title": "Lca",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graph Theory/LCA.cpp` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "#include<bits/stdc++.h>\r\nusing namespace std;\r\n\r\nconst int N = 3e5 + 9, LG = 18;\r\n\r\nvector<int> g[N];\r\nint par[N][LG + 1], dep[N], sz[N];\r\nvoid dfs(int u, int p = 0) {\r\n  par[u][0] = p;\r\n  dep[u] = dep[p] + 1;\r\n  sz[u] = 1;\r\n  for (int i = 1; i <= LG; i++) par[u][i] = par[par[u][i - 1]][i - 1];\r\n  for (auto v: g[u]) if (v != p) {\r\n    dfs(v, u);\r\n    sz[u] += sz[v];\r\n  }\r\n}\r\nint lca(int u, int v) {\r\n  if (dep[u] < dep[v]) swap(u, v);\r\n  for (int k = LG; k >= 0; k--) if (dep[par[u][k]] >= dep[v]) u = par[u][k];\r\n  if (u == v) return u;\r\n  for (int k = LG; k >= 0; k--) if (par[u][k] != par[v][k]) u = par[u][k], v = par[v][k];\r\n  return par[u][0];\r\n}\r\nint kth(int u, int k) {\r\n  assert(k >= 0);\r\n  for (int i = 0; i <= LG; i++) if (k & (1 << i)) u = par[u][i];\r\n  return u;\r\n}\r\nint dist(int u, int v) {\r\n  int l = lca(u, v);\r\n  return dep[u] + dep[v] - (dep[l] << 1);\r\n}\r\n//kth node from u to v, 0th node is u\r\nint go(int u, int v, int k) {\r\n  int l = lca(u, v);\r\n  int d = dep[u] + dep[v] - (dep[l] << 1);\r\n  assert(k <= d);\r\n  if (dep[l] + k <= dep[u]) return kth(u, k);\r\n  k -= dep[u] - dep[l];\r\n  return kth(v, dep[v] - dep[l] - k);\r\n}\r\nint32_t main() {\r\n  int n; cin >> n;\r\n  for (int i = 1; i < n; i++) {\r\n    int u, v; cin >> u >> v;\r\n    g[u].push_back(v);\r\n    g[v].push_back(u);\r\n  }\r\n  dfs(1);\r\n  int q; cin >> q;\r\n  while (q--) {\r\n    int u, v; cin >> u >> v;\r\n    cout << dist(u, v)"
+      },
+      {
+        "path": "Data Structures/BIT.cpp",
+        "title": "Bit",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Data Structures/BIT.cpp` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "#include<bits/stdc++.h>\r\nusing namespace std;\r\n\r\nconst int N = 3e5 + 9;\r\n\r\ntemplate <class T>\r\nstruct BIT { //1-indexed\r\n  int n; vector<T> t;\r\n  BIT() {}\r\n  BIT(int _n) {\r\n    n = _n; t.assign(n + 1, 0);\r\n  }\r\n  T query(int i) {\r\n    T ans = 0;\r\n    for (; i >= 1; i -= (i & -i)) ans += t[i];\r\n    return ans;\r\n  }\r\n  void upd(int i, T val) {\r\n    if (i <= 0) return;\r\n    for (; i <= n; i += (i & -i)) t[i] += val;\r\n  }\r\n  void upd(int l, int r, T val) {\r\n    upd(l, val);\r\n    upd(r + 1, -val);\r\n  }\r\n  T query(int l, int r) {\r\n    return query(r) - query(l - 1);\r\n  }\r\n};\r\nint32_t main() {\r\n\r\n  return 0;\r\n}\r\n"
+      },
+      {
+        "path": "Data Structures/DSU.cpp",
+        "title": "Dsu",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Data Structures/DSU.cpp` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "#include<bits/stdc++.h>\r\nusing namespace std;\r\n\r\nconst int N = 3e5 + 9;\r\n\r\nstruct DSU {\r\n  vector<int> par, rnk, sz;\r\n  int c;\r\n  DSU(int n) : par(n + 1), rnk(n + 1, 0), sz(n + 1, 1), c(n) {\r\n    for (int i = 1; i <= n; ++i) par[i] = i;\r\n  }\r\n  int find(int i) {\r\n    return (par[i] == i ? i : (par[i] = find(par[i])));\r\n  }\r\n  bool same(int i, int j) {\r\n    return find(i) == find(j);\r\n  }\r\n  int get_size(int i) {\r\n    return sz[find(i)];\r\n  }\r\n  int count() {\r\n    return c;    //connected components\r\n  }\r\n  int merge(int i, int j) {\r\n    if ((i = find(i)) == (j = find(j))) return -1;\r\n    else --c;\r\n    if (rnk[i] > rnk[j]) swap(i, j);\r\n    par[i] = j;\r\n    sz[j] += sz[i];\r\n    if (rnk[i] == rnk[j]) rnk[j]++;\r\n    return j;\r\n  }\r\n};\r\n\r\nint32_t main() {\r\n\r\n  return 0;\r\n}\r\n"
+      },
+      {
+        "path": "Data Structures/LCA.cpp",
+        "title": "Lca",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Data Structures/LCA.cpp` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "#include<bits/stdc++.h>\r\nusing namespace std;\r\n\r\nconst int N = 3e5 + 9, LG = 18;\r\n\r\nvector<int> g[N];\r\nint par[N][LG + 1], dep[N], sz[N];\r\nvoid dfs(int u, int p = 0) {\r\n    par[u][0] = p;\r\n    dep[u] = dep[p] + 1;\r\n    sz[u] = 1;\r\n    for (int i = 1; i <= LG; i++) par[u][i] = par[par[u][i - 1]][i - 1];\r\n    for (auto v: g[u]) if (v != p) {\r\n        dfs(v, u);\r\n        sz[u] += sz[v];\r\n    }\r\n}\r\nint lca(int u, int v) {\r\n    if (dep[u] < dep[v]) swap(u, v);\r\n    for (int k = LG; k >= 0; k--) if (dep[par[u][k]] >= dep[v]) u = par[u][k];\r\n    if (u == v) return u;\r\n    for (int k = LG; k >= 0; k--) if (par[u][k] != par[v][k]) u = par[u][k], v = par[v][k];\r\n    return par[u][0];\r\n}\r\nint kth(int u, int k) {\r\n    assert(k >= 0);\r\n    for (int i = 0; i <= LG; i++) if (k & (1 << i)) u = par[u][i];\r\n    return u;\r\n}\r\nint dist(int u, int v) {\r\n    int l = lca(u, v);\r\n    return dep[u] + dep[v] - (dep[l] << 1);\r\n}\r\n//kth node from u to v, 0th node is u\r\nint go(int u, int v, int k) {\r\n    int l = lca(u, v);\r\n    int d = dep[u] + dep[v] - (dep[l] << 1);\r\n    assert(k <= d);\r\n    if (dep[l] + k <= dep[u]) return kth(u, k);\r\n    k -= dep[u] - dep[l];\r\n    return kth(v, dep[v] - dep[l] - k);\r\n}\r\nint32_t main() {\r\n    int n; cin >> n;\r\n    for (int i = 1; i < n; i++) {\r\n    \tint u, v; cin >> u >> v;\r\n    \tg[u].push_back(v);\r\n    \tg[v].push_back(u);\r\n    }\r\n    dfs(1);\r\n    int q; cin >> q;\r\n    "
+      },
+      {
+        "path": "Number Theory/Pells Equation.py",
+        "title": "Pells Equation",
+        "lang": "python",
+        "summary": "Competitive programming implementation `Number Theory/Pells Equation.py` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "import sys\r\nfrom math import sqrt\r\n\r\n# continued fraction of sqrt(x)\r\n# there will always be a cycle of size <= 2 * sqrt(x) in the continued fraction\r\ndef get_continued_fraction(ans, x):\r\n  a0 = int(sqrt(x))\r\n  n, m, a = 1, 0, 0\r\n  f = True\r\n  if (a0 * a0 != x):\r\n    while (a != 2 * a0):\r\n      m = n * a - m;\r\n      n = (x - m * m) / n;\r\n      a = int((a0 + m) / n);\r\n      if not f:\r\n        ans.append(a)\r\n      f = False\r\n\r\n# generating (x, y)\r\ndef gen(a, x, y, i, cur):\r\n  if (i >= cur):\r\n    return x * a[i] + 1, a[i]\r\n  else:\r\n    rx, ry = gen(a, y, a[i + 1], i + 1, cur)\r\n    x = x * rx + ry\r\n    y = rx\r\n    return x, y\r\n\r\n# generate the solutions to the equation x^2 - n*y^2 = 1\r\n# (1, 0) is always a solution, so try to generate a solution with positive x and y\r\n# O(sqrt(n)) but solutions can be too large\r\n# when n > 1e6 it gets RecursionError\r\n# when n is a square or n <= 0, it outputs (1, 0) only\r\ndef main():\r\n  n = int(input())\r\n  a = []\r\n  if n >= 0:\r\n    get_continued_fraction(a, n)\r\n  cycle = len(a) - 1\r\n  p, q = 1, 0\r\n  if (cycle > 0):\r\n    if (cycle % 2 == 0):\r\n      p, q = gen(a, a[0], a[1], 1, cycle - 2)\r\n    else:\r\n      a += a[1:] + a[1:]\r\n      p, q = gen(a, a[0], a[1], 1, 2 * cycle - 1)\r\n\r\n  # printing first k solutions with increasing (x, y)\r\n  k = 5\r\n  x, y = p, q\r\n  print(x, y)\r\n  lx, ly = x, y\r\n  for _ in range(k - 1):\r\n    cx = lx * x + n * ly * y\r\n    cy ="
+      },
+      {
+        "path": "Number Theory/Rational Approximation.py",
+        "title": "Rational Approximation",
+        "lang": "python",
+        "summary": "Competitive programming implementation `Number Theory/Rational Approximation.py` from ShahjalalShohag \u2013 Competitive Programming Code Library.",
+        "code": "from fractions import Fraction\r\nx = 3232.45622121\r\n# gets the closest rational number to x where denominator is limited\r\np = Fraction(x).limit_denominator(2323)\r\nprint(p)"
+      }
+    ]
+  },
+  {
+    "repo": "ncduy0303/Competitive-Programming",
+    "name": "NC Duy \u2013 Competitive Programming",
+    "url": "https://github.com/ncduy0303/Competitive-Programming",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 437,
+    "description": "My own templates and implementation of important algorithms and data structures for competitive programming ",
+    "totalFiles": 83,
+    "items": [
+      {
+        "path": "Data Structures/DSU.cpp",
+        "title": "Dsu",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Data Structures/DSU.cpp` from NC Duy \u2013 Competitive Programming.",
+        "code": "// Disjoint Set Union\r\n// Union by rank & Path compression\r\n\r\n#include <bits/stdc++.h>\r\n\r\nusing namespace std;\r\n\r\n#define ar array\r\n#define ll long long\r\n\r\nconst int MAX_N = 1e5 + 1;\r\nconst int MOD = 1e9 + 7;\r\nconst int INF = 1e9;\r\nconst ll LINF = 1e18;\r\n\r\nint n, par[MAX_N], sz[MAX_N], num_grp;\r\n \r\nint find(int u) {\r\n    return u == par[u] ? u : par[u] = find(par[u]);\r\n}\r\n \r\nvoid merge(int u, int v) {\r\n    u = find(u), v = find(v);\r\n    if (u == v) return;\r\n    if (sz[u] > sz[v]) swap(u, v);\r\n    par[u] = v;\r\n    sz[v] += sz[u];\r\n    num_grp--;\r\n}\r\n\r\nvoid solve() {\r\n    cin >> n;\r\n    num_grp = n;\r\n    for (int i = 1; i <= n; i++) par[i] = i, sz[i] = 1;\r\n}\r\n\r\nint main() {\r\n    ios_base::sync_with_stdio(0);\r\n    cin.tie(0); cout.tie(0);\r\n    // freopen(\"input.txt\", \"r\", stdin);\r\n    // freopen(\"output.txt\", \"w\", stdout);\r\n\r\n    int tc; tc = 1;\r\n    for (int t = 1; t <= tc; t++) {\r\n        // cout << \"Case #\" << t  << \": \";\r\n        solve();\r\n    }\r\n}"
+      },
+      {
+        "path": "Data Structures/Trie.cpp",
+        "title": "Trie",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Data Structures/Trie.cpp` from NC Duy \u2013 Competitive Programming.",
+        "code": "// Prefix tree: storing strings based on their common prefix\r\n// Problem link: https://codingcompetitions.withgoogle.com/kickstart/round/000000000019ffc7/00000000001d3ff3\r\n\r\n#include <bits/stdc++.h>\r\n\r\nusing namespace std;\r\n\r\n#define ar array\r\n#define ll long long\r\n\r\nconst int MAX_N = 1e5 + 1;\r\nconst int MOD = 1e9 + 7;\r\nconst int INF = 1e9;\r\nconst ll LINF = 1e18;\r\n\r\nconst int MAX_S = 2e6; // total number of characters in all strings\r\nconst int MAX_C = 26; // total number of distinct characters \r\n\r\nint N, K, num, ans;\r\nint trie[MAX_S][MAX_C], cnt[MAX_S];\r\n\r\n// initially all values in trie are 0 (not allocated)\r\n// cnt[u] = number of strings that end at node u in the trie => this is to mark the end of a string in the trie\r\n// \"num\" stores the total number of allocated nodes in the trie\r\n\r\nvoid dfs(int u = 0, int d = 0) {\r\n    for (int v = 0; v < 26; v++) {\r\n        if (trie[u][v]) {\r\n            dfs(trie[u][v], d + 1);\r\n            // now cnt[u] stores the total number of strings that has a common prefix from the root to node u\r\n            cnt[u] += cnt[trie[u][v]];\r\n        }\r\n    }\r\n    // greedily dividing into groups of K\r\n    while (cnt[u] >= K) { \r\n        cnt[u] -= K;\r\n        ans += d;\r\n    }\r\n}\r\n\r\n// insert a string into the trie\r\nvoid insert(string s) {\r\n    // start at the root node\r\n    int u = 0; \r\n    for (char c : s) {\r\n        // if this node has not been allocat"
+      },
+      {
+        "path": "Graphs/Max Flow/Dinic.cpp",
+        "title": "Dinic",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/Max Flow/Dinic.cpp` from NC Duy \u2013 Competitive Programming.",
+        "code": "// Maximum Flow (Dinic Algorithm)\r\n// Time complexity: O(n^2m)\r\n// A slight improvement from Edmonds_Karp Algorithm\r\n// Problem link: https://cses.fi/problemset/task/1694/\r\n\r\n#include <bits/stdc++.h>\r\n\r\nusing namespace std;\r\n\r\n#define ar array\r\n#define ll long long\r\n\r\nconst int MAX_N = 1e5 + 5;\r\nconst ll MOD = 1e9 + 7;\r\nconst ll INF = 1e18;\r\n\r\nstruct max_flow_graph {\r\n    struct edge {\r\n        int u, v, cap, flow;\r\n    };\r\n    int n; \r\n    vector<edge> el; \r\n    vector<vector<int>> adj;\r\n    vector<int> dist, par;\r\n    max_flow_graph(int n) : n(n), adj(n) {}\r\n    void add_edge(int u, int v, int w) {\r\n        adj[u].push_back(el.size());\r\n        el.push_back({u, v, w, 0});\r\n        adj[v].push_back(el.size());\r\n        el.push_back({v, u, 0, 0}); \r\n    }\r\n    int send_one_flow(int s, int e) {\r\n        int nf = INF;\r\n        for (int u = e; u != s; u = el[par[u]].u) {\r\n            nf = min(nf, el[par[u]].cap - el[par[u]].flow);\r\n        }\r\n        for (int u = e; u != s; u = el[par[u]].u) {\r\n            el[par[u]].flow += nf;\r\n            el[par[u]^1].flow -= nf;\r\n        }\r\n        return nf;\r\n    }\r\n    bool bfs(int s, int e) {\r\n        dist.assign(n, INF);\r\n        par.assign(n, 0);\r\n        queue<int> q;\r\n        q.push(s); dist[s] = 0;\r\n        while (q.size()) {\r\n            int u = q.front(); q.pop();\r\n            if (u == e) break;\r\n            for (int idx : adj[u]) {\r"
+      },
+      {
+        "path": "Dynamic Programming/SOS DP.cpp",
+        "title": "Sos Dp",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Dynamic Programming/SOS DP.cpp` from NC Duy \u2013 Competitive Programming.",
+        "code": "// Sum-over-subset dp to optimise from O(4^n) or O(3^n) to O(n*2^n) \n// Problem link: https://cses.fi/problemset/task/1654\n\n#include <bits/stdc++.h>\n\nusing namespace std;\n\n#define ar array\n#define ll long long\n\nconst int MAX_N = 1e5 + 1;\nconst int MAX_M = 20;\nconst ll MOD = 1e9 + 7;\nconst ll INF = 1e9;\n\nint inv(int x) {return x ^ ((1 << MAX_M) - 1);}\n\nvoid solve() {\n    int n; cin >> n;\n    vector<int> a(n);\n    vector<int> dp(1 << MAX_M), dp_inv(1 << MAX_M);\n    for (int &x : a) {\n        cin >> x;\n        dp[x]++;\n        dp_inv[inv(x)]++;\n    }\n    for (int i = 0; i < MAX_M; i++) {\n        for (int mask = 0; mask < (1 << MAX_M); mask++) {\n            if (mask & (1 << i)) {\n                dp[mask] += dp[mask ^ (1 << i)];\n                dp_inv[mask] += dp_inv[mask ^ (1 << i)];\n            }\n        }\n    }\n    for (int x : a) {\n        cout << dp[x] << \" \" << dp_inv[inv(x)] << \" \" << n - dp[inv(x)] << \"\\n\";\n    }\n}\n\nint main() {\n    ios_base::sync_with_stdio(0);\n    cin.tie(0); cout.tie(0);\n    int tc = 1;\n    // cin >> tc;\n    for (int t = 1; t <= tc; t++) {\n        // cout << \"Case #\" << t  << \": \";\n        solve();\n    }\n}"
+      },
+      {
+        "path": "Dynamic Programming/Digit DP.cpp",
+        "title": "Digit Dp",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Dynamic Programming/Digit DP.cpp` from NC Duy \u2013 Competitive Programming.",
+        "code": "// Find the sum of the digits of the numbers between a and b (0 <= a <= b <= 1e9)\r\n// Problem link: https://www.spoj.com/problems/CPCRC1C/\r\n\r\n#include <bits/stdc++.h>\r\n\r\nusing namespace std;\r\n\r\n#define ar array\r\n#define ll long long\r\n\r\nconst int MAX_N = 1e5 + 1;\r\nconst int MOD = 1e9 + 7;\r\nconst int INF = 1e9;\r\nconst ll LINF = 1e18;\r\n\r\nvector<int> num;\r\nll dp[10][9 * 10][2];\r\n\r\n// dp[pos][sum][flag]\r\n// pos = current position, starting from the left (0-index)\r\n// sum = sum of all digits till the given position\r\n// flag = the number we are building has already become smaller than b? [0 = no, 1 = yes]\r\n\r\nll memo(int pos, int sum, int flag) {\r\n    if (pos == num.size()) return sum;\r\n    if (dp[pos][sum][flag] != -1) return dp[pos][sum][flag];\r\n\r\n    ll res = 0;\r\n    int lmt = (flag) ? 9 : num[pos];\r\n    for (int i = 0; i <= lmt; i++) {\r\n        int next_flag = (i < lmt) ? 1 : flag;\r\n        res += memo(pos + 1, sum + i, next_flag);\r\n    }\r\n    return dp[pos][sum][flag] = res;\r\n}\r\n\r\nll calc(int n) {\r\n    num.clear();\r\n    while (n) {\r\n        num.push_back(n % 10);\r\n        n /= 10;\r\n    }\r\n    reverse(num.begin(), num.end());\r\n    memset(dp, -1, sizeof dp);\r\n    return memo(0, 0, 0);\r\n}\r\n\r\nvoid solve() {\r\n    while (true) {\r\n        int a, b; cin >> a >> b;\r\n        if (a == -1 && b == -1) return;\r\n        cout << calc(b) - calc(a - 1) << \"\\n\";\r\n    }\r\n}\r\n\r\nint main() {\r\n    ios_ba"
+      },
+      {
+        "path": "Graphs/Max Flow/Edmonds_Karp.cpp",
+        "title": "Edmonds Karp",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/Max Flow/Edmonds_Karp.cpp` from NC Duy \u2013 Competitive Programming.",
+        "code": "// Maximum Flow (Dinic Algorithm)\r\n// Time complexity: O(n^2m)\r\n// A slight improvement from Edmonds_Karp Algorithm\r\n// Problem link: https://cses.fi/problemset/task/1694/\r\n\r\n#include <bits/stdc++.h>\r\n\r\nusing namespace std;\r\n\r\n#define ar array\r\n#define ll long long\r\n\r\nconst int MAX_N = 1e5 + 5;\r\nconst ll MOD = 1e9 + 7;\r\nconst ll INF = 1e18;\r\n\r\nstruct max_flow_graph {\r\n    struct edge {\r\n        int u, v, cap, flow;\r\n    };\r\n    int n; \r\n    vector<edge> el; \r\n    vector<vector<int>> adj;\r\n    vector<int> dist, par;\r\n    max_flow_graph(int n) : n(n), adj(n) {}\r\n    void add_edge(int u, int v, int w) {\r\n        adj[u].push_back(el.size());\r\n        el.push_back({u, v, w, 0});\r\n        adj[v].push_back(el.size());\r\n        el.push_back({v, u, 0, 0}); \r\n    }\r\n    int send_one_flow(int s, int e) {\r\n        int nf = INF;\r\n        for (int u = e; u != s; u = el[par[u]].u) {\r\n            nf = min(nf, el[par[u]].cap - el[par[u]].flow);\r\n        }\r\n        for (int u = e; u != s; u = el[par[u]].u) {\r\n            el[par[u]].flow += nf;\r\n            el[par[u]^1].flow -= nf;\r\n        }\r\n        return nf;\r\n    }\r\n    bool bfs(int s, int e) {\r\n        dist.assign(n, INF);\r\n        par.assign(n, 0);\r\n        queue<int> q;\r\n        q.push(s); dist[s] = 0;\r\n        while (q.size()) {\r\n            int u = q.front(); q.pop();\r\n            if (u == e) break;\r\n            for (int idx : adj[u]) {\r"
+      },
+      {
+        "path": "Graphs/Shortest Paths/Dijkstra.cpp",
+        "title": "Dijkstra",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/Shortest Paths/Dijkstra.cpp` from NC Duy \u2013 Competitive Programming.",
+        "code": "// Time complexity: O(n + mlogn)\r\n// Problem link: https://cses.fi/problemset/task/1671\r\n\r\n#include <bits/stdc++.h>\r\n\r\nusing namespace std;\r\n\r\n#define ar array\r\n#define ll long long\r\n\r\nconst int MAX_N = 1e5 + 1;\r\nconst int MOD = 1e9 + 7;\r\nconst int INF = 1e9;\r\nconst ll LINF = 1e15;\r\n\r\nint n, m;\r\nvector<ar<int,2>> adj[MAX_N];\r\nvector<ll> dist;\r\n\r\nvoid dijkstra(int s) {\r\n    dist.assign(n + 1, LINF);\r\n    priority_queue<ar<ll,2>, vector<ar<ll,2>>, greater<ar<ll,2>>> pq;\r\n    dist[s] = 0; pq.push({0, s});\r\n    while (pq.size()) {\r\n        auto [d, u] = pq.top(); pq.pop();\r\n        if (d > dist[u]) continue;\r\n        for (auto [v, w] : adj[u]) {\r\n            if (dist[v] > dist[u] + w) {\r\n                dist[v] = dist[u] + w;\r\n                pq.push({dist[v], v});\r\n            }\r\n        }\r\n    } \r\n}\r\n \r\nvoid solve() {\r\n    cin >> n >> m;\r\n    for (int i = 0; i < m; i++) {\r\n        int u, v, w; cin >> u >> v >> w;\r\n        adj[u].push_back({v, w});\r\n    }\r\n    dijkstra(1);\r\n    for (int i = 1; i <= n; i++) cout << dist[i] << \" \";\r\n    cout << \"\\n\";\r\n}\r\n \r\nint main() {\r\n    ios_base::sync_with_stdio(0);\r\n    cin.tie(0); cout.tie(0);\r\n    // freopen(\"input.txt\", \"r\", stdin);\r\n    // freopen(\"output.txt\", \"w\", stdout);\r\n \r\n    int tc; tc = 1;\r\n    for (int t = 1; t <= tc; t++) {\r\n        // cout << \"Case #\" << t  << \": \";\r\n        solve();\r\n    }\r\n}"
+      },
+      {
+        "path": "Geometry/Sweep Line/Rectangle Union.cpp",
+        "title": "Rectangle Union",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Geometry/Sweep Line/Rectangle Union.cpp` from NC Duy \u2013 Competitive Programming.",
+        "code": "// Given n rectangles on a plane (they are all parallel to the axis), find the union area of all the rectangles\r\n// Each rectangle is defined by two points (x1, y1) bottom left and (x2, y2) top right\r\n// Time complexity: O(n^2), can be improved to O(nlogn)\r\n// Problem link: https://cses.fi/problemset/task/1741/\r\n\r\n#include <bits/stdc++.h>\r\n\r\nusing namespace std;\r\n\r\n#define ar array\r\n#define ll long long\r\n\r\nconst int MAX_N = 1e5 + 1;\r\nconst l MOD = 1e9 + 7;\r\nconst ll INF = 1e9;\r\n\r\nstruct event {\r\n    int id; // Index of rectangle in rects\r\n    int type; // Type of event: 0 = Lower-left ; 1 = Upper-right\r\n    event() {};\r\n    event(int id, int type) : id(id), type(type) {};\r\n};\r\n\r\nstruct point{\r\n    int x, y;\r\n};\r\n\r\nint n, e = 0; // n = no. of rectangles, e = no. of events\r\npoint rects[MAX_N][2]; // Each rectangle consists of 2 points: [0] = lower-left ; [1] = upper-right\r\nevent events_v [2 * MAX_N]; // Events of horizontal sweep line\r\nevent events_h [2 * MAX_N]; // Events of vertical sweep line\r\n\r\nbool in_set[MAX_N] = {0}; // Boolean array in place of balanced binary tree (set)\r\nlong long area = 0; // The output: Area of the union\r\n\r\nbool compare_x(event a, event b) {\r\n    return rects[a.id][a.type].x < rects[b.id][b.type].x;\r\n}\r\n\r\nbool compare_y(event a, event b) {\r\n    return rects[a.id][a.type].y < rects[b.id][b.type].y;\r\n}\r\n\r\nvoid solve() {\r\n    cin >> n;\r\n    for (int i = 0"
+      }
+    ]
+  },
+  {
+    "repo": "ippeb/ACM-ICPC",
+    "name": "ACM-ICPC \u2013 Standard Algorithms Handbook",
+    "url": "https://github.com/ippeb/ACM-ICPC",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 67,
+    "description": "Standard Algorithms used in Competitive Programming Contests",
+    "totalFiles": 69,
+    "items": [
+      {
+        "path": "string_handling/kmp/kmp.cc",
+        "title": "Kmp",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `string_handling/kmp/kmp.cc` from ACM-ICPC \u2013 Standard Algorithms Handbook.",
+        "code": "/*\n  Knuth Morris Pratt (String Search).\n\n  This program demonstrates knuth morris pratt's string search algorithm \n  O(m+n)=O(n). \n  n:= length of the text.\n  m:= length of the pattern (m<=n).\n  \n  Key idea: provided the values b[0],...,b[i] (entry b[i] contains the width \n  of the widest border of the prefix of length i+1 of the pattern (i=0..m), are \n  already known, the value of b[i+1] is computed by checking if aborder of the \n  prefix p0...pi-1 can be extended by symbol pi.\n\n  (c) 2015 Josef Ziegler\n\n*/\n\n#include <cstdio>\n#include <iostream>\n#include <string>\n#include <cstring>\n#define MAX 10000\nusing namespace std;\n\nchar P[MAX],T[MAX];\nint m,n,b[MAX+1];\n\nvoid kmpPreprocess(){\n  int j=0;\n  b[0]=-1;\n  b[1]=0;\n  for (int i=1; i<m; i++){\n    while (j>=0 and P[i]!=P[j]) j=b[j];\n    j++;\n    b[i+1]=j;\n  }\n}\n\nvoid kmpSearch(){\n  int j=0;\n  for (int i=0; i<n; i++){\n    while (j>=0 and T[i]!=P[j]) j=b[j];\n    j++;\n    if (j==m){\n      printf(\"%d\\n\",i+1-j);\n      j=b[j];\n    }\n  }\n}\n\nint main(){\n  scanf(\"%s %s\",&T,&P);\n  m=strlen(P);\n  n=strlen(T);\n  kmpPreprocess();\n  kmpSearch();\n}\n  \n"
+      },
+      {
+        "path": "data_structure/union_find/union-find.cc",
+        "title": "Union Find",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `data_structure/union_find/union-find.cc` from ACM-ICPC \u2013 Standard Algorithms Handbook.",
+        "code": "/*\n  Union-Find.\n\n  Union-Find algorithm using path-compression, also known as \n  \"weighted quick union with path compression\".\n\n  union: O(log* n) n: number of objects, log*: faster than actual log, \n  it is the number of times needed to take the log of a number until reaching 1.\n  \n  find:  O(log n)\n  \n  initialization: O(n)\n\n  This algorithm solves the following problem efficiently.\n  Problem: you are given a set of objects; you can perform two operations on them\n  1) (find)   Are objects i and j in the same set?\n  2) (union)  Merge sets containing i and j.\n\n  (c) 2015 Josef Ziegler\n\n*/\n\n#include <vector>\n#include <list>\n#include <map>\n#include <set>\n#include <deque>\n#include <queue>\n#include <stack>\n#include <bitset>\n#include <algorithm>\n#include <functional>\n#include <numeric>\n#include <utility>\n#include <complex>\n#include <sstream>\n#include <iostream>\n#include <iomanip>\n#include <cstdio>\n#include <cmath>\n#include <cstdlib>\n#include <cstring>\n#include <ctime>\n#include <cassert>\n#include <complex>\n#define MP              make_pair\n#define CMNT            1\n#define INF             0x3fffffff\n#define MM(s,a)         memset((s),(a),sizeof((s)))\nusing namespace std;\n\ntypedef unsigned           uint;\ntypedef long long int     llint;\ntypedef pair<int,int>       PII;\ntypedef pair<double,double> PDD;\n\nint id[100001]; // id[i]: parent of i\nint sz[100001]; // sz[i]: count number of e"
+      },
+      {
+        "path": "graph_theory/dijkstra/dijkstra_O(n**2).cc",
+        "title": "Dijkstra O(N**2)",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `graph_theory/dijkstra/dijkstra_O(n**2).cc` from ACM-ICPC \u2013 Standard Algorithms Handbook.",
+        "code": "/* \n   Dijkstra's Algorithm O(n^2).\n\n   Computes the one-source shortest path in weighted graphs in O(n^2).\n   \n   (c) 2015 Josef Ziegler\n   \n*/\n\n#include <cstdio>\n#include <string>\n#define MAXINT 1000000000\n#define MAXV 1001\n#define MAXDEGREE 1001\nusing namespace std;\n\nint edges[MAXV][MAXDEGREE]; /* adjacency info */\nint degree[MAXV];           /* outdegree of each vertex */\nint nvertices,nedges;       /* number of vertices and edges in graph */\nint parent[MAXV];           /* records tree topology */\nint weight[MAXV][MAXDEGREE];/* edge weight info */\nint Weight;                 /* edge weight */\nint dist;                   /* shortest current distance */\nint v,w;                 /* current vertex to process, candidate next vertex*/\nint Distance[MAXV];  /* vertex Distance from start */\n\nvoid read(){\n  int x,y,m,c;\n  scanf(\"%d %d\",&nvertices,&m);\n  for (int i=0; i<m; i++){\n    scanf(\"%d %d %d\",&x,&y,&c);\n    weight[x][degree[x]]=c;\n    edges[x][degree[x]++]=y;\n  }\n}\n\nvoid dijkstra(int start){\n  bool intree[MAXV];   /* is vertex in tree yet? */\n  for (int i=1; i<=nvertices; i++){\n    intree[i]=false;\n    Distance[i]=MAXINT;\n    parent[i]=-1;}\n  \n  Distance[start]=0;\n  v=start;\n  while (intree[v]==false){\n    intree[v]=true;\n    for (int i=0; i<degree[v]; i++){\n      w=edges[v][i];\n      Weight=weight[v][i];\n      if (Distance[w] > (Distance[v]+Weight)){\n\tDistance[w]=Distance[v]+W"
+      },
+      {
+        "path": "data_structure/segment_tree/segment_tree_RMQ.cc",
+        "title": "Segment Tree Rmq",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `data_structure/segment_tree/segment_tree_RMQ.cc` from ACM-ICPC \u2013 Standard Algorithms Handbook.",
+        "code": "/*\n  Segment Tree (RMQ).\n\n  A segment tree is a heap-like data structue that can be used for making \n  update/query operations upon array intervals in O(log N).\n  In this example it is used to solve Range-Minimum-Queries (RMQs).\n\n  (c) 2015 Josef Ziegler\n\n*/\n\n#define COMMENT 1\n#define MAXN 1000\n#define MAXIND 2049 // actually 2*2^(9+1)\nusing namespace std;\n\ntypedef unsigned uint;\ntypedef long long int llint;\ntypedef pair<int,int> PII;\n\nvoid initialize(int node, int b, int e, int M[MAXIND], int A[MAXN], int N){\n  if (b==e) M[node]=b;\n  else {\n    initialize(2*node,  b, (b+e)/2, M, A, N);\n    initialize(2*node+1,(b+e)/2+1,e,M, A, N);\n    if (A[M[2*node]]<=A[M[2*node+1]]) M[node]=M[2*node];\n    else M[node]=M[2*node+1];\n  }\n}\n\n// find minimum value in some interval [i,j]\nint query(int node, int b, int e, int M[MAXIND], int A[MAXN], int i, int j){\n  int p1,p2;\n  if (i>e || j<b) return -1;\n  if (b>=i && e<=j) return M[node];\n  p1=query(2*node  ,b,(b+e)/2,  M,A,i,j);\n  p2=query(2*node+1,(b+e)/2+1,e,M,A,i,j);\n  if (p1==-1) return M[node]=p2;\n  if (p2==-1) return M[node]=p1;\n  if (A[p1]<=A[p2]) return M[node]=p1;\n  return M[node]=p2;\n}\n\nint main(){\n  // call both functions with node=1, b=0, e=N-1\n  ;\n}\n    \n      \n      \n  \n"
+      },
+      {
+        "path": "graph_theory/dijkstra/dijkstra_O(nlogn)_list.cc",
+        "title": "Dijkstra O(Nlogn) List",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `graph_theory/dijkstra/dijkstra_O(nlogn)_list.cc` from ACM-ICPC \u2013 Standard Algorithms Handbook.",
+        "code": "/* \n   Dijkstra's Algorithm O(n log n) using STL list.\n\n   Computes the one-source shortest path in weighted graphs in O(n log n)\n   using STL list.\n   \n   (c) 2015 Josef Ziegler\n   \n*/\n\n#include <cstdio>\n#include <list>\n#include <queue>\n#define MAXV 10000\n#define INF 2000000\nusing namespace std;\n\nint dist[MAXV];\nint parent[MAXV];\nint n,m;\nlist <pair<int,int> > weight[MAXV]; // adjacency list; weight(a) contains (b,w)\n                                    // means edge from a to b with weight w\nlist <pair<int,int> >:: iterator iter;\n\nclass pqnode{\npublic:\n  int n;\n  pqnode (int x=0) {\n    n = x;}\n  bool operator<(const struct pqnode p2) const{\n    return dist[n] > dist[p2.n];}\n};\n\nvoid dijkstra(int s){\n  int y,W;\n  priority_queue<pqnode> P;\n  for (int i=1; i<=n; i++){\n    dist[i] = INF;\n    parent[i] = -1;}\n  \n  dist[s]=0;\n  P.push(pqnode(s));\n  while (P.empty()==false){\n    int k=P.top().n;\n    P.pop();\n    for (iter = weight[k].begin(); iter!=weight[k].end(); iter++){\n      y = iter->first;\n      W = iter->second;\n      if (dist[y] > dist[k]+W){\n\tdist[y]=dist[k]+W;\n\tparent[y]=k;\n\tP.push(pqnode(y));\n      }\n    }\n  }\n}\n\nint main(){\n  scanf(\"%d %d\",&n,&m);\n  for (int i=1; i<=m; i++){\n    int a,b,c;\n    scanf(\"%d %d %d\",&a,&b,&c);\n    weight[a].push_back(make_pair<int,int> (b,c)); // directed\n  }\n  dijkstra(1);\n  for (int i=1; i<=n; i++){\n    printf(\"%d: %d\\n\",i,dist[i]);\n  }\n}\n  "
+      },
+      {
+        "path": "graph_theory/dijkstra/dijkstra_O(nlogn)_vector.cc",
+        "title": "Dijkstra O(Nlogn) Vector",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `graph_theory/dijkstra/dijkstra_O(nlogn)_vector.cc` from ACM-ICPC \u2013 Standard Algorithms Handbook.",
+        "code": "/* \n   Dijkstra's Algorithm O(n log n) using STL vector.\n\n   Computes the one-source shortest path in weighted graphs in O(n log n)\n   using STL vector and a pqnode class used for the priority queue.\n   \n   (c) 2015 Josef Ziegler\n   \n*/\n\n#include <cstdio>\n#include <list>\n#include <queue>\n#define MAXV 10000\n#define INF 2000000\nusing namespace std;\n\nint dist[MAXV];\nint parent[MAXV];\nint n,m;\nvector <pair<int,int> > weight[MAXV]; // adjacency list; weight(a) contains (b,w)\n                                      // means edge from a to b with weight w\nvector <pair<int,int> >:: iterator iter;\n\nclass pqnode{\npublic:\n  int n;\n  pqnode (int x=0) {\n    n = x;}\n  bool operator<(const struct pqnode p2) const{\n    return dist[n] > dist[p2.n];}\n};\n\nvoid dijkstra(int s){\n  int y, W;\n  priority_queue<pqnode> P;\n  for (int i=1; i<=n; i++){\n    dist[i] = INF;\n    parent[i] = -1;}\n  \n  dist[s]=0;\n  P.push(pqnode(s));\n  while (P.empty()==false){\n    int k=P.top().n;\n    P.pop();\n    for (iter = weight[k].begin(); iter!=weight[k].end(); iter++){\n      y = iter->first;\n      W = iter->second;\n      if (dist[y] > dist[k]+W){\n          dist[y]=dist[k]+W;\n          parent[y]=k;\n          P.push(pqnode(y));\n      }\n    }\n  }\n}\n\nint main(){\n  scanf(\"%d %d\",&n,&m);\n  for (int i=1; i<=m; i++){\n    int a,b,c;\n    scanf(\"%d %d %d\",&a,&b,&c);\n    weight[a].push_back(make_pair<int,int> (b,c)); // directed\n  }\n"
+      },
+      {
+        "path": "algebra/bignum/prog_challenges/bignum_nosignbit.cc",
+        "title": "Bignum Nosignbit",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `algebra/bignum/prog_challenges/bignum_nosignbit.cc` from ACM-ICPC \u2013 Standard Algorithms Handbook.",
+        "code": "/*\n  High-Precision Arithmetic in C++ implemented with Arrays of Digits.\n\n  Adapted from the book \"Programming Challenges\" by Steven S. Skiena and \n  Miguel A. Revilla, 2003, Springer.\n   \n  (c) 2015 Josef Ziegler\n\n*/\n\n#include <cstdio>\n#include <iostream>\n#include <cmath>\nusing namespace std;\n#define MAXDIGITS 1000 /* maximum length bignum */\n\ntypedef struct {\n  char D[MAXDIGITS]; /* represents the number (least significant to most significant) */\n  int  ld;           /* index of high-order digit */\n} bignum;\n\nvoid print_bignum(bignum &N){\n  for (int i=N.ld; i>=0; i--) printf(\"%c\",'0'+ N.D[i]);\n  printf(\"\\n\");\n}\n\nvoid initialize_bignum(bignum &A){\n  A.ld=0;\n  memset(A.D,0,MAXDIGITS);\n}\n\nvoid zero_justify(bignum &N){\n  while ((N.ld > 0) && (N.D[N.ld]==0)) N.ld--;\n}\n\nvoid subtract_bignum(bignum &A, bignum &B, bignum &C);\n\nvoid add_bignum(bignum &A, bignum &B, bignum &C){\n  int carry=0; /* carry digit */\n  initialize_bignum(C);\n  C.ld=max(A.ld,B.ld)+1;\n  /* managing last digit of C */\n  for (int i=0; i<=C.ld; i++){ /* actual calculation */\n    C.D[i] = (char) (carry+A.D[i]+B.D[i])%10;\n    carry = (carry + A.D[i] + B.D[i])/10;}\n  zero_justify(C); /* checks for leading zeros */\n}\n\nint compare_bignum(bignum &A, bignum &B){ /* A < B ? */\n  if (B.ld > A.ld) return 1; /* different */\n  if (B.ld < A.ld) return -1; /* length    */\n  for (int i=A.ld; i>=0; i--){ /* same length */\n    if ("
+      },
+      {
+        "path": "data_structure/segment_tree/segment_tree_add_intervals.cc",
+        "title": "Segment Tree Add Intervals",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `data_structure/segment_tree/segment_tree_add_intervals.cc` from ACM-ICPC \u2013 Standard Algorithms Handbook.",
+        "code": "/*\n  Segment Tree (Add Intervals).\n\n  A segment tree is a heap-like data structue that can be used for making \n  update/query operations upon array intervals in O(log N).\n  In this example it is used to add intervals. \n  Note, this could also be solved using fenwick/binary indexed trees.\n\n  (c) 2015 Josef Ziegler\n\n*/\n\n#include <iostream>\n#include <cstdio>\n#include <cstring>\n#define MAXN 9\n#define MAXIND 32\nusing namespace std;\n\n\nvoid initialize(int M[MAXIND] ){\n  memset(M,0,MAXIND*sizeof(int));\n}\n\n// b and e denote beginning and end of interval (inclusive), usually b=0, e=N-1\n// add interval [i,j]\nvoid add_interval(int node, int b, int e, int M[MAXIND], int i, int j){\n  if (i>e || j<b) return;\n  if (b>=i && e<=j) {\n    M[node]++;\n    return;\n  }\n  add_interval(2*node  , b, (b+e)/2,  M, i, j);\n  add_interval(2*node+1, (b+e)/2 +1, e, M, i, j);\n}\n\n// initialize A to zero before calling this function\n// (version 2) takes O(n log n)\nvoid save_interval(int node, int b, int e, int M[MAXIND], int A[MAXN]){\n  if (M[node]>=1) {\n    for (int k=b; k<=e; ++k) A[k]=1; // A[k]+=M[node]; (version 2)\n    return; // no return (version 2)\n  }\n  if (b==e) return;\n  save_interval(node*2,   b,   (b+e)/2, M, A);\n  save_interval(node*2+1, (b+e)/2+1, e, M, A);\n}\n\nint main(){\n  // call both functions with node=1, b=0, e=N-1\n  int M[MAXIND], a, b;\n  initialize(M);\n  while (1){\n    scanf(\"%d %d\",&a, &b); "
+      }
+    ]
+  },
+  {
+    "repo": "ar-pavel/CP-CheatSheet",
+    "name": "Competitive Programming Cheat Sheet",
+    "url": "https://github.com/ar-pavel/CP-CheatSheet",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 141,
+    "description": "A resourceful cheat sheet for Competitive Programmers ",
+    "totalFiles": 1,
+    "items": []
+  },
+  {
+    "repo": "reidenong/CompetitiveProgramming",
+    "name": "Competitive Programming \u2013 Algorithms & Data Structures",
+    "url": "https://github.com/reidenong/CompetitiveProgramming",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 2,
+    "description": "A blog documenting my journey in Competitive Programming.",
+    "totalFiles": 332,
+    "items": [
+      {
+        "path": "CPP/fenwick.cpp",
+        "title": "Fenwick",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `CPP/fenwick.cpp` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "/*\n * Fenwick Tree (0-indexed) with range update\n * \n * Time: O(log n) with low constant factor\n * Status: stress tested (https://judge.yosupo.jp/submission/275173)\n */\nclass FenwickTree {\n   public:\n    int N;\n    vector<ll> fw, fw2;\n\n    FenwickTree(ll size) : N(size + 1), fw(N, 0), fw2(N, 0) {}\n\n    void update(int x, int y, ll v) {  // inclusive\n        x++, y++;                      // Shift to 1-based indexing internally\n        for (int tx = x; tx < N; tx += tx & (-tx)) {\n            fw[tx] += v;\n            fw2[tx] -= v * (x - 1);\n        }\n        for (int ty = y + 1; ty < N; ty += ty & (-ty)) {\n            fw[ty] -= v;\n            fw2[ty] += v * y;\n        }\n    }\n\n    ll sum(int x) {\n        x++;  // Shift to 1-based indexing internally\n        ll res = 0;\n        for (int tx = x; tx; tx -= tx & (-tx)) res += fw[tx] * x + fw2[tx];\n        return res;\n    }\n\n    ll range_sum(int x, int y) {  // inclusive\n        return sum(y) - sum(x - 1);\n    }\n};\n// FenwickTree ft(n);               // Init a Fenwick Tree (0-indexed)\n// ll rs = ft.range_sum(p, q);      // Do a range_sum from [p, q] inclusive\n// ft.update(a, b, c)               // Add c to every element in [a, b] inclusive"
+      },
+      {
+        "path": "CPP/dijkstra.cpp",
+        "title": "Dijkstra",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `CPP/dijkstra.cpp` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "/*\n * SSSP Dijkstra\n *\n * Time: O(E log V)\n * Status: tested (https://judge.yosupo.jp/submission/276965)\n */\nconst ll INF = 1e18;\nvll dijkstra(int src, vector<vii>& adj) {\n    int n = adj.size();\n    vll dist(n, INF);\n    min_heap<pair<ll, int>> pq;\n    dist[src] = 0;\n    pq.push({0, src});\n    while (!pq.empty()) {\n        auto [d, u] = pq.top(); pq.pop();\n        if (d > dist[u]) continue;\n        \n        for (auto [v, w] : adj[u]) {\n            if (dist[u] + w < dist[v]) {\n                dist[v] = dist[u] + w;\n                pq.push({dist[v], v});\n            }\n        }\n    }\n    return dist;\n}"
+      },
+      {
+        "path": "CPP/segment_tree.cpp",
+        "title": "Segment Tree",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `CPP/segment_tree.cpp` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "/*\n * Lazy Segment Tree\n *\n * Time: O(log n) per operation\n * Status: tested on kattis-hringvegurinn\n */\nstruct node {\n    int s, e;\n    bool lset;\n    ll mn, mx, sum, xr, add_val, set_val;\n    node *l, *r;\n    node(int _s, int _e, const vector<int> &A = {})\n        : s(_s),\n          e(_e),\n          mn(0),\n          mx(0),\n          sum(0),\n          xr(0),\n          lset(0),\n          add_val(0),\n          set_val(0),\n          l(NULL),\n          r(NULL) {\n        if (A.empty()) return;\n        if (s == e)\n            mn = mx = sum = xr = A[s];\n        else {\n            l = new node(s, (s + e) >> 1, A),\n            r = new node((s + e + 2) >> 1, e, A);\n            combine();\n        }\n    }\n    void create_children() {\n        if (s == e) return;\n        if (l != NULL) return;\n        int m = (s + e) >> 1;\n        l = new node(s, m);\n        r = new node(m + 1, e);\n    }\n    void self_set(ll v) {\n        lset = 1;\n        mn = mx = set_val = v;\n        sum = v * (e - s + 1);\n        xr = v * (e - s + 1);\n        add_val = 0;\n    }\n    void self_add(ll v) {\n        if (lset) {\n            self_set(v + set_val);\n            return;\n        }\n        mn += v, mx += v, add_val += v;\n        sum += v * (e - s + 1);\n        xr ^= v * (e - s + 1);\n    }\n    void lazy_propagate() {\n        if (s == e) return;\n        if (lset) {\n            l->self_set(set_val), r->self_set(set_val"
+      },
+      {
+        "path": "prev/CPP/dijkstra.cpp",
+        "title": "Dijkstra",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `prev/CPP/dijkstra.cpp` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "/*\nSSSP Dijkstra\n\n- Graph is weighted, no negative weights\n\nTime: O((V + E) log V)\nSpace: O(V + E)\n*/\n#include <bits/stdc++.h>\nusing namespace std;\nusing ll = long long;\ntypedef pair<int, int> ii;\n\nconst int INF = (int) 1e9;\n\npriority_queue<ii, vector<ii>, greater<ii>> pq;     // Priority Queue {est, node}\nvector<ii> adj[10001];                              // Adjacency List {node, weight}\nll est[10001];                                      // Estimated Distance\n\n/*\n * SSSP Dijkstra (Regular version)\n */\nvoid dijkstra() {\n    \n    // N: Number of Nodes (0-indexed)\n    // S: Source Node\n\n    // SSSP Dijkstra from S\n    fill(est, est + N, INF);\n    est[S] = 0;\n    pq.push({0, S});\n\n    while (!pq.empty()) {\n        ii front = pq.top(); pq.pop();\n        int w = front.first;\n        int u = front.second;\n\n        if (w > est[u]) continue;\n\n        for (auto [v, w] : adj[u]) {\n            if (est[u] + w < est[v]) {\n                est[v] = est[u] + w;\n                pq.push({est[v], v});\n            }\n        }\n    }\n}   \n\n/*\n * Backtrack Dijkstra\n *\n * - We can backtrack the shortest path(s) from the target node to the source node by creating\n *   a predecessor graph. The predecessor graph is a graph where pred[i] = {j, w} means that j\n *   is a predecessor of i with weight w.\n * \n * - We can then use a DFS to iterate/count the number of shortest paths from the source node to the"
+      },
+      {
+        "path": "prev/CPP/fenwicktree.cpp",
+        "title": "Fenwicktree",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `prev/CPP/fenwicktree.cpp` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Macros\n#define LSOne(S)((S) & -(S)) // the key operation\ntypedef long long ll; // for extra flexibility\ntypedef vector < ll > vll;\ntypedef vector < int > vi;\n\n// Fenwick tree\nclass FenwickTree { // index 0 is not used\n    private: vll ft; // internal FT is an array\n    public: FenwickTree(int m) {\n        ft.assign(m + 1, 0);\n    } // create an empty FT\n\n    void build(const vll & f) {\n        int m = (int) f.size() - 1; // note f[0] is always 0\n        ft.assign(m + 1, 0);\n        for (int i = 1; i <= m; ++i) { // O(m)\n            ft[i] += f[i]; // add this value\n            if (i + LSOne(i) <= m) // i has parent\n                ft[i + LSOne(i)] += ft[i]; // add to that parent\n        }\n    }\n\n    FenwickTree(const vll & f) {\n        build(f);\n    } // create FT based on f\n\n    FenwickTree(int m,\n        const vi & s) { // create FT based on s\n        vll f(m + 1, 0);\n        for (int i = 0; i < (int) s.size(); ++i) // do the conversion first\n            ++f[s[i]]; // in O(n)\n        build(f); // in O(m)\n    }\n\n    ll rsq(int j) { // returns RSQ(1, j)\n        ll sum = 0;\n        for (; j; j -= LSOne(j))\n            sum += ft[j];\n        return sum;\n    }\n\n    ll rsq(int i, int j) {\n        return rsq(j) - rsq(i - 1);\n    } // inc/exclusion\n\n    // updates value of the i-th element by v (v can be +ve/inc or -ve/dec)\n    void upd"
+      },
+      {
+        "path": "Archives/AC/kattis-fenwick.cpp",
+        "title": "Kattis Fenwick",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Archives/AC/kattis-fenwick.cpp` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "/*\nkattis-fenwick\n\n- Just a classical implementation of a fenwick tree. \n\n- Remember to use scanf/printf for fast IO given giant input size (5M)\n\nTime: O(Q log N)\nMem: O(N)\n*/\n#include <bits/stdc++.h>\nusing namespace std;\n\n// Macros\n#define LSOne(S)((S) & -(S)) // the key operation\ntypedef long long ll; // for extra flexibility\ntypedef vector < ll > vll;\ntypedef vector < int > vi;\n\n// Fenwick tree\nclass FenwickTree { // index 0 is not used\n    private: vll ft; // internal FT is an array\n    public: FenwickTree(int m) {\n        ft.assign(m + 1, 0);\n    } // create an empty FT\n\n    void build(const vll & f) {\n        int m = (int) f.size() - 1; // note f[0] is always 0\n        ft.assign(m + 1, 0);\n        for (int i = 1; i <= m; ++i) { // O(m)\n            ft[i] += f[i]; // add this value\n            if (i + LSOne(i) <= m) // i has parent\n                ft[i + LSOne(i)] += ft[i]; // add to that parent\n        }\n    }\n\n    FenwickTree(const vll & f) {\n        build(f);\n    } // create FT based on f\n\n    FenwickTree(int m, const vi & s) { // create FT based on s\n        vll f(m + 1, 0);\n        for (int i = 0; i < (int) s.size(); ++i) // do the conversion first\n            ++f[s[i]]; // in O(n)\n        build(f); // in O(m)\n    }\n\n    ll rsq(int j) { // returns RSQ(1, j)\n        ll sum = 0;\n        for (; j; j -= LSOne(j))\n            sum += ft[j];\n        return sum;\n    }\n\n    ll "
+      },
+      {
+        "path": "prev/CPP/bitwise-reference.cpp",
+        "title": "Bitwise Reference",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `prev/CPP/bitwise-reference.cpp` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\n// View binary sequence\nvoid dec2bin(long n) {\n    long i;\n    cout << \"0\";\n    for (i = 1 << 30; i > 0; i = i / 2) {\n        if((n & i) != 0) {\n            cout << \"1\";\n        } else {\n            cout << \"0\";\n        }\n    }\n    cout << endl;\n}\n\n// Turn off most significant bit\nint offMSBit (int bitmask) {\n    for (int i = 31; i > 0; i--) {\n        int check = bitmask & (1 << i);\n        if (check) {\n            bitmask &= ~(1 << i);\n            return bitmask;\n        }\n    }\n    return bitmask;\n}\n\n\n// Main Bit operations\nint main(){\n    int bitmask;\n    \n    // Basic operations\n    bitmask = 4;                //  100\n    bitmask = bitmask<<1;        // 1000 (multiply 2)\n    bitmask = bitmask>>2;        //   10 (divide by 4)\n        \n    // Bit specific operations\n    bitmask |= (1<<x);       // Turn on xth item\n    bitmask &= ~(1<<y);      // Turn off yth item\n    bitmask ^= (1<<z);       // Toggle zth item\n    \n    // Query Bit status\n    int check = bitmask & (1<<i);    // Query ith bit on/off\n                                     // if off, check == 0\n    \n    // Least Significant bit (first from right)\n    int T = ((bitmask) & -(bitmask));   //if T = 8, 3rd bit is on\n    \n    // Turn on all bits in set of size N\n    bitmask = (1<<N) - 1;\n    \n    // Enumerate all proper subsets of a bitmask\n    int bitmask = 18;   // 10010\n"
+      },
+      {
+        "path": "Archives/AC/kattis-unionfind.cpp",
+        "title": "Kattis Unionfind",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Archives/AC/kattis-unionfind.cpp` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "/*\nkattis-unionfind\n\n- classic UFDS question\n\n- use scanf/printf instead cuz of high IO volume\n\nTime: O(Q) (all UFDS operations are O(1))\nSpace: O(N)\n*/\n#include <bits/stdc++.h>\nusing namespace std;\n\nclass UnionFind {                                // OOP style\nprivate:\n    vector<int> p, rank, setSize;                           // vi p is the key part\n    int numSets;\npublic:\n    UnionFind(int N) {\n        p.assign(N, 0); for (int i = 0; i < N; ++i) p[i] = i;\n        rank.assign(N, 0);                           // optional speedup\n        setSize.assign(N, 1);                        // optional feature\n        numSets = N;                                 // optional feature\n    }\n\n    int findSet(int i) { return (p[i] == i) ? i : (p[i] = findSet(p[i])); }\n    bool isSameSet(int i, int j) { return findSet(i) == findSet(j); }\n\n    int numDisjointSets() { return numSets; }      // optional\n    int sizeOfSet(int i) { return setSize[findSet(i)]; } // optional\n\n    void unionSet(int i, int j) {\n        if (isSameSet(i, j)) return;                 // i and j are in same set\n        int x = findSet(i), y = findSet(j);          // find both rep items\n        if (rank[x] > rank[y]) swap(x, y);           // keep x 'shorter' than y\n        p[x] = y;                                    // set x under y\n        if (rank[x] == rank[y]) ++rank[y];           // optional speedup\n        setSize["
+      },
+      {
+        "path": "Archives/AC/codeforces-1917A.py",
+        "title": "Codeforces 1917A",
+        "lang": "python",
+        "summary": "Competitive programming implementation `Archives/AC/codeforces-1917A.py` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "'''\ncodeforces-1917A Least Product\n\n- Straightforward.\n\n- If there is a 0, the product always 0. no moves\n- If there are a odd number of -ves, it is already at its minimum product. no moves\n- If all are positive, there is no way to make it -ve, so the minimum product is 0. move the first element to 0\n\nTime: O(N)\nMem: O(N)\n'''\ndef solve() :\n    N = int(input())\n    arr = [int(x) for x in input().split()]\n \n    negatives = sum(1 for x in arr if x < 0)\n \n    # Product always 0\n    if 0 in arr :\n        print(0)\n        \n    # Already negative\n    elif negatives % 2 == 1 :\n        print(0)\n \n    # All positive\n    else:\n        print(1)\n        print(1, 0)\n\nTC = int(input())\nfor _ in range(TC) :\n    solve()\n"
+      },
+      {
+        "path": "Archives/AC/codeforces-1917B.py",
+        "title": "Codeforces 1917B",
+        "lang": "python",
+        "summary": "Competitive programming implementation `Archives/AC/codeforces-1917B.py` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "'''\ncodeforces-1917B Erase First or Second Letter\n\n- Supposedly a easy problem but i had problems understanding the solution\n\n- The first observation is that if we do a move 2 after a move 1, it is no different from 2 move 1s. With this in mind,\n  we note that all possible strings are generated by a sequence of x move 1s followed by y move 2s, where x, y >= 0.\n\n- The second observation is that if all move 1s will result in unique strings, as we are decreasing the length of the string.\n  A move 2 will only result in a previously visited string if the the character we are removing has been visited (ie. removed)\n  before. This means that we only need to keep track of the characters that have been visited.\n\n  ie. consider abaca. This is a string in itself.\n  if we dont remove the first letter, we can do a (move 1) 4 times, resulting in 4 unique strings. (aaca, aca, aa, a)\n  if we remove the first letter, we get baca. Then we can do a (move 2) 3 times, resulting in 3 unique strings. (bca, ba, b)\n  if we remove the first letter twice, we get aca. but we have visited a, so skip. WE are guaranteed to have something\n    to have visited these strings the first time we visited a.\n  if we remove the first letter 3 times, we get ca. Then we can do a (move 2) 1 time, resulting in 1 unique string. (c)\n  if we remove the first letter 4 times, but we have already visiteed a, so we can skip this"
+      },
+      {
+        "path": "Archives/AC/codeforces-1920A.py",
+        "title": "Codeforces 1920A",
+        "lang": "python",
+        "summary": "Competitive programming implementation `Archives/AC/codeforces-1920A.py` from Competitive Programming \u2013 Algorithms & Data Structures.",
+        "code": "'''\nCF-1920A Satisfying Constraints\n\n- Straightforward question\n\nTime: O(N)\nMem: O(1)\n'''\nTC = int(input())\nfor tc in range(TC) :\n    N = int(input())\n    \n    upper_bound = int(1e9) + 1\n    lower_bound = 1\n    unequal = []\n    for i in range(N) :\n        a, b = map(int, input().split())\n        if a == 1 :\n            lower_bound = max(lower_bound, b)\n        elif a == 2 :\n            upper_bound = min(upper_bound, b)\n        else :\n            unequal.append(b)\n    \n    if upper_bound < lower_bound :\n        print(0)\n        continue\n\n    unequal_ctr = 0\n    for elem in unequal :\n        if lower_bound <= elem <= upper_bound :\n            unequal_ctr += 1\n    \n    print(upper_bound - lower_bound - unequal_ctr + 1)\n"
+      }
+    ]
+  },
+  {
+    "repo": "rakibulhossain/competetive-programming-library",
+    "name": "Competitive Programming Library",
+    "url": "https://github.com/rakibulhossain/competetive-programming-library",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 18,
+    "description": "Algorithms implementation in C++ for competitive programming purposes.",
+    "totalFiles": 28,
+    "items": [
+      {
+        "path": "Strings/kmp.cpp",
+        "title": "Kmp",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Strings/kmp.cpp` from Competitive Programming Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\n\nstruct kmp{\n    int n;\n    vector<int>failure;\n    kmp(const string &s): failure((int)s.length()+1,0),n((int)s.length()){\n        // generating failure table for pattern\n        for(int i=2;i<=n;i++)\n        {\n            int j=failure[i-1];\n            while(true){\n                if(s[i-1]==s[j]){\n                    j++;\n                    break;\n                }\n                else if(j==0) break;\n                else j=failure[j];\n            }\n            failure[i]=j;\n        }\n    }\n\n    bool match(const string &s,const string &text)\n    {\n        int m=(int)text.length();\n        int i=0,j=0;\n        while(true){\n            if(j==m) return false;\n            if(text[j]==s[i]){\n                i++; j++;\n                if(i==n) return true;\n            }\n            else if(i==0) j++;\n            else i=failure[i];\n        }\n        return false;\n    }\n};\n\n\n\nint main()\n{\n\n    return 0;\n}\n"
+      },
+      {
+        "path": "Strings/trie.cpp",
+        "title": "Trie",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Strings/trie.cpp` from Competitive Programming Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\nstruct node\n{\n    int words,prefixs;\n    node* edges[26];\n    node()\n    {\n        words=prefixs=0;\n        for(int i=0;i<26;i++)\n            edges[i]=NULL;\n    }\n}*root;\nvoid insert_(string s){\n    node* curr=root;\n    for(int i=0;i<s.length();i++){\n        int a=(s[i]-'a');\n        if(curr->edges[a]==NULL)\n            curr->edges[a]=new node();\n        curr=curr->edges[a];\n        curr->prefixs++;\n    }\n    curr->words++;\n}\nint countwords(string s){\n    node* curr=root;\n    for(int i=0;i<s.length();i++){\n        int a=(s[i]-'a');\n        if(curr->edges[a]==NULL)\n            return 0;\n        curr=curr->edges[a];\n    }\n    return curr->words;\n}\nint countprefix(string s){\n    node* curr=root;\n    for(int i=0;i<s.length();i++){\n        int a=(s[i]-'a');\n        if(curr->edges[a]==NULL)\n            return 0;\n        curr=curr->edges[a];\n    }\n    return curr->prefixs;\n}\nvoid del(node* curr){\n    for(int i=0;i<26;i++)\n        if(curr->edges[i])\n            del(curr->edges[i]);\n    delete(curr);\n}\nint main()\n{\n    return 0;\n}\n\n"
+      },
+      {
+        "path": "Graphs/dijkstra.cpp",
+        "title": "Dijkstra",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/dijkstra.cpp` from Competitive Programming Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\nconst int siz=1e5+7;\nconst int inf=INT_MAX;\nstruct node{\n    int a,w;\n    bool operator<(const node& x)const{\n        return w>x.w;\n    }\n};\nint nodes,edges,dis[siz];\nvector<node>cost[siz];\nvoid solve(int x)\n{\n    for(int i=1;i<=nodes;i++) dis[i]=inf;\n    priority_queue<node>q;\n    dis[x]=0;\n    q.push({x,0});\n    while(!q.empty()){\n        node u=q.top(); q.pop();\n        x=u.a;\n        if(u.w!=dis[x]) continue;\n        for(int i=0;i<cost[x].size();i++){\n            if(dis[x]+cost[x][i].w<dis[cost[x][i].a]){\n                dis[cost[x][i].a]=dis[x]+cost[x][i].w;\n                q.push({cost[x][i].a,dis[cost[x][i].a]});\n            }\n        }\n    }\n}\nint main()\n{\n\n    return 0;\n}\n"
+      },
+      {
+        "path": "Data-Structure/fenwick.cpp",
+        "title": "Fenwick",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Data-Structure/fenwick.cpp` from Competitive Programming Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\n#define type int\nconst int siz=2e5+7;\n\n// 0 based indexing query idx=(idx & (idx+1))-1 amd update idx = (idx | (idx+1) )\n// 1 based indexing query idx-=(idx & -idx) and update idx+=(idx & -idx)\n// complexity O(logn) per query and update and space complexity O(n)\ntype bit1[siz],bit2[siz];\ntype get(type *bit,int idx)\n{\n    type ret = 0;\n    for(int i=idx; i>=0; i=(i&(i+1))-1) ret+=bit[i];\n    return ret;\n}\nvoid updt(type *bit,int idx,int val)\n{\n    for(int i=idx;i<siz;i|=i+1) bit[i]+=val;\n}\n\nvoid range_updt(int l,int r,int val)\n{\n    updt(bit1,l,val);\n    updt(bit1,r+1,-val);\n    updt(bit2,l,val*(l-1));\n    updt(bit2,r+1,-val*r);\n}\ntype gt(int idx)\n{\n    return get(bit1,idx)*idx-get(bit2,idx);\n}\ntype query(int l,int r)\n{\n    return gt(r)-gt(l-1);\n}\nint main()\n{\n    return 0;\n}\n"
+      },
+      {
+        "path": "Data-Structure/2d_fenwick.cpp",
+        "title": "2D Fenwick",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Data-Structure/2d_fenwick.cpp` from Competitive Programming Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\nconst int siz=1007;\n#define type int\ntype bit[4][siz][siz];\nint n;\n\nvoid update(int x,int y,type val,int idx)\n{\n    for(int i=x;i<n;i|=(i+1))\n    {\n        for(int j=y;j<n;j|=(j+1))\n        {\n            bit[idx][i][j]+=val;\n        }\n    }\n}\n\ntype query(int x,int y,int idx)\n{\n    type ret=0;\n    for(int i=x;i>=0;i=(i&(i+1))-1)\n    {\n        for(int j=y;j>=0;j=(j&(j+1))-1)\n        {\n            ret+=bit[idx][i][j];\n        }\n    }\n    return ret;\n}\n\n\nvoid updt(int x1,int y1,int x2,int y2,type val)\n{\n    update(x1,y1,val,0);\n    update(x1,y2+1,-val,0);\n    update(x2+1,y1,-val,0);\n    update(x2+1,y2+1,val,0);\n\n    update(x1,y1,val*(1-y1),1);\n    update(x1,y2+1,val*y2,1);\n    update(x2+1,y1,val*(y1-1),1);\n    update(x2+1,y2+1,-val*y2,1);\n\n    update(x1,y1,val*(1-x1),2);\n    update(x1,y2+1,val*(x1-1),2);\n    update(x2+1,y1,val*x2,2);\n    update(x2+1,y2+1,-val*x2,2);\n\n    update(x1,y1,(x1-1)*(y1-1)*val,3);\n    update(x1,y2+1,-y2*(x1-1)*val,3);\n    update(x2+1,y1,-x2*(y1-1)*val,3);\n    update(x2+1,y2+1,x2*y2*val,3);\n}\n\n\n\n\ntype get(int x,int y){\n    return query(x,y,0)*x*y+query(x,y,1)*x+query(x,y,2)*y+query(x,y,3);\n}\n\ntype qry(int x1,int y1,int x2,int y2)\n{\n    return get(x2,y2)-get(x1-1,y2)-get(x2,y1-1)+get(x1-1,y1-1);\n}\n\n\nint main()\n{\n\n    printf(\"runn\");\n\n    return 0;\n}\n"
+      },
+      {
+        "path": "Graphs/Disjoint_set_union.cpp",
+        "title": "Disjoint Set Union",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/Disjoint_set_union.cpp` from Competitive Programming Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\nconst int siz=1e5+7;\nint arr[siz],ran[siz];\nint find_set(int  x)\n{\n    if(x!=arr[x])\n        arr[x]=find_set(arr[x]);\n    return arr[x];\n}\nvoid create_set(int x)\n{\n    arr[x]=x;\n    ran[x]=0;\n    return;\n}\nvoid merge_set(int x,int y)\n{\n    int px=find_set(x);\n    int py=find_set(y);\n    if(ran[px]>ran[py])\n        arr[py]=px;\n    else\n        arr[px]=py;\n    if(ran[px]==ran[py])\n        ran[py]++;\n}\nint main()\n{\n\n    return 0;\n}\n\n"
+      },
+      {
+        "path": "Data-Structure/segment_tree.cpp",
+        "title": "Segment Tree",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Data-Structure/segment_tree.cpp` from Competitive Programming Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\nconst int siz=1e5+7;\nint arr[siz];\nstruct info\n{\n    int prop,sum;\n}tree[4*siz];\nvoid init(int node,int b,int e){\n    if(b==e){\n        tree[node].sum=arr[b]; tree[node].prop=0;\n        return;\n    }\n    int mid=(b+e)>>1;\n    int left=node<<1;\n    int right=(node<<1)+1;\n    init(left,b,mid); init(right,mid+1,e);\n    tree[node].sum=tree[left].sum+tree[right].sum; tree[node].prop=0;\n}\nvoid update(int node,int b,int e,int i,int j,int x)\n{\n    if(i>e||j<b) return;\n    else if(b>=i&&e<=j){\n        tree[node].sum+=(((e-b)+1)*x); tree[node].prop+=x;\n        return;\n    }\n    int mid=(b+e)>>1;\n    int left=node<<1;\n    int right=(node<<1)+1;\n    update(left,b,mid,i,j,x); update(right,mid+1,e,i,j,x);\n    tree[node].sum=tree[left].sum+tree[right].sum+(((e-b)+1)*tree[node].prop);\n}\nint query(int node,int b,int e,int i,int j,int x=0)\n{\n    if(i>e||j<b) return 0;\n    else if(b>=i&&e<=j) return tree[node].sum+(((e-b)+1)*x);\n    int mid=(b+e)>>1;\n    int left=node<<1;\n    int right=(node<<1)+1;\n    int a=query(left,b,mid,i,j,x+tree[node].prop);\n    int b1=query(right,mid+1,e,i,j,x+tree[node].prop);\n    return a+b1;\n}\nint main()\n{\n    return 0;\n}\n\n"
+      },
+      {
+        "path": "Graphs/Max-Flow/dinic_max_flow.cpp",
+        "title": "Dinic Max Flow",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Graphs/Max-Flow/dinic_max_flow.cpp` from Competitive Programming Library.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\n#define type int\nconst int inf = 1000000000;\nstruct edge{\n    int u,v;\n    type f,c;\n};\nstruct Dinic{\n    int n,m=0,scaling;\n    vector<vector<int> >graph;\n    vector<edge>ed; // edges\n    int s,t;\n    vector<int>level,ptr; // ptr to next ptr in dfs\n    Dinic(int n,int s,int t,int scaling): n(n),s(s),t(t),scaling(scaling){\n        graph.resize(n+1);\n        level.resize(n+1);\n        ptr.resize(n+1);\n    }\n    void add_edge(int u,int v,type f){\n        edge e;\n        e.u=u,e.v=v,e.f=0,e.c=f;\n        graph[u].push_back((int)ed.size());\n        ed.push_back(e);\n        e.u=v,e.v=u,e.f=e.c=f;\n        graph[v].push_back((int)ed.size());\n        ed.push_back(e);\n        m+=2;\n    }\n    bool bfs(type lim){\n        queue<int>q;\n        q.push(s);\n        for(int i=1;i<=n;i++) level[i]=inf;\n        level[s]=0;\n        while(!q.empty()&&level[t]==inf){\n            int u=q.front();q.pop();\n            for(int i=0;i<graph[u].size();i++){\n                int id=graph[u][i];\n                int v=ed[id].v;\n                if(level[v]==inf&&ed[id].c-ed[id].f>=lim){\n                    q.push(v);\n                    level[v]=level[u]+1;\n                }\n            }\n        }\n        return level[t]!=inf;\n    }\n    int dfs(int x,type flow,type minf=INT_MAX){\n        if(!flow) return 0;\n        if(x==t) return flow;\n        for(;ptr[x]<graph[x].s"
+      }
+    ]
+  },
+  {
+    "repo": "ks-iitjmu/MyCSES",
+    "name": "CSES Solutions \u2013 C++",
+    "url": "https://github.com/ks-iitjmu/MyCSES",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 11,
+    "description": "Competitive programming solutions for CSES Problem Set in C++. Covers algorithms, data structures, dynamic programming, and mathematics. Optimized for contests with fast I/O and efficient implementations.",
+    "totalFiles": 126,
+    "items": [
+      {
+        "path": "3_dp/Projects.cpp",
+        "title": "Projects",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `3_dp/Projects.cpp` from CSES Solutions \u2013 C++.",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct Project\n{\n    long long start, end, reward;\n};\n\nint main()\n{\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    cin >> n;\n    vector<Project> projects(n);\n\n    for (int i = 0; i < n; i++)\n    {\n        cin >> projects[i].start >> projects[i].end >> projects[i].reward;\n    }\n\n    sort(projects.begin(), projects.end(), [](Project &a, Project &b)\n            { return a.end < b.end; });\n    vector<long long> ends;\n    for (auto &p : projects)\n        ends.push_back(p.end);\n\n    vector<long long> dp(n); // dp[i] = max reward till project i\n\n    for (int i = 0; i < n; i++)\n    {\n        long long take = projects[i].reward;\n        int lastEnd = upper_bound(ends.begin(), ends.end(), projects[i].start - 1) - ends.begin() - 1;\n\n        if (lastEnd >= 0)\n            take += dp[lastEnd];\n\n        long long notTake = (i > 0 ? dp[i - 1] : 0);\n\n        dp[i] = max(notTake, take);\n    }\n\n    cout << dp[n - 1] << \"\\n\";\n    return 0;\n}\n\n//Time Complexity: O(n log n) due to sorting and binary search\n//Space Complexity: O(n) for dp and ends arrays\n\n//Problem link: https://cses.fi/problemset/task/1140/\n"
+      },
+      {
+        "path": "Counting bits.cpp",
+        "title": "Counting Bits",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `Counting bits.cpp` from CSES Solutions \u2013 C++.",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long countOnes(long long n) {\nlong long count = 0;\nfor (long long i = 0; (1LL << i) <= n; i++) {\nlong long cycle_len = 1LL << (i + 1);\nlong long full_cycles = (n + 1) / cycle_len;\ncount += full_cycles * (1LL << i);\n\n```\n    long long remainder = (n + 1) % cycle_len;\n    count += max(0LL, remainder - (1LL << i));\n}\nreturn count;\n```\n\n}\n\nint main() {\nios::sync_with_stdio(false);\ncin.tie(nullptr);\n\n```\nlong long n;\ncin >> n;\ncout << countOnes(n) << \"\\n\";\nreturn 0;\n```\n\n}\n"
+      },
+      {
+        "path": "3_dp/Book_shop.cpp",
+        "title": "Book Shop",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `3_dp/Book_shop.cpp` from CSES Solutions \u2013 C++.",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n, x;\n    cin >> n >> x;\n    \n    vector<int> price(n);\n    for (int i = 0; i < n; i++) {\n        cin >> price[i];\n    }\n    \n    vector<int> pages(n);\n    for (int i = 0; i < n; i++) {\n        cin >> pages[i];\n    }\n    \n    vector<int> dp(x + 1, 0);\n    \n    for (int i = 0; i < n; i++) {\n        for (int j = x; j >= price[i]; j--) {\n            dp[j] = max(dp[j], dp[j - price[i]] + pages[i]);\n        }\n    }\n    \n    cout << dp[x] << endl;\n    \n    return 0;\n}\n"
+      },
+      {
+        "path": "3_dp/Money_Sums.cpp",
+        "title": "Money Sums",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `3_dp/Money_Sums.cpp` from CSES Solutions \u2013 C++.",
+        "code": "#include<bits/stdc++.h>\nusing namespace std;\n#define INF 2147483647\n#define INFL 9223372036854775807\n#define pii pair<int,int>\n#define F first\n#define S second\n#define mp make_pair\n#define pb push_back\n#define ll long long\n#define ull unsigned long long\n#define M 1000000007\n#define FASTIO ios_base::sync_with_stdio(false);cin.tie(NULL); cout.tie(NULL);\n#define take(x) scanf(\"%d\",&x)\n#define DE(x) printf(\"\\ndebug %d\\n\",x);\n#define vout(x) for(int i=0;i<x.size();i++) printf(\"%d \",x[i]);\n#define pie acos(-1)\n#define MOD 998244353\n\nconst int N = 100005;\nint previ[N+5],now[N+5];\nint main(){\n    int n;\n    cin>>n;\n    int coins[n];\n    for(int i=0;i<n;i++)\n        cin>>coins[i];\n    previ[0] = 1;\n    int cnt = 0;\n    for(int k=0;k<n;k++){\n        cnt = 0;\n        for(int i=0;i<N;i++){\n            if( previ[i] == 1 and i + coins[k]<N) now[i + coins[k] ] = 1;\n            if( previ[i] ) now[i] = 1;\n            previ[i] = now[i];\n            cnt+=now[i];\n        }\n    }\n    cout<<cnt-1<<endl;\n    for(int i=1;i<N;i++)\n        if( now[i] == 1 ) cout<<i<<\" \";\n}"
+      },
+      {
+        "path": "3_dp/Two Sets II.cpp",
+        "title": "Two Sets Ii",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `3_dp/Two Sets II.cpp` from CSES Solutions \u2013 C++.",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\nconst long long MOD = 1e9 + 7;\nlong long n , dp[62626];\n \nvoid solve() {\n    cin >> n;\n    long long sum = n * (n + 1) / 2;\n    if(sum & 1)\n        return void(cout << 0 << endl);\n    dp[0] = 1;\n    for (int i = 1; i < n; ++i) {\n        for (long long j = sum / 2; j >= i; --j) {\n            dp[j] += dp[j - i];\n            dp[j] %= MOD;\n        }\n    }\n    cout << dp[sum / 2] << endl;\n}\n\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    solve();\n}\n\n"
+      },
+      {
+        "path": "3_dp/grid_path_1.cpp",
+        "title": "Grid Path 1",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `3_dp/grid_path_1.cpp` from CSES Solutions \u2013 C++.",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nconst int MOD = 1e9 + 7;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int n;\n    cin >> n;\n    \n    vector<string> grid(n);\n    for (int i = 0; i < n; i++) {\n        cin >> grid[i];\n    }\n    \n    if (grid[0][0] == '*' || grid[n-1][n-1] == '*') {\n        cout << 0 << endl;\n        return 0;\n    }\n    \n    vector<vector<long long>> dp(n, vector<long long>(n, 0));\n    \n    dp[0][0] = 1;\n    \n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            if (grid[i][j] == '*') {\n                dp[i][j] = 0;\n                continue;\n            }\n            \n            if (i > 0) {\n                dp[i][j] = (dp[i][j] + dp[i-1][j]) % MOD;\n            }\n            \n            if (j > 0) {\n                dp[i][j] = (dp[i][j] + dp[i][j-1]) % MOD;\n            }\n        }\n    }\n    \n    cout << dp[n-1][n-1] << endl;\n    \n    return 0;\n}\n"
+      },
+      {
+        "path": "3_dp/Removal_Game.cpp",
+        "title": "Removal Game",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `3_dp/Removal_Game.cpp` from CSES Solutions \u2013 C++.",
+        "code": "#include <iostream>\n#include <vector>\n#include <numeric>\n#include <algorithm>\n\nint main() {\n    std::ios_base::sync_with_stdio(false);\n    std::cin.tie(NULL);\n\n    int n;\n    std::cin >> n;\n\n    std::vector<long long> arr(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> arr[i];\n    }\n\n    std::vector<std::vector<long long>> dp(n, std::vector<long long>(n, 0));\n    std::vector<std::vector<long long>> sum(n, std::vector<long long>(n, 0));\n\n    // Pre-compute sums of all sub-arrays\n    for (int i = 0; i < n; ++i) {\n        sum[i][i] = arr[i];\n        for (int j = i + 1; j < n; ++j) {\n            sum[i][j] = sum[i][j - 1] + arr[j];\n        }\n    }\n\n    // Base case: length 1\n    for (int i = 0; i < n; ++i) {\n        dp[i][i] = arr[i];\n    }\n\n    // Fill the DP table for lengths from 2 to n\n    for (int len = 2; len <= n; ++len) {\n        for (int i = 0; i <= n - len; ++i) {\n            int j = i + len - 1;\n            \n            long long score_from_left = sum[i][j] - dp[i+1][j];\n            long long score_from_right = sum[i][j] - dp[i][j-1];\n\n            dp[i][j] = std::max(score_from_left, score_from_right);\n        }\n    }\n\n    std::cout << dp[0][n - 1] << std::endl;\n\n    return 0;\n}\n"
+      },
+      {
+        "path": "3_dp/edit_distance.cpp",
+        "title": "Edit Distance",
+        "lang": "cpp",
+        "summary": "Competitive programming implementation `3_dp/edit_distance.cpp` from CSES Solutions \u2013 C++.",
+        "code": "#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef long long ll;\n#define mod 1000000007\n\nint main()\n{\n    ios::sync_with_stdio(0);\n    cin.tie(0);\n    cout.tie(0);\n\n    string s, t;\n    if (!(cin >> s)) return 0;\n    if (!(cin >> t)) return 0;\n\n    int n = (int)s.size();\n    int m = (int)t.size();\n\n    vector<int> prev(m + 1), cur(m + 1);\n    for (int j = 0; j <= m; j++) prev[j] = j;\n\n    for (int i = 1; i <= n; i++)\n    {\n        cur[0] = i;\n        for (int j = 1; j <= m; j++)\n        {\n            int cost = (s[i - 1] == t[j - 1]) ? 0 : 1;\n            cur[j] = min({ prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost });\n        }\n        swap(prev, cur);\n    }\n\n    cout << prev[m] << \"\\n\";\n    return 0;\n}\n"
+      }
+    ]
+  }
+]

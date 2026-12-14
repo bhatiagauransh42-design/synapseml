@@ -6,6 +6,12 @@ import { notFound } from "next/navigation";
 import { TWELVE_SCHOOLS } from "@/lib/schools/schools-meta";
 import { getChaptersForSchool, getSchoolById } from "@/lib/schools/catalog";
 import { SystemCodeRunner } from "@/components/playground/SystemCodeRunner";
+import { ManimTopicPlayer } from "@/components/schools/ManimTopicPlayer";
+import {
+  TrackKnowledgeExplorer,
+  type AefsManifestItem,
+  type TrackModuleItem,
+} from "@/components/schools/TrackKnowledgeExplorer";
 import type { EnrichedStudyEntry } from "../../../../scripts/build-schools-knowledge";
 
 export const dynamic = "force-static";
@@ -35,6 +41,37 @@ export default async function SchoolDetailPage({
     enriched = [];
   }
 
+  let trackModules: TrackModuleItem[] = [];
+  let trackLabel = "";
+  try {
+    if (school.id === "cp" || school.id === "dsa") {
+      const p = path.join(process.cwd(), "data", "tracks", "cp-track.json");
+      if (fs.existsSync(p)) {
+        trackModules = (JSON.parse(fs.readFileSync(p, "utf8")) as { modules: TrackModuleItem[] }).modules || [];
+        trackLabel = "Track A: Competitive Programming (20 Modules · 9 Repos)";
+      }
+    } else if (school.id === "quant") {
+      const p = path.join(process.cwd(), "data", "tracks", "quant-track.json");
+      if (fs.existsSync(p)) {
+        trackModules = (JSON.parse(fs.readFileSync(p, "utf8")) as { modules: TrackModuleItem[] }).modules || [];
+        trackLabel = "Track B: Quantitative Engineering (22 Modules · 5 Repos)";
+      }
+    }
+  } catch {
+    trackModules = [];
+  }
+
+  let aefsItems: AefsManifestItem[] = [];
+  try {
+    const p = path.join(process.cwd(), "data", "schools", "aefs-manifest.json");
+    if (fs.existsSync(p)) {
+      const all = JSON.parse(fs.readFileSync(p, "utf8")) as Record<string, AefsManifestItem[]>;
+      aefsItems = all[school.id] ?? [];
+    }
+  } catch {
+    aefsItems = [];
+  }
+
   return (
     <div className="min-h-screen bg-[#0c0a08] text-[#f2eadc] px-4 sm:px-8 py-10 max-w-5xl mx-auto space-y-8">
       <header className="border-b border-[#c9a24d]/25 pb-6 space-y-3">
@@ -52,10 +89,46 @@ export default async function SchoolDetailPage({
         </div>
       </header>
 
+      <section className="space-y-2">
+        <div className="text-xs uppercase tracking-widest text-[#c9a24d]">Featured 3b1b/manim Concept Animation</div>
+        <ManimTopicPlayer hint={`${school.id} ${school.title}`} schoolId={school.id} />
+      </section>
+
       <div className="space-y-6">
         {school.levels.map((lvl) => {
           const lvlChapters = chapters.filter((c) => c.level === lvl.level);
-          return (
+          let trackModules: TrackModuleItem[] = [];
+  let trackLabel = "";
+  try {
+    if (school.id === "cp" || school.id === "dsa") {
+      const p = path.join(process.cwd(), "data", "tracks", "cp-track.json");
+      if (fs.existsSync(p)) {
+        trackModules = (JSON.parse(fs.readFileSync(p, "utf8")) as { modules: TrackModuleItem[] }).modules || [];
+        trackLabel = "Track A: Competitive Programming (20 Modules · 9 Repos)";
+      }
+    } else if (school.id === "quant") {
+      const p = path.join(process.cwd(), "data", "tracks", "quant-track.json");
+      if (fs.existsSync(p)) {
+        trackModules = (JSON.parse(fs.readFileSync(p, "utf8")) as { modules: TrackModuleItem[] }).modules || [];
+        trackLabel = "Track B: Quantitative Engineering (22 Modules · 5 Repos)";
+      }
+    }
+  } catch {
+    trackModules = [];
+  }
+
+  let aefsItems: AefsManifestItem[] = [];
+  try {
+    const p = path.join(process.cwd(), "data", "schools", "aefs-manifest.json");
+    if (fs.existsSync(p)) {
+      const all = JSON.parse(fs.readFileSync(p, "utf8")) as Record<string, AefsManifestItem[]>;
+      aefsItems = all[school.id] ?? [];
+    }
+  } catch {
+    aefsItems = [];
+  }
+
+  return (
             <section key={lvl.level} className="border border-[#c9a24d]/25 bg-[#14110e] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#c9a24d]/15 pb-3">
                 <div>
@@ -90,6 +163,13 @@ export default async function SchoolDetailPage({
           );
         })}
       </div>
+
+      <TrackKnowledgeExplorer
+        schoolId={school.id}
+        trackLabel={trackLabel}
+        trackModules={trackModules}
+        aefsItems={aefsItems}
+      />
 
       {enriched.length > 0 && (
         <section className="space-y-4 border-t border-[#c9a24d]/20 pt-8">

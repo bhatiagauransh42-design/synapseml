@@ -1,0 +1,236 @@
+[
+  {
+    "repo": "zcoderz/quant-finance-practice-and-theory",
+    "name": "Quantitative Finance \u2013 Mathematical Foundations to Trading Desk Reality",
+    "url": "https://github.com/zcoderz/quant-finance-practice-and-theory",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 4,
+    "description": "A 43-chapter quant finance textbook from measure theory and It\u00f4 calculus to Heston/SABR/Dupire calibration, with ~500 worked solutions and a quant-interview track.",
+    "totalFiles": 148,
+    "items": [
+      {
+        "path": "quantkit/python/quantkit/alpha/__init__.py",
+        "title": "  Init  ",
+        "summary": "Python quant module `quantkit/python/quantkit/alpha/__init__.py` (37 lines) in Quantitative Finance \u2013 Mathematical Foundations to Trading Desk Reality.",
+        "code": "\"\"\"\nAlpha Factor Research Module\n\nProvides factor library, evaluation metrics, and risk adjustment tools\nfor systematic alpha research.\n\"\"\"\n\nfrom .factor_library import (\n    FactorLibrary,\n    momentum_factors,\n    value_factors,\n    volatility_factors,\n    carry_factors,\n)\nfrom .evaluation import (\n    FactorEvaluator,\n    compute_ic,\n    compute_turnover,\n    factor_decay_analysis,\n)\nfrom .risk_models import (\n    RiskModel,\n    factor_neutralization,\n    orthogonalization,\n)\n\n__all__ = [\n    'FactorLibrary',\n    'momentum_factors',\n    'value_factors',\n    'volatility_factors',\n    'carry_factors',\n    'FactorEvaluator',\n    'compute_ic',\n    'compute_turnover',\n    'factor_decay_analysis',\n    'RiskModel',\n    'factor_neutralization',\n    'orthogonalization',\n]\n\n\n"
+      },
+      {
+        "path": "scripts/check_exercises.py",
+        "title": "Check Exercises",
+        "summary": "Python quant module `scripts/check_exercises.py` (253 lines) in Quantitative Finance \u2013 Mathematical Foundations to Trading Desk Reality.",
+        "code": "#!/usr/bin/env python3\n\"\"\"\nExercise \u2194 solution alignment checker.\n\nGoal: ensure every chapter exercise is solvable without navigation dead-ends:\n- every exercise defined in a chapter's Exercises section exists as an exercise header in at least one linked solution file\n- solution files do not contain stale exercise headers that aren't present in the chapter\n\nThis script is intentionally lightweight (stdlib only) and conservative in what it matches:\n- it only extracts exercise IDs from *exercise-definition* lines (headings or bold \"Exercise ...\"),\n  not references like \"Try Exercise 11.5\".\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport re\nimport sys\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom typing import Iterable\n\n\nREPO_ROOT = Path(__file__).resolve().parents[1]\nCHAPTERS_DIR = REPO_ROOT / \"chapters\"\nSOLUTIONS_DIR = REPO_ROOT / \"solutions\"\n\n\nEXERCISE_ID_RE = r\"(?P<id>[0-9]+(?:\\.[0-9A-Z]+)*)\"\nPREFIXED_ID_RE = r\"(?P<id>[A-Z]{1,4}\\.[0-9]+)\"\n\n# Chapter exercise definitions are typically bold lines like:\n# **Exercise 23.1.1: ...**  or  **Exercise 24.1**"
+      },
+      {
+        "path": "scripts/check_links.py",
+        "title": "Check Links",
+        "summary": "Python quant module `scripts/check_links.py` (385 lines) in Quantitative Finance \u2013 Mathematical Foundations to Trading Desk Reality.",
+        "code": "#!/usr/bin/env python3\n\"\"\"\nLink and anchor checker for StochasticCalculus Markdown.\n\nFocus:\n- broken internal .md links (files that don't exist)\n- broken internal #anchor links (anchors that don't exist in the target file)\n\nDefault scope:\n- README.md\n- chapters/*.md\n- solutions/*.md\n\nUsage:\n  python3 scripts/check_links.py\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport re\nfrom collections import Counter\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom typing import Iterable\nfrom urllib.parse import unquote\n\n\n# Base directory - auto-detect from script location\nSCRIPT_DIR = Path(__file__).resolve().parent\nBASE_DIR = SCRIPT_DIR.parent\nCHAPTERS_DIR = BASE_DIR / \"chapters\"\nSOLUTIONS_DIR = BASE_DIR / \"solutions\"\n\n\n@dataclass(frozen=True)\nclass Link:\n    text: str\n    full_target: str\n    source_file: str\n    path: str\n    anchor: str | None\n\n\n@dataclass(frozen=True)\nclass FileInfo:\n    path: Path\n    anchors: set[str]\n\n\ndef strip_fenced_code_blocks(content: str) -> str:\n    \"\"\"\n    Remove fenced code blocks (```...``` and ~~~...~~~).\n    This avoids treating"
+      },
+      {
+        "path": "scripts/extract_chapter_anchors.py",
+        "title": "Extract Chapter Anchors",
+        "summary": "Python quant module `scripts/extract_chapter_anchors.py` (70 lines) in Quantitative Finance \u2013 Mathematical Foundations to Trading Desk Reality.",
+        "code": "#!/usr/bin/env python3\n\"\"\"\nExtract all actual anchors from a chapter file\nShows what GitHub will actually generate as anchors\n\nUsage: python3 extract_chapter_anchors.py <chapter_file.md>\n\"\"\"\n\nimport re\nimport sys\nfrom pathlib import Path\n\ndef generate_github_anchor(header_text):\n    \"\"\"\n    Simulate GitHub's anchor generation algorithm\n    \"\"\"\n    anchor = header_text.strip()\n    \n    # Convert to lowercase\n    anchor = anchor.lower()\n    \n    # Replace periods with hyphens (CRITICAL for section numbers)\n    anchor = anchor.replace('.', '-')\n    \n    # Remove most special characters except hyphens and alphanumeric\n    # GitHub keeps: letters, numbers, hyphens, underscores, spaces (converted to hyphens)\n    anchor = re.sub(r'[^\\w\\s-]', '', anchor)\n    \n    # Convert spaces and underscores to hyphens\n    anchor = re.sub(r'[\\s_]+', '-', anchor)\n    \n    # Remove multiple consecutive hyphens\n    anchor = re.sub(r'-+', '-', anchor)\n    \n    # Remove leading/trailing hyphens\n    anchor = anchor.strip('-')\n    \n    return anchor\n\ndef extract_headers(file_path):\n    \"\"\"Extract all headers wi"
+      }
+    ]
+  },
+  {
+    "repo": "olekssy/quant-finance",
+    "name": "Quant Finance",
+    "url": "https://github.com/olekssy/quant-finance",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 65,
+    "description": "Open souce quantitative finance models and algorithms with tutorials",
+    "totalFiles": 18,
+    "items": [
+      {
+        "path": "Index.ipynb",
+        "title": "Index",
+        "summary": "Quantitative finance models and algorithms [v0.3](CHANGELOG.md) Collection of models with optimization algorithms for Time series analysis, algorithmic forecasting, quantitative research and risk-management. Assets pricing and Optimization models [European Opt",
+        "code": null
+      },
+      {
+        "path": "tutorials/GJR-GARCH.ipynb",
+        "title": "Gjr Garch",
+        "summary": "Time Series Analysis GJR-GARCH model | Ref: https://arch.readthedocs.io/en/latest/index.html",
+        "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n%matplotlib inline\n\n!pip install arch\nfrom arch import arch_model\n\nfrom quantfin.models import garch"
+      },
+      {
+        "path": "tutorials/Holt-Winters.ipynb",
+        "title": "Holt Winters",
+        "summary": "Time Series Analysis Holt-Winters model | Optimize parameters of the model | Forecast values with calibrated model",
+        "code": "import warnings\n\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nfrom scipy.optimize import minimize\nfrom sklearn.metrics import mean_squared_error\nfrom sklearn.model_selection import TimeSeriesSplit\nfrom quantfin.models import HoltWinters\n\nwarnings.filterwarnings('ignore')\n\n# import data\nseries = pd.read_csv('quantfin/data/^GSPC.csv', index_col=['Date'], skiprows=range(1, 1000), usecols=['Date', 'Open'],\n                     parse_dates=['Date'])"
+      },
+      {
+        "path": "tutorials/Linear-asset-pricing.ipynb",
+        "title": "Linear Asset Pricing",
+        "summary": "Linear asset pricing Computing YTM of ZCB, C-bond and Floating-rate note via: - scalar univariate function using Brent method - binary integer grid search | Assumptions | Solve as scalar univariate function using Brent method",
+        "code": "from itertools import product\n\nimport numpy as np\nfrom numpy.random import randint\nfrom scipy.optimize import minimize_scalar\nfrom quantfin.models import irr\n\n# Assumptions\nface_value = 1000  # payoff at time T\nmaturity = 10  # T, years\nprice = 850  # market price at time t0\ncoupon_rate = 0.05  # coupon rate of C-bond\nfloat_rate = np.asarray(randint(1, 10, maturity) / 100)\n\n# Grid search problem dimensions\ndim, scale = 5, 0.005\n\n# Build ZCB\nzcb = irr.Bond(face_value, maturity, price)\nzcb.cash_flow()\n# Build C-bond\nc_bond = irr.Bond(face_value, maturity, price, coupon_rate)\nc_bond.cash_flow()\n# Build Floating-rate Note\nfrn = irr.Bond(face_value, maturity, price, float_rate, frn=True)\nfrn.cash_flow()\n\n# Display assumptions\nprint('\\n==Assumptions== '\n      '\\nFace value = {} '\n      '\\nMaturity = {} '\n      '\\nMkt price = {} '\n      '\\nCoupon rate = {} '\n      '\\nFloating rates = {}'\n      '\\n'\n      .format(face_value,\n              maturity,\n              price,\n              coupon_rate,\n              float_rate))"
+      },
+      {
+        "path": "tutorials/Option-pricing.ipynb",
+        "title": "Option Pricing",
+        "summary": "European Option Pricing | Assumptions | Price option via Monte-Carlo Simulation",
+        "code": "import scipy.stats as st\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport warnings\nfrom quantfin.models import options\n\nwarnings.filterwarnings('ignore')"
+      },
+      {
+        "path": "tutorials/Seasonal-ARIMA.ipynb",
+        "title": "Seasonal Arima",
+        "summary": "Time Series Analysis Seasonal ARIMA model | Reference: https://www.statsmodels.org/dev/index.html",
+        "code": "import warnings\n\nimport numpy as np\nimport pandas as pd\nimport statsmodels.api as sm\n\nfrom quantfin.models import arima\n\nwarnings.filterwarnings('ignore')"
+      },
+      {
+        "path": "quantfin/models/HoltWinters.py",
+        "title": "Holtwinters",
+        "summary": "Python quant module `quantfin/models/HoltWinters.py` (239 lines) in Quant Finance.",
+        "code": "#  MIT License\n#\n#  Copyright (c) 2019 Oleksii Lialka\n#\n#  Permission is hereby granted, free of charge, to any person obtaining a copy\n#  of this software and associated documentation files (the \"Software\"), to deal\n#  in the Software without restriction, including without limitation the rights\n#  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n#  copies of the Software, and to permit persons to whom the Software is\n#  furnished to do so, subject to the following conditions:\n#\n#  The above copyright notice and this permission notice shall be included in all\n#  copies or substantial portions of the Software.\n#\n#  THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n#  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n#  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n#  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n#  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n#  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEA"
+      },
+      {
+        "path": "quantfin/models/arima.py",
+        "title": "Arima",
+        "summary": "Python quant module `quantfin/models/arima.py` (181 lines) in Quant Finance.",
+        "code": "#  MIT License\n#\n#  Copyright (c) 2019 Oleksii Lialka\n#\n#  Permission is hereby granted, free of charge, to any person obtaining a copy\n#  of this software and associated documentation files (the \"Software\"), to deal\n#  in the Software without restriction, including without limitation the rights\n#  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n#  copies of the Software, and to permit persons to whom the Software is\n#  furnished to do so, subject to the following conditions:\n#\n#  The above copyright notice and this permission notice shall be included in all\n#  copies or substantial portions of the Software.\n#\n#  THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n#  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n#  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n#  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n#  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n#  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEA"
+      },
+      {
+        "path": "quantfin/models/arima_base.py",
+        "title": "Arima Base",
+        "summary": "Python quant module `quantfin/models/arima_base.py` (127 lines) in Quant Finance.",
+        "code": "\"\"\"\nStock price forecasting with ARIMA for 45 min coding challenge interview\n\n\n## Assumptions\n1/ Manual h-parameters tuning (p, d, q)\n2/ Opimized rolling window retraining algorithm\n~O(N^2) time complexity (~15 min on Xeon E5 3.2GHz)\n3/ Diferencing approach for de-trending and stationary transformation\n4/ No Brutlag's predicted deviation estimates\n\n\n## Result\n=== Performance metrics ===\nR^2 (1.0 is the best) = 0.9987\nMSE (0.0 is the best) = 0.2351\nMAE (0.0 is the best) = 0.2003\nN = 2265\n\"\"\"\n\n\nimport warnings\n\nimport pandas as pd\nimport sklearn.metrics\nfrom statsmodels.tsa.arima.model import ARIMA\nfrom statsmodels.tsa.stattools import adfuller, kpss\nfrom tqdm import tqdm\n\nwarnings.filterwarnings(\"ignore\")\n\n\n# -------------------- Assumptions --------------------\nticker = 'AAPL'\npdq = (2, 1, 2)  # ARIMA(p, d, q) params\np_value = 0.05  # critical value threshold\ntrain_size = 0.10  # size of initial train sample for one-step-ahead forecast\nverbose = True\n\n\n# -------------------- Helper Functions --------------------\ndef download_finseries(ticker):\n    \"\"\" Collect historical stock price f"
+      },
+      {
+        "path": "quantfin/models/garch.py",
+        "title": "Garch",
+        "summary": "Python quant module `quantfin/models/garch.py` (85 lines) in Quant Finance.",
+        "code": "#  MIT License\n#\n#  Copyright (c) 2019 Oleksii Lialka\n#\n#  Permission is hereby granted, free of charge, to any person obtaining a copy\n#  of this software and associated documentation files (the \"Software\"), to deal\n#  in the Software without restriction, including without limitation the rights\n#  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n#  copies of the Software, and to permit persons to whom the Software is\n#  furnished to do so, subject to the following conditions:\n#\n#  The above copyright notice and this permission notice shall be included in all\n#  copies or substantial portions of the Software.\n#\n#  THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n#  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n#  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n#  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n#  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n#  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEA"
+      }
+    ]
+  },
+  {
+    "repo": "bualpha/quant-library",
+    "name": "Quant Library",
+    "url": "https://github.com/bualpha/quant-library",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 52,
+    "description": "\u03b1 collection of resources for people interested in quant finance",
+    "totalFiles": 10,
+    "items": [
+      {
+        "path": "code-and-notebooks/generating-correlation-matrices.ipynb",
+        "title": "Generating Correlation Matrices",
+        "summary": "Purpose **Author**: Freddie Vargus This is an example notebook that shows how to generate correlation matrices using pandas and how to visualize those matrices easily using seaborn and matplotlib. We can do this both with a static universe and using the Pipeli | Import the libraries | Set up our static universe and get pricing",
+        "code": "from quantopian.pipeline import Pipeline\nfrom quantopian.pipeline.factors import Returns\nfrom quantopian.pipeline.data import morningstar\nfrom quantopian.pipeline.data.builtin import USEquityPricing\nfrom quantopian.research import run_pipeline\n\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport seaborn as sns\n\ndef make_heatmap(data, equities=False):\n    heatmap = sns.heatmap(\n        data, \n        mask=np.zeros_like(data, dtype=np.bool), \n        cmap=sns.diverging_palette(\n            h_neg=140, \n            h_pos=374,\n            l=45,\n            as_cmap=True\n        ),\n        square=True,\n        annot=True,\n        xticklabels=equities,\n        yticklabels=equities\n    )\n\n    heatmap.set_yticklabels(heatmap.get_yticklabels(), rotation=0)\n    plt.show()\n    \nmake_heatmap(data, [equity.symbol for equity in data.index])"
+      }
+    ]
+  },
+  {
+    "repo": "tingwei-chuang/quant-finance-foundations",
+    "name": "Quant Finance Foundations",
+    "url": "https://github.com/tingwei-chuang/quant-finance-foundations",
+    "license": "MIT",
+    "permissive": true,
+    "stars": 0,
+    "description": "The repo contains learning resources aimed at laying the foundations for quantitative finance within 8-week period..",
+    "totalFiles": 128,
+    "items": [
+      {
+        "path": "notebooks/00_setup_and_readiness_diagnostic.ipynb",
+        "title": "00 Setup And Readiness Diagnostic",
+        "summary": "Week 0 \u2014 \u74b0\u5883\u8a2d\u5b9a\u8207\u6e96\u5099\u5ea6\u8a3a\u65b7 > \u672c notebook \u5c6c\u65bc\u300c\u91cf\u5316\u6578\u5b78\u8def\u7dda\u5716\u300d\uff08quant-math-roadmap\uff09\u958b\u6e90\u6559\u5b78\u5c08\u6848\u3002 > \u50c5\u4f9b**\u6559\u80b2\u8207\u7814\u7a76\u65b9\u6cd5\u8ad6**\u7528\u9014\uff0c**\u4e0d\u69cb\u6210\u6295\u8cc7\u5efa\u8b70**\uff0c\u4efb\u4f55\u7d50\u679c\u90fd\u4e0d\u4ee3\u8868\u5be6\u969b\u53ef\u7372\u5229\u6216\u53ef\u6295\u8cc7\u7684\u7b56\u7565\u3002 | \u5b78\u7fd2\u76ee\u6a19 - \u78ba\u8a8d Python \u74b0\u5883\u8207 `quant_math_roadmap` \u5957\u4ef6\u53ef\u6b63\u5e38\u904b\u4f5c\u3002 - \u7522\u751f\u4e26\u8f09\u5165\u53ef\u91cd\u73fe\u7684\u5408\u6210\u50f9\u683c\u8cc7\u6599\u3002 - \u5c0d\u516b\u500b\u4e3b\u984c\u505a\u8aa0\u5be6\u7684\u81ea\u6211\u8a3a\u65b7\uff0c\u4e26\u5f97\u5230\u5efa\u8b70\u5b78\u7fd2\u8def\u5f91\u3002 \u9810\u4f30\u5b78\u7fd2\u6642\u9593 \u7d04 1.5\u20132.5 \u5c0f\u6642\u3002 \u5148\u5099\u6982\u5ff5 - \u57fa\u672c Python - \u5df2\u4f9d README \u7528 uv \u5efa\u7acb\u74b0\u5883 \u5916\u90e8\u5b78\u7fd2\u8cc7\u6e90 - \uff08\u672c\u9031\u70ba\u74b0\u5883\u8a2d\u5b9a\uff0c\u7121\u5916\u90e8\u8cc7\u6e90\uff09 > \u5916\u90e8\u8cc7\u6e90\u50c5\u4f9b\u53c3\u8003\u9023\u7d50\uff1b\u672c\u5c08\u6848\u4e0d\u91cd\u88fd\u4efb\u4f55\u53d7\u7248\u6b0a\u4fdd\u8b77\u7684\u8ab2\u7a0b\u6750\u6599\u3002 | 1. \u74b0\u5883\u6aa2\u67e5 \u5148\u78ba\u8a8d Python \u7248\u672c\uff08\u672c\u5c08\u6848\u9700\u8981 3.12+\uff09\u8207\u6838\u5fc3\u5957\u4ef6\u53ef\u532f\u5165\u3002",
+        "code": "# \u6559\u5b78\u6a23\u5f0f\u8a2d\u5b9a\uff08CJK \u5b57\u578b\u3001\u8ca0\u865f\u6b63\u5e38\u986f\u793a\u3001\u56fa\u5b9a\u96a8\u6a5f\u7a2e\u5b50\uff09\nimport matplotlib as _mpl\n_mpl.rcParams['font.sans-serif'] = [\n    'PingFang TC', 'Heiti TC', 'Microsoft JhengHei',\n    'Noto Sans CJK TC', 'Noto Sans TC',\n    'WenQuanYi Zen Hei', 'Source Han Sans TC',\n    'Arial Unicode MS', 'DejaVu Sans',\n]\n_mpl.rcParams['axes.unicode_minus'] = False\n_mpl.rcParams['figure.figsize'] = (8.5, 4.5)\n_mpl.rcParams['savefig.dpi'] = 100\nimport numpy as _np\n_np.random.seed(0)  # belt-and-braces; library functions take explicit seeds\n\nimport sys\nprint('Python', sys.version.split()[0])\nassert sys.version_info >= (3, 12), '\u8acb\u4f7f\u7528 Python 3.12 \u4ee5\u4e0a\u7248\u672c'\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib\nimport scipy\nimport statsmodels\nprint('numpy', np.__version__, '| pandas', pd.__version__)\nprint('matplotlib', matplotlib.__version__, '| scipy', scipy.__version__)"
+      },
+      {
+        "path": "notebooks/01_returns_covariance_and_linear_algebra.ipynb",
+        "title": "01 Returns Covariance And Linear Algebra",
+        "summary": "Week 1 \u2014 \u5831\u916c\u3001\u98a8\u96aa\u8207\u7dda\u6027\u4ee3\u6578 > \u672c notebook \u5c6c\u65bc\u300c\u91cf\u5316\u6578\u5b78\u8def\u7dda\u5716\u300d\uff08quant-math-roadmap\uff09\u958b\u6e90\u6559\u5b78\u5c08\u6848\u3002 > \u50c5\u4f9b**\u6559\u80b2\u8207\u7814\u7a76\u65b9\u6cd5\u8ad6**\u7528\u9014\uff0c**\u4e0d\u69cb\u6210\u6295\u8cc7\u5efa\u8b70**\uff0c\u4efb\u4f55\u7d50\u679c\u90fd\u4e0d\u4ee3\u8868\u5be6\u969b\u53ef\u7372\u5229\u6216\u53ef\u6295\u8cc7\u7684\u7b56\u7565\u3002 | \u5b78\u7fd2\u76ee\u6a19 - \u6b63\u78ba\u8a08\u7b97 simple return\u3001log return \u8207\u7d2f\u7a4d\u5831\u916c\u3002 - \u8a08\u7b97\u5e74\u5316\u5e73\u5747\u3001\u5e74\u5316\u6ce2\u52d5\u5ea6\u3001\u5171\u8b8a\u7570\u6578\u8207\u76f8\u95dc\u77e9\u9663\u3002 - \u7528 quadratic form $w^\\top\\Sigma w$ \u8a08\u7b97\u6295\u8cc7\u7d44\u5408\u8b8a\u7570\u6578\u3002 - \u7406\u89e3\u7279\u5fb5\u503c\u3001\u7279\u5fb5\u5411\u91cf\u8207 positive semidefinite (PSD)\u3002 \u9810\u4f30\u5b78\u7fd2\u6642\u9593 \u7d04 8\u201310 \u5c0f\u6642\u3002 \u5148\u5099\u6982\u5ff5 - \u5411\u91cf\u8207\u77e9\u9663\u904b\u7b97 - \u5e73\u5747\u8207\u8b8a\u7570\u6578\u7684\u5b9a\u7fa9 \u5916\u90e8\u5b78\u7fd2\u8cc7\u6e90 - [MIT OpenCourseWare 18.06SC Linear Algebra](ht | \u6982\u5ff5\u8aaa\u660e \u5831\u916c \u7d66\u5b9a\u50f9\u683c $P_t$\uff0c**simple re",
+        "code": "# \u6559\u5b78\u6a23\u5f0f\u8a2d\u5b9a\uff08CJK \u5b57\u578b\u3001\u8ca0\u865f\u6b63\u5e38\u986f\u793a\u3001\u56fa\u5b9a\u96a8\u6a5f\u7a2e\u5b50\uff09\nimport matplotlib as _mpl\n_mpl.rcParams['font.sans-serif'] = [\n    'PingFang TC', 'Heiti TC', 'Microsoft JhengHei',\n    'Noto Sans CJK TC', 'Noto Sans TC',\n    'WenQuanYi Zen Hei', 'Source Han Sans TC',\n    'Arial Unicode MS', 'DejaVu Sans',\n]\n_mpl.rcParams['axes.unicode_minus'] = False\n_mpl.rcParams['figure.figsize'] = (8.5, 4.5)\n_mpl.rcParams['savefig.dpi'] = 100\nimport numpy as _np\n_np.random.seed(0)  # belt-and-braces; library functions take explicit seeds\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom quant_math_roadmap.data import SyntheticConfig, generate_correlated_prices\nfrom quant_math_roadmap.finance.returns import simple_returns, log_returns\nfrom quant_math_roadmap.finance.metrics import (\n    annualized_mean, annualized_volatility,\n    covariance_matrix, correlation_matrix,\n)\nfrom quant_math_roadmap.finance.portfolio import equal_weights, portfolio_variance\nfrom quant_math_roadmap.math.linear_algebra import (\n    eigendecomposition, is_positive_semidefinite,\n)\n\nconfig = SyntheticConfig(n_assets=4, n_periods=756, seed=11,\n         "
+      },
+      {
+        "path": "notebooks/02_multivariable_calculus_and_min_variance_portfolio.ipynb",
+        "title": "02 Multivariable Calculus And Min Variance Portfolio",
+        "summary": "Week 2 \u2014 \u591a\u8b8a\u6578\u5fae\u7a4d\u5206\u8207\u6700\u5c0f\u8b8a\u7570\u6295\u8cc7\u7d44\u5408 > \u672c notebook \u5c6c\u65bc\u300c\u91cf\u5316\u6578\u5b78\u8def\u7dda\u5716\u300d\uff08quant-math-roadmap\uff09\u958b\u6e90\u6559\u5b78\u5c08\u6848\u3002 > \u50c5\u4f9b**\u6559\u80b2\u8207\u7814\u7a76\u65b9\u6cd5\u8ad6**\u7528\u9014\uff0c**\u4e0d\u69cb\u6210\u6295\u8cc7\u5efa\u8b70**\uff0c\u4efb\u4f55\u7d50\u679c\u90fd\u4e0d\u4ee3\u8868\u5be6\u969b\u53ef\u7372\u5229\u6216\u53ef\u6295\u8cc7\u7684\u7b56\u7565\u3002 | \u5b78\u7fd2\u76ee\u6a19 - \u8a08\u7b97 quadratic \u76ee\u6a19\u51fd\u6578\u7684\u68af\u5ea6\u8207 Hessian\u3002 - \u7528 Lagrange multiplier \u63a8\u5c0e\u7b49\u5f0f\u7d04\u675f\u6700\u4f73\u5316\u3002 - \u5be6\u4f5c\u4e26\u89e3\u8b80\u6700\u5c0f\u8b8a\u7570\u6295\u8cc7\u7d44\u5408\u3002 - \u89c0\u5bdf\u566a\u97f3\u5171\u8b8a\u7570\u6578\u4f30\u8a08\u5982\u4f55\u9020\u6210\u6b0a\u91cd\u4e0d\u7a69\u5b9a\u3002 \u9810\u4f30\u5b78\u7fd2\u6642\u9593 \u7d04 9\u201311 \u5c0f\u6642\u3002 \u5148\u5099\u6982\u5ff5 - \u504f\u5fae\u5206\u8207\u68af\u5ea6 - Week 1 \u7684\u5171\u8b8a\u7570\u6578\u8207 quadratic form \u5916\u90e8\u5b78\u7fd2\u8cc7\u6e90 - [MIT OpenCourseWare 18.02SC Multivariable Calculus](https://ocw.mit.edu/cou | \u6982\u5ff5\u8aaa\u660e \u68af\u5ea6\u8207 Hessian \u5c0d $f(w) ",
+        "code": "# \u6559\u5b78\u6a23\u5f0f\u8a2d\u5b9a\uff08CJK \u5b57\u578b\u3001\u8ca0\u865f\u6b63\u5e38\u986f\u793a\u3001\u56fa\u5b9a\u96a8\u6a5f\u7a2e\u5b50\uff09\nimport matplotlib as _mpl\n_mpl.rcParams['font.sans-serif'] = [\n    'PingFang TC', 'Heiti TC', 'Microsoft JhengHei',\n    'Noto Sans CJK TC', 'Noto Sans TC',\n    'WenQuanYi Zen Hei', 'Source Han Sans TC',\n    'Arial Unicode MS', 'DejaVu Sans',\n]\n_mpl.rcParams['axes.unicode_minus'] = False\n_mpl.rcParams['figure.figsize'] = (8.5, 4.5)\n_mpl.rcParams['savefig.dpi'] = 100\nimport numpy as _np\n_np.random.seed(0)  # belt-and-braces; library functions take explicit seeds\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom quant_math_roadmap.data import SyntheticConfig, generate_correlated_returns\nfrom quant_math_roadmap.finance.metrics import covariance_matrix\nfrom quant_math_roadmap.finance.portfolio import (\n    equal_weights, minimum_variance_portfolio,\n    portfolio_variance, shrinkage_covariance,\n)\nfrom quant_math_roadmap.math.optimization import (\n    quadratic_gradient, quadratic_hessian,\n)\n\nconfig = SyntheticConfig(n_assets=6, n_periods=504, seed=7,\n                         average_correlation=0.45)\nreturns = generate_correlated_returns(config)\ncov = "
+      },
+      {
+        "path": "notebooks/03_probability_simulation_lln_clt.ipynb",
+        "title": "03 Probability Simulation Lln Clt",
+        "summary": "Week 3 \u2014 \u6a5f\u7387\u8907\u7fd2\uff1a\u6a21\u64ec\u3001LLN \u8207 CLT > \u672c notebook \u5c6c\u65bc\u300c\u91cf\u5316\u6578\u5b78\u8def\u7dda\u5716\u300d\uff08quant-math-roadmap\uff09\u958b\u6e90\u6559\u5b78\u5c08\u6848\u3002 > \u50c5\u4f9b**\u6559\u80b2\u8207\u7814\u7a76\u65b9\u6cd5\u8ad6**\u7528\u9014\uff0c**\u4e0d\u69cb\u6210\u6295\u8cc7\u5efa\u8b70**\uff0c\u4efb\u4f55\u7d50\u679c\u90fd\u4e0d\u4ee3\u8868\u5be6\u969b\u53ef\u7372\u5229\u6216\u53ef\u6295\u8cc7\u7684\u7b56\u7565\u3002 | \u5b78\u7fd2\u76ee\u6a19 - \u6a21\u64ec\u5e38\u898b\u5206\u5e03\u4e26\u7531\u6a23\u672c\u4f30\u8a08\u52d5\u5dee\u3002 - \u7528\u6a21\u64ec\u8996\u89ba\u5316\u5927\u6578\u6cd5\u5247 (LLN)\u3002 - \u7528\u6a21\u64ec\u8996\u89ba\u5316\u4e2d\u592e\u6975\u9650\u5b9a\u7406 (CLT)\u3002 - \u628a\u62bd\u6a23\u4e0d\u78ba\u5b9a\u6027\u9023\u7d50\u5230\u300c\u4f30\u8a08\u5e73\u5747\u7b56\u7565\u5831\u916c\u300d\u3002 \u9810\u4f30\u5b78\u7fd2\u6642\u9593 \u7d04 7\u20139 \u5c0f\u6642\u3002 \u5148\u5099\u6982\u5ff5 - \u96a8\u6a5f\u8b8a\u6578\u3001\u671f\u671b\u503c\u8207\u8b8a\u7570\u6578 - \u57fa\u672c numpy \u5916\u90e8\u5b78\u7fd2\u8cc7\u6e90 - [MIT OpenCourseWare 18.05 Introduction to Probability and Statistics](https://ocw.mit.edu/courses/18-05-introducti | \u6982\u5ff5\u8aaa\u660e \u5927\u6578\u6cd5\u5247 (Law of Large",
+        "code": "# \u6559\u5b78\u6a23\u5f0f\u8a2d\u5b9a\uff08CJK \u5b57\u578b\u3001\u8ca0\u865f\u6b63\u5e38\u986f\u793a\u3001\u56fa\u5b9a\u96a8\u6a5f\u7a2e\u5b50\uff09\nimport matplotlib as _mpl\n_mpl.rcParams['font.sans-serif'] = [\n    'PingFang TC', 'Heiti TC', 'Microsoft JhengHei',\n    'Noto Sans CJK TC', 'Noto Sans TC',\n    'WenQuanYi Zen Hei', 'Source Han Sans TC',\n    'Arial Unicode MS', 'DejaVu Sans',\n]\n_mpl.rcParams['axes.unicode_minus'] = False\n_mpl.rcParams['figure.figsize'] = (8.5, 4.5)\n_mpl.rcParams['savefig.dpi'] = 100\nimport numpy as _np\n_np.random.seed(0)  # belt-and-braces; library functions take explicit seeds\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom quant_math_roadmap.math.probability import (\n    empirical_moments, running_mean,\n    sampling_distribution_of_mean,\n    simulate_bernoulli, simulate_normal,\n)\n\nrng = np.random.default_rng(2024)"
+      },
+      {
+        "path": "notebooks/04_statistical_inference_for_strategy_returns.ipynb",
+        "title": "04 Statistical Inference For Strategy Returns",
+        "summary": "Week 4 \u2014 \u7b56\u7565\u5831\u916c\u7684\u7d71\u8a08\u63a8\u8ad6 > \u672c notebook \u5c6c\u65bc\u300c\u91cf\u5316\u6578\u5b78\u8def\u7dda\u5716\u300d\uff08quant-math-roadmap\uff09\u958b\u6e90\u6559\u5b78\u5c08\u6848\u3002 > \u50c5\u4f9b**\u6559\u80b2\u8207\u7814\u7a76\u65b9\u6cd5\u8ad6**\u7528\u9014\uff0c**\u4e0d\u69cb\u6210\u6295\u8cc7\u5efa\u8b70**\uff0c\u4efb\u4f55\u7d50\u679c\u90fd\u4e0d\u4ee3\u8868\u5be6\u969b\u53ef\u7372\u5229\u6216\u53ef\u6295\u8cc7\u7684\u7b56\u7565\u3002 | \u5b78\u7fd2\u76ee\u6a19 - \u4f30\u8a08\u5e73\u5747\u5831\u916c\u7684\u6a19\u6e96\u8aa4\u8207\u4fe1\u8cf4\u5340\u9593\u3002 - \u7528 bootstrap \u5efa\u7acb\u5e73\u5747\u5831\u916c\u7684\u4fe1\u8cf4\u5340\u9593\u3002 - \u7406\u89e3 p-value \u7684\u610f\u7fa9\u8207\u5e38\u898b\u8aa4\u7528\u3002 - \u793a\u7bc4\u300c\u6e2c\u8a66\u5927\u91cf\u96a8\u6a5f\u7b56\u7565\u300d\u5982\u4f55\u88fd\u9020\u5047\u967d\u6027\u3002 \u9810\u4f30\u5b78\u7fd2\u6642\u9593 \u7d04 9\u201311 \u5c0f\u6642\u3002 \u5148\u5099\u6982\u5ff5 - Week 3 \u7684\u62bd\u6a23\u4e0d\u78ba\u5b9a\u6027 - \u5e73\u5747\u3001\u6a19\u6e96\u5dee \u5916\u90e8\u5b78\u7fd2\u8cc7\u6e90 - [MIT OpenCourseWare 18.05 Introduction to Probability and Statistics](https://ocw.mit.edu/courses/18-05-i | \u6982\u5ff5\u8aaa\u660e \u4f30\u8a08\u91cf\u3001\u6a19\u6e96\u8aa4\u8207\u4fe1\u8cf4\u5340\u9593 **\u4f30\u8a08\u91cf**\u662f\u8cc7\u6599\u7684\u51fd\u6578",
+        "code": "# \u6559\u5b78\u6a23\u5f0f\u8a2d\u5b9a\uff08CJK \u5b57\u578b\u3001\u8ca0\u865f\u6b63\u5e38\u986f\u793a\u3001\u56fa\u5b9a\u96a8\u6a5f\u7a2e\u5b50\uff09\nimport matplotlib as _mpl\n_mpl.rcParams['font.sans-serif'] = [\n    'PingFang TC', 'Heiti TC', 'Microsoft JhengHei',\n    'Noto Sans CJK TC', 'Noto Sans TC',\n    'WenQuanYi Zen Hei', 'Source Han Sans TC',\n    'Arial Unicode MS', 'DejaVu Sans',\n]\n_mpl.rcParams['axes.unicode_minus'] = False\n_mpl.rcParams['figure.figsize'] = (8.5, 4.5)\n_mpl.rcParams['savefig.dpi'] = 100\nimport numpy as _np\n_np.random.seed(0)  # belt-and-braces; library functions take explicit seeds\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom quant_math_roadmap.math.probability import simulate_normal\nfrom quant_math_roadmap.math.statistics import (\n    bootstrap_mean_ci, confidence_interval_mean,\n    false_discovery_demo, one_sample_ttest, standard_error_of_mean,\n)\nfrom quant_math_roadmap.finance.metrics import sharpe_ratio\nimport pandas as pd"
+      },
+      {
+        "path": "notebooks/05_regression_and_factor_models.ipynb",
+        "title": "05 Regression And Factor Models",
+        "summary": "Week 5 \u2014 \u8ff4\u6b78\u8207\u56e0\u5b50\u6a21\u578b > \u672c notebook \u5c6c\u65bc\u300c\u91cf\u5316\u6578\u5b78\u8def\u7dda\u5716\u300d\uff08quant-math-roadmap\uff09\u958b\u6e90\u6559\u5b78\u5c08\u6848\u3002 > \u50c5\u4f9b**\u6559\u80b2\u8207\u7814\u7a76\u65b9\u6cd5\u8ad6**\u7528\u9014\uff0c**\u4e0d\u69cb\u6210\u6295\u8cc7\u5efa\u8b70**\uff0c\u4efb\u4f55\u7d50\u679c\u90fd\u4e0d\u4ee3\u8868\u5be6\u969b\u53ef\u7372\u5229\u6216\u53ef\u6295\u8cc7\u7684\u7b56\u7565\u3002 | \u5b78\u7fd2\u76ee\u6a19 - \u7528\u77e9\u9663\u5f62\u5f0f\u63a8\u5c0e\u4e26\u5be6\u4f5c OLS\u3002 - \u4f30\u8a08 CAPM \u5f0f\u5e02\u5834 beta \u4e26\u89e3\u8b80\u3002 - \u914d\u9069\u591a\u56e0\u5b50\u6a21\u578b\u4e26\u6aa2\u8996\u6b98\u5dee\u3002 - \u8a08\u7b97 rolling beta \u4e26\u7406\u89e3 omitted variable bias\u3002 \u9810\u4f30\u5b78\u7fd2\u6642\u9593 \u7d04 9\u201311 \u5c0f\u6642\u3002 \u5148\u5099\u6982\u5ff5 - Week 1 \u7684\u77e9\u9663\u904b\u7b97 - Week 4 \u7684\u6a19\u6e96\u8aa4 \u5916\u90e8\u5b78\u7fd2\u8cc7\u6e90 - [NTU OpenCourseWare \u7d71\u8a08\u5b78\u4e00\u4e0a\u8207\u8a08\u91cf\u5c0e\u8ad6](https://ocw.aca.ntu.edu.tw/courses/112S103) - [MIT OpenCour | \u6982\u5ff5\u8aaa\u660e OLS \u7684\u77e9\u9663\u5f62\u5f0f \u6a21\u578b $y = X\\beta + \\",
+        "code": "# \u6559\u5b78\u6a23\u5f0f\u8a2d\u5b9a\uff08CJK \u5b57\u578b\u3001\u8ca0\u865f\u6b63\u5e38\u986f\u793a\u3001\u56fa\u5b9a\u96a8\u6a5f\u7a2e\u5b50\uff09\nimport matplotlib as _mpl\n_mpl.rcParams['font.sans-serif'] = [\n    'PingFang TC', 'Heiti TC', 'Microsoft JhengHei',\n    'Noto Sans CJK TC', 'Noto Sans TC',\n    'WenQuanYi Zen Hei', 'Source Han Sans TC',\n    'Arial Unicode MS', 'DejaVu Sans',\n]\n_mpl.rcParams['axes.unicode_minus'] = False\n_mpl.rcParams['figure.figsize'] = (8.5, 4.5)\n_mpl.rcParams['savefig.dpi'] = 100\nimport numpy as _np\n_np.random.seed(0)  # belt-and-braces; library functions take explicit seeds\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport statsmodels.api as sm\nfrom quant_math_roadmap.math.statistics import ols_fit\nfrom quant_math_roadmap.math.linear_algebra import add_intercept, ols_beta\n\nrng = np.random.default_rng(2024)\nn = 600\nmarket = rng.normal(0.0003, 0.011, n)\ntrue_beta, true_alpha = 1.2, 0.0001\nidiosyncratic = rng.normal(0.0, 0.008, n)\nasset = true_alpha + true_beta * market + idiosyncratic\nprint('\u5df2\u7522\u751f\u5408\u6210\u5e02\u5834\u8207\u8cc7\u7522\u5831\u916c\uff0cn =', n)"
+      },
+      {
+        "path": "scripts/_notebook_lib/__init__.py",
+        "title": "  Init  ",
+        "summary": "Python quant module `scripts/_notebook_lib/__init__.py` (86 lines) in Quant Finance Foundations.",
+        "code": "\"\"\"Internal package backing scripts/build_notebooks.py.\n\nThe original generator was a single 2000-line file. Splitting it into a\npackage gives one file per logical concern (cells, shared parts, each week)\nso that:\n\n* a week can be edited or merged independently of the others;\n* ``--only WEEK`` can import only the week it needs;\n* embedded code cells stay close to the prose they explain.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom .cells import KERNELSPEC, LANGUAGE_INFO, build, code, ex_code, md\nfrom .parts import (\n    checklist,\n    docs_prefix,\n    exercises_intro,\n    footer_references,\n    header,\n    mistakes,\n    style_setup_cell,\n)\nfrom .week0 import week as week0\nfrom .week0_en import week as week0_en\nfrom .week1 import week as week1\nfrom .week1_en import week as week1_en\nfrom .week2 import week as week2\nfrom .week2_en import week as week2_en\nfrom .week3 import week as week3\nfrom .week3_en import week as week3_en\nfrom .week4 import week as week4\nfrom .week4_en import week as week4_en\nfrom .week5 import week as week5\nfrom .week5_en import week as week5_en\nfrom .week6 import "
+      },
+      {
+        "path": "scripts/_notebook_lib/cells.py",
+        "title": "Cells",
+        "summary": "Python quant module `scripts/_notebook_lib/cells.py` (39 lines) in Quant Finance Foundations.",
+        "code": "\"\"\"Low-level cell builders shared by every week module.\n\nSplitting these out of the monolithic ``build_notebooks.py`` (see roadmap item\nP3-11) lets each per-week module import just the small surface it needs and\nkeeps merge conflicts contained to one week at a time.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport nbformat as nbf\n\n# Pinned kernel name. CI registers a kernelspec named ``python3``; do not\n# change this without updating .github/workflows/ci.yml as well.\nKERNELSPEC = {\"display_name\": \"Python 3\", \"language\": \"python\", \"name\": \"python3\"}\n# Intentionally no ``version`` here: Jupyter rewrites it on save and that\n# produced noisy diffs against the generator output.\nLANGUAGE_INFO = {\"name\": \"python\"}\n\n\ndef md(text: str) -> nbf.NotebookNode:\n    \"\"\"Return a markdown cell from a (dedented) string.\"\"\"\n    return nbf.v4.new_markdown_cell(text.strip(\"\\n\"))\n\n\ndef code(text: str) -> nbf.NotebookNode:\n    \"\"\"Return a code cell from a (dedented) string.\"\"\"\n    return nbf.v4.new_code_cell(text.strip(\"\\n\"))\n\n\ndef ex_code(solution: bool, prompt: str, starter: str, answer: str) -> nbf.Noteb"
+      },
+      {
+        "path": "scripts/_notebook_lib/parts.py",
+        "title": "Parts",
+        "summary": "Python quant module `scripts/_notebook_lib/parts.py` (193 lines) in Quant Finance Foundations.",
+        "code": "\"\"\"Reusable section builders shared by every week module.\n\nEach helper returns one or more ``NotebookNode`` cells in the standard layout\ndescribed in the roadmap: header, style setup, body (per-week), exercises,\nmistakes, checklist, quiz, references.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\n\nimport nbformat as nbf\n\nfrom .cells import code, md\n\nQuizItem = tuple[str, list[str], str, str]\n\"\"\"One quiz entry: ``(question, options, correct_letter, explanation)``.\"\"\"\n\n\ndef _answer_hash(week: int, number: int, letter: str) -> str:\n    \"\"\"Salted, truncated hash of a quiz answer (so answers aren't plaintext).\"\"\"\n    return hashlib.sha256(f\"qmr-w{week}-q{number}-{letter}\".encode()).hexdigest()[:16]\n\n\ndef quiz_cells(\n    solution: bool,\n    *,\n    week: int,\n    items: list[QuizItem],\n    lang: str = \"zh\",\n) -> list[nbf.NotebookNode]:\n    \"\"\"Build the self-test quiz section: questions, answer cell, checker.\n\n    The main notebook ships an answer dict full of ``None`` (every cell still\n    runs end-to-end); the solution notebook ships the filled answers plus an\n    explanation cell"
+      },
+      {
+        "path": "scripts/_notebook_lib/parts_en.py",
+        "title": "Parts En",
+        "summary": "Python quant module `scripts/_notebook_lib/parts_en.py` (101 lines) in Quant Finance Foundations.",
+        "code": "\"\"\"English-language section builders for the i18n notebook track.\n\nThese mirror :mod:`scripts._notebook_lib.parts` one-for-one. English notebooks\nare emitted into ``notebooks/en/`` (solutions into ``notebooks/en/solutions/``),\nwhich sit one directory deeper than their Chinese counterparts \u2014 hence the\ndifferent ``docs_prefix_en``.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport nbformat as nbf\n\nfrom .cells import code, md\nfrom .parts import QuizItem, quiz_cells\n\n\ndef docs_prefix_en(solution: bool) -> str:\n    \"\"\"Relative prefix to ``docs/`` from ``notebooks/en[/solutions]/``.\"\"\"\n    return \"../../../docs/\" if solution else \"../../docs/\"\n\n\ndef quiz_cells_en(solution: bool, *, week: int, items: list[QuizItem]) -> list[nbf.NotebookNode]:\n    \"\"\"English wrapper around :func:`quiz_cells` (same hashes, English UI).\"\"\"\n    return quiz_cells(solution, week=week, items=items, lang=\"en\")\n\n\ndef style_setup_cell_en() -> nbf.NotebookNode:\n    \"\"\"Plot/rng setup for the English notebooks (no CJK font list needed).\"\"\"\n    return code(\n        \"# Teaching style setup (deterministic look, consistent fi"
+      }
+    ]
+  },
+  {
+    "repo": "notaconduit/Quant-Finance-Notebooks",
+    "name": "Quant Finance Notebooks",
+    "url": "https://github.com/notaconduit/Quant-Finance-Notebooks",
+    "license": "NONE",
+    "permissive": false,
+    "stars": 3,
+    "description": "The Quantitative Finance Notebooks repository provides a comprehensive collection of Jupyter Notebooks that cover a wide range of topics related to quantitative finance, including financial time series analysis, option pricing, portfolio optimization, and risk management.",
+    "totalFiles": 11,
+    "items": [
+      {
+        "path": "1. Financial Markets/README.md",
+        "title": "Readme",
+        "summary": "Topic index from Quant Finance Notebooks (`1. Financial Markets/README.md`). Stored as metadata + original topic reference (license: NONE).",
+        "code": null
+      },
+      {
+        "path": "10. Capstone Course/README.md",
+        "title": "Readme",
+        "summary": "Topic index from Quant Finance Notebooks (`10. Capstone Course/README.md`). Stored as metadata + original topic reference (license: NONE).",
+        "code": null
+      },
+      {
+        "path": "2. Financial Data/README.md",
+        "title": "Readme",
+        "summary": "Topic index from Quant Finance Notebooks (`2. Financial Data/README.md`). Stored as metadata + original topic reference (license: NONE).",
+        "code": null
+      },
+      {
+        "path": "3. Financial Econometrics/README.md",
+        "title": "Readme",
+        "summary": "Topic index from Quant Finance Notebooks (`3. Financial Econometrics/README.md`). Stored as metadata + original topic reference (license: NONE).",
+        "code": null
+      }
+    ]
+  }
+]

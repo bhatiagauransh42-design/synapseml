@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Bookmark, CheckCircle2, EyeOff, BookOpen } from "lucide-react";
 import type { SchoolChapter, SchoolDefinition } from "@/lib/schools/schema";
 import { ChalkAnimationHost } from "@/lib/courses/animation-registry";
+import { ManimTopicPlayer } from "@/components/schools/ManimTopicPlayer";
 import { SystemCodeRunner } from "@/components/playground/SystemCodeRunner";
 
 const PARTS = [
@@ -238,7 +239,10 @@ export function Chapter18Viewer({
             {c.visualLearning.staticFallback}
           </div>
         ) : (
-          <ChalkAnimationHost animationId={c.visualLearning.animationId} />
+          <div className="space-y-4">
+            <ManimTopicPlayer hint={`${chapter.slug} ${chapter.title} ${c.visualLearning.animationId}`} schoolId={school.id} />
+            <ChalkAnimationHost animationId={c.visualLearning.animationId} />
+          </div>
         )}
       </PartBox>
 

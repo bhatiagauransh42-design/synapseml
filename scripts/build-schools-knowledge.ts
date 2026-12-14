@@ -36,7 +36,19 @@ function main() {
   const entries: EnrichedStudyEntry[] = [];
   const seen = new Set<string>();
 
-  // 1. Ingest MIT-licensed AI Engineering from Scratch (content/aefs/*.json)
+  // 1. Ingest ALL MIT-licensed AI Engineering from Scratch (content/aefs/*.json)
+  const aefsManifestBySchool: Record<
+    string,
+    Array<{
+      id: string;
+      file: string;
+      title: string;
+      sourcePath: string;
+      summary: string;
+      codeCount: number;
+      quizCount: number;
+    }>
+  > = {};
   const aefsDir = path.join(process.cwd(), "content", "aefs");
   if (fs.existsSync(aefsDir)) {
     for (const file of fs.readdirSync(aefsDir)) {
@@ -44,8 +56,6 @@ function main() {
       try {
         const raw = JSON.parse(fs.readFileSync(path.join(aefsDir, file), "utf8"));
         const title = String(raw.title || file.replace(".json", ""));
-        if (seen.has(title.toLowerCase())) continue;
-        seen.add(title.toLowerCase());
         const md = String(raw.markdown || "");
         const cleanBody = md
           .replace(/^#.*$/gm, "")
@@ -53,8 +63,22 @@ function main() {
           .replace(/\s+/g, " ")
           .trim()
           .slice(0, 420);
-        const ex = Array.isArray(raw.codeExamples) && raw.codeExamples[0];
-        const school = classifyTextToSchool(`${title} ${cleanBody}`);
+        const codeExamples = Array.isArray(raw.codeExamples) ? raw.codeExamples : [];
+        const questions = Array.isArray(raw.questions) ? raw.questions : [];
+        const ex = codeExamples[0];
+        const school = classifyTextToSchool(`${title} ${raw.sourcePath || ""} ${cleanBody}`);
+        aefsManifestBySchool[school] = aefsManifestBySchool[school] || [];
+        aefsManifestBySchool[school].push({
+          id: String(raw.id || file.replace(".json", "")),
+          file,
+          title,
+          sourcePath: String(raw.sourcePath || ""),
+          summary: cleanBody || title,
+          codeCount: codeExamples.length,
+          quizCount: questions.length,
+        });
+        if (seen.has(title.toLowerCase())) continue;
+        seen.add(title.toLowerCase());
         entries.push({
           id: `aefs:${raw.id || file}`,
           school,
@@ -143,8 +167,11 @@ print(json.dumps([{"id": r[0], "title": r[1], "source": r[2], "license": r[3], "
   const outDir = path.join(process.cwd(), "data", "schools");
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, "enrichment.json"), JSON.stringify(bySchool, null, 2), "utf8");
+  fs.writeFileSync(path.join(outDir, "aefs-manifest.json"), JSON.stringify(aefsManifestBySchool, null, 2), "utf8");
   const counts = Object.fromEntries(Object.entries(bySchool).map(([k, v]) => [k, v.length]));
+  const aefsCounts = Object.fromEntries(Object.entries(aefsManifestBySchool).map(([k, v]) => [k, v.length]));
   console.log("[schools:enrich] Indexed total:", entries.length, "| Kept per school:", JSON.stringify(counts));
+  console.log("[schools:aefs] AEFS per school:", JSON.stringify(aefsCounts));
 }
 
 main();
