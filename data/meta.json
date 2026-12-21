@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-14T20:18:41.041Z",
-  "total_items": 2321,
+  "last_updated": "2026-12-21T11:26:17.939Z",
+  "total_items": 2320,
   "by_type": {
     "course": 902,
     "cheatsheet": 162,
@@ -11,24 +11,24 @@
     "video": 1,
     "paper": 251,
     "kaggle": 12,
-    "dataset": 43,
+    "dataset": 42,
     "note": 197,
     "model": 44
   },
   "by_module": {
-    "python-libraries": 254,
-    "ml-system-design": 714,
-    "mathematics": 78,
+    "python-libraries": 252,
+    "ml-system-design": 715,
+    "mathematics": 77,
     "core-ml": 196,
-    "deep-learning": 1009,
+    "deep-learning": 1010,
     "agentic-ai": 892
   },
   "by_difficulty": {
     "beginner": 116,
-    "intermediate": 1740,
+    "intermediate": 1739,
     "advanced": 465
   },
   "dead_links_dropped": 0,
-  "stale_repos_dropped": 141,
-  "duplicates_merged": 178
+  "stale_repos_dropped": 142,
+  "duplicates_merged": 179
 }

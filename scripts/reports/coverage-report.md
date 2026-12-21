@@ -1,9 +1,9 @@
 # SynapseML Knowledge Base Coverage Report
 
-- **Last Updated**: 2026-12-14T20:18:41.041Z
-- **Total Validated Items**: 2321
-- **Duplicates Merged**: 178
-- **Stale (>2yr Non-Classic) Repos Dropped**: 141
+- **Last Updated**: 2026-12-21T11:26:17.939Z
+- **Total Validated Items**: 2320
+- **Duplicates Merged**: 179
+- **Stale (>2yr Non-Classic) Repos Dropped**: 142
 - **Dead Links Dropped**: 0
 - **Schema Rejections**: 0
 
@@ -17,21 +17,21 @@
 - `video`: **1**
 - `paper`: **251**
 - `kaggle`: **12**
-- `dataset`: **43**
+- `dataset`: **42**
 - `note`: **197**
 - `model`: **44**
 
 ## Counts by Module
-- `python-libraries`: **254**
-- `ml-system-design`: **714**
-- `mathematics`: **78**
+- `python-libraries`: **252**
+- `ml-system-design`: **715**
+- `mathematics`: **77**
 - `core-ml`: **196**
-- `deep-learning`: **1009**
+- `deep-learning`: **1010**
 - `agentic-ai`: **892**
 
 ## Counts by Difficulty
 - `beginner`: **116**
-- `intermediate`: **1740**
+- `intermediate`: **1739**
 - `advanced`: **465**
 
 ## Top Topics Covered
@@ -39,28 +39,28 @@
 - deep-learning: 420
 - Agentic AI: 377
 - AWS: 207
-- agentic-ai: 173
+- agentic-ai: 172
 - Cheatsheets: 156
-- ai: 154
+- ai: 155
 - machine-learning: 114
 - Phase 19 · Capstone Projects: 85
-- llm: 82
+- llm: 80
 - Hands-on Projects: 79
 - GOOGLE: 68
 - ai-agents: 63
-- data-science: 61
+- data-science: 60
 - Phase 14 · Agent Engineering: 55
 - artificial-intelligence: 48
 - pytorch: 48
-- agent: 47
+- agent: 48
 - Phase 13 · Tools & MCP Protocols: 46
 - Classical ML: 45
 - computer-vision: 45
-- core-ml: 44
+- core-ml: 45
 - Recent Research: 44
 - Models: 44
 - agents: 43
-- Datasets: 43
+- Datasets: 42
 - Deep Learning: 40
 - mlops: 40
 - Transformers: 39
