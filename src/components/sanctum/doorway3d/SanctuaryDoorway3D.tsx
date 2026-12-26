@@ -336,7 +336,7 @@ export default function SanctuaryDoorway3D({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2("#0b0a12", 0.008);
+    scene.fog = new THREE.FogExp2("#0b0a12", 0.015);
 
     const camera = new THREE.PerspectiveCamera(46, 16 / 9, 0.1, 100);
     camera.position.set(0, 2.25, 9.8);

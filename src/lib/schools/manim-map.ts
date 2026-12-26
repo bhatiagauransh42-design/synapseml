@@ -266,3 +266,49 @@ export function resolveManimClip(hint: string, schoolId?: string): ManimClipMeta
   if (/cp|dsa/.test(s)) return CLIPS.binary_search;
   return CLIPS.gradient;
 }
+
+export function resolveManimPlaylist(hint: string, schoolId?: string): ManimClipMeta[] {
+  const primary = resolveManimClip(hint, schoolId);
+  const s = `${schoolId || ""} ${hint}`.toLowerCase();
+  const extras: ManimClipMeta[] = [];
+
+  // Multi-animation pairings for rich multi-concept topics
+  if (/black.?scholes|option|greek|derivative|12-derivatives/.test(s)) {
+    extras.push(CLIPS.ito_lemma, CLIPS.monte_carlo, CLIPS.q22_vol);
+  } else if (/ito|stochastic|brownian|13-stochastic|14-stochastic/.test(s)) {
+    extras.push(CLIPS.ito, CLIPS.monte_carlo, CLIPS.black_scholes);
+  } else if (/markowitz|portfolio|sharpe|17-portfolio/.test(s)) {
+    extras.push(CLIPS.stat_arb, CLIPS.walk_forward);
+  } else if (/walk.?forward|backtest|20-algo|hft|twap|microstructure|19-market/.test(s)) {
+    extras.push(CLIPS.lob, CLIPS.hft_twap, CLIPS.walk_forward);
+  } else if (/segment|fenwick|16-segtree/.test(s)) {
+    extras.push(CLIPS.segtree, CLIPS.fenwick, CLIPS.cp04_prefix);
+  } else if (/dijkstra|graph|flow|11-graph|19-network/.test(s)) {
+    extras.push(CLIPS.dijkstra, CLIPS.flow, CLIPS.cp12_trees);
+  } else if (/dp\b|dynamic|knapsack|10-dynamic/.test(s)) {
+    extras.push(CLIPS.dp, CLIPS.cp07_rec, CLIPS.cp08_greedy);
+  } else if (/binary.?search|sort|06-binary|05-two/.test(s)) {
+    extras.push(CLIPS.binary_search, CLIPS.cp05_twoptr, CLIPS.cp09_dnc);
+  } else if (/backprop|neural|deep.?learning/.test(s)) {
+    extras.push(CLIPS.backprop, CLIPS.gradient, CLIPS.cnn);
+  } else if (/attention|transformer|llm|agent/.test(s)) {
+    extras.push(CLIPS.attention, CLIPS.backprop, CLIPS.latency);
+  } else if (/matrix|svd|linear.?alg|math/.test(s)) {
+    extras.push(CLIPS.matrix, CLIPS.svd, CLIPS.q03_calc);
+  } else if (/ml|tree|regression|gradient/.test(s)) {
+    extras.push(CLIPS.gradient, CLIPS.regression, CLIPS.trees);
+  } else if (/cpp|c\+\+|low.?latency|21-low/.test(s)) {
+    extras.push(CLIPS.cpp, CLIPS.q21_spsc, CLIPS.cp02_stl);
+  }
+
+  const seen = new Set<string>([primary.file]);
+  const list: ManimClipMeta[] = [primary];
+  for (const clip of extras) {
+    if (!seen.has(clip.file)) {
+      seen.add(clip.file);
+      list.push(clip);
+    }
+    if (list.length >= 3) break;
+  }
+  return list;
+}

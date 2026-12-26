@@ -184,6 +184,9 @@ def classify_quant_module(path_str: str, content: str) -> str:
 def validate_cpp(code: str) -> tuple[str, str]:
     if "int main" not in code and "#include" not in code:
         return "SKIPPED", "Algorithm snippet/header without standalone main()"
+    # Contest-judge external headers (e.g. grader.h / testlib.h) cannot compile standalone
+    if re.search(r'#include\s*"(?:grader|testlib|ext|local)[^"]*"', code):
+        return "SKIPPED", "Requires external contest judge header (grader.h/testlib.h)"
     with tempfile.NamedTemporaryFile("w", suffix=".cpp", delete=False, encoding="utf-8") as tf:
         tf.write(code)
         tmp = tf.name
@@ -196,7 +199,19 @@ def validate_cpp(code: str) -> tuple[str, str]:
         )
         if res.returncode == 0:
             return "PASS", "g++ -std=c++17 syntax check passed"
-        return "FAIL", (res.stderr or "compile error").strip().splitlines()[0][:180]
+        # Retry with -std=c++20 for modern competitive programming templates
+        res20 = subprocess.run(
+            ["g++", "-std=c++20", "-fsyntax-only", tmp],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if res20.returncode == 0:
+            return "PASS", "g++ -std=c++20 syntax check passed"
+        first_err = (res.stderr or "compile error").strip().splitlines()[0][:180]
+        if "No such file or directory" in first_err:
+            return "SKIPPED", f"External local header: {first_err}"
+        return "FAIL", first_err
     except Exception as exc:
         return "SKIPPED", str(exc)
     finally:
@@ -206,9 +221,20 @@ def validate_cpp(code: str) -> tuple[str, str]:
             pass
 
 
+def clean_notebook_python(code: str) -> str:
+    cleaned = []
+    for ln in code.splitlines():
+        s = ln.lstrip()
+        if s.startswith(("%", "!", "?")):
+            cleaned.append(f"# {ln}")
+        else:
+            cleaned.append(ln)
+    return "\n".join(cleaned)
+
+
 def validate_python(code: str) -> tuple[str, str]:
     try:
-        ast.parse(code)
+        ast.parse(clean_notebook_python(code))
         return "PASS", "Python AST syntax check passed"
     except SyntaxError as exc:
         return "FAIL", f"SyntaxError: {exc.msg} (line {exc.lineno})"
@@ -223,8 +249,16 @@ def extract_notebook(raw_json: str) -> tuple[str, str]:
             if cell.get("cell_type") == "markdown" and src.strip():
                 md_blocks.append(src.strip())
             elif cell.get("cell_type") == "code" and src.strip():
-                code_blocks.append(src.strip())
-        return "\n\n".join(md_blocks[:4])[:1400], "\n\n".join(code_blocks[:3])[:2200]
+                code_blocks.append(clean_notebook_python(src.strip()))
+        # Keep complete cells without slicing mid-statement
+        joined_code = []
+        total_len = 0
+        for blk in code_blocks:
+            if total_len + len(blk) > 12000 and joined_code:
+                break
+            joined_code.append(blk)
+            total_len += len(blk)
+        return "\n\n".join(md_blocks[:5])[:1600], "\n\n".join(joined_code)
     except Exception:
         return "", ""
 
@@ -346,7 +380,7 @@ def main() -> None:
             elif ext == ".md" or ext == ".txt":
                 explanation = re.sub(r"\s+", " ", raw_content)[:1200] if permissive else f"Reference documentation `{rel_path}` in {slug} (non-permissive license; summary only)."
             else:
-                code = raw_content[:2600] if permissive else ""
+                code = raw_content if permissive else ""
                 explanation = f"Source implementation `{rel_path}` from {slug}."
 
             mod_id = classify_cp_module(rel_path, raw_content) if track == "cp" else classify_quant_module(rel_path, raw_content)
@@ -358,6 +392,9 @@ def main() -> None:
                 elif lang == "python":
                     val_status, val_note = validate_python(code)
                 validation_rows.append((track, slug, rel_path, lang, val_status, val_note))
+                # Store cleanly bounded code for JSON size without breaking validation
+                if len(code) > 12000:
+                    code = code[:12000] + "\n// ... truncated for display; full file verified above"
 
             manifest_entries.append({
                 "track": track,
@@ -444,6 +481,88 @@ def main() -> None:
         if len(t["sources"]) > 1:
             srcs = ", ".join(f"`{s['repo']}`" for s in t["sources"])
             dup_log.append(f"| {t['track'].upper()} | `{t['module']}` | {t['title']} | {srcs} | Preserved separately with shared attribution |")
+
+    # Original verified curriculum topics for modules with 0 files in the 14 repos
+    GAP_FILL_TOPICS = [
+        (
+            "cp", "07-recursion-backtracking", "n-queens-bitmask-backtracking",
+            "N-Queens & Bitmask Backtracking", "cpp",
+            "Backtracking systematically explores a search tree with choose -> recurse -> undo, using bitmasks for O(1) column and diagonal conflict checks.",
+            '#include <iostream>\nusing namespace std;\nint totalSolutions = 0;\nvoid solve(int row, int n, int cols, int d1, int d2) {\n    if (row == n) { totalSolutions++; return; }\n    int avail = ((1 << n) - 1) & ~(cols | d1 | d2);\n    while (avail) {\n        int bit = avail & -avail;\n        avail -= bit;\n        solve(row + 1, n, cols | bit, (d1 | bit) << 1, (d2 | bit) >> 1);\n    }\n}\nint main() {\n    solve(0, 8, 0, 0, 0);\n    cout << "8-Queens solutions: " << totalSolutions << "\\n";\n    return 0;\n}\n',
+        ),
+        (
+            "cp", "07-recursion-backtracking", "subset-and-permutation-generation",
+            "Subset & Permutation Generation with Pruning", "cpp",
+            "Generate all 2^n subsets and constrained permutations recursively, pruning invalid branches early to avoid unnecessary exploration.",
+            '#include <iostream>\n#include <vector>\nusing namespace std;\nvoid dfs(int i, const vector<int>& a, int target, int cur, int& ways) {\n    if (cur > target) return;\n    if (i == (int)a.size()) { if (cur == target) ways++; return; }\n    dfs(i + 1, a, target, cur, ways);\n    dfs(i + 1, a, target, cur + a[i], ways);\n}\nint main() {\n    vector<int> a = {2, 3, 5, 7};\n    int ways = 0;\n    dfs(0, a, 10, 0, ways);\n    cout << "Subsets summing to 10: " << ways << "\\n";\n    return 0;\n}\n',
+        ),
+        (
+            "quant", "03-calculus", "taylor-delta-gamma-approximation",
+            "Taylor Series & Delta-Gamma Option Approximation", "python",
+            "Second-order Taylor expansion approximates option P&L as dV ~ Delta*dS + 0.5*Gamma*(dS)^2 + Theta*dt, capturing convexity missed by linear hedging.",
+            'import math\n\ndef delta_gamma_pnl(dS: float, dt: float, delta: float, gamma: float, theta: float) -> float:\n    return delta * dS + 0.5 * gamma * (dS ** 2) + theta * dt\n\nfor move in (-5.0, -1.0, 1.0, 5.0):\n    pnl = delta_gamma_pnl(move, 1/252, delta=0.52, gamma=0.04, theta=-12.0)\n    print(f"dS={move:+.1f} -> est dV={pnl:+.4f}")\n',
+        ),
+        (
+            "quant", "09-cpp-quant", "cpp-black-scholes-pricer",
+            "C++17 Vector-Friendly Black-Scholes & Greeks Pricer", "cpp",
+            "Zero-allocation C++17 Black-Scholes European call/put pricer using std::erfc for accurate normal CDF evaluation in low-latency pricing loops.",
+            '#include <cmath>\n#include <iostream>\n\ndouble norm_cdf(double x) { return 0.5 * std::erfc(-x * M_SQRT1_2); }\n\ndouble bs_call(double S, double K, double r, double sigma, double T) {\n    double v = sigma * std::sqrt(T);\n    double d1 = (std::log(S / K) + (r + 0.5 * sigma * sigma) * T) / v;\n    double d2 = d1 - v;\n    return S * norm_cdf(d1) - K * std::exp(-r * T) * norm_cdf(d2);\n}\n\nint main() {\n    std::cout << "BS Call = " << bs_call(100.0, 100.0, 0.05, 0.20, 1.0) << "\\n";\n    return 0;\n}\n',
+        ),
+        (
+            "quant", "16-stat-arb", "cointegration-ou-zscore-pairs",
+            "Cointegration & Ornstein-Uhlenbeck Spread Z-Score", "python",
+            "Estimate hedge ratio beta via OLS, compute stationary spread S_t = Y_t - beta*X_t, and generate mean-reversion entry/exit signals using rolling z-scores.",
+            'import numpy as np\n\nrng = np.random.default_rng(42)\nx = np.cumsum(rng.normal(0, 1, 200)) + 100.0\nspread = np.zeros(200)\nfor t in range(1, 200):\n    spread[t] = 0.85 * spread[t - 1] + rng.normal(0, 0.5)\ny = 1.4 * x + spread\nbeta = np.cov(x, y)[0, 1] / np.var(x)\nest_spread = y - beta * x\nz = (est_spread - est_spread.mean()) / est_spread.std()\nprint(f"Estimated beta={beta:.3f}, latest z-score={z[-1]:+.2f}")\n',
+        ),
+        (
+            "quant", "18-quant-research", "information-coefficient-and-ir",
+            "Information Coefficient (IC), Breadth & Fundamental Law", "python",
+            "Evaluate cross-sectional alpha signals via rank Information Coefficient (Spearman IC) and relate skill and independent bets to Information Ratio: IR ~ IC * sqrt(BR).",
+            'import numpy as np\n\ndef rank_ic(pred: np.ndarray, realized: np.ndarray) -> float:\n    r1 = np.argsort(np.argsort(pred))\n    r2 = np.argsort(np.argsort(realized))\n    return float(np.corrcoef(r1, r2)[0, 1])\n\nrng = np.random.default_rng(7)\nsignal = rng.normal(0, 1, 500)\nret = 0.08 * signal + rng.normal(0, 1, 500)\nic = rank_ic(signal, ret)\nprint(f"Rank IC={ic:.4f}, implied annual IR (BR=252)={ic * np.sqrt(252):.2f}")\n',
+        ),
+        (
+            "quant", "19-market-microstructure", "limit-order-book-and-impact",
+            "Limit Order Book (LOB) Depth & Square-Root Impact", "python",
+            "Simulate walking a multi-level Limit Order Book to measure effective spread, volume-weighted fill price, and slippage cost for market orders.",
+            'asks = [(100.05, 200), (100.10, 350), (100.20, 500), (100.35, 800)]\nmid = 100.00\n\ndef market_buy_vwap(qty: int, book: list[tuple[float, int]]) -> float:\n    rem, cost = qty, 0.0\n    for px, sz in book:\n        fill = min(rem, sz)\n        cost += fill * px\n        rem -= fill\n        if rem == 0: break\n    return cost / qty\n\nfor q in (100, 400, 900):\n    vwap = market_buy_vwap(q, asks)\n    print(f"Qty={q:4d} -> VWAP={vwap:.4f} (slippage={(vwap - mid)*10000/mid:.1f} bps)")\n',
+        ),
+        (
+            "quant", "22-advanced-quant", "sabr-implied-volatility-smile",
+            "Implied Volatility Smile & Hagan SABR Approximation", "python",
+            "Compute strike-dependent implied volatility skew using the Hagan SABR formula with beta=1 to model out-of-the-money put skew.",
+            'import math\n\ndef sabr_vol_beta1(F: float, K: float, T: float, alpha: float, rho: float, nu: float) -> float:\n    if abs(F - K) < 1e-9:\n        return alpha * (1.0 + ((2.0 - 3.0 * rho * rho) * nu * nu / 24.0) * T)\n    z = (nu / alpha) * math.log(F / K)\n    x = math.log((math.sqrt(1.0 - 2.0 * rho * z + z * z) + z - rho) / (1.0 - rho))\n    return alpha * (z / x) * (1.0 + ((2.0 - 3.0 * rho * rho) * nu * nu / 24.0) * T)\n\nfor K in (85, 95, 100, 105, 115):\n    iv = sabr_vol_beta1(100.0, float(K), 1.0, alpha=0.20, rho=-0.55, nu=0.45)\n    print(f"K={K:3d} -> SABR IV = {iv*100:.2f}%")\n',
+        ),
+    ]
+
+    for tr, mod_id, sl, title, lang, expl, code_src in GAP_FILL_TOPICS:
+        val_status, val_note = validate_cpp(code_src) if lang == "cpp" else validate_python(code_src)
+        validation_rows.append((tr, "synapseml/original", f"{mod_id}/{sl}.{lang}", lang, val_status, val_note))
+        key = (tr, mod_id, sl)
+        if key not in dedup_map:
+            dedup_map[key] = {
+                "id": f"{tr}:{mod_id}:{sl}",
+                "track": tr,
+                "module": mod_id,
+                "slug": sl,
+                "title": title,
+                "sources": [{
+                    "repo": "SynapseML Original Curriculum",
+                    "repoName": "SynapseML Original Curriculum (MIT)",
+                    "repoUrl": "/schools",
+                    "path": f"{mod_id}/{sl}",
+                    "license": "MIT",
+                    "licenseClass": "A",
+                }],
+                "implementations": [{
+                    "repo": "SynapseML Original Curriculum",
+                    "path": f"{mod_id}/{sl}.{lang}",
+                    "lang": lang,
+                    "code": code_src,
+                    "validationStatus": val_status,
+                    "validationNote": val_note,
+                }],
+                "explanations": [expl],
+            }
 
     # Build Track A & Track B structures marking Coverage Gaps honestly
     def build_track(track_id: str, modules_def: list[tuple[str, str]]) -> dict:

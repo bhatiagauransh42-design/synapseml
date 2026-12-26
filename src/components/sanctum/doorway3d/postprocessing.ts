@@ -85,9 +85,9 @@ export function createPostPipeline(
 
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(width, height),
-    0.26,
-    0.45,
-    0.92
+    0.42,
+    0.55,
+    0.78
   );
   bloomPass.enabled = preset.enableBloom;
   composer.addPass(bloomPass);

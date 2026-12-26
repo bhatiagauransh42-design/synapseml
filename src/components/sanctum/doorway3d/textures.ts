@@ -49,6 +49,9 @@ export interface ProceduralTextureSet {
   karesansuiBump: THREE.CanvasTexture;
   wetStoneRoughness: THREE.CanvasTexture;
   washiPaperMap: THREE.CanvasTexture;
+  metalRoughnessMap: THREE.CanvasTexture;
+  runeEmissiveMap: THREE.CanvasTexture;
+  lanternEmissiveMap: THREE.CanvasTexture;
 }
 
 export function createProceduralTextures(registry: DisposableRegistry): ProceduralTextureSet {
@@ -241,6 +244,51 @@ export function createProceduralTextures(registry: DisposableRegistry): Procedur
     waCtx.stroke();
   }
 
+  // 13. Brushed metal & weathered patina roughness map
+  const [mRoughC, mrCtx] = makeCanvas(512, 512);
+  mrCtx.fillStyle = "#525252";
+  mrCtx.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y++) {
+    const v = Math.floor(62 + Math.sin(y * 0.35) * 18 + rand() * 24);
+    mrCtx.fillStyle = `rgb(${v},${v},${v})`;
+    mrCtx.fillRect(0, y, 512, 1);
+  }
+  for (let i = 0; i < 180; i++) {
+    const v = Math.floor(110 + rand() * 90);
+    mrCtx.fillStyle = `rgba(${v},${v},${v},0.35)`;
+    mrCtx.beginPath();
+    mrCtx.arc(rand() * 512, rand() * 512, 6 + rand() * 22, 0, Math.PI * 2);
+    mrCtx.fill();
+  }
+
+  // 14. Engraved rune & gear-channel emissive map
+  const [runeEmC, reCtx] = makeCanvas(512, 512);
+  reCtx.fillStyle = "#000000";
+  reCtx.fillRect(0, 0, 512, 512);
+  reCtx.strokeStyle = "#ffffff";
+  reCtx.lineWidth = 4;
+  for (const r of [110, 175, 225]) {
+    reCtx.beginPath();
+    reCtx.arc(256, 256, r, 0, Math.PI * 2);
+    reCtx.stroke();
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    reCtx.beginPath();
+    reCtx.moveTo(256 + Math.cos(a) * 110, 256 + Math.sin(a) * 110);
+    reCtx.lineTo(256 + Math.cos(a) * 225, 256 + Math.sin(a) * 225);
+    reCtx.stroke();
+  }
+
+  // 15. Warm lantern candle-core emissive map
+  const [lanEmC, leCtx] = makeCanvas(256, 256);
+  const lg = leCtx.createRadialGradient(128, 128, 12, 128, 128, 128);
+  lg.addColorStop(0, "#ffffff");
+  lg.addColorStop(0.55, "#ffb454");
+  lg.addColorStop(1, "#2a1204");
+  leCtx.fillStyle = lg;
+  leCtx.fillRect(0, 0, 256, 256);
+
   return {
     hinokiMap: toTexture(hinokiC, registry, { srgb: true, repeatX: 2, repeatY: 2 }),
     hinokiBump: toTexture(hinokiBC, registry, { repeatX: 2, repeatY: 2 }),
@@ -255,5 +303,8 @@ export function createProceduralTextures(registry: DisposableRegistry): Procedur
     karesansuiBump: toTexture(gravelC, registry, { repeatX: 4, repeatY: 4 }),
     wetStoneRoughness: toTexture(wetC, registry, { repeatX: 3, repeatY: 3 }),
     washiPaperMap: toTexture(washiC, registry, { srgb: true }),
+    metalRoughnessMap: toTexture(mRoughC, registry, { repeatX: 2, repeatY: 2 }),
+    runeEmissiveMap: toTexture(runeEmC, registry, { repeatX: 1, repeatY: 1 }),
+    lanternEmissiveMap: toTexture(lanEmC, registry, { srgb: true }),
   };
 }

@@ -3,6 +3,11 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import * as THREE from "three";
+import { Reflector } from "three/examples/jsm/objects/Reflector.js";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { COURSES_META, type CourseId } from "@/lib/courses/schema";
 
 type IntroBeat =
@@ -128,6 +133,45 @@ function createRedFlameBladeTexture(): THREE.CanvasTexture {
   ctx.closePath();
   ctx.fill();
 
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createRoughnessTexture(baseVal: number, streakAmp: number): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = `rgb(${baseVal},${baseVal},${baseVal})`;
+  ctx.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y++) {
+    const v = Math.max(12, Math.min(240, Math.round(baseVal + Math.sin(y * 0.4) * streakAmp + ((y * 37) % 19) - 9)));
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(0, y, 256, 1);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+function createFlameEmissiveTexture(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 128;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, 512, 128);
+  ctx.strokeStyle = "#ff2b1a";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(0, 108);
+  for (let x = 0; x <= 512; x += 16) {
+    const peak = 58 + Math.sin(x * 0.25) * 10;
+    ctx.lineTo(x + 8, peak);
+    ctx.lineTo(x + 16, 102);
+  }
+  ctx.stroke();
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -317,135 +361,306 @@ export function CinematicIntro3D() {
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.22;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050506);
+    scene.background = new THREE.Color(0x050507);
+    scene.fog = new THREE.FogExp2(0x060508, 0.085);
     const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
     camera.position.set(0, 0.35, 4.8);
 
-    // PMREM procedural studio environment
+    // Image-Based Lighting (PMREM procedural HDR-like studio environment)
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x0b0908);
+    envScene.background = new THREE.Color(0x0b080a);
     const warmPanel = new THREE.Mesh(
-      new THREE.PlaneGeometry(8, 3),
+      new THREE.PlaneGeometry(10, 4),
       new THREE.MeshBasicMaterial({ color: 0xffd28a, side: THREE.DoubleSide })
     );
-    warmPanel.position.set(2, 2.5, 2);
+    warmPanel.position.set(2.5, 3.0, 2.5);
     warmPanel.lookAt(0, 0, 0);
-    envScene.add(warmPanel);
+    const crimsonPanel = new THREE.Mesh(
+      new THREE.PlaneGeometry(8, 3),
+      new THREE.MeshBasicMaterial({ color: 0xc4201c, side: THREE.DoubleSide })
+    );
+    crimsonPanel.position.set(-3.2, 1.4, -1.8);
+    crimsonPanel.lookAt(0, 0, 0);
+    const coolPanel = new THREE.Mesh(
+      new THREE.PlaneGeometry(8, 3),
+      new THREE.MeshBasicMaterial({ color: 0x6b92d4, side: THREE.DoubleSide })
+    );
+    coolPanel.position.set(-2.5, 3.2, 3.0);
+    coolPanel.lookAt(0, 0, 0);
+    envScene.add(warmPanel, crimsonPanel, coolPanel);
     const envRT = pmrem.fromScene(envScene, 0.04);
     scene.environment = envRT.texture;
     pmrem.dispose();
 
-    const rimLight = new THREE.SpotLight(0xffcf77, 18, 20, Math.PI / 4, 0.6);
-    rimLight.position.set(2.5, 2.4, 2.2);
+    // Soft-shadow key spotlight + cool fill + warm under-rim
+    const rimLight = new THREE.SpotLight(0xffcf77, 24, 24, Math.PI / 4, 0.65);
+    rimLight.position.set(2.5, 3.4, 2.4);
+    rimLight.castShadow = true;
+    rimLight.shadow.mapSize.set(2048, 2048);
+    rimLight.shadow.bias = -0.0004;
     scene.add(rimLight);
-    const fillLight = new THREE.DirectionalLight(0x88aadd, 1.4);
-    fillLight.position.set(-3, 1, 2);
+    const fillLight = new THREE.DirectionalLight(0x88aadd, 1.6);
+    fillLight.position.set(-3, 1.8, 2.4);
     scene.add(fillLight);
+    const crimsonRim = new THREE.PointLight(0xd92620, 1.8, 12);
+    crimsonRim.position.set(-2.4, 1.6, 1.8);
+    scene.add(crimsonRim);
 
-    // Katana & Saya group (Exact reference: Black & Red Lacquer Saya, Striped Sageo, Black/Red Flame Blade, Gold Habaki, Red/Black/White Tsuka-ito)
+    // Planar Reflection wet obsidian stone floor + shadow catcher
+    const reflectorGeo = new THREE.PlaneGeometry(14, 10);
+    const floorReflector = new Reflector(reflectorGeo, {
+      clipBias: 0.003,
+      textureWidth: 1024,
+      textureHeight: 1024,
+      color: 0x161414,
+    });
+    floorReflector.rotation.x = -Math.PI / 2;
+    floorReflector.position.y = -0.78;
+    scene.add(floorReflector);
+
+    const floorRoughTex = createRoughnessTexture(64, 28);
+    const floorOverlayGeo = new THREE.PlaneGeometry(14, 10);
+    const floorOverlayMat = new THREE.MeshPhysicalMaterial({
+      color: 0x090809,
+      roughnessMap: floorRoughTex,
+      roughness: 0.24,
+      metalness: 0.22,
+      clearcoat: 0.85,
+      transparent: true,
+      opacity: 0.78,
+    });
+    const floorOverlay = new THREE.Mesh(floorOverlayGeo, floorOverlayMat);
+    floorOverlay.rotation.x = -Math.PI / 2;
+    floorOverlay.position.y = -0.775;
+    floorOverlay.receiveShadow = true;
+    scene.add(floorOverlay);
+
+    // High-Poly Katana & Saya group with PBR albedo, normal, roughness & emissive maps
     const katanaGroup = new THREE.Group();
     const itoTex = createItoNormalTexture();
     const sayaTex = createBlackRedSayaTexture();
     const itoColorTex = createRedBlackItoColorTexture();
     const bladeTex = createRedFlameBladeTexture();
+    const bladeEmissiveTex = createFlameEmissiveTexture();
+    const lacquerRoughTex = createRoughnessTexture(28, 12);
+    const steelRoughTex = createRoughnessTexture(44, 18);
 
     const lacquerMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       map: sayaTex,
-      roughness: 0.09,
-      metalness: 0.15,
+      roughnessMap: lacquerRoughTex,
+      emissiveMap: sayaTex,
+      emissive: new THREE.Color(0x5a0d10),
+      emissiveIntensity: 0.45,
+      roughness: 0.14,
+      metalness: 0.18,
       clearcoat: 1.0,
       clearcoatRoughness: 0.04,
     });
     const steelMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       map: bladeTex,
-      metalness: 0.92,
-      roughness: 0.16,
-      clearcoat: 0.45,
+      roughnessMap: steelRoughTex,
+      emissiveMap: bladeEmissiveTex,
+      emissive: new THREE.Color(0xff3322),
+      emissiveIntensity: 0.95,
+      metalness: 0.94,
+      roughness: 0.18,
+      anisotropy: 0.8,
+      clearcoat: 0.5,
     });
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xe2b84c, metalness: 0.94, roughness: 0.18 });
-    const darkIronMat = new THREE.MeshStandardMaterial({ color: 0x16161a, metalness: 0.85, roughness: 0.35 });
-    const itoMat = new THREE.MeshStandardMaterial({
+    const goldMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe6bc4e,
+      roughnessMap: steelRoughTex,
+      metalness: 0.96,
+      roughness: 0.2,
+      anisotropy: 0.7,
+    });
+    const darkIronMat = new THREE.MeshPhysicalMaterial({
+      color: 0x18181d,
+      roughnessMap: steelRoughTex,
+      metalness: 0.88,
+      roughness: 0.36,
+    });
+    const itoMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       map: itoColorTex,
       roughness: 0.78,
       normalMap: itoTex,
+      sheen: 0.45,
+      sheenColor: new THREE.Color(0xc42828),
     });
-    const sageoMat = new THREE.MeshStandardMaterial({
+    const sageoMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       map: itoColorTex,
-      roughness: 0.82,
+      roughness: 0.8,
+      sheen: 0.4,
     });
 
-    // Curved saya (scabbard) with subtle sori arc
+    // High-poly curved saya (48 curveSegments, 8 bevelSegments)
     const sayaShape = new THREE.Shape();
     sayaShape.moveTo(-2.1, -0.045);
     sayaShape.quadraticCurveTo(-0.7, -0.095, 0.72, -0.042);
     sayaShape.lineTo(0.72, 0.044);
     sayaShape.quadraticCurveTo(-0.7, -0.01, -2.1, 0.038);
     sayaShape.closePath();
-    const sayaGeo = new THREE.ExtrudeGeometry(sayaShape, { depth: 0.048, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.006 });
+    const sayaGeo = new THREE.ExtrudeGeometry(sayaShape, {
+      depth: 0.048,
+      curveSegments: 48,
+      bevelEnabled: true,
+      bevelThickness: 0.01,
+      bevelSize: 0.008,
+      bevelSegments: 8,
+    });
     sayaGeo.translate(0, 0, -0.024);
     const sayaMesh = new THREE.Mesh(sayaGeo, lacquerMat);
+    sayaMesh.castShadow = true;
 
-    // Red-and-black striped sageo cord knot near mouth of saya
-    const sageoGeo = new THREE.TorusGeometry(0.068, 0.02, 10, 24);
+    // High-poly braided sageo cord knot near mouth of saya
+    const sageoGeo = new THREE.TorusGeometry(0.068, 0.022, 24, 48);
     const sageoMesh = new THREE.Mesh(sageoGeo, sageoMat);
     sageoMesh.position.set(0.32, -0.01, 0);
     sageoMesh.rotation.y = Math.PI / 2;
-    const sageoTailGeo = new THREE.BoxGeometry(0.38, 0.05, 0.022);
+    sageoMesh.castShadow = true;
+    const sageoTailGeo = new THREE.BoxGeometry(0.38, 0.05, 0.022, 8, 2, 2);
     const sageoTail = new THREE.Mesh(sageoTailGeo, sageoMat);
     sageoTail.position.set(0.18, -0.1, 0.02);
     sageoTail.rotation.z = 0.42;
+    sageoTail.castShadow = true;
     katanaGroup.add(sayaMesh, sageoMesh, sageoTail);
 
     const bladeGroup = new THREE.Group();
-    // Curved blackened blade with crimson flame hamon
+    // High-poly curved blackened blade with crimson flame hamon (48 curveSegments, 6 bevelSegments)
     const bladeShape = new THREE.Shape();
     bladeShape.moveTo(-1.95, -0.022);
     bladeShape.quadraticCurveTo(-0.6, -0.068, 0.72, -0.028);
     bladeShape.lineTo(0.72, 0.026);
     bladeShape.quadraticCurveTo(-0.6, -0.012, -1.85, 0.022);
     bladeShape.lineTo(-1.95, -0.022);
-    const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.002 });
+    const bladeGeo = new THREE.ExtrudeGeometry(bladeShape, {
+      depth: 0.012,
+      curveSegments: 48,
+      bevelEnabled: true,
+      bevelThickness: 0.003,
+      bevelSize: 0.003,
+      bevelSegments: 6,
+    });
     bladeGeo.translate(0, 0, -0.006);
     const bladeMesh = new THREE.Mesh(bladeGeo, steelMat);
+    bladeMesh.castShadow = true;
 
     // Polished brass/gold habaki collar
-    const habakiGeo = new THREE.BoxGeometry(0.095, 0.064, 0.032);
+    const habakiGeo = new THREE.BoxGeometry(0.095, 0.064, 0.032, 4, 4, 4);
     const habakiMesh = new THREE.Mesh(habakiGeo, goldMat);
     habakiMesh.position.set(0.70, -0.002, 0);
+    habakiMesh.castShadow = true;
 
-    // Dark iron tsuba guard with cutout & gold rim
+    // High-poly dark iron sukashi tsuba guard with symmetric cutouts
     const tsubaShape = new THREE.Shape();
-    tsubaShape.absarc(0, 0, 0.135, 0, Math.PI * 2, false);
-    const hole = new THREE.Path();
-    hole.absarc(0.06, 0, 0.026, 0, Math.PI * 2, true);
-    tsubaShape.holes.push(hole);
-    const tsubaGeo = new THREE.ExtrudeGeometry(tsubaShape, { depth: 0.016, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004 });
+    tsubaShape.absarc(0, 0, 0.138, 0, Math.PI * 2, false);
+    const hole1 = new THREE.Path();
+    hole1.absarc(0.062, 0, 0.026, 0, Math.PI * 2, true);
+    const hole2 = new THREE.Path();
+    hole2.absarc(-0.062, 0, 0.026, 0, Math.PI * 2, true);
+    tsubaShape.holes.push(hole1, hole2);
+    const tsubaGeo = new THREE.ExtrudeGeometry(tsubaShape, {
+      depth: 0.018,
+      curveSegments: 64,
+      bevelEnabled: true,
+      bevelThickness: 0.005,
+      bevelSize: 0.005,
+      bevelSegments: 6,
+    });
     const tsubaMesh = new THREE.Mesh(tsubaGeo, darkIronMat);
     tsubaMesh.rotation.y = Math.PI / 2;
     tsubaMesh.position.set(0.75, 0, 0);
+    tsubaMesh.castShadow = true;
 
-    // Red-and-black diamond tsuka-ito over white samegawa hilt
-    const tsukaGeo = new THREE.CylinderGeometry(0.035, 0.038, 0.88, 16);
+    // High-poly 64-segment tsuka hilt + kashira pommel
+    const tsukaGeo = new THREE.CylinderGeometry(0.035, 0.038, 0.88, 64, 16);
     const tsukaMesh = new THREE.Mesh(tsukaGeo, itoMat);
     tsukaMesh.rotation.z = Math.PI / 2;
     tsukaMesh.position.set(1.20, 0, 0);
-    const kashiraGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.045, 16);
+    tsukaMesh.castShadow = true;
+    const kashiraGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.048, 48);
     const kashiraMesh = new THREE.Mesh(kashiraGeo, darkIronMat);
     kashiraMesh.rotation.z = Math.PI / 2;
     kashiraMesh.position.set(1.65, 0, 0);
+    kashiraMesh.castShadow = true;
 
     bladeGroup.add(bladeMesh, habakiMesh, tsubaMesh, tsukaMesh, kashiraMesh);
     katanaGroup.add(bladeGroup);
     scene.add(katanaGroup);
+
+    // GPU Shader Particles (420 glowing embers & golden dust motes)
+    const particleCount = 420;
+    const pPositions = new Float32Array(particleCount * 3);
+    const pSeeds = new Float32Array(particleCount);
+    for (let i = 0; i < particleCount; i++) {
+      pPositions[i * 3] = (((i * 73) % 100) / 100 - 0.5) * 9.0;
+      pPositions[i * 3 + 1] = (((i * 37) % 100) / 100 - 0.25) * 4.5;
+      pPositions[i * 3 + 2] = (((i * 19) % 100) / 100 - 0.5) * 5.0;
+      pSeeds[i] = (i * 0.6180339) % 1.0;
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+    particleGeo.setAttribute("aSeed", new THREE.BufferAttribute(pSeeds, 1));
+    const particleUniforms = { uTime: { value: 0 } };
+    const particleMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: particleUniforms,
+      vertexShader: `
+        attribute float aSeed;
+        uniform float uTime;
+        varying float vAlpha;
+        varying float vKind;
+        void main() {
+          vec3 pos = position;
+          pos.y = mod(pos.y + uTime * (0.14 + aSeed * 0.22) + 1.5, 4.5) - 1.2;
+          pos.x += sin(uTime * 0.8 + aSeed * 12.0) * 0.22;
+          vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = clamp((16.0 + aSeed * 22.0) / -mv.z, 2.0, 9.0);
+          vAlpha = 0.35 + 0.55 * sin(uTime * 2.2 + aSeed * 18.0) * 0.5 + 0.25;
+          vKind = aSeed;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        varying float vKind;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float glow = smoothstep(0.5, 0.05, d);
+          vec3 col = mix(vec3(1.0, 0.72, 0.28), vec3(1.0, 0.24, 0.16), step(0.65, vKind));
+          gl_FragColor = vec4(col, glow * vAlpha);
+        }
+      `,
+    });
+    const gpuParticles = new THREE.Points(particleGeo, particleMat);
+    scene.add(gpuParticles);
+
+    // Post-processing: EffectComposer + RenderPass + UnrealBloomPass + OutputPass (ACES)
+    const composer = new EffectComposer(renderer);
+    composer.setSize(container.clientWidth, container.clientHeight);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(container.clientWidth, container.clientHeight),
+      0.48,
+      0.55,
+      0.72
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
 
     // Volumetric FBM Smoke full-screen shader plane with katana-cleave cuts
     const smokeUniforms = {
@@ -508,6 +723,7 @@ export function CinematicIntro3D() {
 
       const b = beatRef.current;
       smokeUniforms.uTime.value = t;
+      particleUniforms.uTime.value = t;
       katanaGroup.visible = b === "KATANA" || b === "SMOKE" || b === "CLOUDS";
 
       if (b === "BLACK") {
@@ -544,7 +760,7 @@ export function CinematicIntro3D() {
         camera.position.y = 0.35;
       }
 
-      renderer.render(scene, camera);
+      composer.render();
     };
     raf = requestAnimationFrame(animate);
 
@@ -553,12 +769,24 @@ export function CinematicIntro3D() {
       camera.aspect = container.clientWidth / container.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(container.clientWidth, container.clientHeight);
+      composer.setSize(container.clientWidth, container.clientHeight);
     };
     window.addEventListener("resize", onResize);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
+      reflectorGeo.dispose();
+      floorReflector.dispose();
+      floorOverlayGeo.dispose();
+      floorOverlayMat.dispose();
+      floorRoughTex.dispose();
+      particleGeo.dispose();
+      particleMat.dispose();
+      lacquerRoughTex.dispose();
+      steelRoughTex.dispose();
+      bladeEmissiveTex.dispose();
+      composer.dispose();
       sayaGeo.dispose();
       sageoGeo.dispose();
       sageoTailGeo.dispose();

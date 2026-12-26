@@ -24,7 +24,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -33,7 +33,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -348,7 +348,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -366,7 +366,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -510,7 +510,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -546,7 +546,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -555,7 +555,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -627,7 +627,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -681,7 +681,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -699,7 +699,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -708,7 +708,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -717,7 +717,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -753,7 +753,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -762,7 +762,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -807,7 +807,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -870,7 +870,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1005,7 +1005,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1023,7 +1023,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1059,7 +1059,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1086,7 +1086,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1095,7 +1095,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1104,7 +1104,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1113,7 +1113,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1122,7 +1122,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1131,7 +1131,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1140,7 +1140,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1149,7 +1149,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1158,7 +1158,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1167,7 +1167,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1176,7 +1176,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1185,7 +1185,7 @@
     "module": "15-advanced-ds",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1194,7 +1194,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1203,7 +1203,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1230,7 +1230,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1275,7 +1275,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1338,7 +1338,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1401,7 +1401,7 @@
     "module": "11-graph-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1446,7 +1446,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1473,7 +1473,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1563,7 +1563,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1608,7 +1608,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1617,7 +1617,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1626,7 +1626,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1644,7 +1644,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1761,7 +1761,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1770,7 +1770,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1797,7 +1797,7 @@
     "module": "06-binary-search-sorting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1851,7 +1851,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1878,7 +1878,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1887,7 +1887,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1914,7 +1914,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1923,7 +1923,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1932,7 +1932,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -1959,7 +1959,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1968,7 +1968,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -1986,7 +1986,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2004,7 +2004,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2022,7 +2022,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2094,7 +2094,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2109,7 +2109,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2127,7 +2127,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2154,7 +2154,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2181,7 +2181,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2208,7 +2208,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2217,7 +2217,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2253,7 +2253,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2262,7 +2262,7 @@
     "module": "06-binary-search-sorting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2271,7 +2271,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2280,7 +2280,7 @@
     "module": "13-number-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2289,7 +2289,7 @@
     "module": "14-combinatorics",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2307,7 +2307,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2316,7 +2316,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2478,7 +2478,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2514,7 +2514,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "SKIPPED"
   },
   {
     "track": "cp",
@@ -2532,7 +2532,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2604,7 +2604,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2613,7 +2613,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2631,7 +2631,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2703,7 +2703,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2757,7 +2757,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2883,7 +2883,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2928,7 +2928,7 @@
     "module": "11-graph-theory",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2973,7 +2973,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -2982,7 +2982,7 @@
     "module": "03-math-cp",
     "licenseClass": "B",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3090,7 +3090,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3135,7 +3135,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3144,7 +3144,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3189,7 +3189,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3234,7 +3234,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3270,7 +3270,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3279,7 +3279,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3306,7 +3306,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3333,7 +3333,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3360,7 +3360,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3369,7 +3369,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3378,7 +3378,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3414,7 +3414,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3423,7 +3423,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3432,7 +3432,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3459,7 +3459,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3504,7 +3504,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3513,7 +3513,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3549,7 +3549,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3567,7 +3567,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3621,7 +3621,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3684,7 +3684,7 @@
     "module": "06-binary-search-sorting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3693,7 +3693,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3702,7 +3702,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3738,7 +3738,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3810,7 +3810,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3828,7 +3828,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3864,7 +3864,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3891,7 +3891,7 @@
     "module": "15-advanced-ds",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3918,7 +3918,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3927,7 +3927,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3963,7 +3963,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3990,7 +3990,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -3999,7 +3999,7 @@
     "module": "15-advanced-ds",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4035,7 +4035,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4080,7 +4080,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4089,7 +4089,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4098,7 +4098,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4107,7 +4107,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4116,7 +4116,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4125,7 +4125,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4143,7 +4143,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4161,7 +4161,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4179,7 +4179,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4215,7 +4215,7 @@
     "module": "06-binary-search-sorting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4233,7 +4233,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4242,7 +4242,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4278,7 +4278,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4287,7 +4287,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4341,7 +4341,7 @@
     "module": "10-dynamic-programming",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4377,7 +4377,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4386,7 +4386,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4404,7 +4404,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4431,7 +4431,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4449,7 +4449,7 @@
     "module": "10-dynamic-programming",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4485,7 +4485,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4503,7 +4503,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4521,7 +4521,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4530,7 +4530,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4548,7 +4548,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4566,7 +4566,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4575,7 +4575,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4584,7 +4584,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4611,7 +4611,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4620,7 +4620,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4638,7 +4638,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4647,7 +4647,7 @@
     "module": "14-combinatorics",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4665,7 +4665,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4719,7 +4719,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4728,7 +4728,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4746,7 +4746,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4764,7 +4764,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4773,7 +4773,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4791,7 +4791,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4800,7 +4800,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4863,7 +4863,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4881,7 +4881,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4890,7 +4890,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4917,7 +4917,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4953,7 +4953,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4962,7 +4962,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4971,7 +4971,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -4989,7 +4989,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5007,7 +5007,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5016,7 +5016,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5034,7 +5034,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5043,7 +5043,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5052,7 +5052,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5079,7 +5079,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5097,7 +5097,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5115,7 +5115,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5124,7 +5124,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5133,7 +5133,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5142,7 +5142,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5187,7 +5187,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5214,7 +5214,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5232,7 +5232,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5241,7 +5241,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5250,7 +5250,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5259,7 +5259,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5295,7 +5295,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5322,7 +5322,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5331,7 +5331,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5367,7 +5367,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5376,7 +5376,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5403,7 +5403,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5430,7 +5430,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5439,7 +5439,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5493,7 +5493,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5502,7 +5502,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5547,7 +5547,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5592,7 +5592,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5601,7 +5601,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5619,7 +5619,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5637,7 +5637,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5673,7 +5673,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5682,7 +5682,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5727,7 +5727,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5736,7 +5736,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5745,7 +5745,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5763,7 +5763,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5772,7 +5772,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5781,7 +5781,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5790,7 +5790,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5817,7 +5817,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5826,7 +5826,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5835,7 +5835,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5844,7 +5844,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5853,7 +5853,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5871,7 +5871,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5889,7 +5889,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5898,7 +5898,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5907,7 +5907,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5916,7 +5916,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5925,7 +5925,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5934,7 +5934,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5943,7 +5943,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5952,7 +5952,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5961,7 +5961,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5970,7 +5970,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5979,7 +5979,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5988,7 +5988,7 @@
     "module": "01-cpp-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -5997,7 +5997,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6060,7 +6060,7 @@
     "module": "14-combinatorics",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6096,7 +6096,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6105,7 +6105,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6114,7 +6114,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6132,7 +6132,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6159,7 +6159,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6213,7 +6213,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6231,7 +6231,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6258,7 +6258,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6339,7 +6339,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6357,7 +6357,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6384,7 +6384,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6393,7 +6393,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6438,7 +6438,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6465,7 +6465,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6510,7 +6510,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6519,7 +6519,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6546,7 +6546,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6564,7 +6564,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6582,7 +6582,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6591,7 +6591,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6609,7 +6609,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6618,7 +6618,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6627,7 +6627,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6645,7 +6645,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6717,7 +6717,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6753,7 +6753,7 @@
     "module": "15-advanced-ds",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6762,7 +6762,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6771,7 +6771,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6780,7 +6780,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6789,7 +6789,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6807,7 +6807,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6816,7 +6816,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6870,7 +6870,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6888,7 +6888,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6906,7 +6906,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6969,7 +6969,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6978,7 +6978,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -6987,7 +6987,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7023,7 +7023,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7041,7 +7041,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7059,7 +7059,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7068,7 +7068,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7077,7 +7077,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7086,7 +7086,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7185,7 +7185,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7239,7 +7239,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7266,7 +7266,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7293,7 +7293,7 @@
     "module": "15-advanced-ds",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7464,7 +7464,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7554,7 +7554,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7671,7 +7671,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7716,7 +7716,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7806,7 +7806,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -7860,7 +7860,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -8013,7 +8013,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -8058,7 +8058,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -8166,7 +8166,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -8301,7 +8301,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -8697,7 +8697,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -8733,7 +8733,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -8886,7 +8886,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -8994,7 +8994,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9057,7 +9057,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9174,7 +9174,7 @@
     "module": "20-advanced-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9237,7 +9237,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9273,7 +9273,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9417,7 +9417,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9462,7 +9462,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9507,7 +9507,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9552,7 +9552,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9570,7 +9570,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9597,7 +9597,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9714,7 +9714,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9777,7 +9777,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9912,7 +9912,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -9930,7 +9930,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10083,7 +10083,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10119,7 +10119,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10200,7 +10200,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10254,7 +10254,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10263,7 +10263,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10335,7 +10335,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10434,7 +10434,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10560,7 +10560,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10884,7 +10884,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10938,7 +10938,7 @@
     "module": "14-combinatorics",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10956,7 +10956,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -10965,7 +10965,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -11055,7 +11055,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -11082,7 +11082,7 @@
     "module": "03-math-cp",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -11226,7 +11226,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -11253,7 +11253,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -11403,7 +11403,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -11475,7 +11475,7 @@
     "module": "17-string-algorithms",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -11763,7 +11763,7 @@
     "module": "02-stl-complexity",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -11871,7 +11871,7 @@
     "module": "18-computational-geometry",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12447,7 +12447,7 @@
     "module": "04-arrays-strings-hashing",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12618,7 +12618,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12645,7 +12645,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12654,7 +12654,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12663,7 +12663,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12681,7 +12681,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12699,7 +12699,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12708,7 +12708,7 @@
     "module": "11-graph-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12744,7 +12744,7 @@
     "module": "16-segtree-fenwick",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12780,7 +12780,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12861,7 +12861,7 @@
     "module": "13-number-theory",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12888,7 +12888,7 @@
     "module": "19-network-flow",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -12915,7 +12915,7 @@
     "module": "12-trees-binary-lifting",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "cp",
@@ -13536,7 +13536,7 @@
     "module": "08-python-quant",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -13572,7 +13572,7 @@
     "module": "12-derivatives-options",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -13590,7 +13590,7 @@
     "module": "08-python-quant",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -14373,7 +14373,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -14400,7 +14400,7 @@
     "module": "15-time-series",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -14409,7 +14409,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -14418,7 +14418,7 @@
     "module": "12-derivatives-options",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -14427,7 +14427,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -14436,7 +14436,7 @@
     "module": "15-time-series",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -14463,7 +14463,7 @@
     "module": "12-derivatives-options",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15165,7 +15165,7 @@
     "module": "12-derivatives-options",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15174,7 +15174,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15183,7 +15183,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15192,7 +15192,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15201,7 +15201,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15210,7 +15210,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15219,7 +15219,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15228,7 +15228,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15237,7 +15237,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15246,7 +15246,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15255,7 +15255,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15264,7 +15264,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15273,7 +15273,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15282,7 +15282,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15291,7 +15291,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15300,7 +15300,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15309,7 +15309,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15318,7 +15318,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15327,7 +15327,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15336,7 +15336,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15345,7 +15345,7 @@
     "module": "01-math-foundations",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15354,7 +15354,7 @@
     "module": "14-stochastic-calculus",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15363,7 +15363,7 @@
     "module": "12-derivatives-options",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15372,7 +15372,7 @@
     "module": "08-python-quant",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15408,7 +15408,7 @@
     "module": "17-portfolio-optimization",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15417,7 +15417,7 @@
     "module": "20-algo-hft",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15426,7 +15426,7 @@
     "module": "20-algo-hft",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15435,7 +15435,7 @@
     "module": "20-algo-hft",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15444,7 +15444,7 @@
     "module": "20-algo-hft",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15462,7 +15462,7 @@
     "module": "14-stochastic-calculus",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15471,7 +15471,7 @@
     "module": "14-stochastic-calculus",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15480,7 +15480,7 @@
     "module": "17-portfolio-optimization",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15498,7 +15498,7 @@
     "module": "12-derivatives-options",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15507,7 +15507,7 @@
     "module": "11-financial-math",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15516,7 +15516,7 @@
     "module": "17-portfolio-optimization",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15525,7 +15525,7 @@
     "module": "17-portfolio-optimization",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15534,7 +15534,7 @@
     "module": "08-python-quant",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15552,7 +15552,7 @@
     "module": "02-linear-algebra",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15561,7 +15561,7 @@
     "module": "17-portfolio-optimization",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15570,7 +15570,7 @@
     "module": "04-probability",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15579,7 +15579,7 @@
     "module": "05-statistics",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15597,7 +15597,7 @@
     "module": "15-time-series",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15606,7 +15606,7 @@
     "module": "15-time-series",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15615,7 +15615,7 @@
     "module": "15-time-series",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15624,7 +15624,7 @@
     "module": "20-algo-hft",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15642,7 +15642,7 @@
     "module": "12-derivatives-options",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15651,7 +15651,7 @@
     "module": "11-financial-math",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15660,7 +15660,7 @@
     "module": "17-portfolio-optimization",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15669,7 +15669,7 @@
     "module": "14-stochastic-calculus",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15678,7 +15678,7 @@
     "module": "12-derivatives-options",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15687,7 +15687,7 @@
     "module": "17-portfolio-optimization",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",
@@ -15705,7 +15705,7 @@
     "module": "15-time-series",
     "licenseClass": "A",
     "status": "extracted",
-    "validation": "FAIL"
+    "validation": "PASS"
   },
   {
     "track": "quant",

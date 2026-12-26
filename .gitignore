@@ -56,3 +56,6 @@ next-env.d.ts
 # Manim venv and raw repo cache
 /.venv-manim/
 /research/cache/
+
+__pycache__/
+*.pyc

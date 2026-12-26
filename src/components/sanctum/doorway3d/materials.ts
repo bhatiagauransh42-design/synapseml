@@ -42,31 +42,34 @@ export function createSanctumMaterials(
       new THREE.MeshPhysicalMaterial({
         map: tex.hinokiMap,
         bumpMap: tex.hinokiBump,
+        roughnessMap: tex.hinokiBump,
         bumpScale: 0.035,
-        roughness: 0.68,
+        roughness: 0.72,
         metalness: 0.06,
-        clearcoat: 0.14,
-        clearcoatRoughness: 0.55,
+        clearcoat: 0.16,
+        clearcoatRoughness: 0.5,
       }),
       registry
     ),
     vermilionLacquer: track(
       new THREE.MeshPhysicalMaterial({
         map: tex.lacquerRedMap,
-        roughness: 0.24,
+        roughnessMap: tex.metalRoughnessMap,
+        roughness: 0.28,
         metalness: 0.08,
-        clearcoat: 0.92,
-        clearcoatRoughness: 0.14,
+        clearcoat: 0.94,
+        clearcoatRoughness: 0.12,
       }),
       registry
     ),
     blackLacquer: track(
       new THREE.MeshPhysicalMaterial({
         map: tex.lacquerBlackMap,
-        roughness: 0.22,
-        metalness: 0.12,
-        clearcoat: 0.95,
-        clearcoatRoughness: 0.12,
+        roughnessMap: tex.metalRoughnessMap,
+        roughness: 0.24,
+        metalness: 0.14,
+        clearcoat: 0.96,
+        clearcoatRoughness: 0.1,
       }),
       registry
     ),
@@ -74,11 +77,12 @@ export function createSanctumMaterials(
       new THREE.MeshPhysicalMaterial({
         color: new THREE.Color("#b88d3d"),
         bumpMap: tex.goldInlayBump,
+        roughnessMap: tex.metalRoughnessMap,
         bumpScale: 0.018,
-        metalness: 0.88,
-        roughness: 0.34,
+        metalness: 0.9,
+        roughness: 0.36,
         anisotropy: 0.65,
-        clearcoat: 0.15,
+        clearcoat: 0.18,
       }),
       registry
     ),
@@ -172,9 +176,10 @@ export function createSanctumMaterials(
     washiLantern: track(
       new THREE.MeshPhysicalMaterial({
         map: tex.washiPaperMap,
+        emissiveMap: tex.lanternEmissiveMap,
         color: new THREE.Color("#ffd99e"),
         emissive: new THREE.Color("#ff9933"),
-        emissiveIntensity: 1.55,
+        emissiveIntensity: 1.75,
         roughness: 0.65,
         transmission: 0.22,
         thickness: 0.3,
@@ -184,11 +189,12 @@ export function createSanctumMaterials(
     katanaSteel: track(
       new THREE.MeshPhysicalMaterial({
         map: tex.hadaSteelMap,
+        roughnessMap: tex.metalRoughnessMap,
         color: new THREE.Color("#dce3ee"),
         metalness: 0.98,
-        roughness: 0.14,
+        roughness: 0.16,
         anisotropy: 0.85,
-        clearcoat: 0.4,
+        clearcoat: 0.45,
         clearcoatRoughness: 0.08,
       }),
       registry
@@ -197,10 +203,11 @@ export function createSanctumMaterials(
       new THREE.MeshStandardMaterial({
         color: new THREE.Color("#ffffff"),
         emissive: new THREE.Color("#ffe5b4"),
-        emissiveIntensity: 0.35,
+        emissiveMap: tex.hamonAlphaMap,
+        emissiveIntensity: 0.55,
         alphaMap: tex.hamonAlphaMap,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.88,
         metalness: 0.95,
         roughness: 0.08,
       }),
@@ -239,10 +246,12 @@ export function createSanctumMaterials(
     gearGold: track(
       new THREE.MeshPhysicalMaterial({
         color: new THREE.Color("#b58a3a"),
-        emissive: new THREE.Color("#d99a2b"),
-        emissiveIntensity: 0.02,
-        metalness: 0.88,
-        roughness: 0.32,
+        roughnessMap: tex.metalRoughnessMap,
+        emissiveMap: tex.runeEmissiveMap,
+        emissive: new THREE.Color("#ffb84d"),
+        emissiveIntensity: 0.22,
+        metalness: 0.9,
+        roughness: 0.34,
         anisotropy: 0.7,
       }),
       registry
@@ -250,9 +259,11 @@ export function createSanctumMaterials(
     gearRed: track(
       new THREE.MeshPhysicalMaterial({
         color: new THREE.Color("#7d4e24"),
-        emissive: new THREE.Color("#c94a24"),
-        emissiveIntensity: 0.02,
-        metalness: 0.82,
+        roughnessMap: tex.metalRoughnessMap,
+        emissiveMap: tex.runeEmissiveMap,
+        emissive: new THREE.Color("#e04a24"),
+        emissiveIntensity: 0.24,
+        metalness: 0.84,
         roughness: 0.36,
         clearcoat: 0.35,
       }),
@@ -261,9 +272,11 @@ export function createSanctumMaterials(
     gearBronze: track(
       new THREE.MeshPhysicalMaterial({
         color: new THREE.Color("#6e5226"),
-        emissive: new THREE.Color("#b3883b"),
-        emissiveIntensity: 0.02,
-        metalness: 0.86,
+        roughnessMap: tex.metalRoughnessMap,
+        emissiveMap: tex.runeEmissiveMap,
+        emissive: new THREE.Color("#d99a3b"),
+        emissiveIntensity: 0.18,
+        metalness: 0.88,
         roughness: 0.38,
         anisotropy: 0.55,
       }),
@@ -272,9 +285,11 @@ export function createSanctumMaterials(
     gearTeal: track(
       new THREE.MeshPhysicalMaterial({
         color: new THREE.Color("#495d54"),
-        emissive: new THREE.Color("#5ca388"),
-        emissiveIntensity: 0.02,
-        metalness: 0.84,
+        roughnessMap: tex.metalRoughnessMap,
+        emissiveMap: tex.runeEmissiveMap,
+        emissive: new THREE.Color("#5ec9a4"),
+        emissiveIntensity: 0.24,
+        metalness: 0.85,
         roughness: 0.36,
         anisotropy: 0.55,
       }),
