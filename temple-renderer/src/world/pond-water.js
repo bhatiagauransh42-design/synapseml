@@ -33,11 +33,22 @@ float pondFloorT(vec3 P, vec3 camPos, out float cosT, out vec3 Tr){
 vec3 pondInscatter(vec3 sunE, vec3 skyIrr){
   return uScatterCol * (sunE * 0.10 + skyIrr * 0.2);
 }
+// Dual-layer procedural sunlight water caustics (sharp refracted filaments)
+float pondCaustics(vec2 xz, float t){
+  vec2 p1 = xz * 1.45 + vec2(t * 0.16, -t * 0.11);
+  vec2 p2 = xz * 2.15 + vec2(-t * 0.13, t * 0.18);
+  float c1 = abs(sin(p1.x + sin(p1.y * 1.3 + t * 0.35)) + cos(p1.y + cos(p1.x * 1.2 - t * 0.25)));
+  float c2 = abs(sin(p2.x - cos(p2.y * 1.4 - t * 0.30)) + cos(p2.y + sin(p2.x * 1.1 + t * 0.28)));
+  float net = pow(clamp(1.0 - min(c1, c2) * 0.55, 0.0, 1.0), 4.0);
+  return net;
+}
 // Submerged surface compensation: the surface applies the floor transmittance
 // Tf to whatever lies below; a surface at depth dk must only be attenuated by Tk.
 vec3 pondUnderwater(vec3 col, vec3 wp, vec3 sunE, vec3 skyIrr){
   if (wp.y >= uWaterY - 0.002 || cameraPosition.y <= uWaterY) return col;
   float dk = uWaterY - wp.y;
+  float caust = pondCaustics(wp.xz, uTime) * exp(-dk * 1.15);
+  col += sunE * vec3(1.0, 0.88, 0.68) * caust * 0.26;
   col *= exp(-uAbsorbC * dk * 1.5);           // light travelling down to it
   vec3 C = cameraPosition;
   vec3 P = wp + (C - wp) * (dk / max(C.y - wp.y, 1e-3));
@@ -316,12 +327,15 @@ export function buildWater(ctx, site, U) {
             reflectedLight.directSpecular = min(glint, vec3(40000.0)) * (1.0 - w_scum);
           }
         #endif
-        // water body below the surface
+        // water body below the surface + shallow refracted water caustics
         float cosT; vec3 Tr;
         float Tf = pondFloorT(vWPos, cameraPosition, cosT, Tr);
         vec3 insc = pondInscatter(sunE, iblIrradiance);
+        float shallowMask = smoothstep(1.35, 0.08, pondFloorDepth(vWPos.xz));
+        float caustSurf = pondCaustics(vWPos.xz + Nw.xz * 0.45, uTime) * shallowMask;
+        vec3 caustGlow = sunE * vec3(1.0, 0.86, 0.62) * caustSurf * 0.22 * (1.0 - F);
         reflectedLight.indirectSpecular = refl * F; w_F = F;
-        reflectedLight.indirectDiffuse = (1.0 - F) * insc * (1.0 - Tf);
+        reflectedLight.indirectDiffuse = (1.0 - F) * insc * (1.0 - Tf) + caustGlow;
         // pollen film: diffuse, sits on top
         vec3 scumCol = vec3(0.30, 0.27, 0.17);
         float sunN = max(dot(vec3(0.0, 1.0, 0.0), normalize(uSunDir)), 0.0);

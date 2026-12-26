@@ -256,7 +256,7 @@ function renderFrame({ getCam, T, tLocal, dt = 1 / 60, spp = 1, shutter = 0.5, f
     applyCamera(camera, c, spp > 1 ? k : -1);
     let j = null;
     if (spp > 1) { const r = Math.sqrt((k + 0.5) / spp), th = k * 2.39996323 + 0.7; j = [r * Math.cos(th), r * Math.sin(th)]; }
-    fitSunShadow(sun, new THREE.Vector3(...shadow.center), shadow.radius, j ? new THREE.Vector2(j[0] * 0.0065, j[1] * 0.0065) : null);
+    fitSunShadow(sun, new THREE.Vector3(...shadow.center), shadow.radius, j ? new THREE.Vector2(j[0] * 0.0115, j[1] * 0.0115) : null);
     pipeline.subframe(scene, camera, W8[k], P, frameIndex);
   }
   pipeline.endFrame(camera, P, sunDir, target, frameIndex);

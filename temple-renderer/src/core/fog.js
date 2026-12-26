@@ -9,12 +9,12 @@ import { sunDir } from './env.js';
 // ---------------------------------------------------------------------------
 
 export const FOG_PARAMS = {
-  heightFalloff: 22.0,   // metres scale height of the ground haze layer
-  groundDensity: 0.0013, // extinction /m at y=0 inside the haze layer
-  airDensity: 0.00022,   // extinction /m everywhere (long-distance aerial perspective)
-  sunGlowColor: [1.0, 0.62, 0.30],
-  sunGlowStrength: 0.9,
-  mieG: 0.78,
+  heightFalloff: 24.0,   // metres scale height of the ground haze layer
+  groundDensity: 0.0021, // richer volumetric ground haze extinction /m at y=0
+  airDensity: 0.00028,   // extinction /m everywhere (long-distance aerial perspective)
+  sunGlowColor: [1.0, 0.65, 0.32],
+  sunGlowStrength: 1.15,
+  mieG: 0.80,
 };
 
 function f(x) { return Number(x).toFixed(6); }
@@ -129,6 +129,16 @@ export function installFog() {
         clearcoatRadiance *= _av;
       #endif
     #endif
+    // Golden-sunset Fresnel rim lighting along grazing silhouettes
+    {
+      vec3 _viewDir = normalize(vViewPosition);
+      float _ndv = clamp(dot(normalize(normal), _viewDir), 0.0, 1.0);
+      float _fresnel = pow(1.0 - _ndv, 3.2);
+      vec3 _rimSun = vec3(1.0, 0.72, 0.38);
+      #if defined( RE_IndirectSpecular )
+        radiance += _rimSun * _fresnel * 0.24 * _av;
+      #endif
+    }
   }
 #endif
 `;

@@ -39,14 +39,14 @@ function rt(w, h, opts = {}) {
 export const DEFAULT_POST = {
   exposure: 1.0,
   aoStrength: 0.75, aoRadius: 0.9, aoIntensity: 1.3,
-  vol: 0.0, volDensity: 0.012, volHeight: 20, volMaxDist: 150, volNoise: 0.5, volBox: null, // volBox: {min:[x,y,z], max:[x,y,z], density}
-  godrays: 0.0, godraysDecay: 0.965, godraysThreshold: 10.0,
+  vol: 0.0, volDensity: 0.014, volHeight: 22, volMaxDist: 165, volNoise: 0.55, volBox: null, // analytical volumetric height fog runs in core/fog.js
+  godrays: 0.0, godraysDecay: 0.965, godraysThreshold: 9.0,
   dof: false, focusDist: 10, fstop: 4.0, focalLength: 35, maxCoc: 22,
-  bloom: 0.06, bloomRadius: 0.85,
+  bloom: 0.075, bloomRadius: 0.85,
   vignette: 0.32, grain: 0.007, chromAb: 0.0015,
-  saturation: 1.02, contrast: 1.05, temperature: 0.0, tint: 0.0,
+  saturation: 1.04, contrast: 1.06, temperature: 0.02, tint: 0.0,
   lift: [0, 0, 0], gain: [1, 1, 1], gamma: [1, 1, 1],
-  tonemap: 2, // 0 = ACES, 1 = AgX-punchy, 2 = mix
+  tonemap: 0, // 0 = ACES Filmic, 1 = AgX-punchy, 2 = mix
   highlightWarmth: 0.0,
   clarity: 0.0, sharpen: 0.18, punch: 0.4, flare: 0.0,
 };
