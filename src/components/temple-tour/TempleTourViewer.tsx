@@ -231,6 +231,57 @@ export function TempleTourViewer({
     };
   }, [scrollOpen, directoryOpen, station.id, station.nextLink]);
 
+  const runCameraWalkTransition = useCallback(
+    (target: TempleStation) => {
+      const dest = target.id === "overview" ? "/" : `/stations/${target.id}`;
+      const viewer = viewerRef.current;
+
+      if (!prefersReducedMotion && viewer) {
+        const markHit = station.inWorldMarks?.find(
+          (m) => m.targetStationId === target.id
+        );
+        const isNext = station.nextLink?.targetStationId === target.id;
+        const targetYaw = isNext
+          ? station.nextLink!.yaw
+          : markHit
+          ? markHit.yaw
+          : viewer.getPosition().yaw;
+        const targetPitch = isNext
+          ? station.nextLink!.pitch
+          : markHit
+          ? markHit.pitch
+          : viewer.getPosition().pitch;
+
+        try {
+          viewer.animate({
+            yaw: targetYaw,
+            pitch: targetPitch,
+            zoom: Math.min(82, (viewer.getZoomLevel?.() ?? 50) + 32),
+            speed: "650ms",
+          });
+        } catch {
+          // Ignore camera animate errors and proceed cleanly
+        }
+
+        setTimeout(() => {
+          setInkWipe(true);
+          setTimeout(() => {
+            router.push(dest);
+            setTimeout(() => setInkWipe(false), 260);
+          }, 260);
+        }, 420);
+        return;
+      }
+
+      setInkWipe(true);
+      setTimeout(() => {
+        router.push(dest);
+        setTimeout(() => setInkWipe(false), 260);
+      }, 280);
+    },
+    [prefersReducedMotion, router, station]
+  );
+
   const navigateToStation = useCallback(
     (targetId: string) => {
       const target = getStationById(targetId);
@@ -241,18 +292,29 @@ export function TempleTourViewer({
         Boolean(station.nextLink?.flightVideoUrl);
 
       if (prefersReducedMotion || !isSequentialNext || !station.nextLink) {
-        setInkWipe(true);
-        setTimeout(() => {
-          router.push(target.id === "overview" ? "/" : `/stations/${target.id}`);
-          setTimeout(() => setInkWipe(false), 260);
-        }, 380);
+        runCameraWalkTransition(target);
         return;
       }
 
       setFlightTarget(target);
     },
-    [prefersReducedMotion, router, station]
+    [prefersReducedMotion, runCameraWalkTransition, station]
   );
+
+  // Ensure flight video explicitly plays when mounted
+  useEffect(() => {
+    if (!flightTarget || !videoRef.current) return;
+    const vid = videoRef.current;
+    vid.currentTime = 0;
+    const playPromise = vid.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        const target = flightTarget;
+        setFlightTarget(null);
+        runCameraWalkTransition(target);
+      });
+    }
+  }, [flightTarget, runCameraWalkTransition]);
 
   const openStudyBoard = useCallback(
     (topicSlug?: string | null) => {
@@ -1401,8 +1463,9 @@ export function TempleTourViewer({
               setTimeout(() => setInkWipe(false), 320);
             }}
             onError={() => {
+              const target = flightTarget;
               setFlightTarget(null);
-              router.push(`/stations/${flightTarget.id}`);
+              runCameraWalkTransition(target);
             }}
             className="h-full w-full object-cover"
           />

@@ -197,8 +197,8 @@ export const TEMPLE_STATIONS: TempleStation[] = [
       label: "Glide to East Pavilion (Core ML)",
       yaw: 1.54,
       pitch: -0.02,
-      flightVideoUrl: "/temple/flights/bridge_to_pavilion.mp4",
-      flightPosterUrl: "/temple/flights/bridge_to_pavilion_poster.jpg",
+      flightVideoUrl: "",
+      flightPosterUrl: "",
     },
     topicSlugs: ["linear-algebra", "calculus-optimization", "probability-stats"],
     inWorldMarks: [
@@ -250,8 +250,8 @@ export const TEMPLE_STATIONS: TempleStation[] = [
       label: "Cross Plaza to 5-Storey Pagoda (Deep Learning)",
       yaw: -1.24,
       pitch: 0.04,
-      flightVideoUrl: "/temple/flights/pavilion_to_pagoda.mp4",
-      flightPosterUrl: "/temple/flights/pavilion_to_pagoda_poster.jpg",
+      flightVideoUrl: "",
+      flightPosterUrl: "",
     },
     topicSlugs: ["linear-regression", "gradient-descent", "trees-ensembles"],
     inWorldMarks: [
@@ -303,8 +303,8 @@ export const TEMPLE_STATIONS: TempleStation[] = [
       label: "Ascend to Main Hall (Agentic AI)",
       yaw: 0.62,
       pitch: 0.06,
-      flightVideoUrl: "/temple/flights/pagoda_to_hondo.mp4",
-      flightPosterUrl: "/temple/flights/pagoda_to_hondo_poster.jpg",
+      flightVideoUrl: "",
+      flightPosterUrl: "",
     },
     topicSlugs: ["mlp-backprop", "transformers-attention"],
     inWorldMarks: [
@@ -347,8 +347,8 @@ export const TEMPLE_STATIONS: TempleStation[] = [
       label: "Continue to Bell Tower Overlook (ML System Design)",
       yaw: 1.15,
       pitch: 0.02,
-      flightVideoUrl: "/temple/flights/hondo_to_shoro.mp4",
-      flightPosterUrl: "/temple/flights/hondo_to_shoro_poster.jpg",
+      flightVideoUrl: "",
+      flightPosterUrl: "",
     },
     topicSlugs: ["react-agent-loops", "multi-agent-rag"],
     inWorldMarks: [
