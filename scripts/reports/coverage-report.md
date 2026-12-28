@@ -1,8 +1,8 @@
 # SynapseML Knowledge Base Coverage Report
 
-- **Last Updated**: 2026-12-21T11:26:17.939Z
-- **Total Validated Items**: 2320
-- **Duplicates Merged**: 179
+- **Last Updated**: 2026-12-28T12:44:43.477Z
+- **Total Validated Items**: 2319
+- **Duplicates Merged**: 180
 - **Stale (>2yr Non-Classic) Repos Dropped**: 142
 - **Dead Links Dropped**: 0
 - **Schema Rejections**: 0
@@ -15,56 +15,56 @@
 - `interview_qa`: **5**
 - `repo`: **601**
 - `video`: **1**
-- `paper`: **251**
+- `paper`: **250**
 - `kaggle`: **12**
 - `dataset`: **42**
 - `note`: **197**
 - `model`: **44**
 
 ## Counts by Module
-- `python-libraries`: **252**
-- `ml-system-design`: **715**
-- `mathematics`: **77**
-- `core-ml`: **196**
-- `deep-learning`: **1010**
+- `python-libraries`: **251**
+- `ml-system-design`: **717**
+- `mathematics`: **79**
+- `core-ml`: **195**
+- `deep-learning`: **1012**
 - `agentic-ai`: **892**
 
 ## Counts by Difficulty
-- `beginner`: **116**
-- `intermediate`: **1739**
-- `advanced`: **465**
+- `beginner`: **121**
+- `intermediate`: **1734**
+- `advanced`: **464**
 
 ## Top Topics Covered
 - First Principles: 537
 - deep-learning: 420
 - Agentic AI: 377
 - AWS: 207
-- agentic-ai: 172
+- agentic-ai: 170
 - Cheatsheets: 156
-- ai: 155
-- machine-learning: 114
+- ai: 153
+- machine-learning: 113
 - Phase 19 · Capstone Projects: 85
 - llm: 80
 - Hands-on Projects: 79
 - GOOGLE: 68
-- ai-agents: 63
-- data-science: 60
+- ai-agents: 61
+- data-science: 59
 - Phase 14 · Agent Engineering: 55
-- artificial-intelligence: 48
-- pytorch: 48
+- artificial-intelligence: 49
 - agent: 48
+- pytorch: 47
 - Phase 13 · Tools & MCP Protocols: 46
 - Classical ML: 45
 - computer-vision: 45
-- core-ml: 45
+- agents: 44
 - Recent Research: 44
 - Models: 44
-- agents: 43
+- core-ml: 43
 - Datasets: 42
 - Deep Learning: 40
-- mlops: 40
 - Transformers: 39
-- Computer Vision: 38
+- mlops: 38
+- Physics-ML: 38
 
 ## Thin Coverage / Optional Key Gaps
 - **GitHub**: Authenticated pull active.

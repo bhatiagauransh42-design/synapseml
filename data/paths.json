@@ -190,11 +190,11 @@
     "description": "Build credible integrations, examples, and reusable agent packages, then turn developer friction into clearer tools and teaching.",
     "itemIds": [
       "aefs-lesson-13-tools-and-protocols-28-mcp-tool-contracts-and-content",
+      "repo-marimo-team-marimo",
       "repo-affaan-m-ecc",
       "repo-openhands-openhands",
       "repo-shareai-lab-learn-claude-code",
       "repo-the-vibe-company-quivr",
-      "repo-composiohq-composio",
       "repo-kkkkhazix-khazix-skills",
       "repo-swe-agent-swe-agent",
       "aefs-interviews-hub",
