@@ -233,7 +233,7 @@ export function TempleTourViewer({
 
   const runCameraWalkTransition = useCallback(
     (target: TempleStation) => {
-      const dest = target.id === "overview" ? "/" : `/stations/${target.id}`;
+      const dest = target.id === "overview" ? "/" : `/stations/${target.id}/`;
       const viewer = viewerRef.current;
 
       if (!prefersReducedMotion && viewer) {
@@ -301,20 +301,18 @@ export function TempleTourViewer({
     [prefersReducedMotion, runCameraWalkTransition, station]
   );
 
-  // Ensure flight video explicitly plays when mounted
+  // Safety timeout & clean autoplay for pre-rendered flight clip
   useEffect(() => {
-    if (!flightTarget || !videoRef.current) return;
-    const vid = videoRef.current;
-    vid.currentTime = 0;
-    const playPromise = vid.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {
-        const target = flightTarget;
-        setFlightTarget(null);
-        runCameraWalkTransition(target);
-      });
-    }
-  }, [flightTarget, runCameraWalkTransition]);
+    if (!flightTarget) return;
+    const targetId = flightTarget.id;
+    const safety = window.setTimeout(() => {
+      setInkWipe(true);
+      setFlightTarget(null);
+      router.push(`/stations/${targetId}/`);
+      window.setTimeout(() => setInkWipe(false), 300);
+    }, 9000);
+    return () => window.clearTimeout(safety);
+  }, [flightTarget, router]);
 
   const openStudyBoard = useCallback(
     (topicSlug?: string | null) => {
@@ -1448,18 +1446,39 @@ export function TempleTourViewer({
 
       {/* Pre-Rendered Camera Flight Clip with Ink-Wipe Mask */}
       {flightTarget && station.nextLink && (
-        <div className="fixed inset-0 z-50 bg-[#0e0c0a]">
+        <div
+          className="fixed inset-0 z-50 bg-[#0e0c0a] bg-cover bg-center"
+          style={
+            station.nextLink.flightPosterUrl
+              ? { backgroundImage: `url(${station.nextLink.flightPosterUrl})` }
+              : undefined
+          }
+        >
           <video
+            key={station.nextLink.flightVideoUrl}
             ref={videoRef}
             src={station.nextLink.flightVideoUrl}
             poster={station.nextLink.flightPosterUrl}
+            preload="auto"
             autoPlay
             muted
             playsInline
+            onCanPlay={(e) => {
+              const p = e.currentTarget.play();
+              if (p && typeof p.catch === "function") {
+                p.catch((err) => {
+                  if (err?.name !== "AbortError") {
+                    const target = flightTarget;
+                    setFlightTarget(null);
+                    runCameraWalkTransition(target);
+                  }
+                });
+              }
+            }}
             onEnded={() => {
               setInkWipe(true);
               setFlightTarget(null);
-              router.push(`/stations/${flightTarget.id}`);
+              router.push(`/stations/${flightTarget.id}/`);
               setTimeout(() => setInkWipe(false), 320);
             }}
             onError={() => {
@@ -1476,7 +1495,7 @@ export function TempleTourViewer({
               type="button"
               onClick={() => {
                 setFlightTarget(null);
-                router.push(`/stations/${flightTarget.id}`);
+                router.push(`/stations/${flightTarget.id}/`);
               }}
               className="brush-link text-xs text-[#f2eadc]"
             >
