@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:cf": "node scripts/build-cf.mjs",
+    "deploy:cf": "cf deploy --prebuilt",
     "start": "next start",
     "lint": "eslint",
     "test:kb": "node --test scripts/tests/kb.test.ts",
@@ -55,6 +57,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cf": "^1.4.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",

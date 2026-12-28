@@ -1,8 +1,18 @@
-
 import type { NextConfig } from "next";
+
+const isCfExport = process.env.CLOUDFLARE_EXPORT === "1";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  images: {
+    unoptimized: true,
+  },
+  ...(isCfExport
+    ? {
+        output: "export" as const,
+        trailingSlash: true,
+      }
+    : {}),
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
     cpus: 4,

@@ -1,0 +1,31 @@
+/* Cloudflare Workers Static Assets caching & security headers */
+/* Long immutable edge caching for hashed bundles, 3D panorama tiles, Pyodide & Manim videos */
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/temple/panos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/temple/flights/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/temple/models/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pyodide/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/manim/*
+  Cache-Control: public, max-age=2592000
+
+/courses/*
+  Cache-Control: public, max-age=86400
+
+/kb/*
+  Cache-Control: public, max-age=86400
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
