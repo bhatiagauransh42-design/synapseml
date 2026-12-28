@@ -233,41 +233,34 @@ export function TempleDirectoryMap({
           })}
 
           <div className="pt-4 flex flex-wrap items-center justify-between gap-4 text-xs border-t border-[#c9a24d]/20">
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-5">
               <Link
-                href="/explore"
+                href="/schools"
                 onClick={onClose}
                 className="brush-link text-[#c9a24d]"
               >
-                Explore Hub{totalHubCount ? ` (${totalHubCount.toLocaleString()})` : ""}
+                12 Schools
               </Link>
               <Link
-                href="/paths"
+                href="/schools/ml"
                 onClick={onClose}
                 className="brush-link text-[#f2eadc]"
               >
-                Learning Paths
+                AI / ML Track
               </Link>
               <Link
-                href="/forge"
+                href="/schools/quant"
                 onClick={onClose}
                 className="brush-link text-[#c9a24d]"
               >
-                Katana Forge
+                Quant Track
               </Link>
               <Link
-                href="/sanctum"
+                href="/schools/cp"
                 onClick={onClose}
                 className="brush-link text-[#f2eadc]"
               >
-                Tree Sanctum
-              </Link>
-              <Link
-                href="/resources"
-                onClick={onClose}
-                className="text-[#b5aa97] hover:text-[#f2eadc]"
-              >
-                Vault
+                CP Track
               </Link>
             </div>
             <span className="text-[#b5aa97]/70">

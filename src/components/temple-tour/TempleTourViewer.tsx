@@ -549,37 +549,17 @@ export function TempleTourViewer({
           )}
         >
         <div className="hidden md:flex items-center gap-4 text-[11px] uppercase tracking-[0.18em] text-[#f2eadc]/80">
-          {station.id !== "overview" && (
-            <button
-              type="button"
-              data-interactive="true"
-              onClick={() => {
-                setSelectedScroll(null);
-                setScrollOpen(true);
-              }}
-              className="hover:text-[#c9a24d] transition-colors"
-            >
-              Scrolls{activeHubBundle ? ` (${activeHubBundle.totalCount})` : ""}
-            </button>
-          )}
-          <Link
-            href={
-              station.id === "overview"
-                ? "/explore"
-                : `/explore?module=${station.categorySlug}`
-            }
-            className="hover:text-[#c9a24d] transition-colors"
-          >
-            Explore{totalHubCount > 0 ? ` (${totalHubCount.toLocaleString()})` : ""}
+          <Link href="/schools" className="text-[#c9a24d] hover:text-[#f2eadc] transition-colors">
+            12 Schools
           </Link>
-          <Link href="/paths" className="hover:text-[#c9a24d] transition-colors">
-            Paths
+          <Link href="/schools/ml" className="hover:text-[#c9a24d] transition-colors">
+            ML
           </Link>
-          <Link href="/forge" className="hover:text-[#c9a24d] transition-colors">
-            Forge
+          <Link href="/schools/quant" className="hover:text-[#c9a24d] transition-colors">
+            Quant
           </Link>
-          <Link href="/sanctum" className="hover:text-[#c9a24d] transition-colors">
-            Tree Sanctum
+          <Link href="/schools/cp" className="hover:text-[#c9a24d] transition-colors">
+            CP
           </Link>
         </div>
 
@@ -633,28 +613,28 @@ export function TempleTourViewer({
                 Enter Sanctuary →
               </button>
               <Link
-                href="/explore"
+                href="/schools"
                 className="brush-link text-xs text-[#c9a24d] hover:text-[#f2eadc]"
               >
-                Explore Archive{totalHubCount > 0 ? ` (${totalHubCount.toLocaleString()})` : ""} →
+                Open 12 Schools →
               </Link>
               <Link
-                href="/paths"
+                href="/schools/ml"
                 className="brush-link text-xs text-[#b5aa97] hover:text-[#f2eadc]"
               >
-                Learning Paths →
+                AI / ML Track →
               </Link>
               <Link
-                href="/sanctum"
+                href="/schools/quant"
                 className="brush-link text-xs text-[#c9a24d] hover:text-[#f2eadc]"
               >
-                Tree Sanctum (Katana Lock) →
+                Quant Track →
               </Link>
               <Link
-                href="/forge"
+                href="/schools/cp"
                 className="brush-link text-xs text-[#b5aa97] hover:text-[#f2eadc]"
               >
-                Katana Forge →
+                CP Track →
               </Link>
             </div>
           </div>

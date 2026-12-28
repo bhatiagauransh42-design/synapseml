@@ -16,7 +16,12 @@ try {
   // Dev-only local runner APIs return 403 in production and are incompatible with `output: "export"`.
   if (fs.existsSync(API_DIR)) {
     if (fs.existsSync(API_STASH)) fs.rmSync(API_STASH, { recursive: true, force: true });
-    fs.renameSync(API_DIR, API_STASH);
+    try {
+      fs.renameSync(API_DIR, API_STASH);
+    } catch {
+      fs.cpSync(API_DIR, API_STASH, { recursive: true });
+      fs.rmSync(API_DIR, { recursive: true, force: true });
+    }
     stashed = true;
     console.log("[build-cf] Temporarily stashed dev-only src/app/api for static export");
   }
