@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Compass, Sparkles, ArrowRight, RotateCcw } from "lucide-react";
+import { Compass, Sparkles, ArrowRight } from "lucide-react";
 import { COURSES_META, type CourseId } from "@/lib/courses/schema";
 
 interface BridgeLesson {
@@ -76,11 +76,8 @@ export function CourseTempleBridge({ lessons }: { lessons: BridgeLesson[] }) {
           </div>
 
           <div className="flex items-center justify-between pt-1 border-t border-[#c9a24d]/15 text-[11px]">
-            <Link href={`/?mode=choose`} className="text-[#c9a24d] hover:underline">
-              Change Course Scroll
-            </Link>
-            <Link href={`/?replay=1`} className="inline-flex items-center gap-1 text-[#9c8e78] hover:text-[#f2eadc]">
-              <RotateCcw className="w-3 h-3" /> Replay Intro
+            <Link href="/schools" className="text-[#c9a24d] hover:underline">
+              Switch Track (12 Schools)
             </Link>
           </div>
         </div>

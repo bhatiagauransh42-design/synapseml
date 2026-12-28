@@ -1,6 +1,6 @@
 import React from "react";
-import { IntroLauncher } from "@/components/intro/IntroLauncher";
+import TemplePage from "@/app/temple/page";
 
 export default function HomePage() {
-  return <IntroLauncher />;
+  return <TemplePage />;
 }

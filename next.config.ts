@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     : {}),
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
-    cpus: 4,
+    cpus: isCfExport ? 1 : 4,
   },
   turbopack: {
     rules: {

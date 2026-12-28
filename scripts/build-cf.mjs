@@ -36,7 +36,10 @@ try {
     shell: true,
     env: { ...process.env, CLOUDFLARE_EXPORT: "1" },
   });
-  if (res.status !== 0) process.exit(res.status || 1);
+  if (res.status !== 0) {
+    process.exitCode = res.status || 1;
+    throw new Error(`next build exited with code ${res.status}`);
+  }
 
   fs.mkdirSync(CF_WORKER, { recursive: true });
   fs.writeFileSync(
